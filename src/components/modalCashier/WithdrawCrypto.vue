@@ -1,0 +1,352 @@
+<template>
+  <div class="withdraw-crypto">
+    <div class="crypto-content">
+      <div class="crypto-text">Choose your preferred crypto wallet</div>
+      <CashierCryptoWithdrawSelect @withdrawSelect="setWithdrawSelect" />
+      <!-- <div class="crypto-text"><span>1$</span> Luxbyt coin is <span>EQUAL</span> to <span>1$</span> USD</div> -->
+      <CashierCryptoWithdrawItem v-bind:currency="cryptoElement" v-bind:cryptoElement="cryptoElement" />
+
+    </div>
+  </div>
+</template>
+
+<script>
+import { mapGetters, mapActions } from "vuex";
+import CashierCryptoWithdrawSelect from "./components/CashierCryptoWithdrawSelect.vue";
+import CashierCryptoWithdrawItem from "@/components/modalCashier/components/CashierCryptoWithdrawItem";
+
+export default {
+  name: "WithdrawCrypto",
+  components: {
+    CashierCryptoWithdrawSelect,
+    CashierCryptoWithdrawItem,
+  },
+  data() {
+    return {
+      cryptoElement: 'eth',
+    };
+  },
+  methods: {
+    ...mapActions(["notificationShow", "cashierGetCryptoDataSocket"]),
+    setCryptoElement(value) {
+      this.cryptoElement = this.cryptoElement === value ? null : value;
+    },
+    setWithdrawSelect(data) {
+      this.cryptoElement = data;
+    }
+  },
+  computed: {
+    ...mapGetters(["modalsShow", "modalsData", "cashierCryptoData"]),
+  },
+  created() {
+    if (this.cashierCryptoData.loading === false) {
+      const data = {};
+      this.cashierGetCryptoDataSocket(data);
+    }
+  },
+};
+</script>
+
+<style scoped>
+.crypto-deposit-element {
+  width: 100%;
+}
+
+.crypto-deposit-element button.element-toggle {
+  width: 100%;
+  height: 66px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #212732;
+}
+
+.crypto-deposit-element button.element-toggle svg {
+  height: 9px;
+  fill: #626c7e;
+  transition: all 0.3s ease;
+}
+
+.crypto-deposit-element.element-open button.element-toggle svg {
+  fill: #fff;
+  transform: rotate(180deg);
+}
+
+.crypto-deposit-element button.element-toggle .button-info {
+  display: flex;
+  align-items: center;
+
+  font-size: 16px;
+
+  color: #626c7e;
+  transition: all 0.3s ease;
+}
+
+.crypto-deposit-element.element-open button.element-toggle .button-info {
+  color: #fff;
+}
+
+.crypto-deposit-element button.element-toggle .button-info img {
+  width: 34px;
+  height: 34px;
+  margin-right: 12px;
+  transition: all 0.3s ease;
+  opacity: 0.5;
+}
+
+.crypto-deposit-element.element-open button.element-toggle .button-info img {
+  opacity: 1;
+}
+
+.crypto-deposit-element .element-accordion {
+  width: 100%;
+  height: 0px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.element-open .element-accordion {
+  height: 168px !important;
+}
+
+.crypto-deposit-element .element-accordion.slide-enter-active,
+.crypto-deposit-element .element-accordion.slide-leave-active {
+  overflow: hidden;
+  transition: height 0.2s ease;
+}
+
+.crypto-deposit-element .element-accordion.slide-enter-to,
+.crypto-deposit-element .element-accordion.slide-leave {
+  height: 168px;
+}
+
+.crypto-deposit-element .element-accordion.slide-enter,
+.crypto-deposit-element .element-accordion.slide-leave-to {
+  height: 0;
+}
+
+.crypto-deposit-element .accordion-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.crypto-deposit-element .inner-barcode {
+  width: 132px;
+  height: 132px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.crypto-deposit-element .inner-barcode img {
+  width: 87%;
+  height: 87%;
+}
+
+.crypto-deposit-element .inner-info {
+  width: calc(100% - 132px);
+  padding-left: 25px;
+}
+
+.crypto-deposit-element .info-title {
+  font-size: 14px;
+
+  color: #767c8b;
+}
+
+.crypto-deposit-element .info-address {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.crypto-deposit-element button.button-copy {
+  height: 32px;
+  margin-left: 12px;
+  padding: 0 10px;
+  border-radius: 5px;
+
+  font-size: 12px;
+
+  color: #fff;
+  background: #fd3b31;
+  border-bottom: 2px solid #97302b;
+}
+
+.crypto-deposit-element button.button-copy:hover {
+  background: #fe524a;
+}
+
+.crypto-deposit-element .address-value {
+  -ms-word-break: break-all;
+  word-break: break-all;
+  word-break: break-word;
+  text-decoration: underline;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fd3b31;
+}
+
+.crypto-deposit-element .info-text {
+  margin-top: 16px;
+  font-size: 12px;
+
+  color: #464b57;
+}
+
+.withdraw-crypto {
+  width: 100%;
+}
+
+.withdraw-crypto .crypto-title {
+  display: flex;
+  align-items: center;
+}
+
+.withdraw-crypto .title-value {
+  font-size: 20px;
+
+  color: #ebe48e;
+}
+
+.withdraw-crypto .title-value span {
+  font-size: 26px;
+  color: #9D6B26;
+}
+
+.withdraw-crypto .title-bonus {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 12px;
+
+  color: #fff;
+  background: #0a3b1d;
+}
+
+.withdraw-crypto .crypto-loading {
+  width: 100%;
+}
+
+.withdraw-crypto .crypto-loading.fade-leave-active {
+  transition: opacity 0.5s;
+}
+
+.withdraw-crypto .crypto-loading.fade-leave-to {
+  opacity: 0;
+}
+
+.withdraw-crypto .loading-element {
+  width: 100%;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #212732;
+}
+
+.withdraw-crypto .element-image {
+  width: 34px;
+  height: 34px;
+  position: relative;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: #151A23;
+  overflow: hidden;
+}
+
+.withdraw-crypto .element-name {
+  width: 80px;
+  height: 20px;
+  position: relative;
+  border-radius: 3px;
+  background: #151A23;
+  overflow: hidden;
+}
+
+.withdraw-crypto .element-image:after,
+.withdraw-crypto .element-name:after {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 0;
+  animation-name: loading_animation-f970d946;
+  animation-duration: 1s;
+  animation-timing-function: ease;
+  animation-iteration-count: infinite;
+  background: linear-gradient(90deg,
+      hsla(0, 0%, 100%, 0) 0,
+      hsla(0, 0%, 100%, 0.1) 50%,
+      hsla(0, 0%, 100%, 0));
+}
+
+@keyframes loading_animation-f970d946 {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  50% {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.withdraw-crypto .crypto-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.withdraw-crypto .crypto-content.fade-enter-active {
+  transition: opacity 0.5s;
+}
+
+.withdraw-crypto .crypto-content.fade-enter-from {
+  opacity: 0;
+}
+
+.withdraw-crypto .crypto-text {
+  color: #ffffff;
+}
+
+.inner-barcode .qrcode-loading {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.inner-barcode .qrcode-loading::after {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 0;
+  animation-name: loading_animation;
+  animation-duration: 1s;
+  animation-timing-function: ease;
+  animation-iteration-count: infinite;
+  background: linear-gradient(to right, #dddddd 0%, #aaaaaa 50%, #dddddd 100%);
+}
+
+.inner-barcode .qrcode-loading.fade-leave-active {
+  transition: opacity 0.5s;
+}
+
+.inner-barcode .qrcode-loading.fade-leave-to {
+  opacity: 0;
+}
+</style>
