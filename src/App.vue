@@ -9,15 +9,8 @@
         generalSettings.general.maintenance.enabled === false ||
         (authUser.user !== null && authUser.user.rank === 'admin')
       " class="app-page" v-bind:class="{
-        'page-nochat':
-          generalChatDesktopShow !== true &&
-          generalSidebarDesktopShow === true,
-        'page-nosidebar':
-          generalSidebarDesktopShow !== true &&
-          generalChatDesktopShow === true,
-        'page-full':
-          generalSidebarDesktopShow !== true &&
-          generalChatDesktopShow !== true,
+        'page-nochat': generalChatDesktopShow !== true,
+        'page-full': generalChatDesktopShow !== true,
       }" key="page">
         <!-- <div
         v-else-if="
@@ -28,7 +21,6 @@
         v-bind:class="{ 'page-nochat': generalSidebarMobile !== 'Chat' }"
         key="page"
       > -->
-        <Sidebar />
         <Navbar />
         <Chat />
         <div v-if="generalChatMobileShow || generalSidebarMobileShow" class="mobile-blank"
@@ -56,7 +48,6 @@ import { mapGetters, mapActions } from "vuex";
 import AppLoader from "@/components/AppLoader";
 import AppMaintenance from "@/components/AppMaintenance";
 import Navbar from "@/components/navbar/Navbar";
-import Sidebar from "@/components/sidebar/Sidebar";
 import Chat from "@/components/chat/Chat";
 import Footer from "@/components/footer/Footer";
 import Modals from "@/components/modals/Modals";
@@ -72,7 +63,6 @@ export default {
     Footer,
     Modals,
     Notifications,
-    Sidebar,
     Bets,
   },
   methods: {
@@ -89,7 +79,6 @@ export default {
       "authToken",
       "authUser",
       "generalChatDesktopShow",
-      "generalSidebarDesktopShow",
       "generalChatMobileShow",
       "generalSidebarMobileShow",
     ]),
@@ -166,10 +155,10 @@ body .app-maintenance.fade-enter-from {
 
 body .app-page main {
   position: absolute;
-  width: calc(100% - 220px - 329px);
+  width: calc(100% - 320px - 9px);
 
   top: 90px;
-  left: 220px;
+  left: 329px;
   transition: all 0.3s ease;
   justify-self: center;
   display: flex;
@@ -185,20 +174,15 @@ body .app-page main {
 }
 
 body .app-page.page-nochat main {
-  width: calc(100% - 220px);
+  width: calc(100% - 9px);
+  left: 9px;
   justify-self: center;
-}
-
-body .app-page.page-nosidebar main {
-  width: calc(100% - 329px - 64px);
-  justify-self: center;
-  left: 64px;
 }
 
 body .app-page.page-full main {
-  width: calc(100% - 64px);
+  width: calc(100% - 9px);
+  left: 9px;
   justify-self: center;
-  left: 64px;
 }
 
 body .app-page .mobile-blank {
@@ -257,11 +241,6 @@ body .app-page main .slide-fade-enter {
   }
 
   body .app-page.page-nochat main {
-    width: 100%;
-    left: 0;
-  }
-
-  body .app-page.page-nosidebar main {
     width: 100%;
     left: 0;
   }

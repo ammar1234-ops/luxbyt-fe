@@ -3,10 +3,6 @@
     'minimized-desktop': generalSidebarDesktopShow !== true,
     'minimized-mobile': generalSidebarMobileShow !== true,
   }">
-    <div class="game-menu-item-title">
-      <div class="game-menu-item-title-text">GAMES</div>
-    </div>
-
     <div class="game-menu-item-content">
       <router-link to="/battles" class="router-link">
         <div class="game-menu-item">
