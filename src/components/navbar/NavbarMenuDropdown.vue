@@ -1,7 +1,7 @@
 <template>
   <div>
     <div v-if="menuDropdownOpen" class="menu-dropdown-overlay" v-on:click="closeDropdown"></div>
-    <div v-if="menuDropdownOpen" class="menu-dropdown" v-on:click.stop>
+    <div v-if="menuDropdownOpen" class="menu-dropdown" v-bind:class="{ 'menu-dropdown-upward': openUpward }" v-on:click.stop>
       <div class="menu-dropdown-content">
         <GameLists />
       </div>
@@ -19,6 +19,10 @@ export default {
   },
   props: {
     menuDropdownOpen: {
+      type: Boolean,
+      default: false,
+    },
+    openUpward: {
       type: Boolean,
       default: false,
     },
@@ -61,6 +65,13 @@ export default {
   z-index: 200;
 }
 
+.menu-dropdown.menu-dropdown-upward {
+  top: auto;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .menu-dropdown-content {
   padding: 20px 0;
 }
@@ -78,7 +89,23 @@ export default {
   }
 
   .menu-dropdown {
-    width: 280px;
+    width: 240px;
+  }
+
+  .menu-dropdown.menu-dropdown-upward {
+    width: 200px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .menu-dropdown.menu-dropdown-upward {
+    width: 180px;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .menu-dropdown.menu-dropdown-upward {
+    width: 160px;
   }
 }
 </style>

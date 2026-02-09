@@ -33,6 +33,42 @@
         </div>
       </div>
     </div>
+    <div class="navbar-secondary">
+      <div class="secondary-links">
+        <router-link to="/rewards" class="bottom-nav-button">
+          <svg width="20" height="18" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M6.5625 1.31654C6.1481 1.31654 5.75067 1.48116 5.45764 1.77419C5.16462 2.06721 5 2.46464 5 2.87904C5 3.29344 5.16462 3.69087 5.45764 3.9839C5.75067 4.27692 6.1481 4.44154 6.5625 4.44154H8.125V8.19154H1.5625C1.1481 8.19154 0.750671 8.02692 0.457646 7.7339C0.16462 7.44087 0 7.04344 0 6.62904V6.00404C0 5.14071 0.7 4.44154 1.5625 4.44154H4.22333C3.81818 3.83967 3.66128 3.10451 3.78544 2.38968C3.9096 1.67485 4.3052 1.03565 4.88958 0.60565C5.47396 0.175649 6.2019 -0.0118845 6.9213 0.0822351C7.64071 0.176355 8.29591 0.544845 8.75 1.11071C9.20409 0.544845 9.85929 0.176355 10.5787 0.0822351C11.2981 -0.0118845 12.026 0.175649 12.6104 0.60565C13.1948 1.03565 13.5904 1.67485 13.7146 2.38968C13.8387 3.10451 13.6818 3.83967 13.2767 4.44154H16.5625C17.425 4.44154 18.125 5.14154 18.125 6.00404V6.62904C18.125 7.49238 17.425 8.19154 16.5625 8.19154H9.375V4.44154H10.9375C11.2465 4.44154 11.5486 4.3499 11.8056 4.17821C12.0625 4.00652 12.2628 3.76249 12.3811 3.47699C12.4993 3.19148 12.5303 2.87731 12.47 2.57421C12.4097 2.27112 12.2609 1.99271 12.0424 1.77419C11.8238 1.55567 11.5454 1.40685 11.2423 1.34657C10.9392 1.28628 10.6251 1.31722 10.3396 1.43548C10.054 1.55374 9.81002 1.75401 9.63833 2.01096C9.46664 2.26792 9.375 2.57001 9.375 2.87904V4.44154H8.125V2.87904C8.125 2.01571 7.425 1.31654 6.5625 1.31654ZM8.125 9.44154H1.25V15.0665C1.25 15.5638 1.44754 16.0407 1.79917 16.3924C2.15081 16.744 2.62772 16.9415 3.125 16.9415H8.125V9.44154ZM9.375 9.44154V16.9415H15C15.4973 16.9415 15.9742 16.744 16.3258 16.3924C16.6775 16.0407 16.875 15.5638 16.875 15.0665V9.44154H9.375Z"
+              fill="url(#paint0_linear_103_963)" />
+            <defs>
+              <linearGradient id="paint0_linear_103_963" x1="9.0625" y1="0.0584602" x2="9.0625" y2="16.9415"
+                gradientUnits="userSpaceOnUse">
+                <stop stop-color="#9D6B26" />
+                <stop offset="1" stop-color="#9D6B26" />
+              </linearGradient>
+            </defs>
+          </svg>
+          Rewards
+        </router-link>
+        <div class="games-dropdown-wrapper-bottom">
+          <button v-on:click="menuDropdownToggleBottom()" class="games-dropdown-button" v-bind:class="{ 'active': menuDropdownOpenBottom }">
+            <span class="games-button-text">Games</span>
+            <svg class="games-chevron games-chevron-bottom" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <NavbarMenuDropdown :menuDropdownOpen="menuDropdownOpenBottom" :openUpward="true" @close="menuDropdownOpenBottom = false" />
+        </div>
+        <button v-on:click="chatToggle()" class="bottom-nav-button">
+          <svg viewBox="0 0 16 16" width="18" height="18">
+            <path fill="url(#paint0_linear_103_963)"
+              d="M14 0H2C0.895 0 0 0.895 0 2V10C0 11.105 0.895 12 2 12H4V15.5C4 15.692 4.11 15.867 4.283 15.951C4.352 15.984 4.426 16 4.5 16C4.611 16 4.722 15.963 4.812 15.891L9.675 12H13.999C15.104 12 15.999 11.105 15.999 10V2C15.999 0.895 15.104 0 13.999 0H14Z">
+            </path>
+          </svg>
+          Chat
+        </button>
+      </div>
+    </div>
   </nav>
 </template>
 
@@ -89,6 +125,7 @@ export default {
       navbarDropdown: false,
       leaderboardFinished: true,
       menuDropdownOpen: false,
+      menuDropdownOpenBottom: false,
     };
   },
   methods: {
@@ -123,6 +160,13 @@ export default {
     },
     menuDropdownToggle() {
       this.menuDropdownOpen = !this.menuDropdownOpen;
+    },
+    menuDropdownToggleBottom() {
+      this.menuDropdownOpenBottom = !this.menuDropdownOpenBottom;
+      // Close the top dropdown if it's open
+      if (this.menuDropdownOpen) {
+        this.menuDropdownOpen = false;
+      }
     },
     chatToggle() {
       this.generalSetSidebarMobileShow(false);
@@ -697,6 +741,14 @@ nav#navbar .games-dropdown-button.active .games-chevron {
   transform: rotate(180deg);
 }
 
+nav#navbar .games-dropdown-button .games-chevron-bottom {
+  transform: rotate(180deg);
+}
+
+nav#navbar .games-dropdown-button.active .games-chevron-bottom {
+  transform: rotate(0deg);
+}
+
 nav#navbar .navbar-primary .navbar-left a.link-logo {
   display: flex;
   align-items: center;
@@ -750,56 +802,6 @@ nav#navbar .navbar-primary .right-auth {
   align-items: center;
 }
 
-nav#navbar .navbar-primary a.link-rewards {
-  width: 155px;
-  height: 55px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  margin-right: 25px;
-  padding: 0 15px 0 50px;
-  border-radius: 5px;
-  background: radial-gradient(220% 220% at 50% 15%,
-      #9D6B2666 0%,
-      #06233C66 100%);
-  transition: all 0.2s;
-}
-
-nav#navbar .navbar-primary a.link-rewards:hover {
-  transition-duration: 0.2s;
-  scale: 1.03;
-}
-
-nav#navbar .navbar-primary a.link-rewards:active {
-  transition-duration: 0.2s;
-  scale: 0.9;
-}
-
-nav#navbar .navbar-primary a.link-rewards img {
-  width: 71px;
-  position: absolute;
-  top: 50%;
-  left: -15px;
-  transform: translate(0, -50%);
-  filter: drop-shadow(0px 0px 4px #FFF53B59);
-}
-
-nav#navbar .navbar-primary a.link-rewards span {
-  font-size: 14px;
-
-  background: linear-gradient(180deg,
-      #ffffff 1.75%,
-      #9D6B26D9 35%,
-      #9D6B268C 70.93%,
-      #9D6B26 95%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0px 0px 10px #FF0A0A40);
-}
-
 nav#navbar button.button-toggle {
   display: none;
   height: 100%;
@@ -818,26 +820,14 @@ nav#navbar .navbar-secondary {
   display: none;
 }
 
-nav#navbar .navbar-secondary .show-button {
-  position: fixed;
-  width: 45px;
-  height: 45px;
-  bottom: 32px;
-  right: 32px;
-  color: #6200ee;
-  background: grey;
-  box-shadow: 0 0 53px 2px, #1414146B;
-  backdrop-filter: blur(2px);
-  border-radius: 50%;
-
-  /* display: none; */
-}
-
 nav#navbar .secondary-links button,
 nav#navbar .secondary-links a {
   /* margin-right: 28px; */
   display: flex;
-  width: calc(100% / 5);
+  width: auto;
+  min-width: 0;
+  flex: 1;
+  max-width: 120px;
 
   font-size: 13px;
   font-weight: 400;
@@ -874,10 +864,13 @@ nav#navbar .secondary-links a:hover {
     position: relative;
     top: auto;
     left: auto;
+    right: auto;
+    transform: none;
   }
 
   nav#navbar .navbar-primary .navbar-left a.link-logo {
     display: flex;
+    padding: 0px;
   }
 
   nav#navbar .navbar-primary .navbar-left button.button-chat,
@@ -915,6 +908,64 @@ nav#navbar .secondary-links {
   align-items: center;
 }
 
+nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom {
+  position: relative;
+  width: auto;
+  min-width: 0;
+  flex: 1;
+  max-width: 120px;
+}
+
+nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-button {
+  width: 100%;
+  height: auto;
+  min-height: 40px;
+  flex-direction: row;
+  gap: 10px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-family: ADLaM Display;
+  font-weight: 400;
+}
+
+nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-button .games-button-text {
+  font-size: 14px;
+  line-height: 1;
+}
+
+nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-button .games-chevron {
+  width: 10px;
+  height: 10px;
+}
+
+@media only screen and (max-width: 768px) {
+  nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-button {
+    padding: 0 8px;
+    font-size: 12px;
+    gap: 10px;
+    min-height: 35px;
+  }
+
+  nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-button .games-button-text {
+    font-size: 12px;
+  }
+
+  nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-button .games-chevron {
+    width: 8px;
+    height: 8px;
+  }
+
+  nav#navbar .secondary-links button,
+  nav#navbar .secondary-links a {
+    max-width: 90px;
+    font-size: 11px;
+  }
+
+  nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom {
+    max-width: 90px;
+  }
+}
+
 @media only screen and (max-width: 1024px) {
   nav#navbar .content-links a.link-home {
     display: none;
@@ -939,8 +990,10 @@ nav#navbar .secondary-links {
   nav#navbar .secondary-links {
     width: 100%;
     display: flex;
-    flex-direction: row;
+    justify-content: center;
     align-items: center;
+    gap: 20px;
+    padding: 0 8px;
   }
 
 }
@@ -977,7 +1030,20 @@ nav#navbar .secondary-links {
     display: flex;
   }
 
+  nav#navbar .navbar-primary .navbar-left .games-dropdown-wrapper {
+    display: none;
+  }
 
+  nav#navbar .navbar-primary .navbar-middle .user-balance-center {
+    padding: 0 12px;
+    height: 34px;
+    min-width: auto;
+    gap: 8px;
+  }
+
+  nav#navbar .navbar-primary .navbar-middle .user-balance-center .amount-number {
+    font-size: 13px;
+  }
 
 }
 
@@ -993,6 +1059,10 @@ nav#navbar .secondary-links {
 
   nav#navbar .games-dropdown-button .games-button-text {
     display: none;
+  }
+
+  nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-button .games-button-text {
+    display: block;
   }
 }
 

@@ -4,7 +4,7 @@
       <div class="new-banner" ref="bannerContainer">
         <img class="summer-banner summer-banner-desktop" ref="bannerDesktop" src="@/assets/img/banner/banner1.webp" alt="home-page-banner" @load="calculateButtonPosition" />
         <img class="summer-banner summer-banner-mobile" ref="bannerMobile" src="@/assets/img/banner/mobile-banner.png" alt="home-page-banner-mobile" @load="calculateButtonPosition" />
-        <div class="banner-promo-text">Get 30% Extra on Your First Deposit</div>
+        <!-- <div class="banner-promo-text">Get 30% Extra on Your First Deposit</div> -->
         <div class="banner-register-button" ref="registerButton" @click="openRegisterModal" :style="buttonStyle"></div>
       </div>
 
@@ -622,8 +622,6 @@ export default {
   gap: 35px;
   z-index: -0;
 }
-
-
 
 @container main (max-width: 1350px) {
   .home .home-main {

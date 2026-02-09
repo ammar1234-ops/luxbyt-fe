@@ -6,11 +6,10 @@
   }">
 
     <div class="chat-toggle">
-      <button v-on:click="generalChatDesktopShow ? chatHide() : generalSetChatDesktopShow(true)">
-        <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M23.214,0H2.786A2.786,2.786,0,0,0,0,2.788V17.645a2.786,2.786,0,0,0,2.786,2.786h3.3l-.505,4.541a.929.929,0,0,0,1.544.792l5.926-5.333H23.214A2.786,2.786,0,0,0,26,17.645V2.788A2.786,2.786,0,0,0,23.214,0Z">
-          </path>
+      <button v-on:click="generalChatDesktopShow ? chatHide() : generalSetChatDesktopShow(true)" v-bind:class="{ 'chat-visible': generalChatDesktopShow }">
+        <!-- Arrow icon - points right when hidden, left when visible -->
+        <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" class="chat-toggle-arrow">
+          <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path>
         </svg>
       </button>
     </div>
@@ -786,11 +785,14 @@ aside#chat .footer-actions button svg {
 
 @media only screen and (max-width: 1024px) {
   aside#chat {
-    height: calc(100% - 139px - 65px);
-
+    height: calc(100% - 65px);
+    top: 0;
     transition: transform ease 0.3s;
   }
 
+  aside#chat .chat-toggle {
+    display: none;
+  }
 
   aside#chat.chat-hidden-desktop {
     transform: translateX(0);
@@ -804,7 +806,7 @@ aside#chat .footer-actions button svg {
 @media only screen and (max-width: 640px) {
   aside#chat {
     width: 100%;
-    height: calc(100% - 114px);
+    height: calc(100% - 65px);
     top: 0;
     left: 0;
     z-index: 50;
@@ -848,8 +850,16 @@ aside#chat .chat-toggle button svg {
   transition: all 0.2s ease;
 }
 
+aside#chat .chat-toggle button.chat-visible svg {
+  transform: scaleX(-1);
+}
+
 aside#chat .chat-toggle button:hover svg {
   transform: scale(1.1);
   fill: #fff;
+}
+
+aside#chat .chat-toggle button.chat-visible:hover svg {
+  transform: scaleX(-1) scale(1.1);
 }
 </style>
