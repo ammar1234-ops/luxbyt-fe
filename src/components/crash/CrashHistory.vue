@@ -34,17 +34,6 @@ export default {
   overflow: hidden;
 }
 
-.crash-history::after {
-  content: "";
-  width: 100px;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: #182122;
-  z-index: 1;
-}
-
 .crash-history .history-list {
   display: flex;
 }

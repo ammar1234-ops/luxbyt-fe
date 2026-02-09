@@ -512,7 +512,7 @@ export default {
   padding: 15px 10px;
   border-bottom-right-radius: 5px;
   border-top-right-radius: 5px;
-  background: #141F23;
+  background: #151A23;
 }
 
 .crash-controls .controls-mode {
@@ -526,7 +526,7 @@ export default {
   width: calc(50% - 7px);
   height: 45px;
   position: relative;
-  filter: drop-shadow(0px 1px 3px #00000059);
+  filter: drop-shadow(0px 1px 3px #232B3A);
   transition: all 0.3s ease;
 }
 
@@ -542,7 +542,7 @@ export default {
   position: absolute;
   top: 0;
   left: 0;
-  background-color: ##0E1318;
+  background-color: #0E1318;
   clip-path: polygon(9px 0,
       calc(100% - 9px) 0,
       100% 25%,
@@ -553,10 +553,6 @@ export default {
       0 25%);
 }
 
-.crash-controls .controls-mode button.button-active::before {
-  background: #01e0a3;
-}
-
 .crash-controls .controls-mode button::after {
   content: "";
   width: calc(100% - 2px);
@@ -564,7 +560,7 @@ export default {
   position: absolute;
   top: 1px;
   left: 1px;
-  background-color: #051f33;
+  background-color: #232B3A;
   clip-path: polygon(9px 0,
       calc(100% - 9px) 0,
       100% 25%,
@@ -603,7 +599,6 @@ export default {
   padding: 0 16px;
   font-size: 14px;
   color: #fff;
-  text-shadow: 0px 3.833px 3.833px #0000003B;
   background-image: linear-gradient(to bottom, #0E1318);
   text-align: center;
   box-shadow: 0 0 10px 3px #9D6B2633;
@@ -694,7 +689,7 @@ export default {
   font-size: 15px;
   font-weight: 600;
   color: #ffffff;
-  background-color: #151A23;
+  background-color: #0E1318;
   border-radius: 5px;
 }
 
@@ -722,7 +717,7 @@ export default {
   width: 47px;
   height: 33px;
   border-radius: 3px;
-  background: #283a42;
+  background: #232B3A;
 
   background-blend-mode: plus-lighter, normal;
   transition: all 0.2s;
