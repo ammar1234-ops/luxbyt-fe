@@ -360,6 +360,17 @@ aside#chat {
   transition: transform ease 0.3s;
 }
 
+aside#chat .chat-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(21, 26, 35, 0.75);
+  z-index: 1;
+  pointer-events: none;
+}
+
 aside#chat.chat-hidden-mobile {
   transform: translateX(0);
 }
