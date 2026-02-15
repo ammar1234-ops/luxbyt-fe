@@ -28,6 +28,7 @@ import ModalReset from '@/components/modals/ModalReset';
 import ModalClaim from '@/components/modals/ModalClaim';
 import ModalChatRules from '@/components/modals/ModalChatRules';
 import ModalRainSystem from '@/components/modals/ModalRainSystem';
+import ModalRainTip from '@/components/modals/ModalRainTip';
 import ModalChatUser from '@/components/modals/ModalChatUser';
 import ModalRemove from '@/components/modals/ModalRemove';
 import ModalMute from '@/components/modals/ModalMute';
@@ -71,6 +72,7 @@ export default {
         ModalClaim,
         ModalChatRules,
         ModalRainSystem,
+        ModalRainTip,
         ModalChatUser,
         ModalRemove,
         ModalMute,

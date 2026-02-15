@@ -19,11 +19,11 @@
 
     <div class="chat-content"
       v-bind:class="{ 'rain-enabled': isRainEnabled, 'rain-join-layout': generalRain.active !== null }">
-      <div v-if="generalRain.active !== null" class="content-rain">
+      <!-- <div v-if="generalRain.active !== null" class="content-rain">
         <transition name="fade-slide" mode="out-in">
           <RainJoin v-if="generalRain.active !== null && isRainEnabled" />
         </transition>
-      </div>
+      </div> -->
       <div v-on:scroll="chatHandleScroll()" class="content-messages" ref="chatMessages">
         <transition name="fade" mode="out-in">
           <div v-if="chatMessages.data === null || chatMessages.loading === true" class="messages-loading"
@@ -353,8 +353,6 @@ aside#chat {
   background-color: #151A23;
   z-index: 10;
   transition: transform ease 0.3s;
-  border-top-left-radius: 13px;
-  border-top-right-radius: 13px;
 }
 
 aside#chat.chat-hidden-mobile {
