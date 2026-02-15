@@ -231,14 +231,19 @@ export default {
 .rain-layout {
   width: calc(100% - 20px);
   min-height: 96px;
-  padding: 14px 16px 10px 16px;
+  padding: 14px 16px 14px 16px;
   display: flex;
   flex-direction: column;
   position: relative;
-  background: rgba(21, 26, 35, 1);
+  background: linear-gradient(90deg, 
+    #2A2418 0%, 
+    #252015 20%, 
+    #1F1B14 30%, 
+    #1A1812 40%, 
+    #151A23 100%);
   z-index: 12;
   box-shadow: 2px 2px 4px 2px #00000080;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .rain-background-pattern {
@@ -386,116 +391,22 @@ export default {
 
 .rain-progress-bar {
   width: 100%;
-  height: 3px;
-  background: rgba(0, 0, 0, 0.2);
+  height: 4px;
+  background: rgba(0, 0, 0, 0.3);
   border-radius: 0;
-  overflow: hidden;
+  overflow: visible;
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 2;
+  z-index: 10;
 }
 
 .rain-progress-bar .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
-  background-size: 200% 100%;
+  background: #9D6B26;
   border-radius: 0;
   transition: width 0.3s ease;
-  box-shadow: 
-    0px 0px 8px rgba(255, 215, 0, 0.8),
-    0px 0px 12px rgba(255, 165, 0, 0.6),
-    0px 0px 16px rgba(255, 215, 0, 0.4);
-  animation: progressGlow 2s ease-in-out infinite;
+  position: relative;
 }
-
-@keyframes progressGlow {
-  0%, 100% {
-    box-shadow: 
-      0px 0px 8px rgba(255, 215, 0, 0.8),
-      0px 0px 12px rgba(255, 165, 0, 0.6),
-      0px 0px 16px rgba(255, 215, 0, 0.4);
-  }
-  50% {
-    box-shadow: 
-      0px 0px 12px rgba(255, 215, 0, 1),
-      0px 0px 18px rgba(255, 165, 0, 0.8),
-      0px 0px 24px rgba(255, 215, 0, 0.6);
-  }
-}
-
-
-/* 
-@media only screen and (max-width: 640px) {
-  .rain-tip {
-    margin-top: 0px;
-  }
-
-  .rain-layout {
-    padding: 7px 9px;
-  }
-
-  .rain-layout .rain-amount {
-    gap: 5px;
-  }
-
-  .rain-amount .amount-title {
-    font-size: 12px;
-  }
-
-  .rain-amount .amount-number {
-    gap: 5px;
-    font-size: 10px;
-  }
-
-  .rain-amount .amount-number img {
-    width: 13px;
-    height: 13px;
-    margin-bottom: 1px;
-  }
-
-  .rain-amount .amount-number span {
-    font-size: 12px;
-  }
-
-  .rain-layout .rain-controls {
-    gap: 5px;
-  }
-
-  .rain-controls .rain-remain {
-    padding: 2px 3px;
-  }
-
-  .rain-remain .rain-time-span {
-    font-size: 10px;
-    width: 16px;
-    height: 21px;
-  }
-
-  .rain-controls button.button-toggle {
-    width: 100%;
-    height: 31px;
-  }
-
-  .rain-controls button.button-toggle .button-inner {
-    font-size: 12px;
-  }
-
-  .rain-tip.dropdown-open .rain-window {
-    height: 135px;
-    padding: 20px 10px 0px 10px;
-    gap: 7px;
-  }
-
-  .rain-tip .rain-window .window-input {
-    height: 42px;
-  }
-
-  .rain-tip .rain-window .window-input button {
-    width: 50px;
-    height: 28px;
-    font-size: 11px;
-  }
-} */
 </style>
