@@ -844,17 +844,33 @@ nav#navbar .secondary-links a:hover {
     display: block;
   }
 
+  nav#navbar .navbar-primary {
+    overflow: visible;
+  }
+
   nav#navbar .navbar-primary .navbar-left {
     width: auto;
+    flex-shrink: 0;
+    max-width: 40%;
+  }
+
+  nav#navbar .navbar-primary .navbar-middle {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: none;
+    overflow: hidden;
   }
 
   nav#navbar .navbar-primary .navbar-right {
     width: auto;
-    position: relative;
-    top: auto;
+    position: absolute;
+    top: 50%;
+    right: 12px;
     left: auto;
-    right: auto;
-    transform: none;
+    transform: translateY(-50%);
+    flex-shrink: 0;
+    z-index: 10;
+    display: flex;
   }
 
   nav#navbar .navbar-primary .navbar-left a.link-logo {
