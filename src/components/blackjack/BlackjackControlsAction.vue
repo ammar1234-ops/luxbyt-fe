@@ -163,8 +163,7 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 190px;
-  /* font-family: 'Rubik'; */
+  margin-top: 550px;
   text-align: center;
   font-size: 30px;
 
@@ -288,7 +287,7 @@ export default {
 @container main (max-width: 670px) {
   .blackjack-controls-action {
     scale: 2.5;
-    margin-top: 1200px;
+    margin-top: 800px;
   }
 }
 </style>

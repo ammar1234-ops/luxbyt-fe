@@ -219,6 +219,7 @@ export default {
 
 .blackjack-game .game-table img {
   width: 100%;
+  border-radius: 100px;
 }
 
 .blackjack-game .game-inner {
@@ -247,7 +248,7 @@ export default {
 
 .blackjack-game .game-dealer {
   position: absolute;
-  top: 175px;
+  top: 120px;
   left: 50%;
   transform: translate(-50%, 0);
 }
@@ -313,7 +314,7 @@ export default {
   }
 
   .blackjack-game .game-dealer {
-    scale: 1.7;
+    scale: 1.4;
   }
 }
 
@@ -323,8 +324,7 @@ export default {
   }
 
   .blackjack-game .inner-created {
-    /* width: 400px; */
-    margin-top: 1150px;
+    margin-top: 900px;
     color: #fff;
 
     font-family: Poppins;

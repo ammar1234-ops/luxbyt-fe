@@ -302,7 +302,7 @@ export default {
 @container main (max-width: 670px) {
   .blackjack-controls-bet {
     scale: 2.5;
-    margin-top: 1270px;
+    margin-top: 800px;
   }
 }
 </style>

@@ -25,9 +25,9 @@ const state = {
   },
   //new
   generalSidebarMobileShow: false,
-  generalSidebarDesktopShow: true,
+  generalSidebarDesktopShow: false,
   generalChatMobileShow: false,
-  generalChatDesktopShow: true,
+  generalChatDesktopShow: false,
 };
 
 const getters = {

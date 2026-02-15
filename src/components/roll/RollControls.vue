@@ -457,15 +457,8 @@ export default {
 }
 
 .roll-controls button.button-bet {
-  /* width: 120px;
-  height: 45px;
-  position: relative;
-  margin-right: 12px;
-  border-radius: 5px;
-  transition: all 0.3s ease; */
-
-  width: 80%;
-  height: 68px;
+  width: 60%;
+  height: 60px;
 
   display: flex;
   justify-content: center;

@@ -64,9 +64,10 @@
           </div>
         </div>
       </div>
-      <div class="game-actions">
-        <button v-if="this.table.game.type === 'standard'" v-on:click="$parent.blackjackBetButton(seat, 'sideLeft')"
-          class="button-side">
+    </div>
+    <div class="game-actions">
+      <button v-if="this.table.game.type === 'standard'" v-on:click="$parent.blackjackBetButton(seat, 'sideLeft')"
+        class="button-side">
           <transition name="slide-fade" mode="in-out">
             <div v-if="blackjackGetAmount.sideLeft >= 2.5 * 1000" class="button-chip" key="orange-chip">
               <img src="@/assets/img/blackjack/chip-orange.webp" />
@@ -236,7 +237,6 @@
             </div>
           </transition>
         </button>
-      </div>
     </div>
     <div class="element-win"></div>
   </div>
@@ -338,14 +338,14 @@ export default {
 }
 
 .blackjack-seat-element:nth-child(1) {
-  top: 48%;
-  left: 0;
+  top: 53%;
+  left: 25px;
   transform: translate(-50%, 0);
 }
 
 .blackjack-seat-element:nth-child(2) {
-  top: 81%;
-  left: 14%;
+  top: 85%;
+  left: 12%;
 }
 
 .blackjack-seat-element:nth-child(3) {
@@ -355,13 +355,13 @@ export default {
 }
 
 .blackjack-seat-element:nth-child(4) {
-  top: 81%;
-  right: 14%;
+  top: 85%;
+  right: 12%;
 }
 
 .blackjack-seat-element:nth-child(5) {
-  top: 48%;
-  right: 0;
+  top: 53%;
+  right: 25px;
   transform: translate(50%, 0);
 }
 
@@ -393,17 +393,6 @@ export default {
   letter-spacing: -0.48px;
 }
 
-/* 
-.blackjack-seat-element .element-user button.button-join::before {
-  content: "";
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  bottom: -3px;
-  left: -3px;
-  z-index: -1;
-  border-radius: 50%;
-} */
 .blackjack-seat-element .element-user button.button-join::after {
   content: "";
   position: absolute;
@@ -411,7 +400,7 @@ export default {
   right: 4px;
   bottom: 4px;
   left: 4px;
-  background: rgb(9, 77, 48);
+  background: #232B3A;
   z-index: 1;
   border-radius: 50%;
 }
@@ -477,31 +466,31 @@ export default {
 }
 
 .blackjack-seat-element:nth-child(1) .element-game {
-  top: -25%;
-  left: 90%;
+  top: 35%;
+  left: 100%;
   transform: rotate(70deg);
 }
 
 .blackjack-seat-element:nth-child(2) .element-game {
-  top: -67%;
-  right: -70%;
+  top: 40%;
+  right: -20%;
   transform: rotate(37deg);
 }
 
 .blackjack-seat-element:nth-child(3) .element-game {
-  top: -90%;
-  left: -5%;
+  top: 0%;
+  left: 40%;
 }
 
 .blackjack-seat-element:nth-child(4) .element-game {
-  top: -67%;
-  right: 56%;
-  transform: rotate(-35deg);
+  top: 40%;
+  left: -20%;
+  transform: rotate(-37deg);
 }
 
 .blackjack-seat-element:nth-child(5) .element-game {
-  top: -25%;
-  left: -105%;
+  top: 35%;
+  left: 0%;
   transform: rotate(-70deg);
 }
 
@@ -511,8 +500,6 @@ export default {
   left: 50%;
   transform: translate(-50%, 0);
 }
-
-.blackjack-seat-element .stack-single {}
 
 .blackjack-seat-element .stack-split {
   position: relative;
@@ -551,8 +538,6 @@ export default {
 }
 
 .blackjack-seat-element .game-actions {
-  /* width: 10vh; */
-  /* height: 63px; */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -560,6 +545,36 @@ export default {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  position: absolute;
+}
+
+.blackjack-seat-element:nth-child(1) .game-actions {
+  top: -25%;
+  left: 80%;
+  transform: rotate(80deg);
+}
+
+.blackjack-seat-element:nth-child(2) .game-actions {
+  top: -85%;
+  left: 65%;
+  transform: rotate(40deg);
+}
+
+.blackjack-seat-element:nth-child(3) .game-actions {
+  top: -120%;
+  left: -10%;
+}
+
+.blackjack-seat-element:nth-child(4) .game-actions {
+  top: -85%;
+  right: 65%;
+  transform: rotate(-40deg);
+}
+
+.blackjack-seat-element:nth-child(5) .game-actions {
+  top: -25%;
+  right: 80%;
+  transform: rotate(-80deg);
 }
 
 .blackjack-seat-element .game-actions button.button-main {
@@ -668,10 +683,6 @@ export default {
     transform: translate(40%, 0);
   }
 
-  /* .blackjack-seat-element .user-info {
-    gap: 20px;
-  } */
-
   .blackjack-seat-element .user-info span {
     font-size: 28px;
     bottom: -47px;
@@ -682,34 +693,62 @@ export default {
   }
 
   .blackjack-seat-element:nth-child(1) .element-game {
-    top: -10%;
-    left: 84%;
-    transform: rotate(70deg);
+    top: 80%;
+    left: 90%;
+    transform: rotate(80deg);
   }
 
   .blackjack-seat-element:nth-child(2) .element-game {
-    top: -47%;
-    right: -55%;
+    top: 50%;
+    right: 0%;
     transform: rotate(35deg);
   }
 
   .blackjack-seat-element:nth-child(3) .element-game {
-    top: -68%;
-    left: -0%;
+    top: 15%;
+    left: 30%;
   }
 
   .blackjack-seat-element:nth-child(4) .element-game {
-    top: -47%;
-    right: 55%;
+    top: 50%;
+    left: 0%;
     transform: rotate(-35deg);
   }
 
   .blackjack-seat-element:nth-child(5) .element-game {
-    top: -10%;
-    left: -79%;
-    transform: rotate(-70deg);
+    top: 80%;
+    right: -30%;
+    transform: rotate(-80deg);
   }
 
+  .blackjack-seat-element:nth-child(1) .game-actions {
+    top: 8%;
+    left: 85%;
+    transform: rotate(90deg);
+  }
+
+  .blackjack-seat-element:nth-child(2) .game-actions {
+    top: -70%;
+    left: 55%;
+    transform: rotate(35deg);
+  }
+
+  .blackjack-seat-element:nth-child(3) .game-actions {
+    top: -95%;
+    left: 5%;
+  }
+
+  .blackjack-seat-element:nth-child(4) .game-actions {
+    top: -70%;
+    right: 55%;
+    transform: rotate(-35deg);
+  }
+
+  .blackjack-seat-element:nth-child(5) .game-actions {
+    top: 8%;
+    right: 85%;
+    transform: rotate(-90deg);
+  }
 
   .blackjack-seat-element .game-actions button.button-main .chip-amount,
   .blackjack-seat-element .game-actions button.button-side .chip-amount {

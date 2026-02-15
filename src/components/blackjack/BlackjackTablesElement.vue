@@ -96,7 +96,7 @@ a.blackjack-tables-element .inner-info {
   justify-content: space-between;
   align-content: center;
   border-radius: 0px 0px 10px 10px;
-  background: #011b0e7c;
+  background: #151A23;
   padding: 0px 13px;
 }
 

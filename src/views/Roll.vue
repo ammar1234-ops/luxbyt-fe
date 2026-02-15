@@ -67,19 +67,6 @@ export default {
   width: 100%;
   max-width: 1310px;
   height: 713px;
-  /* background: radial-gradient(50% 50% at 50% 50%,
-      #132B2A80 38%,
-      #122b2a 78.5%),
-    linear-gradient(205.81deg, #132C2A00 46.36%, #1f0b0c 69.21%),
-    linear-gradient(274.45deg, #11272800 66.31%, #0b1f1b 91.66%),
-    url("~@/assets/img/roll/roll-background.webp");
-  background-blend-mode: inherit;
-  background-origin: border-box;
-  background-size: cover;
-  background-repeat: none;
-  background-position: center;
-  border-radius: 0px;
-  box-shadow: 0 0 70px 70px #122b2a; */
 
   z-index: -1;
 }
@@ -87,11 +74,11 @@ export default {
 .roll .roll-bet-inner {
   display: flex;
   flex-direction: row;
-  width: 90%;
+  width: 80%;
   gap: 10px;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 140px;
+  margin-top: 70px;
 }
 
 .roll-bet-left {

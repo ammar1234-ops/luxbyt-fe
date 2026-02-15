@@ -28,8 +28,8 @@ export default {
 
 <style scoped>
 .blackjack-card {
-  width: 60px;
-  height: 84px;
+  width: 45px;
+  height: 67px;
   position: absolute;
   bottom: 0;
   left: 0;

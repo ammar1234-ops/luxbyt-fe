@@ -176,7 +176,6 @@ export default {
     display: flex;
     align-items: center;
     font-size: 16px;
-  
     color: #607c92;
 }
 
@@ -185,7 +184,7 @@ export default {
     height: 15px;
     position: relative;
     margin-left: 12px;
-    filter: drop-shadow(0px 4px 25px #0F293F59);
+    filter: drop-shadow(0px 4px 25px #232B3A);
     cursor: pointer;
 }
 
@@ -196,7 +195,7 @@ export default {
     position: absolute;
     top: 0;
     left: 0;
-    background-color: #000d16;
+    background-color: #232B3A;
     clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 25%, 100% 75%, calc(100% - 4px) 100%, 4px 100%, 0 75%, 0 25%);
 }
 
@@ -207,7 +206,7 @@ export default {
     position: absolute;
     top: -2px;
     left: 0;
-    background: #1c5064;
+    background: #232B3A;
     clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 25%, 100% 75%, calc(100% - 3px) 100%, 3px 100%, 0 75%, 0 25%);
     transition: all 0.3s ease;
 }
@@ -244,7 +243,6 @@ export default {
     margin-top: 10px;
     margin-right: 10px;
     overflow: hidden;
-    background: radial-gradient(285% 150% at 50% 50%, #001323 0%, #000e1a 100%);
     clip-path: polygon(25px 0, calc(100% - 25px) 0, 100% 25%, 100% 75%, calc(100% - 25px) 100%, 25px 100%, 0 75%, 0 25%);
 }
 

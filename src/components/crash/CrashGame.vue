@@ -216,8 +216,7 @@ export default {
   height: 563px;
   position: relative;
   border-top-left-radius: 5px;
-  background: #1e2e1d;
-  /* border: 1px solid #271d35; */
+  background: #000000A6;
   box-shadow: inset 0px 0px 35px #000000A6;
   container-type: inline-size;
   container-name: crash-game-container;
@@ -266,7 +265,6 @@ export default {
   margin-right: 10px;
   border-radius: 50%;
   background: #d9d9d9;
-  box-shadow: 0px 0px 8px #01dea0;
 }
 
 .crash-game .info-profit {

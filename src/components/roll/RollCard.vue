@@ -388,21 +388,21 @@ export default {
         this.multiplier >= this.rollGetMinBetMultiplier &&
         this.multiplier >= 20
       ) {
-        return require("@/assets/img/roll/gold.webp");
+        return require("@/assets/img/roll/4.png");
       } else if (
         this.multiplier >= this.rollGetMinBetMultiplier &&
         this.multiplier < 20 &&
         this.multiplier >= 5
       ) {
-        return require("@/assets/img/roll/red.webp");
+        return require("@/assets/img/roll/3.png");
       } else if (
         this.multiplier >= this.rollGetMinBetMultiplier &&
         this.multiplier < 5 &&
         this.multiplier >= 2
       ) {
-        return require("@/assets/img/roll/green.webp");
+        return require("@/assets/img/roll/2.png");
       } else {
-        return require("@/assets/img/roll/blue.webp");
+        return require("@/assets/img/roll/1.png");
       }
     },
   },
@@ -411,11 +411,8 @@ export default {
 
 <style scoped>
 .roll-card {
-  width: 149px;
   width: 120px;
-  height: 100%;
-  /* width: calc(height / 104 * 179); */
-  /* height: 179px; */
+  height: 150px;
   position: relative;
   flex-shrink: 0;
   margin-right: 4px;
@@ -436,94 +433,46 @@ export default {
   left: 1px;
   padding: 15px;
   border-radius: 15px;
-  /* border-top: 1px solid var(--linear-2-paints, #b6b6b6);
-  border-right: 0.5px solid var(--linear-2-paints, #b6b6b6);
-  border-bottom: 0.5px solid var(--linear-2-paints, #b6b6b6);
-  border-left: 1px solid var(--linear-2-paints, #b6b6b6); */
-  background: linear-gradient(141deg,
-      #FFFFFF47 0%,
-      #767C8B00 63.4%),
-    #1c2029;
-
-  background: conic-gradient(from 180deg at 50% 50%,
-      #172b53 0deg,
-      #00eeff 109.8deg,
-      #1f5aa8 214.2deg,
-      #172b53 360deg);
+  background: transparent;
 
   z-index: 1;
 }
 
 .roll-card .card-inner .card-inner-icon {
   position: absolute;
-  width: 70%;
-  top: 35%;
-  left: 50%;
-  /* opacity: 0.1; */
-  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  /* object-fit: cover; */
+  border-radius: 15px;
+  z-index: 0;
 }
 
 .roll-card.card-high .card-inner .card-inner-icon {
-  width: 90%;
+  width: 100%;
 }
 
 .roll-card.card-high .card-inner {
   border-radius: 15px;
-  /* border-top: 1px solid var(--linear-2-paints, #fd3b31);
-  border-right: 0.5px solid var(--linear-2-paints, #fd3b31);
-  border-bottom: 0.5px solid var(--linear-2-paints, #fd3b31);
-  border-left: 1px solid var(--linear-2-paints, #fd3b31); */
-
-  color: #fd3b31;
-
-  background: conic-gradient(from 180deg at 50% 50%,
-      #7a5505 0deg,
-      #fbc45f 109.8deg,
-      #b39a0d 214.2deg,
-      #7a5505 360deg);
+  background: transparent;
 }
 
 .roll-card.card-mid .card-inner {
   border-radius: 15px;
-  /* border-top: 1px solid #ffc700;
-  border-right: 0.5px solid #ffc700;
-  border-bottom: 0.5px solid #ffc700;
-  border-left: 1px solid #ffc700; */
-  background: linear-gradient(141deg,
-      #FFC70047 0%,
-      #FFC70000 63.4%),
-    #1c2029;
-  color: #ffc700;
-
-  background: conic-gradient(from 180deg at 50% 50%,
-      #e8761b 0deg,
-      #f9b67c 72deg,
-      #8c2801 214.2deg,
-      #e8761b 360deg);
+  background: transparent;
 }
 
 .roll-card.card-low .card-inner {
   border-radius: 15px;
-  /* border-top: 1px solid #9731fd;
-  border-right: 0.5px solid #9731fd;
-  border-bottom: 0.5px solid #9731fd;
-  border-left: 1px solid #9731fd; */
-  background: linear-gradient(141deg,
-      #9731FD47 0%,
-      #9731FD00 63.4%),
-    #1c2029;
-  color: #9731fd;
-
-  background: conic-gradient(from 180deg at 50% 50%,
-      #4d9c06 0deg,
-      #b4ff00 109.8deg,
-      #8acf1c 214.2deg,
-      #4d9c06 360deg);
+  background: transparent;
 }
 
 .roll-card .inner-amount {
   display: flex;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
 .roll-card .inner-amount img {
@@ -548,8 +497,9 @@ export default {
 .roll-card .inner-multiplier {
   margin-top: 2px;
   font-size: 13px;
-
   color: #ffffff;
+  position: relative;
+  z-index: 1;
 }
 
 /* .roll-card.card-high .card-inner .inner-multiplier {
@@ -575,9 +525,7 @@ export default {
   justify-content: space-between;
   align-items: center;
   text-align: center;
-
   font-size: 11px;
-
   color: #767c8b;
   white-space: nowrap;
   max-width: 100%;
@@ -585,6 +533,8 @@ export default {
   text-overflow: ellipsis;
   text-decoration: dotted;
   display: inline-block;
+  position: relative;
+  z-index: 1;
 }
 
 .roll-card .win-image {

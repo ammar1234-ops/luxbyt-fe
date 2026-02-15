@@ -8,7 +8,7 @@
     </div>
     <div class="game-spinner">
       <div class="spinner-selector">
-        <img src="@/assets/img/roll/indicator.webp" />
+        <!-- <img src="@/assets/img/roll/indicator.webp" /> -->
       </div>
       <div class="spinner-inner">
         <div class="inner-reel" v-bind:style="rollReelStyle">
@@ -235,7 +235,7 @@ export default {
 
 .roll-game .spinner-selector {
   width: 3px;
-  height: 100%;
+  height: 80%;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -244,11 +244,11 @@ export default {
   z-index: 1;
 }
 
-.roll-game .spinner-selector img {
+/* .roll-game .spinner-selector img {
   position: relative;
   width: 150px;
   transform: translate(-50.3%, 130%);
-}
+} */
 
 .roll-game .spinner-selector::before {
   content: "";
@@ -283,6 +283,7 @@ export default {
   top: 50%;
   left: -25px;
   right: -25px;
+  margin-top: 40px;
   transform: translate(0, -50%);
   padding: 15px 0;
   overflow-x: hidden;
