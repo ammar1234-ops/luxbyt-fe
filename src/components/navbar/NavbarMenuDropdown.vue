@@ -3,7 +3,7 @@
     <div v-if="menuDropdownOpen" class="menu-dropdown-overlay" v-on:click="closeDropdown"></div>
     <div v-if="menuDropdownOpen" class="menu-dropdown" v-bind:class="{ 'menu-dropdown-upward': openUpward }" v-on:click.stop>
       <div class="menu-dropdown-content">
-        <GameLists />
+        <GameLists :inSidebar="false" />
       </div>
     </div>
   </div>

@@ -1,7 +1,6 @@
 <template>
   <nav id="sidebar" v-bind:class="{
     'minimized-desktop': generalSidebarDesktopShow !== true,
-    'minimized-mobile': generalSidebarMobileShow !== true,
   }">
     <div class="sidebar-main">
       <div class="sidebar-top">
@@ -47,7 +46,6 @@ export default {
   methods: {
     ...mapActions([
       "generalSetSidebarDesktopShow",
-      "generalSetSidebarMobileShow",
       "generalSetChatMobileShow",
     ]),
     sidebarToggle() {
@@ -56,15 +54,12 @@ export default {
           this.generalSidebarDesktopShow === true ? false : true
         );
       } else {
-        this.generalSetSidebarMobileShow(
-          this.generalSidebarMobileShow === true ? false : true
-        );
         this.generalSetChatMobileShow(false);
       }
     },
   },
   computed: {
-    ...mapGetters(["generalSidebarDesktopShow", "generalSidebarMobileShow"]),
+    ...mapGetters(["generalSidebarDesktopShow"]),
   },
 };
 </script>

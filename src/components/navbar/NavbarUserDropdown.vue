@@ -129,25 +129,22 @@ export default {
     };
   },
   methods: {
-    ...mapActions(["modalsSetShow", "authLogoutUser", "generalSetSidebarMobileShow", "generalSetChatMobileShow"]),
+    ...mapActions(["modalsSetShow", "authLogoutUser", "generalSetChatMobileShow"]),
     navbarSetDropdown(value) {
       this.navbarDropdown = value;
     },
     navbarCashierButton() {
       this.modalsSetShow("Cashier");
-      if (this.generalSidebarMobileShow && window.innerWidth <= 1024) this.generalSetSidebarMobileShow(false);
       if (this.generalChatMobileShow && window.innerWidth <= 1024) this.generalSetChatMobileShow(false);
       this.navbarSetDropdown(false);
     },
     navbarClaimButton() {
       this.modalsSetShow("Claim");
-      if (this.generalSidebarMobileShow && window.innerWidth <= 1024) this.generalSetSidebarMobileShow(false);
       if (this.generalChatMobileShow && window.innerWidth <= 1024) this.generalSetChatMobileShow(false);
       this.navbarSetDropdown(false);
     },
     navbarAffiliateButton() {
       this.modalsSetShow("Affiliate");
-      if (this.generalSidebarMobileShow && window.innerWidth <= 1024) this.generalSetSidebarMobileShow(false);
       if (this.generalChatMobileShow && window.innerWidth <= 1024) this.generalSetChatMobileShow(false);
       this.navbarSetDropdown(false);
     },
@@ -157,7 +154,7 @@ export default {
     },
   },
   computed: {
-    ...mapGetters(["authUser", "generalSidebarMobileShow", "generalChatMobileShow"]),
+    ...mapGetters(["authUser", "generalChatMobileShow"]),
     navbarGetLevel() {
       let level = Math.floor(Math.pow(this.authUser.user.xp / 1000 / 100, 1 / 3));
       return level >= 100 ? 100 : level;

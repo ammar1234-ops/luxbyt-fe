@@ -1,7 +1,6 @@
 <template>
   <div id="link-menu-dropdown" v-bind:class="{
     'minimized-desktop': generalSidebarDesktopShow !== true,
-    'minimized-mobile': generalSidebarMobileShow !== true,
   }">
     <div class="link-menu-item-title">
       <div class="link-menu-item-title-text">QUICK LINKS</div>
@@ -175,18 +174,16 @@ export default {
     };
   },
   methods: {
-    ...mapActions(["modalsSetShow", "generalSetSidebarMobileShow", "leaderboardGetDataSocket"]),
+    ...mapActions(["modalsSetShow", "leaderboardGetDataSocket"]),
     sidebarClaimButton() {
       this.modalsSetShow('Claim');
-      if (this.generalSidebarMobileShow && window.innerWidth <= 1024) this.generalSetSidebarMobileShow(false);
     },
     sidebarAffiliateButton() {
       this.modalsSetShow('Affiliate');
-      if (this.generalSidebarMobileShow && window.innerWidth <= 1024) this.generalSetSidebarMobileShow(false);
     }
   },
   computed: {
-    ...mapGetters(["generalSidebarDesktopShow", "generalSidebarMobileShow", "leaderboardData"]),
+    ...mapGetters(["generalSidebarDesktopShow", "leaderboardData"]),
   },
   watch: {
     "leaderboardData.data": {

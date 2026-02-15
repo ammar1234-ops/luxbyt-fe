@@ -1,7 +1,6 @@
 <template>
   <div id="game-menu-dropdown" v-bind:class="{
-    'minimized-desktop': generalSidebarDesktopShow !== true,
-    'minimized-mobile': generalSidebarMobileShow !== true,
+    'minimized-desktop': inSidebar && generalSidebarDesktopShow !== true,
   }">
     <div class="game-menu-item-content">
       <router-link to="/battles" class="router-link">
@@ -636,13 +635,19 @@
 import { mapGetters } from "vuex";
 export default {
   name: "GameLists",
+  props: {
+    inSidebar: {
+      type: Boolean,
+      default: true,
+    },
+  },
   components: {},
   data() {
     return {};
   },
   methods: {},
   computed: {
-    ...mapGetters(["generalSidebarDesktopShow", "generalSidebarMobileShow"]),
+    ...mapGetters(["generalSidebarDesktopShow"]),
   },
 };
 </script>
@@ -689,6 +694,7 @@ export default {
   font-weight: 400;
   background: #FEFDFE;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -706,9 +712,11 @@ export default {
   font-size: 14px;
   background: #FEFDFE;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   /* color: rgb(221, 221, 221); */
   align-self: center;
+  display: flex;
 }
 
 
@@ -723,8 +731,12 @@ export default {
 }
 
 #game-menu-dropdown.minimized-desktop .game-menu-item .game-menu-item-inner .game-menu-item-inner-text {
-
   display: none;
+}
+
+/* Always show labels when not in minimized sidebar context (e.g., in navbar dropdown) */
+#game-menu-dropdown:not(.minimized-desktop) .game-menu-item .game-menu-item-inner .game-menu-item-inner-text {
+  display: flex;
 }
 
 .game-menu-item-content .router-link:hover,

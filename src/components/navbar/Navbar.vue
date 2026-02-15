@@ -35,6 +35,23 @@
     </div>
     <div class="navbar-secondary">
       <div class="secondary-links">
+        <button v-on:click="chatToggle()" class="bottom-nav-button">
+          <svg viewBox="0 0 16 16" width="18" height="18">
+            <path fill="url(#paint0_linear_103_963)"
+              d="M14 0H2C0.895 0 0 0.895 0 2V10C0 11.105 0.895 12 2 12H4V15.5C4 15.692 4.11 15.867 4.283 15.951C4.352 15.984 4.426 16 4.5 16C4.611 16 4.722 15.963 4.812 15.891L9.675 12H13.999C15.104 12 15.999 11.105 15.999 10V2C15.999 0.895 15.104 0 13.999 0H14Z">
+            </path>
+          </svg>
+          Chat
+        </button>
+        <div class="games-dropdown-wrapper-bottom">
+          <button v-on:click="menuDropdownToggleBottom()" class="games-dropdown-button" v-bind:class="{ 'active': menuDropdownOpenBottom }">
+            <span class="games-button-text">Games</span>
+            <svg class="games-chevron games-chevron-bottom" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <NavbarMenuDropdown :menuDropdownOpen="menuDropdownOpenBottom" :openUpward="true" @close="menuDropdownOpenBottom = false" />
+        </div>
         <router-link to="/rewards" class="bottom-nav-button">
           <svg width="20" height="18" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -49,24 +66,7 @@
             </defs>
           </svg>
           Rewards
-        </router-link>
-        <div class="games-dropdown-wrapper-bottom">
-          <button v-on:click="menuDropdownToggleBottom()" class="games-dropdown-button" v-bind:class="{ 'active': menuDropdownOpenBottom }">
-            <span class="games-button-text">Games</span>
-            <svg class="games-chevron games-chevron-bottom" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <NavbarMenuDropdown :menuDropdownOpen="menuDropdownOpenBottom" :openUpward="true" @close="menuDropdownOpenBottom = false" />
-        </div>
-        <button v-on:click="chatToggle()" class="bottom-nav-button">
-          <svg viewBox="0 0 16 16" width="18" height="18">
-            <path fill="url(#paint0_linear_103_963)"
-              d="M14 0H2C0.895 0 0 0.895 0 2V10C0 11.105 0.895 12 2 12H4V15.5C4 15.692 4.11 15.867 4.283 15.951C4.352 15.984 4.426 16 4.5 16C4.611 16 4.722 15.963 4.812 15.891L9.675 12H13.999C15.104 12 15.999 11.105 15.999 10V2C15.999 0.895 15.104 0 13.999 0H14Z">
-            </path>
-          </svg>
-          Chat
-        </button>
+        </router-link>        
       </div>
     </div>
   </nav>
@@ -135,7 +135,6 @@ export default {
       "generalSetSidebarMobile",
       "authLogoutUser",
       "generalSetSidebarDesktopShow",
-      "generalSetSidebarMobileShow",
       "leaderboardGetDataSocket",
       "generalSetChatMobileShow",
       "adminCheckNewUsersSocket",
@@ -152,12 +151,6 @@ export default {
     navbarSetDropdown(value) {
       this.navbarDropdown = value;
     },
-    sidebarToggle() {
-      this.generalSetSidebarMobileShow(
-        this.generalSidebarMobileShow === true ? false : true
-      );
-      this.generalSetChatMobileShow(false);
-    },
     menuDropdownToggle() {
       this.menuDropdownOpen = !this.menuDropdownOpen;
     },
@@ -169,16 +162,13 @@ export default {
       }
     },
     chatToggle() {
-      this.generalSetSidebarMobileShow(false);
       this.generalSetChatMobileShow(this.generalChatMobileShow ? false : true);
     },
     hideSideChat() {
       this.generalSetChatMobileShow(false);
-      this.generalSetSidebarMobileShow(false);
     },
     promoButton() {
       this.generalSetChatMobileShow(false);
-      this.generalSetSidebarMobileShow(false);
       this.modalsSetShow('Claim');
     },
     adminCheckNewUsers() {
@@ -216,7 +206,6 @@ export default {
     ...mapGetters([
       "generalSidebarMobile",
       "generalSidebarDesktopShow",
-      "generalSidebarMobileShow",
       "generalChatMobileShow",
       "authUser",
       "leaderboardData",
@@ -982,7 +971,7 @@ nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-butt
     display: flex;
     bottom: 0;
     align-content: center;
-    background: #151b15;
+    background: #151A23;
     transition: all 0.3s ease;
     z-index: 1000 !important;
   }

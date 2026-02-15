@@ -99,14 +99,13 @@ export default {
     return {};
   },
   methods: {
-    ...mapActions(["modalsSetShow", "authLogoutUser", "generalSetSidebarMobileShow"]),
+    ...mapActions(["modalsSetShow", "authLogoutUser"]),
     buttonCashier() {
       this.modalsSetShow('Cashier');
-      if (this.generalSidebarMobileShow && window.innerWidth <= 1024) this.generalSetSidebarMobileShow(false);
     },
   },
   computed: {
-    ...mapGetters(["authUser", "generalSidebarMobileShow"]),
+    ...mapGetters(["authUser"]),
   },
 };
 </script>

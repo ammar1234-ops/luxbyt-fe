@@ -24,7 +24,6 @@ const state = {
     loading: false,
   },
   //new
-  generalSidebarMobileShow: false,
   generalSidebarDesktopShow: false,
   generalChatMobileShow: false,
   generalChatDesktopShow: false,
@@ -39,7 +38,6 @@ const getters = {
   generalRain: (state) => state.generalRain,
   generalUserInfo: (state) => state.generalUserInfo,
   //new
-  generalSidebarMobileShow: (state) => state.generalSidebarMobileShow,
   generalSidebarDesktopShow: (state) => state.generalSidebarDesktopShow,
   generalChatMobileShow: (state) => state.generalChatMobileShow,
   generalChatDesktopShow: (state) => state.generalChatDesktopShow,
@@ -69,9 +67,6 @@ const mutations = {
     }
   },
 
-  general_set_sidebar_mobile_show(state, value) {
-    state.generalSidebarMobileShow = value;
-  },
   general_set_sidebar_desktop_show(state, value) {
     state.generalSidebarDesktopShow = value;
   },
@@ -152,9 +147,6 @@ const actions = {
   //new
   generalSetSidebarDesktopShow({ commit }, value) {
     commit("general_set_sidebar_desktop_show", value);
-  },
-  generalSetSidebarMobileShow({ commit }, value) {
-    commit("general_set_sidebar_mobile_show", value);
   },
   generalSetChatMobileShow({ commit }, value) {
     commit("general_set_chat_mobile_show", value);

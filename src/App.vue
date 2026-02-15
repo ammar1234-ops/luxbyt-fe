@@ -23,7 +23,7 @@
       > -->
         <Navbar />
         <Chat />
-        <div v-if="generalChatMobileShow || generalSidebarMobileShow" class="mobile-blank"
+        <div v-if="generalChatMobileShow" class="mobile-blank"
           v-on:click="hideMobileChatSidebar()"></div>
         <main ref="mainContainer">
           <div class="main-child">
@@ -66,9 +66,8 @@ export default {
     Bets,
   },
   methods: {
-    ...mapActions(["socketConnectGeneral", "generalSetSidebarMobileShow", "generalSetChatMobileShow"]),
+    ...mapActions(["socketConnectGeneral", "generalSetChatMobileShow"]),
     hideMobileChatSidebar() {
-      this.generalSetSidebarMobileShow(false);
       this.generalSetChatMobileShow(false);
     }
   },
@@ -80,7 +79,6 @@ export default {
       "authUser",
       "generalChatDesktopShow",
       "generalChatMobileShow",
-      "generalSidebarMobileShow",
     ]),
     appGetRouteName() {
       return this.$route.name;
@@ -116,7 +114,6 @@ export default {
             mainContainer.scrollTo({ top: 0, behavior: "smooth" });
           });
         }
-        if (this.generalSidebarMobileShow && window.innerWidth <= 1024) this.generalSetSidebarMobileShow(false);
         if (this.generalChatMobileShow && window.innerWidth <= 1024) this.generalSetChatMobileShow(false);
       },
     },

@@ -16,6 +16,7 @@
     <div class="chat-room">
       <RainTipDropdown v-if="isRainEnabled" />
     </div>
+    <div class="chat-overlay"></div>
 
     <div class="chat-content"
       v-bind:class="{ 'rain-enabled': isRainEnabled, 'rain-join-layout': generalRain.active !== null }">
@@ -350,6 +351,10 @@ aside#chat {
   position: fixed;
   top: 90px;
   left: 9px;
+  background-image: url("~@/assets/img/chat_background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   background-color: #151A23;
   z-index: 10;
   transition: transform ease 0.3s;
@@ -391,6 +396,7 @@ aside#chat .header-online {
   font-weight: 400;
   background: #9D6B26;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -481,12 +487,26 @@ aside#chat .header-socials a.socials-discord svg {
 
 aside#chat .chat-room {
   width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+aside#chat .chat-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 48px);
+  background-color: rgba(21, 26, 35, 0.95);
+  z-index: 1;
+  pointer-events: none;
 }
 
 aside#chat .chat-content {
   width: 100%;
   height: calc(100% - 48px);
   position: relative;
+  z-index: 2;
 }
 
 aside#chat .chat-content.rain-enabled {
@@ -704,11 +724,12 @@ aside#chat .chat-footer {
   height: 48px;
   position: absolute;
   bottom: 0;
+  z-index: 3;
 }
 
 aside#chat .footer-input {
   width: 100%;
-  background: #151B21;
+  background: #222835;
 }
 
 aside#chat .footer-input input {
@@ -769,6 +790,7 @@ aside#chat .footer-actions button {
   font-weight: 400;
   background: #9D6B26;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   background-color:#0D1318;
   border-radius: 10px;
@@ -785,6 +807,7 @@ aside#chat .footer-actions button svg {
   aside#chat {
     height: calc(100% - 65px);
     top: 0;
+    left: 9px;
     transition: transform ease 0.3s;
   }
 
@@ -797,7 +820,7 @@ aside#chat .footer-actions button svg {
   }
 
   aside#chat.chat-hidden-mobile {
-    transform: translateX(-329px);
+    transform: translateX(-100%);
   }
 }
 
@@ -811,7 +834,7 @@ aside#chat .footer-actions button svg {
   }
 
   aside#chat.chat-hidden-mobile {
-    transform: translateX(100%);
+    transform: translateX(-100%);
   }
 }
 
