@@ -1,7 +1,6 @@
 <template>
   <div class="plinko">
     <div class="plinko-container">
-      <img src="@/assets/img/plinko/plinko-man.webp" alt="Plinko-man" class="plinko-man" />
       <PlinkoGame v-bind:risk="plinkoRisk" />
       <div class="container-actions">
         <div class="actions-controls">
