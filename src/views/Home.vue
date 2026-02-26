@@ -4,8 +4,19 @@
       <div class="new-banner" ref="bannerContainer">
         <img class="summer-banner summer-banner-desktop" ref="bannerDesktop" src="@/assets/img/banner/banner1.webp" alt="home-page-banner" @load="calculateButtonPosition" />
         <img class="summer-banner summer-banner-mobile" ref="bannerMobile" src="@/assets/img/banner/mobile-banner.png" alt="home-page-banner-mobile" @load="calculateButtonPosition" />
-        <!-- <div class="banner-promo-text">Get 30% Extra on Your First Deposit</div> -->
-        <div class="banner-register-button" ref="registerButton" @click="openRegisterModal" :style="buttonStyle"></div>
+
+        <!-- CTA overlay for logged-out users -->
+        <div v-if="authUser.user === null" class="banner-cta-overlay">
+          <div class="cta-content">
+            <h2 class="cta-title">Sign up now and get a 50% more on your first deposit!</h2>
+            <button class="cta-signup-button" @click="openRegisterModal">Sign up</button>
+          </div>
+        </div>
+
+        <!-- Logo overlay for logged-in users -->
+        <div v-else class="banner-logo-overlay">
+          <img class="luxbyt-logo" src="@/assets/img/logo.webp" alt="Luxbyt Casino" />
+        </div>
       </div>
 
       <div class="home-games">
@@ -58,7 +69,7 @@
 </template>
 
 <script>
-import { mapActions } from "vuex";
+import { mapActions, mapGetters } from "vuex";
 import Bets from "@/components/bets/Bets";
 import HomeBannerAffiliate from "@/components/home/HomeBannerAffiliate";
 import HomeBannerRewards from "@/components/home/HomeBannerRewards";
@@ -74,6 +85,9 @@ export default {
     HomeBannerAffiliate,
     HomeBannerRewards,
     HomeGameElement,
+  },
+  computed: {
+    ...mapGetters(["authUser"]),
   },
   data() {
     return {
@@ -900,5 +914,126 @@ export default {
   }
 
   /* Button coordinates are handled dynamically via calculateButtonPosition() */
+}
+
+/* ===== CTA OVERLAY (logged-out users) — sits on top of the banner image ===== */
+.home-main .new-banner .banner-cta-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 15%;
+  z-index: 10;
+  background: rgba(13, 17, 23, 0.55);
+  border-radius: 10px;
+}
+
+.cta-content {
+  text-align: center;
+  max-width: 640px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.cta-title {
+  font-family: 'ADLaM Display', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+  text-shadow: 0px 2px 16px rgba(0, 0, 0, 0.9), 0px 0px 40px rgba(0,0,0,0.6);
+}
+
+.cta-signup-button {
+  padding: 16px 52px;
+  font-family: 'ADLaM Display', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #9D6B26 0%, #B8860B 100%);
+  border: 2px solid #B8860B;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0px 4px 20px rgba(157, 107, 38, 0.5);
+}
+
+.cta-signup-button:hover {
+  background: linear-gradient(135deg, #B8860B 0%, #9D6B26 100%);
+  transform: translateY(-2px);
+  box-shadow: 0px 8px 28px rgba(157, 107, 38, 0.7);
+}
+
+.cta-signup-button:active {
+  transform: translateY(0);
+}
+
+/* ===== LOGO OVERLAY (logged-in users) ===== */
+.home-main .new-banner .banner-logo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: rgba(13, 17, 23, 0.45);
+  border-radius: 10px;
+}
+
+.luxbyt-logo {
+  max-width: 360px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0px 4px 20px rgba(157, 107, 38, 0.4));
+}
+
+/* ===== RESPONSIVE: CTA & LOGO overlays ===== */
+@media (max-width: 768px) {
+  .home-main .new-banner .banner-cta-overlay {
+    padding-top: 45%;
+  }
+
+  .cta-title {
+    font-size: 24px;
+  }
+
+  .cta-signup-button {
+    padding: 13px 38px;
+    font-size: 15px;
+  }
+
+  .luxbyt-logo {
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta-title {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .cta-signup-button {
+    padding: 11px 28px;
+    font-size: 13px;
+  }
+
+  .luxbyt-logo {
+    max-width: 160px;
+  }
 }
 </style>
