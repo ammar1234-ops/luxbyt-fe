@@ -13,6 +13,10 @@
           </div>
         </div>
 
+        <!-- Logo overlay for logged-in users -->
+        <div v-else class="banner-logo-overlay">
+          <img class="luxbyt-logo" src="@/assets/img/logo.webp" alt="Luxbyt Casino" />
+        </div>
       </div>
 
       <div class="home-games">
@@ -974,6 +978,28 @@ export default {
   transform: translateY(0);
 }
 
+/* ===== LOGO OVERLAY (logged-in users) ===== */
+.home-main .new-banner .banner-logo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: rgba(13, 17, 23, 0.45);
+  border-radius: 10px;
+}
+
+.luxbyt-logo {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0px 4px 20px rgba(157, 107, 38, 0.4));
+}
 
 /* ===== RESPONSIVE: CTA & LOGO overlays ===== */
 @media (max-width: 768px) {
@@ -990,6 +1016,9 @@ export default {
     font-size: 15px;
   }
 
+  .luxbyt-logo {
+    max-width: 360px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1001,6 +1030,10 @@ export default {
   .cta-signup-button {
     padding: 11px 28px;
     font-size: 13px;
+  }
+
+  .luxbyt-logo {
+    max-width: 160px;
   }
 }
 </style>
