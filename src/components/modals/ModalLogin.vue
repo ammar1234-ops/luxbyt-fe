@@ -84,6 +84,24 @@ export default {
   position: relative;
   display: flex;
   justify-content: center;
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #9D6B26 transparent;
+}
+
+.login-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.login-content::-webkit-scrollbar-thumb {
+  background: #9D6B26;
+  border-radius: 3px;
+}
+
+.login-content::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .modal-login .login-close {
@@ -121,7 +139,13 @@ export default {
 @media only screen and (max-width: 700px) {
   .modal-login {
     width: 100%;
-    padding: 25px 0 10px 0;
+    padding: 12px 0 8px 0;
+    border-top-width: 16px;
+    border-bottom-width: 16px;
+  }
+
+  .login-content {
+    max-height: calc(100vh - 100px);
   }
 }
 </style>

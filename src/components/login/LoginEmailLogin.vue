@@ -1,6 +1,22 @@
 <template>
   <div class="login-credientials">
     <div class="content-title">Log In</div>
+    <div class="content-oauth">
+      <button class="button-oauth button-google" v-on:click="loginGoogleAction()">
+        <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.4 29.2 35.5 24 35.5c-6.4 0-11.5-5.1-11.5-11.5S17.6 12.5 24 12.5c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.5 29.1 4.5 24 4.5 13.2 4.5 4.5 13.2 4.5 24S13.2 43.5 24 43.5 43.5 34.8 43.5 24c0-1.2-.1-2.4-.4-3.5z"/>
+          <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.9 19 12.5 24 12.5c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.5 29.1 4.5 24 4.5 16.3 4.5 9.7 8.9 6.3 14.7z"/>
+          <path fill="#4CAF50" d="M24 43.5c5 0 9.6-1.9 13.1-5.1l-6.1-5c-2 1.5-4.4 2.4-7 2.4-5.2 0-9.6-3.1-11.3-7.5l-6.6 5.1C9.5 39 16.2 43.5 24 43.5z"/>
+          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6.1 5c4.3-3.9 6.9-9.7 6.9-16.2 0-1.2-.1-2.4-.4-3z"/>
+        </svg>
+      </button>
+      <button class="button-oauth button-steam" v-on:click="loginSteamAction()">
+        <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+          <path d="M12 0C5.6 0 .3 4.9 0 11.1l6.4 2.6c.5-.4 1.2-.6 1.9-.6h.2L11.4 9V8.9c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5-2 4.5-4.5 4.5h-.1l-4.1 3v.2c0 1.8-1.4 3.2-3.2 3.2-1.5 0-2.9-1.1-3.1-2.6L1.4 15.3C2.7 20.4 7 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0zM7.5 18.2l-1.4-.6c.3.5.7 1 1.4 1.3 1.3.6 2.9 0 3.5-1.4.3-.7.3-1.4 0-2.1s-.8-1.2-1.5-1.5c-.7-.3-1.4-.3-2.1 0l1.5.6c1 .4 1.5 1.6 1.1 2.6-.4 1-1.5 1.5-2.5 1.1zm10.7-9.3c0-1.7-1.3-3-3-3s-3 1.3-3 3 1.3 3 3 3 3-1.3 3-3zm-5.2 0c0-1.2 1-2.2 2.2-2.2s2.2 1 2.2 2.2-1 2.2-2.2 2.2-2.2-1-2.2-2.2z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="content-divider"><span>OR</span></div>
     <div class="email-content">
       <div class="email-title">Email</div>
       <div class="email-input">
@@ -28,9 +44,6 @@
       <button class="button-login" v-on:click="loginActionButton()">
         LOG IN
       </button>
-      <!-- <button class="button-login" v-on:click="loginSteamAction()">
-        Continue with Steam
-      </button> -->
     </div>
   </div>
 </template>
@@ -102,8 +115,10 @@ export default {
       }, 300);
     },
     loginSteamAction() {
-      window.location.href = "https://luxbyt.com/api/auth/steam";
-      // this.authSendSteamLogin();
+      window.location.href = `${process.env.VUE_APP_BACKEND_URL}/auth/steam`;
+    },
+    loginGoogleAction() {
+      window.location.href = `${process.env.VUE_APP_BACKEND_URL}/auth/google`;
     },
   },
   computed: {
@@ -298,6 +313,73 @@ export default {
 
 .modal-login .content-buttons .button-login:hover {
   background: #e4be4c;
+}
+
+.modal-login .content-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-top: 18px;
+  color: #9D6B26;
+  font-family: Poppins;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.modal-login .content-divider::before,
+.modal-login .content-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #2a3140;
+}
+
+.modal-login .content-divider span {
+  padding: 0 12px;
+}
+
+.modal-login .content-oauth {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.modal-login .button-oauth {
+  flex: 1;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #151A23;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.modal-login .button-oauth svg {
+  width: 16px;
+  height: 16px;
+}
+
+.modal-login .button-oauth:hover {
+  transform: translateY(-1px);
+}
+
+.modal-login .button-oauth:hover {
+  background: #1f2632;
+}
+
+.modal-login .button-oauth.button-google,
+.modal-login .button-oauth.button-steam {
+  background: #1b2838;
+  color: #fff;
+}
+
+.modal-login .button-oauth.button-google:hover,
+.modal-login .button-oauth.button-steam:hover {
+  background: #2a3f5f;
 }
 
 .modal-login .button-roblox {

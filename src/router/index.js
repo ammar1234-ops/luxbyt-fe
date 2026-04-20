@@ -532,6 +532,28 @@ const routes = [
     },
   },
   {
+    path: "/steam-success",
+    beforeEnter: (to, from, next) => {
+      store.dispatch("authConsumeOAuthRedirect", {
+        token: to.query.token,
+        error: to.query.error,
+        provider: "Steam",
+      });
+      next("/");
+    },
+  },
+  {
+    path: "/google-success",
+    beforeEnter: (to, from, next) => {
+      store.dispatch("authConsumeOAuthRedirect", {
+        token: to.query.token,
+        error: to.query.error,
+        provider: "Google",
+      });
+      next("/");
+    },
+  },
+  {
     path: "/reset",
     beforeEnter: (to, from, next) => {
       store.dispatch("modalsSetData", {

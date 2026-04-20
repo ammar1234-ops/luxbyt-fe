@@ -399,6 +399,22 @@ const actions = {
 
         commit('auth_set_send_login_loading', false);
     },
+    async authConsumeOAuthRedirect({ commit, dispatch }, data) {
+        if (data.error) {
+            dispatch('notificationShow', { type: 'error', message: `${data.provider || 'OAuth'} sign-in failed: ${data.error}` });
+            return;
+        }
+        if (!data.token) { return; }
+
+        localStorage.setItem('token', data.token);
+        axios.defaults.headers.common['x-auth-token'] = data.token;
+        commit('auth_set_token', data.token);
+
+        await dispatch('authGetUser');
+        dispatch('socketConnectGeneral');
+        dispatch('modalsSetShow', null);
+        dispatch('notificationShow', { type: 'success', message: `Signed in with ${data.provider || 'OAuth'}.` });
+    },
     authLogoutUser({ commit }) {
         localStorage.removeItem('token');
         delete axios.defaults.headers.common['x-auth-token'];
