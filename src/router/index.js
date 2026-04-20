@@ -479,22 +479,22 @@ const routes = [
           fulladmin: true,
         },
       },
-      {
-        path: "luck",
-        name: "AdminLuck",
-        component: AdminLuck,
-        meta: {
-          fulladmin: true,
-        },
-      },
-      {
-          path: "control",
-          name: "AdminControl",
-          component: AdminControl,
-          meta: {
-            fulladmin: true,
-          },
-      },
+      // {
+      //   path: "luck",
+      //   name: "AdminLuck",
+      //   component: AdminLuck,
+      //   meta: {
+      //     fulladmin: true,
+      //   },
+      // },
+      // {
+      //     path: "control",
+      //     name: "AdminControl",
+      //     component: AdminControl,
+      //     meta: {
+      //       fulladmin: true,
+      //     },
+      // },
     ],
   },
   // {
