@@ -48,7 +48,6 @@
           <div class="element-title">TOTAL AFFILIATES</div>
           <div class="element-value">
             <div class="value-content">
-              <img src="@/assets/img/icon_img/affiliate.png" alt="user-icon" />
               <div v-if="
                 affiliatesData.data !== null &&
                 affiliatesData.loading === false

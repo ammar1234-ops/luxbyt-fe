@@ -39,6 +39,7 @@ const mutations = {
         state.authUser.user.ban = user.ban;
         state.authUser.user.verifiedAt = user.verifiedAt;
         state.authUser.user.updatedAt = user.updatedAt;
+        if(user.steam !== undefined) { state.authUser.user.steam = user.steam; }
     },
     auth_set_user_anonymous(state, anonymous) {
         state.authUser.user.anonymous = anonymous;

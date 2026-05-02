@@ -400,8 +400,6 @@ export default {
   height: 350px !important;
   align-self: center;
   align-items: center;
-  background: url("~@/assets/img/banner/banner.webp");
-  /* , radial-gradient(ellipse closest-side at 70% 50%, #f5fbff88, #0E1318 110%); */
   background-size: cover;
   /* background-blend-mode: overlay; */
   border-radius: 10px;

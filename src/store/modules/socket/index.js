@@ -284,6 +284,7 @@ const actions = {
         getters.socketCashier.on('robuxOffer', (data) => { dispatch('cashierSocketRobuxOffer', data); });
         getters.socketCashier.on('limitedTransaction', (data) => { dispatch('cashierSocketLimitedTransaction', data); });
         getters.socketCashier.on('cryptoTransaction', (data) => { dispatch('cashierSocketCryptoTransaction', data); });
+        getters.socketCashier.on('steamTransaction', (data) => { dispatch('cashierSocketSteamTransaction', data); });
     },
     socketConnectAdmin({ getters, dispatch }) {
         if(getters.socketAdmin.connected === true) { getters.socketAdmin.removeAllListeners(); }

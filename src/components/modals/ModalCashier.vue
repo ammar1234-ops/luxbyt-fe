@@ -31,9 +31,25 @@
       <!-- <button v-on:click="modalSetTab('promo')" class="cashier-option-tab"
         v-bind:class="{ active: modalTab === 'promo' }">PROMO</button> -->
     </div>
+    <div v-if="modalTab === 'deposit' || modalTab === 'withdraw'" class="cashier-method-tabs">
+      <button
+        type="button"
+        class="cashier-method-tab"
+        :class="{ active: modalMethod === 'crypto' }"
+        v-on:click="modalSetMethod('crypto')"
+      >Crypto</button>
+      <button
+        type="button"
+        class="cashier-method-tab"
+        :class="{ active: modalMethod === 'steam' }"
+        v-on:click="modalSetMethod('steam')"
+      >Steam Skins</button>
+    </div>
     <div class="cashier-content">
-      <DepositCrypto v-if="modalTab === 'deposit'" v-bind:tab="modalTab" />
-      <WithdrawCrypto v-else-if="modalTab === 'withdraw'" v-bind:tab="modalTab" />
+      <DepositCrypto v-if="modalTab === 'deposit' && modalMethod === 'crypto'" v-bind:tab="modalTab" />
+      <DepositSteam v-else-if="modalTab === 'deposit' && modalMethod === 'steam'" v-bind:tab="modalTab" />
+      <WithdrawCrypto v-else-if="modalTab === 'withdraw' && modalMethod === 'crypto'" v-bind:tab="modalTab" />
+      <WithdrawSteam v-else-if="modalTab === 'withdraw' && modalMethod === 'steam'" v-bind:tab="modalTab" />
       <vault v-else-if="modalTab === 'vault'" v-bind:tab="modalTab" />
       <!-- <PromoClaim v-else-if="modalTab === 'promo'" v-bind:tab="modalTab" /> -->
     </div>
@@ -45,6 +61,8 @@ import { mapGetters, mapActions } from "vuex";
 
 import DepositCrypto from "../modalCashier/DepositCrypto.vue";
 import WithdrawCrypto from "../modalCashier/WithdrawCrypto.vue";
+import DepositSteam from "../modalCashier/DepositSteam.vue";
+import WithdrawSteam from "../modalCashier/WithdrawSteam.vue";
 import PromoClaim from "../modalCashier/PromoClaim.vue";
 import Vault from "../modalCashier/Vault.vue";
 
@@ -53,12 +71,15 @@ export default {
   components: {
     DepositCrypto,
     WithdrawCrypto,
+    DepositSteam,
+    WithdrawSteam,
     PromoClaim,
     Vault
   },
   data() {
     return {
       modalTab: "deposit",
+      modalMethod: "crypto",
       rewardsCode: null,
     };
   },
@@ -66,6 +87,9 @@ export default {
     ...mapActions(["notificationShow", "modalsSetShow", "modalsSetData"]),
     modalSetTab(tab) {
       this.modalTab = tab;
+    },
+    modalSetMethod(method) {
+      this.modalMethod = method;
     },
     rewardsClaimButton() {
       if (this.rewardsCode === null || this.rewardsCode.trim() === "") {
@@ -221,5 +245,28 @@ export default {
 
 .modal-cashier .cashier-content {
   overflow-y: scroll;
+}
+
+.modal-cashier .cashier-method-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.modal-cashier .cashier-method-tabs .cashier-method-tab {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 5px;
+  background: #1a2632;
+  color: #cabfdd;
+  font-size: 12px;
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.modal-cashier .cashier-method-tabs .cashier-method-tab.active {
+  border-color: #b4ff00;
+  color: #fff;
 }
 </style>

@@ -29,7 +29,6 @@
         <div class="mines-title">Number of Mines</div>
         <div class="mines-content">
           <div class="content-input">
-            <img src="@/assets/img/mines/bomb.ebef82db.webp" alt="bomb" />
             <input v-model="minesCount" type="text" min="0" v-bind:max="authUser.user !== null ? authUser.user.balance / 1000 : 0
               " step="0.01" v-bind:disabled="minesGame !== null && minesGame.state !== 'completed'
                 " />
@@ -39,25 +38,21 @@
             <button v-on:click="minesSetCount(1)" v-bind:class="{ 'button-active': minesIsCount(1) === true }"
               v-bind:disabled="minesGame !== null && minesGame.state !== 'completed'
                 ">
-              <img src="@/assets/img/mines/bomb.ebef82db.webp" alt="bomb" />
               1
             </button>
             <button v-on:click="minesSetCount(3)" v-bind:class="{ 'button-active': minesIsCount(3) === true }"
               v-bind:disabled="minesGame !== null && minesGame.state !== 'completed'
                 ">
-              <img src="@/assets/img/mines/bomb.ebef82db.webp" alt="bomb" />
               3
             </button>
             <button v-on:click="minesSetCount(5)" v-bind:class="{ 'button-active': minesIsCount(5) === true }"
               v-bind:disabled="minesGame !== null && minesGame.state !== 'completed'
                 ">
-              <img src="@/assets/img/mines/bomb.ebef82db.webp" alt="bomb" />
               5
             </button>
             <button v-on:click="minesSetCount(10)" v-bind:class="{ 'button-active': minesIsCount(10) === true }"
               v-bind:disabled="minesGame !== null && minesGame.state !== 'completed'
                 ">
-              <img src="@/assets/img/mines/bomb.ebef82db.webp" alt="bomb" />
               10
             </button>
           </div>

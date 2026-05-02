@@ -22,6 +22,14 @@ const state = {
         prices: null,
         addresses: null,
         loading: false
+    },
+    cashierSteamData: {
+        skins: [],
+        history: [],
+        searchTerm: '',
+        searchGame: 'csgo',
+        loading: false,
+        searching: false
     }
 }
 
@@ -32,7 +40,8 @@ const getters = {
     cashierFilterSort: state => state.cashierFilterSort,
     cashierRobuxData: state => state.cashierRobuxData,
     cashierLimitedData: state => state.cashierLimitedData,
-    cashierCryptoData: state => state.cashierCryptoData
+    cashierCryptoData: state => state.cashierCryptoData,
+    cashierSteamData: state => state.cashierSteamData
 }
 
 const mutations = {
@@ -102,6 +111,35 @@ const mutations = {
     },
     cashier_set_crypto_data_loading(state, status) {
         state.cashierCryptoData.loading = status;
+    },
+    cashier_set_steam_skins(state, skins) {
+        state.cashierSteamData.skins = skins;
+    },
+    cashier_set_steam_history(state, transactions) {
+        state.cashierSteamData.history = transactions;
+    },
+    cashier_add_steam_history(state, transaction) {
+        state.cashierSteamData.history.unshift(transaction);
+    },
+    cashier_update_steam_history(state, transaction) {
+        const idx = state.cashierSteamData.history.findIndex((element) => element._id === transaction._id);
+        if(idx !== -1) {
+            state.cashierSteamData.history.splice(idx, 1, transaction);
+        } else {
+            state.cashierSteamData.history.unshift(transaction);
+        }
+    },
+    cashier_set_steam_search_term(state, value) {
+        state.cashierSteamData.searchTerm = value;
+    },
+    cashier_set_steam_search_game(state, value) {
+        state.cashierSteamData.searchGame = value;
+    },
+    cashier_set_steam_loading(state, status) {
+        state.cashierSteamData.loading = status;
+    },
+    cashier_set_steam_searching(state, status) {
+        state.cashierSteamData.searching = status;
     }
 }
 
@@ -337,6 +375,103 @@ const actions = {
 
             commit('socket_set_send_loading', null);
         });
+    },
+    cashierSetSteamSearchTerm({ commit }, value) {
+        commit('cashier_set_steam_search_term', value);
+    },
+    cashierSetSteamSearchGame({ commit }, value) {
+        commit('cashier_set_steam_search_game', value);
+    },
+    cashierSendSteamWithdrawSearchSocket({ getters, commit, dispatch }, data) {
+        if(getters.socketCashier === null || getters.cashierSteamData.searching === true) { return; }
+        commit('cashier_set_steam_searching', true);
+
+        getters.socketCashier.emit('sendSteamWithdrawSearch', data, (res) => {
+            if(res.success === true) {
+                commit('cashier_set_steam_skins', res.skins || []);
+            } else {
+                dispatch('notificationShow', res.error);
+            }
+            commit('cashier_set_steam_searching', false);
+        });
+    },
+    cashierSendSteamWithdrawPriceSocket({ getters, dispatch }, data) {
+        return new Promise((resolve) => {
+            if(getters.socketCashier === null) { resolve({ success: false }); return; }
+
+            getters.socketCashier.emit('sendSteamWithdrawPrice', data, (res) => {
+                if(res.success !== true) {
+                    dispatch('notificationShow', res.error);
+                }
+                resolve(res);
+            });
+        });
+    },
+    cashierSendSteamWithdrawBuySocket({ getters, commit, dispatch }, data) {
+        if(getters.socketCashier === null || getters.socketSendLoading !== null) { return; }
+        commit('socket_set_send_loading', 'SteamWithdraw');
+
+        getters.socketCashier.emit('sendSteamWithdrawBuy', data, (res) => {
+            if(res.success === true) {
+                if(res.user) { commit('auth_update_user', res.user); }
+                if(res.transaction) { commit('cashier_update_steam_history', res.transaction); }
+                dispatch('notificationShow', { type: 'success', message: 'Your skin withdraw request has been submitted.' });
+            } else {
+                dispatch('notificationShow', res.error);
+            }
+
+            commit('socket_set_send_loading', null);
+        });
+    },
+    cashierSendSteamCancelReservationSocket({ getters, commit, dispatch }, data) {
+        if(getters.socketCashier === null || getters.socketSendLoading !== null) { return; }
+        commit('socket_set_send_loading', 'SteamCancelReservation');
+
+        getters.socketCashier.emit('sendSteamCancelReservation', data, (res) => {
+            if(res.success === true) {
+                if(res.user) { commit('auth_update_user', res.user); }
+                if(res.transaction) { commit('cashier_update_steam_history', res.transaction); }
+                dispatch('notificationShow', { type: 'success', message: 'Your reservation has been cancelled and balance refunded.' });
+            } else {
+                dispatch('notificationShow', res.error);
+            }
+
+            commit('socket_set_send_loading', null);
+        });
+    },
+    cashierSendSteamUpdateTradeUrlSocket({ getters, commit, dispatch }, data) {
+        if(getters.socketCashier === null || getters.socketSendLoading !== null) { return; }
+        commit('socket_set_send_loading', 'SteamUpdateTradeUrl');
+
+        getters.socketCashier.emit('sendSteamUpdateTradeUrl', data, (res) => {
+            if(res.success === true) {
+                if(res.user) { commit('auth_update_user', res.user); }
+                dispatch('notificationShow', { type: 'success', message: 'Your Steam trade URL has been saved.' });
+            } else {
+                dispatch('notificationShow', res.error);
+            }
+
+            commit('socket_set_send_loading', null);
+        });
+    },
+    cashierGetSteamHistorySocket({ getters, commit, dispatch }) {
+        if(getters.socketCashier === null || getters.cashierSteamData.loading === true) { return; }
+        commit('cashier_set_steam_loading', true);
+
+        getters.socketCashier.emit('getSteamHistory', {}, (res) => {
+            if(res.success === true) {
+                commit('cashier_set_steam_history', res.transactions || []);
+            } else {
+                dispatch('notificationShow', res.error);
+            }
+
+            commit('cashier_set_steam_loading', false);
+        });
+    },
+    cashierSocketSteamTransaction({ commit }, data) {
+        if(data && data.transaction) {
+            commit('cashier_update_steam_history', data.transaction);
+        }
     },
     cashierSendCreditDepositSocket({ getters, commit, dispatch }, data) {
         if(getters.socketCashier === null || getters.socketSendLoading !== null) { return; }

@@ -1,23 +1,5 @@
 <template>
-  <div class="plinko-ball" :style="plinkoStyle">
-    <img :style="{
-      width:
-        containerWidth <= 610
-          ? containerWidth / 40 + 'px'
-          : containerWidth <= 750
-            ? containerWidth / 30 + 'px'
-            : '26px',
-      height:
-        containerWidth <= 610
-          ? containerWidth / 40 + 'px'
-          : containerWidth <= 750
-            ? containerWidth / 30 + 'px'
-            : '26px',
-
-      mixBlendMode: 'luminosity',
-      opacity: 0,
-    }" src="@/assets/img/plinko/icon-logo.webp" alt="tiles-logo" />
-  </div>
+  <div class="plinko-ball" :style="plinkoStyle"></div>
 </template>
 
 <script>
