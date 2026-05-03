@@ -25,7 +25,7 @@
           v-on:click.native="adminToggleDropdown()">Rain</router-link>
         <router-link to="/admin/leaderboard" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'"
           v-on:click.native="adminToggleDropdown()">Leaderboard</router-link>
-        <router-link to="/admin/cryptotransactions" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'"
+        <router-link to="/admin/transactions" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'"
           v-on:click.native="adminToggleDropdown()">Transaction History</router-link>
         <router-link to="/admin/settings" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'"
           v-on:click.native="adminToggleDropdown()">Settings</router-link>

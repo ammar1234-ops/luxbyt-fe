@@ -842,7 +842,7 @@ const actions = {
         if(getters.socketAdmin === null || getters.adminStatsList.loading === true) { return; }
         commit('admin_set_crypto_transaction_list_loading', true);
 
-        getters.socketAdmin.emit('getCryptoTransactionList', data, (res) => {
+        getters.socketAdmin.emit('getTransactionList', data, (res) => {
             if(res.success === true) {
                 commit('admin_set_crypto_transaction_list', res);
             } else {

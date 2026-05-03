@@ -186,7 +186,7 @@ export default {
       if (this.authUser.user.fullrank === "fulladmin" && this.adminUnreadStats.unreadDeposits > 0) {
         this.adminUnreadStats.unreadDeposits = 0;
       }
-      const targetPath = "/admin/cryptotransactions";
+      const targetPath = "/admin/transactions";
       if (this.$route.path !== targetPath) {
         this.$router.push({ path: targetPath });
       }

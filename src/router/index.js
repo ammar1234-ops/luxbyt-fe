@@ -460,12 +460,17 @@ const routes = [
         },
       },
       {
-        path: "cryptotransactions",
-        name: "AdminCryptoTransactions",
+        path: "transactions",
+        name: "AdminTransactions",
         component: AdminCryptoTransactions,
         meta: {
           fulladmin: true,
         },
+      },
+      // Legacy path — keeps existing bookmarks working.
+      {
+        path: "cryptotransactions",
+        redirect: { name: "AdminTransactions" },
       },
       {
         path: "settings",
