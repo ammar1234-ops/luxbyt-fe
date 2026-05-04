@@ -6,8 +6,7 @@
         <div class="proceed-title">
             <span class="gradient-green">{{ modalsData.provider.toUpperCase() }}</span>
         </div>
-        <div class="proceed-info">You will be directed to a third party provider that processes {{ modalsData.provider
-            === 'skinify' ? 'steam item' : 'credit card' }} payments for casino. All the information you enter on
+        <div class="proceed-info">You will be directed to a third party provider that processes {{ ['skinify', 'skinsback'].includes(modalsData.provider) ? 'steam item' : 'credit card' }} payments for casino. All the information you enter on
             their site is protected and encrypted.</div>
         <button v-on:click="modalProceedButton()" class="button-proceed" v-bind:disabled="socketSendLoading !== null">
             <div class="button-inner">
@@ -41,7 +40,7 @@ export default {
             setTimeout(() => { this.modalsSetShow('Cashier'); }, 200);
         },
         modalProceedButton() {
-            if (this.modalsData.provider === 'skinify') {
+            if (['skinify', 'skinsback'].includes(this.modalsData.provider)) {
                 const data = { game: this.modalsData.game };
                 this.cashierSendSteamDepositSocket(data);
             } else {

@@ -1,7 +1,7 @@
 <template>
   <div class="deposit-steam">
     <div class="steam-text">
-      Deposit by sending Steam skins. Pick the game whose inventory should be loaded first — you can change it inside Skinify.
+      Deposit by sending Steam skins. Pick the game whose inventory should be loaded first — you can change it on the provider page.
     </div>
     <div class="steam-games">
       <button
@@ -40,7 +40,7 @@
       :disabled="socketSendLoading === 'SteamDeposit'"
       v-on:click="submitDeposit"
     >
-      {{ socketSendLoading === 'SteamDeposit' ? 'Redirecting…' : 'Continue to Skinify' }}
+      {{ socketSendLoading === 'SteamDeposit' ? 'Redirecting…' : 'Continue to Provider' }}
     </button>
   </div>
 </template>
@@ -57,8 +57,7 @@ export default {
       games: [
         { value: 'csgo', label: 'CS:GO / CS2' },
         { value: 'dota2', label: 'Dota 2' },
-        { value: 'rust', label: 'Rust' },
-        { value: 'tf2', label: 'TF2' }
+        { value: 'rust', label: 'Rust' }
       ]
     };
   },

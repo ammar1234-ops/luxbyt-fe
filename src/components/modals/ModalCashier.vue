@@ -244,7 +244,9 @@ export default {
 }
 
 .modal-cashier .cashier-content {
-  overflow-y: scroll;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .modal-cashier .cashier-method-tabs {

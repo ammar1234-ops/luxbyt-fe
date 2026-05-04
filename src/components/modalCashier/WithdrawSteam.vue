@@ -73,7 +73,7 @@
           class="history-row"
         >
           <div class="history-info">
-            <div class="history-name">{{ trx.data && trx.data.skinName ? trx.data.skinName : (trx.type === 'deposit' ? 'Skinify Deposit' : 'Skin Withdraw') }}</div>
+            <div class="history-name">{{ trx.data && trx.data.skinName ? trx.data.skinName : (trx.type === 'deposit' ? 'Steam Deposit' : 'Skin Withdraw') }}</div>
             <div class="history-meta">{{ formatHistoryStatus(trx) }}</div>
           </div>
           <button
@@ -105,8 +105,7 @@ export default {
       games: [
         { value: 'csgo', label: 'CS:GO / CS2' },
         { value: 'dota2', label: 'Dota 2' },
-        { value: 'rust', label: 'Rust' },
-        { value: 'tf2', label: 'TF2' }
+        { value: 'rust', label: 'Rust' }
       ]
     };
   },
