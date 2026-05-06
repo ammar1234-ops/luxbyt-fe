@@ -16,24 +16,6 @@
       </button>
     </div>
 
-    <div v-if="!hasTradeUrl" class="steam-trade-url">
-      <div class="trade-url-label">Steam Trade URL (optional for deposit, required for withdraw)</div>
-      <input
-        v-model="tradeUrl"
-        type="text"
-        class="trade-url-input"
-        placeholder="https://steamcommunity.com/tradeoffer/new/?partner=..."
-      />
-      <button
-        type="button"
-        class="trade-url-save"
-        :disabled="socketSendLoading === 'SteamUpdateTradeUrl'"
-        v-on:click="saveTradeUrl"
-      >
-        {{ socketSendLoading === 'SteamUpdateTradeUrl' ? 'Saving…' : 'Save' }}
-      </button>
-    </div>
-
     <button
       type="button"
       class="steam-submit"
@@ -53,7 +35,6 @@ export default {
   data() {
     return {
       selectedGame: 'csgo',
-      tradeUrl: '',
       games: [
         { value: 'csgo', label: 'CS:GO / CS2' },
         { value: 'dota2', label: 'Dota 2' },
@@ -62,30 +43,12 @@ export default {
     };
   },
   computed: {
-    ...mapGetters(['authUser', 'socketSendLoading']),
-    hasTradeUrl() {
-      return this.authUser
-        && this.authUser.user
-        && this.authUser.user.steam
-        && typeof this.authUser.user.steam.tradeUrl === 'string'
-        && this.authUser.user.steam.tradeUrl.length > 0;
-    }
+    ...mapGetters(['socketSendLoading'])
   },
   methods: {
-    ...mapActions([
-      'cashierSendSteamDepositSocket',
-      'cashierSendSteamUpdateTradeUrlSocket',
-      'notificationShow'
-    ]),
+    ...mapActions(['cashierSendSteamDepositSocket']),
     selectGame(game) {
       this.selectedGame = game;
-    },
-    saveTradeUrl() {
-      if (!this.tradeUrl || this.tradeUrl.trim().length === 0) {
-        this.notificationShow({ type: 'error', message: 'Enter a trade URL first.' });
-        return;
-      }
-      this.cashierSendSteamUpdateTradeUrlSocket({ tradeUrl: this.tradeUrl.trim() });
     },
     submitDeposit() {
       this.cashierSendSteamDepositSocket({ game: this.selectedGame });
@@ -128,34 +91,10 @@ export default {
   color: #fff;
 }
 
-.steam-trade-url {
-  margin: 16px 0;
-  padding: 14px;
-  background: #151a23;
-  border-radius: 6px;
-}
-
-.trade-url-label {
-  color: #cabfdd;
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-
-.trade-url-input {
-  width: 100%;
-  height: 36px;
-  padding: 0 10px;
-  background: #0f141c;
-  color: #fff;
-  border: 1px solid #1d2733;
-  border-radius: 4px;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.trade-url-save,
 .steam-submit {
+  width: 100%;
   height: 38px;
+  margin-top: 12px;
   padding: 0 20px;
   background: #b4ff00;
   color: #0a0d12;
@@ -165,12 +104,6 @@ export default {
   transition: opacity 0.2s ease;
 }
 
-.steam-submit {
-  width: 100%;
-  margin-top: 12px;
-}
-
-.trade-url-save:disabled,
 .steam-submit:disabled {
   opacity: 0.55;
   cursor: not-allowed;

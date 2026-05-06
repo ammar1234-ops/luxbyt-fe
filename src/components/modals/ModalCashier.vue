@@ -31,7 +31,7 @@
       <!-- <button v-on:click="modalSetTab('promo')" class="cashier-option-tab"
         v-bind:class="{ active: modalTab === 'promo' }">PROMO</button> -->
     </div>
-    <div v-if="modalTab === 'deposit' || modalTab === 'withdraw'" class="cashier-method-tabs">
+    <div v-if="modalTab === 'deposit'" class="cashier-method-tabs">
       <button
         type="button"
         class="cashier-method-tab"
@@ -45,11 +45,15 @@
         v-on:click="modalSetMethod('steam')"
       >Steam Skins</button>
     </div>
+    <div v-if="modalTab === 'withdraw'" class="cashier-marketplace-hint">
+      Looking to withdraw skins? Browse the
+      <router-link to="/marketplace" v-on:click.native="modalsSetShow(null)">Marketplace</router-link>
+      and pay directly with your balance.
+    </div>
     <div class="cashier-content">
       <DepositCrypto v-if="modalTab === 'deposit' && modalMethod === 'crypto'" v-bind:tab="modalTab" />
       <DepositSteam v-else-if="modalTab === 'deposit' && modalMethod === 'steam'" v-bind:tab="modalTab" />
-      <WithdrawCrypto v-else-if="modalTab === 'withdraw' && modalMethod === 'crypto'" v-bind:tab="modalTab" />
-      <WithdrawSteam v-else-if="modalTab === 'withdraw' && modalMethod === 'steam'" v-bind:tab="modalTab" />
+      <WithdrawCrypto v-else-if="modalTab === 'withdraw'" v-bind:tab="modalTab" />
       <vault v-else-if="modalTab === 'vault'" v-bind:tab="modalTab" />
       <!-- <PromoClaim v-else-if="modalTab === 'promo'" v-bind:tab="modalTab" /> -->
     </div>
@@ -62,7 +66,6 @@ import { mapGetters, mapActions } from "vuex";
 import DepositCrypto from "../modalCashier/DepositCrypto.vue";
 import WithdrawCrypto from "../modalCashier/WithdrawCrypto.vue";
 import DepositSteam from "../modalCashier/DepositSteam.vue";
-import WithdrawSteam from "../modalCashier/WithdrawSteam.vue";
 import PromoClaim from "../modalCashier/PromoClaim.vue";
 import Vault from "../modalCashier/Vault.vue";
 
@@ -72,7 +75,6 @@ export default {
     DepositCrypto,
     WithdrawCrypto,
     DepositSteam,
-    WithdrawSteam,
     PromoClaim,
     Vault
   },
@@ -265,6 +267,26 @@ export default {
   font-weight: 600;
   border: 2px solid transparent;
   transition: all 0.2s ease;
+}
+
+.modal-cashier .cashier-marketplace-hint {
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #151A2349;
+  border-radius: 6px;
+  color: #cabfdd;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.modal-cashier .cashier-marketplace-hint a {
+  color: #b4ff00;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.modal-cashier .cashier-marketplace-hint a:hover {
+  text-decoration: underline;
 }
 
 .modal-cashier .cashier-method-tabs .cashier-method-tab.active {

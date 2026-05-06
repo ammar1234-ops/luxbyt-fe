@@ -45,6 +45,12 @@
           <IconVault />
           VAULT
         </button> -->
+        <router-link v-on:click.native="navbarSetDropdown(false)" to="/marketplace">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 9V20a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M2 9h20l-2-5H4L2 9zM10 14h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          MARKETPLACE
+        </router-link>
         <button v-on:click="navbarClaimButton()">
           <svg width="13" height="13" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path

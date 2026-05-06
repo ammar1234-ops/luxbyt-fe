@@ -30,6 +30,22 @@ const state = {
         searchGame: 'csgo',
         loading: false,
         searching: false
+    },
+    marketplaceSteamData: {
+        items: [],
+        page: 1,
+        pageSize: 30,
+        total: 0,
+        totalPages: 1,
+        game: 'csgo',
+        search: '',
+        sort: 'price_asc',
+        category: 'all',
+        categoryCounts: {},
+        minPrice: null,
+        maxPrice: null,
+        loading: false,
+        browseSupported: true
     }
 }
 
@@ -41,7 +57,8 @@ const getters = {
     cashierRobuxData: state => state.cashierRobuxData,
     cashierLimitedData: state => state.cashierLimitedData,
     cashierCryptoData: state => state.cashierCryptoData,
-    cashierSteamData: state => state.cashierSteamData
+    cashierSteamData: state => state.cashierSteamData,
+    marketplaceSteamData: state => state.marketplaceSteamData
 }
 
 const mutations = {
@@ -140,6 +157,27 @@ const mutations = {
     },
     cashier_set_steam_searching(state, status) {
         state.cashierSteamData.searching = status;
+    },
+    marketplace_set_data(state, data) {
+        state.marketplaceSteamData.items = data.items || [];
+        state.marketplaceSteamData.page = data.page || 1;
+        state.marketplaceSteamData.pageSize = data.pageSize || state.marketplaceSteamData.pageSize;
+        state.marketplaceSteamData.total = data.total || 0;
+        state.marketplaceSteamData.totalPages = data.totalPages || 1;
+        state.marketplaceSteamData.game = data.game || state.marketplaceSteamData.game;
+        state.marketplaceSteamData.search = data.search !== undefined ? data.search : state.marketplaceSteamData.search;
+        state.marketplaceSteamData.sort = data.sort || state.marketplaceSteamData.sort;
+        state.marketplaceSteamData.category = data.category || state.marketplaceSteamData.category;
+        state.marketplaceSteamData.categoryCounts = data.categoryCounts || {};
+        state.marketplaceSteamData.browseSupported = data.browseSupported !== false;
+    },
+    marketplace_set_filter(state, { key, value }) {
+        if(Object.prototype.hasOwnProperty.call(state.marketplaceSteamData, key)) {
+            state.marketplaceSteamData[key] = value;
+        }
+    },
+    marketplace_set_loading(state, status) {
+        state.marketplaceSteamData.loading = status;
     }
 }
 
@@ -472,6 +510,34 @@ const actions = {
         if(data && data.transaction) {
             commit('cashier_update_steam_history', data.transaction);
         }
+    },
+    marketplaceSetFilter({ commit }, payload) {
+        commit('marketplace_set_filter', payload);
+    },
+    cashierGetSteamMarketplaceSocket({ getters, commit, dispatch }, data) {
+        if(getters.socketCashier === null || getters.marketplaceSteamData.loading === true) { return; }
+        commit('marketplace_set_loading', true);
+
+        const state = getters.marketplaceSteamData;
+        const payload = {
+            game: (data && data.game) || state.game,
+            search: (data && data.search !== undefined) ? data.search : state.search,
+            page: (data && data.page) || state.page || 1,
+            pageSize: (data && data.pageSize) || state.pageSize,
+            sort: (data && data.sort) || state.sort,
+            category: (data && data.category) || state.category || 'all',
+            minPrice: (data && data.minPrice !== undefined) ? data.minPrice : state.minPrice,
+            maxPrice: (data && data.maxPrice !== undefined) ? data.maxPrice : state.maxPrice
+        };
+
+        getters.socketCashier.emit('getSteamMarketplace', payload, (res) => {
+            if(res.success === true) {
+                commit('marketplace_set_data', res);
+            } else {
+                dispatch('notificationShow', res.error);
+            }
+            commit('marketplace_set_loading', false);
+        });
     },
     cashierSendCreditDepositSocket({ getters, commit, dispatch }, data) {
         if(getters.socketCashier === null || getters.socketSendLoading !== null) { return; }

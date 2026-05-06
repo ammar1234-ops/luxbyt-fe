@@ -40,6 +40,7 @@ import Faq from "../views/Faq.vue";
 import Terms from "../views/Terms.vue";
 import Affiliate from "../views/Affiliate.vue";
 import Rewards from "../views/Rewards.vue";
+import Marketplace from "../views/Marketplace.vue";
 const Deposit = () => import(/* webpackChunkName: "group-user" */ "../views/deposit/Deposit");
 const DepositCrypto = () => import(/* webpackChunkName: "group-user" */ "../views/deposit/DepositCrypto");
 const DepositDLS = () => import(/* webpackChunkName: "group-user" */ "../views/deposit/DepositDLS");
@@ -345,6 +346,12 @@ const routes = [
     path: "/rewards",
     name: "Rewards",
     component: Rewards,
+  },
+  {
+    path: "/marketplace",
+    name: "Marketplace",
+    component: Marketplace,
+    meta: { auth: true }
   },
   {
     path: "/faq",
