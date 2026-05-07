@@ -34,7 +34,7 @@ const state = {
     marketplaceSteamData: {
         items: [],
         page: 1,
-        pageSize: 30,
+        pageSize: 35,
         total: 0,
         totalPages: 1,
         game: 'csgo',
