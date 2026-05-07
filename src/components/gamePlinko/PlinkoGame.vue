@@ -303,7 +303,7 @@ export default {
   font-weight: 600;
   color: #e3e6dd;
   line-height: 11px;
-  background: #0E1318;
+  background: #060606;
   transition: transform 0.2s ease;
 
   container-type: inline-size;

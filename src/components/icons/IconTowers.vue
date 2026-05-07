@@ -29,8 +29,8 @@
         y2="22.5"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#9D6B26" />
-        <stop offset="1" stop-color="#9D6B26" />
+        <stop stop-color="#ffbc00" />
+        <stop offset="1" stop-color="#ffbc00" />
       </linearGradient>
       <linearGradient
         id="paint1_linear_103_1288"
@@ -40,8 +40,8 @@
         y2="9.5"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#9D6B26" />
-        <stop offset="1" stop-color="#9D6B26" />
+        <stop stop-color="#ffbc00" />
+        <stop offset="1" stop-color="#ffbc00" />
       </linearGradient>
     </defs>
   </svg>

@@ -90,7 +90,7 @@ export default {
 }
 
 .fair-blackjack .blackjack-text p span {
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .fair-blackjack .blackjack-code {
@@ -99,7 +99,7 @@ export default {
     margin-top: 25px;
     padding: 16px 4px 16px 16px;
     border-radius: 8px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .fair-blackjack .blackjack-code pre {
@@ -110,7 +110,7 @@ export default {
 
 .fair-blackjack .blackjack-code pre::-webkit-scrollbar-thumb {
     border-radius: 2px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .fair-blackjack .blackjack-code pre::-webkit-scrollbar {

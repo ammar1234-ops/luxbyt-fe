@@ -289,7 +289,7 @@ export default {
   font-size: 12px;
 
   color: #eee;
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 .crypto-deposit-element button.button-copy:hover {
@@ -408,7 +408,7 @@ export default {
   position: relative;
   margin-right: 12px;
   border-radius: 50%;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 
@@ -417,7 +417,7 @@ export default {
   height: 20px;
   position: relative;
   border-radius: 3px;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 

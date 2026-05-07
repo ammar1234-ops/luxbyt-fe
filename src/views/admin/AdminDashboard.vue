@@ -190,7 +190,7 @@ export default {
 
 .admin-dashboard .header-title {
     font-size: 24px;
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .admin-dashboard .header-actions {

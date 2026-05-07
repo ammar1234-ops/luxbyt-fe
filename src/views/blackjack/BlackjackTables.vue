@@ -184,7 +184,7 @@ export default {
     height: 15px;
     position: relative;
     margin-left: 12px;
-    filter: drop-shadow(0px 4px 25px #232B3A);
+    filter: drop-shadow(0px 4px 25px #1a1a1a);
     cursor: pointer;
 }
 
@@ -195,7 +195,7 @@ export default {
     position: absolute;
     top: 0;
     left: 0;
-    background-color: #232B3A;
+    background-color: #1a1a1a;
     clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 25%, 100% 75%, calc(100% - 4px) 100%, 4px 100%, 0 75%, 0 25%);
 }
 
@@ -206,14 +206,14 @@ export default {
     position: absolute;
     top: -2px;
     left: 0;
-    background: #232B3A;
+    background: #1a1a1a;
     clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 25%, 100% 75%, calc(100% - 3px) 100%, 3px 100%, 0 75%, 0 25%);
     transition: all 0.3s ease;
 }
 
 .blackjack-tables .available-toggle.toggle-active::after {
     transform: translate(20px, 0);
-    background: #9D6B26;
+    background: #ffbc00;
 }
 
 .blackjack-tables .tables-content {

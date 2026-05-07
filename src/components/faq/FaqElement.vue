@@ -43,7 +43,7 @@
 
     .faq-element.element-open {
         border: 1px solid #FFFFFF1A;
-        background: radial-gradient(1600% 100% at 0% 0%, #9D6B260D 0%, #9D6B2600 100%), #151A23;
+        background: radial-gradient(1600% 100% at 0% 0%, #ffbc000D 0%, #ffbc0000 100%), #0d0d0d;
     }
 
     .faq-element:first-of-type {

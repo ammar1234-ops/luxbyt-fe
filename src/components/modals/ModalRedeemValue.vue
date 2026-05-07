@@ -88,7 +88,7 @@ export default {
   border-radius: 5px;
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-redeem .redeem-close button:hover {
@@ -97,7 +97,7 @@ export default {
 
 .modal-redeem .redeem-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -116,7 +116,7 @@ export default {
 
   font-size: 22px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-redeem .content-info {

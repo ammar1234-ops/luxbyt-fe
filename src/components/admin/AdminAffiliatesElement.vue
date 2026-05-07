@@ -86,11 +86,11 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 5px;
-    /* background: #151A23; */
+    /* background: #0d0d0d; */
 }
 
 .admin-affiliates-element:nth-child(even) {
-    background: #151A237a;
+    background: #0d0d0d7a;
 }
 
 .admin-affiliates-element .element-section {

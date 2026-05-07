@@ -99,7 +99,7 @@ export default {
 
 .admin-users-element:nth-child(odd) {
     border-radius: 8px;
-    background: #151A237a;
+    background: #0d0d0d7a;
 }
 
 .admin-users-element .element-user {

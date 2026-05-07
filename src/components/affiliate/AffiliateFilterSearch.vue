@@ -71,7 +71,7 @@ export default {
     height: 47px;
     position: relative;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
     border: 1px solid #185e49;
 }
 

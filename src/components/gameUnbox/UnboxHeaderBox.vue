@@ -68,9 +68,9 @@ export default {
 
     font-size: 14px;
   
-    color: #9D6B26;
+    color: #ffbc00;
 
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .cases-box a.link-back:hover,
@@ -81,7 +81,7 @@ export default {
 .cases-box a.link-fair svg {
     width: 16px;
     margin-right: 8px;
-    fill: #9D6B26;
+    fill: #ffbc00;
     transition: fill .3s ease
 }
 

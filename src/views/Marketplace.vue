@@ -506,7 +506,7 @@ export default {
   width: 100%;
   padding: 32px 32px 80px 32px;
   box-sizing: border-box;
-  color: #e7eaf2;
+  color: #ffffff;
 }
 
 /* ============ Header ============ */
@@ -525,7 +525,7 @@ export default {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: #d4af3c;
+  color: #ffbc00;
   text-transform: uppercase;
 }
 
@@ -544,8 +544,8 @@ export default {
   flex-direction: column;
   gap: 2px;
   padding: 8px 16px;
-  background: linear-gradient(180deg, #1a2230 0%, #161c27 100%);
-  border: 1px solid rgba(212, 175, 60, 0.25);
+  background: linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
+  border: 1px solid rgba(255, 188, 0, 0.25);
   border-radius: 8px;
   min-width: 110px;
 }
@@ -557,7 +557,7 @@ export default {
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #8a93a3;
+  color: #9499b3;
 }
 
 .chip-value {
@@ -576,8 +576,8 @@ export default {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f5c947 0%, #d4af3c 100%);
-  color: #0a0d12;
+  background: linear-gradient(135deg, #ffd34d 0%, #ffbc00 100%);
+  color: #000000;
   font-size: 10px;
   font-weight: 800;
 }
@@ -586,7 +586,7 @@ export default {
 .marketplace-controls {
   margin-bottom: 18px;
   padding: 14px;
-  background: linear-gradient(180deg, #161c27 0%, #11161e 100%);
+  background: linear-gradient(180deg, #0d0d0d 0%, #060606 100%);
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 10px;
 }
@@ -602,7 +602,7 @@ export default {
   display: flex;
   gap: 4px;
   padding: 3px;
-  background: #0c1017;
+  background: #060606;
   border-radius: 8px;
 }
 
@@ -610,7 +610,7 @@ export default {
   padding: 8px 16px;
   border-radius: 6px;
   background: transparent;
-  color: #a8b1c2;
+  color: #9499b3;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.3px;
@@ -622,9 +622,9 @@ export default {
 .game-tab:hover { color: #fff; }
 
 .game-tab.active {
-  background: linear-gradient(180deg, #d4af3c 0%, #b89028 100%);
-  color: #0a0d12;
-  box-shadow: 0 2px 8px rgba(212, 175, 60, 0.3);
+  background: linear-gradient(180deg, #ffbc00 0%, #ff9d00 100%);
+  color: #000000;
+  box-shadow: 0 2px 8px rgba(255, 188, 0, 0.3);
 }
 
 .filter-row {
@@ -646,7 +646,7 @@ export default {
   top: 50%;
   left: 12px;
   transform: translateY(-50%);
-  color: #5a6373;
+  color: #6e7280;
   pointer-events: none;
 }
 
@@ -654,7 +654,7 @@ export default {
   width: 100%;
   height: 38px;
   padding: 0 12px 0 34px;
-  background: #0c1017;
+  background: #060606;
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 6px;
@@ -664,13 +664,13 @@ export default {
   transition: border-color 0.15s ease;
 }
 
-.search-input::placeholder { color: #5a6373; }
-.search-input:focus { border-color: rgba(212, 175, 60, 0.4); }
+.search-input::placeholder { color: #6e7280; }
+.search-input:focus { border-color: rgba(255, 188, 0, 0.4); }
 
 .sort-select {
   height: 38px;
   padding: 0 32px 0 12px;
-  background-color: #0c1017;
+  background-color: #060606;
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 6px;
@@ -681,8 +681,8 @@ export default {
 .apply-button {
   height: 38px;
   padding: 0 20px;
-  background: linear-gradient(180deg, #d4af3c 0%, #b89028 100%);
-  color: #0a0d12;
+  background: linear-gradient(180deg, #ffbc00 0%, #ff9d00 100%);
+  color: #000000;
   border: none;
   border-radius: 6px;
   font-size: 13px;
@@ -692,7 +692,7 @@ export default {
   transition: transform 0.1s ease, box-shadow 0.15s ease;
 }
 
-.apply-button:hover { box-shadow: 0 4px 12px rgba(212, 175, 60, 0.35); }
+.apply-button:hover { box-shadow: 0 4px 12px rgba(255, 188, 0, 0.35); }
 .apply-button:active { transform: translateY(1px); }
 .apply-button:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -713,7 +713,7 @@ export default {
   padding: 0 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.02);
-  color: #a8b1c2;
+  color: #9499b3;
   font-size: 12px;
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.04);
@@ -727,9 +727,9 @@ export default {
 }
 
 .category-pill.active {
-  background: rgba(212, 175, 60, 0.12);
-  border-color: rgba(212, 175, 60, 0.5);
-  color: #f5c947;
+  background: rgba(255, 188, 0, 0.12);
+  border-color: rgba(255, 188, 0, 0.5);
+  color: #ffd34d;
 }
 
 .pill-count {
@@ -737,13 +737,13 @@ export default {
   padding: 1px 7px;
   border-radius: 10px;
   font-size: 10px;
-  color: #8a93a3;
+  color: #9499b3;
   font-weight: 700;
 }
 
 .category-pill.active .pill-count {
-  background: rgba(245, 201, 71, 0.18);
-  color: #f5c947;
+  background: rgba(255, 188, 0, 0.18);
+  color: #ffd34d;
 }
 
 /* ============ Empty / loading ============ */
@@ -754,7 +754,7 @@ export default {
   gap: 14px;
   padding: 60px 20px;
   text-align: center;
-  color: #8a93a3;
+  color: #9499b3;
   font-size: 14px;
 }
 
@@ -764,14 +764,14 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(212, 175, 60, 0.08);
+  background: rgba(255, 188, 0, 0.08);
   border-radius: 50%;
-  color: #d4af3c;
+  color: #ffbc00;
 }
 
 .empty-text { line-height: 1.5; }
-.empty-text em { color: #d4af3c; font-style: normal; font-weight: 600; }
-.empty-hint { display: block; margin-top: 4px; font-size: 12px; color: #5a6373; }
+.empty-text em { color: #ffbc00; font-style: normal; font-weight: 600; }
+.empty-hint { display: block; margin-top: 4px; font-size: 12px; color: #6e7280; }
 
 /* ============ Grid ============ */
 .marketplace-grid {
@@ -785,7 +785,7 @@ export default {
   display: flex;
   flex-direction: column;
   padding: 12px 12px 14px 12px;
-  background: linear-gradient(180deg, #1a2230 0%, #141a25 100%);
+  background: linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
   border-radius: 8px;
   cursor: pointer;
   overflow: hidden;
@@ -797,24 +797,24 @@ export default {
   position: absolute;
   inset: 0 0 auto 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #5a6373, transparent);
+  background: linear-gradient(90deg, transparent, #6e7280, transparent);
   opacity: 0.5;
   transition: opacity 0.18s ease, background 0.18s ease;
 }
 
 .marketplace-card.card-affordable::before {
-  background: linear-gradient(90deg, transparent, #d4af3c, transparent);
+  background: linear-gradient(90deg, transparent, #ffbc00, transparent);
   opacity: 1;
 }
 
 .marketplace-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(212, 175, 60, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 188, 0, 0.3);
 }
 
 .marketplace-card:hover::before {
   opacity: 1;
-  background: linear-gradient(90deg, transparent, #f5c947, transparent);
+  background: linear-gradient(90deg, transparent, #ffd34d, transparent);
 }
 
 .card-meta {
@@ -829,7 +829,7 @@ export default {
 }
 
 .card-condition {
-  color: #d4af3c;
+  color: #ffbc00;
   text-transform: uppercase;
 }
 
@@ -837,7 +837,7 @@ export default {
   text-transform: uppercase;
   font-size: 9px;
   letter-spacing: 0.6px;
-  color: #5a6373;
+  color: #6e7280;
 }
 
 .card-provider.provider-skinsback { color: #4ea6ff; }
@@ -855,7 +855,7 @@ export default {
   align-items: center;
   justify-content: center;
   margin-bottom: 10px;
-  background: radial-gradient(ellipse at center, rgba(212, 175, 60, 0.06) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(255, 188, 0, 0.06) 0%, transparent 70%);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -870,9 +870,9 @@ export default {
 
 .marketplace-card:hover .card-thumb img { transform: scale(1.05); }
 
-.card-thumb-placeholder { background: #0c1017; }
+.card-thumb-placeholder { background: #060606; }
 .card-thumb-placeholder span {
-  color: #2c3340;
+  color: #1a1a1a;
   font-size: 32px;
   font-weight: 800;
 }
@@ -894,7 +894,7 @@ export default {
 }
 
 .card-variant {
-  color: #8a93a3;
+  color: #9499b3;
   font-size: 11px;
   line-height: 1.2;
   margin-top: 2px;
@@ -907,7 +907,7 @@ export default {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #f5c947;
+  color: #ffd34d;
   font-size: 14px;
   font-weight: 700;
 }
@@ -919,8 +919,8 @@ export default {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f5c947 0%, #d4af3c 100%);
-  color: #0a0d12;
+  background: linear-gradient(135deg, #ffd34d 0%, #ffbc00 100%);
+  color: #000000;
   font-size: 10px;
   font-weight: 800;
 }
@@ -964,8 +964,8 @@ export default {
   gap: 6px;
   height: 38px;
   padding: 0 16px;
-  background: linear-gradient(180deg, #1a2230 0%, #141a25 100%);
-  color: #cabfdd;
+  background: linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
+  color: #9499b3;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 6px;
   cursor: pointer;
@@ -975,7 +975,7 @@ export default {
 }
 
 .page-button:hover:not(:disabled) {
-  border-color: rgba(212, 175, 60, 0.4);
+  border-color: rgba(255, 188, 0, 0.4);
   color: #fff;
 }
 
@@ -987,15 +987,15 @@ export default {
   gap: 6px;
   padding: 0 14px;
   height: 38px;
-  background: #0c1017;
+  background: #060606;
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 6px;
   font-size: 13px;
 }
 
-.page-current { color: #f5c947; font-weight: 700; }
-.page-divider { color: #5a6373; }
-.page-total { color: #a8b1c2; }
+.page-current { color: #ffd34d; font-weight: 700; }
+.page-divider { color: #6e7280; }
+.page-total { color: #9499b3; }
 
 /* ============ History ============ */
 .marketplace-history {
@@ -1016,7 +1016,7 @@ export default {
 .section-bar {
   width: 4px;
   height: 18px;
-  background: linear-gradient(180deg, #f5c947 0%, #d4af3c 100%);
+  background: linear-gradient(180deg, #ffd34d 0%, #ffbc00 100%);
   border-radius: 2px;
 }
 
@@ -1027,7 +1027,7 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 12px 14px;
-  background: linear-gradient(180deg, #161c27 0%, #11161e 100%);
+  background: linear-gradient(180deg, #0d0d0d 0%, #060606 100%);
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 6px;
 }
@@ -1035,7 +1035,7 @@ export default {
 .history-info { display: flex; flex-direction: column; gap: 3px; }
 
 .history-name { color: #fff; font-size: 13px; font-weight: 500; }
-.history-meta { color: #8a93a3; font-size: 11px; text-transform: capitalize; }
+.history-meta { color: #9499b3; font-size: 11px; text-transform: capitalize; }
 
 .history-status {
   display: inline-flex;
@@ -1057,19 +1057,19 @@ export default {
 }
 
 .status-completed,
-.status-accepted { color: #b4ff00; }
+.status-accepted { color: #2ed573; }
 
 .status-canceled,
 .status-error_invalid_token,
 .status-error_user_not_tradable,
 .status-error_create_failed,
 .status-rollback_user,
-.status-rollback_provider { color: #fd6b65; }
+.status-rollback_provider { color: #ff4757; }
 
 .status-pending,
 .status-processing,
 .status-waiting_accept,
-.status-creating_trade { color: #ffc93d; }
+.status-creating_trade { color: #ffbc00; }
 
 /* ============ Confirm modal ============ */
 .confirm-overlay {
@@ -1089,7 +1089,7 @@ export default {
 .confirm-modal {
   width: 420px;
   max-width: 92vw;
-  background: linear-gradient(180deg, #1a2230 0%, #141a25 100%);
+  background: linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 12px;
   padding: 24px;
@@ -1111,7 +1111,7 @@ export default {
 }
 
 .confirm-body {
-  color: #cabfdd;
+  color: #9499b3;
   font-size: 13px;
   line-height: 1.6;
   margin-bottom: 18px;
@@ -1122,14 +1122,14 @@ export default {
 .confirm-trade-url {
   margin-bottom: 16px;
   padding: 14px;
-  background: rgba(212, 175, 60, 0.06);
-  border: 1px solid rgba(212, 175, 60, 0.3);
+  background: rgba(255, 188, 0, 0.06);
+  border: 1px solid rgba(255, 188, 0, 0.3);
   border-radius: 8px;
 }
 
 .confirm-label {
   display: block;
-  color: #f5c947;
+  color: #ffd34d;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -1141,7 +1141,7 @@ export default {
   width: 100%;
   height: 38px;
   padding: 0 12px;
-  background: #0c1017;
+  background: #060606;
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 6px;
@@ -1152,17 +1152,17 @@ export default {
   transition: border-color 0.15s ease;
 }
 
-.confirm-input:focus { border-color: rgba(212, 175, 60, 0.5); }
+.confirm-input:focus { border-color: rgba(255, 188, 0, 0.5); }
 
-.confirm-hint { color: #8a93a3; font-size: 11px; line-height: 1.5; }
+.confirm-hint { color: #9499b3; font-size: 11px; line-height: 1.5; }
 
 .confirm-balance-warning {
   margin-bottom: 16px;
   padding: 12px 14px;
-  background: rgba(253, 59, 49, 0.1);
-  border: 1px solid rgba(253, 59, 49, 0.3);
+  background: rgba(255, 71, 87, 0.1);
+  border: 1px solid rgba(255, 71, 87, 0.3);
   border-radius: 6px;
-  color: #fd6b65;
+  color: #ff4757;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -1177,7 +1177,7 @@ export default {
   height: 40px;
   padding: 0 18px;
   background: transparent;
-  color: #a8b1c2;
+  color: #9499b3;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 6px;
   font-size: 13px;
@@ -1191,8 +1191,8 @@ export default {
 .confirm-buy {
   height: 40px;
   padding: 0 22px;
-  background: linear-gradient(180deg, #d4af3c 0%, #b89028 100%);
-  color: #0a0d12;
+  background: linear-gradient(180deg, #ffbc00 0%, #ff9d00 100%);
+  color: #000000;
   border: none;
   border-radius: 6px;
   font-size: 13px;
@@ -1202,7 +1202,7 @@ export default {
   transition: transform 0.1s ease, box-shadow 0.15s ease;
 }
 
-.confirm-buy:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(212, 175, 60, 0.4); }
+.confirm-buy:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(255, 188, 0, 0.4); }
 .confirm-buy:active:not(:disabled) { transform: translateY(1px); }
 .confirm-buy:disabled { opacity: 0.5; cursor: not-allowed; }
 

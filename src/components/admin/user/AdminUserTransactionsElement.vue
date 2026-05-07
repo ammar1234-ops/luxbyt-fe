@@ -107,7 +107,7 @@ export default {
 }
 
 .admin-user-transactions-element:nth-child(odd) {
-    background-color: #151A237a;
+    background-color: #0d0d0d7a;
 }
 
 .admin-user-transactions-element .element-section {
@@ -177,7 +177,7 @@ export default {
 }
 
 .admin-user-transactions-element .element-section.section-type.type-completed .section-content span {
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .admin-user-transactions-element .element-section.section-amount .section-content {

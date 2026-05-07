@@ -12,24 +12,24 @@
         <path d="M11.1408 4.35077V8.37946C11.1408 8.55053 11.002 8.68936 10.8309 8.68936C10.6599 8.68936 10.521 8.55053 10.521 8.37946V2.49138H8.66164V7.75966C8.66164 7.93073 8.5228 8.06956 8.35174 8.06956C8.18068 8.06956 8.04184 7.93073 8.04184 7.75966V1.87158H6.18245V7.75966C6.18245 7.93073 6.04361 8.06956 5.87255 8.06956C5.70148 8.06956 5.56265 7.93073 5.56265 7.75966V3.11118H3.70325V10.8587L2.44816 9.14119C2.07628 8.56788 1.3505 8.37574 0.818715 8.70424C0.288788 9.04017 0.157391 9.77277 0.524311 10.3442C0.524311 10.3442 2.54857 13.4079 3.41133 14.7194C4.27409 16.0309 5.67173 17.0566 8.28542 17.0566C12.6129 17.0566 13.0002 13.7147 13.0002 12.718C13.0002 11.7214 13.0002 4.35077 13.0002 4.35077H11.1408Z" fill="url(#icon-stand-gradient-5)"/>
         <defs>
             <linearGradient id="icon-stand-gradient-1" x1="13.0004" y1="3.42169" x2="10.8165" y2="3.95691" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-stand-gradient-2" x1="10.5211" y1="1.56256" x2="8.33722" y2="2.09778" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-stand-gradient-3" x1="8.04177" y1="0.942383" x2="5.85785" y2="1.4776" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-stand-gradient-4" x1="5.56289" y1="2.18201" x2="3.37897" y2="2.71723" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-stand-gradient-5" x1="13.0002" y1="1.87158" x2="-2.15691" y2="4.97434" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
         </defs>
     </svg>

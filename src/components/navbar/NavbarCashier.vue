@@ -125,7 +125,7 @@ export default {
     position: absolute;
     top: -11px;
     right: 0;
-    filter: drop-shadow(0px 0px 15px #9D6B2659);
+    filter: drop-shadow(0px 0px 15px #ffbc0059);
     z-index: 1;
 }
 
@@ -139,7 +139,7 @@ export default {
     font-size: 10px;
   
     color: #ffffff;
-    background: #9D6B26;
+    background: #ffbc00;
     clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 25%, 100% 75%, calc(100% - 4px) 100%, 4px 100%, 0 75%, 0 25%);
 }
 

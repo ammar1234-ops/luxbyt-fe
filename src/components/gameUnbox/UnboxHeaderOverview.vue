@@ -77,7 +77,7 @@ export default {
     top: 50%;
     left: 16px;
     transform: translateY(-50%);
-    fill: #9D6B26;
+    fill: #ffbc00;
 }
 
 .cases-filter-search input {
@@ -88,7 +88,7 @@ export default {
     font-size: 14px;
     font-weight: 500;
     color: #fff;
-    background: #151A23;
+    background: #0d0d0d;
     border: 1.5px solid #358796;
 }
 

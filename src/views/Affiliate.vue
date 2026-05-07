@@ -559,7 +559,7 @@ export default {
   font-weight: 600;
   font-size: 32px;
   text-align: center;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .page-affiliates .content-middle {
@@ -599,7 +599,7 @@ export default {
   font-size: 13px;
   border-radius: 8px;
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .page-affiliates .code-inner input:disabled {
@@ -634,7 +634,7 @@ export default {
   align-items: center;
   padding: 0 18px;
   border-radius: 8px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .page-affiliates .link-inner span.inner-value {
@@ -654,8 +654,8 @@ export default {
   padding: 0 16px;
   border-radius: 5px;
   font-size: 14px;
-  color: #9D6B26;
-  background: #232B3A;
+  color: #ffbc00;
+  background: #1a1a1a;
   justify-content: center;
   transition: all 0.3s ease;
 }
@@ -687,7 +687,7 @@ export default {
   align-items: center;
   border-radius: 5px;
   overflow: hidden;
-  background: #151A23;
+  background: #0d0d0d;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -717,7 +717,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #0E1318;
+  background: #060606;
   margin: 0 5px 5px 5px;
   border-bottom-left-radius: 3px;
   border-bottom-right-radius: 3px;
@@ -786,7 +786,7 @@ export default {
 
 .page-affiliates .header-title {
   font-size: 24px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .page-affiliates .header-actions {
@@ -869,7 +869,7 @@ export default {
 }
 
 .list-pagination button .button-inner svg {
-  fill: #9D6B26;
+  fill: #ffbc00;
 }
 
 .list-pagination button:disabled .button-inner svg {

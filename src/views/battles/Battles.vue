@@ -40,7 +40,7 @@ export default {
   margin: 0 10px;
   padding: 10px 10px;
   border-radius: 15px;
-  background: #151A23;
+  background: #0d0d0d;
   background-blend-mode: normal;
   background-size: cover;
   background-position: center;

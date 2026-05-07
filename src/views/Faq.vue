@@ -352,19 +352,19 @@ export default {
 
   font-size: 15px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
   text-align: left;
   transition: all 0.3s ease;
 }
 
 .faq-question button.button-toggle svg {
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
 .faq-question.question-open button.button-toggle svg {
   transform: rotate(180deg);
-  fill: #9D6B26;
+  fill: #ffbc00;
 }
 
 .faq-question .question-content {
@@ -389,7 +389,7 @@ export default {
 }
 
 .faq-question .content-inner a {
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .faq {
@@ -404,13 +404,13 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 12px;
-  border-bottom: 1px solid #9D6B26;
+  border-bottom: 1px solid #ffbc00;
 }
 
 .faq .header-title {
   font-size: 24px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .faq .header-support {
@@ -424,7 +424,7 @@ export default {
   margin-left: 5px;
   font-size: 14px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .faq .faq-content {

@@ -130,7 +130,7 @@ export default {
 }
 
 .profile-stats .stats-element.element-profit .element-amount::before {
-    background: linear-gradient(180deg, #04131f 25%, #9D6B26 100%);
+    background: linear-gradient(180deg, #04131f 25%, #ffbc00 100%);
 }
 
 .profile-stats .stats-element.element-negative .element-amount::before {
@@ -149,7 +149,7 @@ export default {
 }
 
 .profile-stats .stats-element.element-profit .amount-inner {
-    background: radial-gradient(80% 80% at 50% 50%, #9D6B260D 0%, #00000000 100%), #041e30;
+    background: radial-gradient(80% 80% at 50% 50%, #ffbc000D 0%, #00000000 100%), #041e30;
 }
 
 .profile-stats .stats-element.element-negative .amount-inner {

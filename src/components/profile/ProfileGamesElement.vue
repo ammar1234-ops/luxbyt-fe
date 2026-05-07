@@ -122,7 +122,7 @@ export default {
 
 .profile-bets-element:nth-child(odd) {
   border-radius: 8px;
-  background: #151A237a;
+  background: #0d0d0d7a;
 }
 
 .profile-bets-element .element-section {
@@ -203,7 +203,7 @@ export default {
   font-size: 12px;
 
   color: #fff;
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 .profile-bets-element .section-content button.button-verify:hover {

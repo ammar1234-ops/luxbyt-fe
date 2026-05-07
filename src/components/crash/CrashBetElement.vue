@@ -62,7 +62,7 @@ export default {
   padding: 10px 9px;
   align-items: center;
   border-radius: 10px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .crash-bet-element:first-of-type {

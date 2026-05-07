@@ -86,7 +86,7 @@ export default {
 }
 
 .fair-crash .crash-text p span {
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .fair-crash .crash-code {
@@ -95,7 +95,7 @@ export default {
     margin-top: 25px;
     padding: 16px 4px 16px 16px;
     border-radius: 8px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .fair-crash .crash-code pre {
@@ -106,7 +106,7 @@ export default {
 
 .fair-crash .crash-code pre::-webkit-scrollbar-thumb {
     border-radius: 2px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .fair-crash .crash-code pre::-webkit-scrollbar {

@@ -35,7 +35,7 @@
     }
 
     .admin-user-addresses-element:nth-child(odd) {
-        background-color: #151A237a;
+        background-color: #0d0d0d7a;
     }
 
     .admin-user-addresses-element .element-section {

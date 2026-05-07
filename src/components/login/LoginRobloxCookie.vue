@@ -202,7 +202,7 @@ export default {
     height: 40px;
     padding: 0px 20px;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
     color: #767C8B;
     text-shadow: 0px 15px 15px #00000026;
     font-family: Poppins;

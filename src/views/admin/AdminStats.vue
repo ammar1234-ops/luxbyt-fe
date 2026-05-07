@@ -219,7 +219,7 @@ export default {
 }
 
 .admin-stats .list-pagination button .button-inner svg {
-    fill: #9D6B26;
+    fill: #ffbc00;
 }
 
 .admin-stats .list-pagination button:disabled .button-inner svg {

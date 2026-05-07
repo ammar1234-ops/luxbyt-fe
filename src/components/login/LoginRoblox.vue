@@ -325,14 +325,14 @@ export default {
 }
 
 .login-roblox button.button-toggle.button-active .button-inner {
-    color: #9D6B26;
-    background: radial-gradient(60% 60% at 50% 50%, #9D6B2633 0%, #00000000 100%),
-        #9D6B260D;
+    color: #ffbc00;
+    background: radial-gradient(60% 60% at 50% 50%, #ffbc0033 0%, #00000000 100%),
+        #ffbc000D;
 }
 
 .login-roblox button.button-action .button-inner {
     color: #ffffff;
-    background: #9D6B26;
+    background: #ffbc00;
 }
 
 @media only screen and (max-width: 430px) {

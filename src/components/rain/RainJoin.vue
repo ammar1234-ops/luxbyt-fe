@@ -279,7 +279,7 @@ export default {
 }
 
 .rain-join .user-avatar.avatar-admin {
-  border: 2px solid #9D6B26;
+  border: 2px solid #ffbc00;
 }
 
 .rain-join .user-avatar .avatar-image {
@@ -439,13 +439,13 @@ export default {
 .inner-info .rain-remain {
   width: 45%;
   border-radius: 7px;
-  border: 1.5px dashed #9D6B26;
+  border: 1.5px dashed #ffbc00;
   /* background: linear-gradient(
       180deg,
       #1D182600 0%,
       #1D18261A 100%
     ),
-    #9D6B26; */
+    #ffbc00; */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -454,7 +454,7 @@ export default {
 }
 
 .rain-remain .rain-time-span {
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 5px;
   display: flex;
   align-items: center;
@@ -514,7 +514,7 @@ export default {
 }
 
 .text-green {
-  color: #9D6B26;
+  color: #ffbc00;
   /* text-shadow: 1px 2px 2px #006d2b; */
   font-family: ADLaM Display;
   font-size: 19px;

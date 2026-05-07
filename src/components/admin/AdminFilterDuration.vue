@@ -71,7 +71,7 @@
       align-items: center;
       padding: 0 20px;
       border-radius: 5px;
-      background: #151A23;
+      background: #0d0d0d;
   }
 
   .admin-filter-duration button.button-toggle svg {
@@ -111,7 +111,7 @@
       width: 100%;
       padding: 3px;
       border-radius: 5px;
-      background: #151A23;
+      background: #0d0d0d;
   }
 
   .admin-filter-duration .menu-inner button {

@@ -607,7 +607,7 @@ export default {
     font-size: 14px;
   
     color: #767c8b;
-    background: #151A23;
+    background: #0d0d0d;
     box-shadow: 0px 2px 0px 0px #1d222a;
 }
 
@@ -647,7 +647,7 @@ export default {
     font-size: 14px;
   
     color: #767c8b;
-    background: #151A23;
+    background: #0d0d0d;
     box-shadow: 0px 2px 0px 0px #1d222a;
 }
 

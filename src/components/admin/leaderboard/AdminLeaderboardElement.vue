@@ -63,7 +63,7 @@
         align-items: center;
         padding: 0 20px;
         border-radius: 5px;
-        background: #151A23;
+        background: #0d0d0d;
     }
 
     .admin-leaderboard-element .element-section {
@@ -117,7 +117,7 @@
     }
 
     .admin-leaderboard-element .element-section.section-state.state-completed .section-content {
-        color: #9D6B26;
+        color: #ffbc00;
     }
 
     .admin-leaderboard-element .element-section.section-state.state-canceled .section-content {

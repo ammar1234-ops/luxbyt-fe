@@ -475,21 +475,21 @@ export default {
 .terms .header-title {
   font-size: 24px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .terms .header-support {
   display: flex;
   font-size: 14px;
   font-weight: 500;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .terms .header-support a {
   margin-left: 5px;
   font-size: 14px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .terms .terms-content {
@@ -518,7 +518,7 @@ export default {
 .element-title {
   font-size: 24px;
   font-weight: 500;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .element-text {

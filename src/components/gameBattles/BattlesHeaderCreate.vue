@@ -129,8 +129,8 @@ export default {
 
   font-size: 14px;
   font-weight: 300;
-  color: #9D6B26;
-  background: #0E1318;
+  color: #ffbc00;
+  background: #060606;
 }
 
 .battles-create a.link-back:hover {
@@ -147,11 +147,11 @@ export default {
   font-size: 14px;
   font-weight: 300;
   color: #eee;
-  background: #0E1318;
+  background: #060606;
 }
 
 .battles-create button.button-create:hover {
-  background: #232B3A;
+  background: #1a1a1a;
   color: #fff;
 }
 

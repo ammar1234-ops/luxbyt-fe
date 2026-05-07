@@ -38,7 +38,7 @@ export default {
   align-items: center;
 
   border-radius: 20.8336px;
-  background: #151A23;
+  background: #0d0d0d;
   backdrop-filter: blur(4.87421226501465px);
 }
 

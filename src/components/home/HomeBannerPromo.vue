@@ -83,7 +83,7 @@ export default {
     align-items: center;
     padding: 25px 30px;
     border-radius: 17px;
-    background: #151A23;
+    background: #0d0d0d;
     box-shadow: 0px 6px 10px #F1F1F126;
     gap: 20px;
 }
@@ -95,7 +95,7 @@ export default {
     font-weight: 700;
     font-size: 22px;
     text-align: center;
-    background: #9D6B26;
+    background: #ffbc00;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -135,7 +135,7 @@ export default {
 .button-claim {
     width: 100%;
     padding: 10px 10px;
-    background-color: #9D6B26;
+    background-color: #ffbc00;
     color:#0D1318;
     border: none;
     border-radius: 10px;
@@ -145,12 +145,12 @@ export default {
 }
 
 .button-claim:disabled {
-    background-color: #9D6B2666;
+    background-color: #ffbc0066;
     cursor: not-allowed;
 }
 
 .button-claim:hover:not(:disabled) {
-    background-color: #232B3A;
+    background-color: #1a1a1a;
 }
 
 @media (max-width: 1500px) {

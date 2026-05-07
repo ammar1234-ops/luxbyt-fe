@@ -42,7 +42,7 @@ a.blackjack-tables-element {
   background: linear-gradient(118deg,
       #FFFFFF33 0%,
       #00000033 99.46%),
-    #0E1318;
+    #060606;
   background-blend-mode: overlay, normal;
   filter: drop-shadow(0px 7px 15px #00000026);
   overflow: hidden;
@@ -72,7 +72,7 @@ a.blackjack-tables-element:hover .element-inner {
   background: linear-gradient(118deg,
       #FFFFFF33 0%,
       #00000033 99.46%),
-    #0E1318;
+    #060606;
 }
 
 a.blackjack-tables-element .inner-image {
@@ -96,7 +96,7 @@ a.blackjack-tables-element .inner-info {
   justify-content: space-between;
   align-content: center;
   border-radius: 0px 0px 10px 10px;
-  background: #151A23;
+  background: #0d0d0d;
   padding: 0px 13px;
 }
 
@@ -125,7 +125,7 @@ a.blackjack-tables-element .info-users {
 } */
 
 a.blackjack-tables-element .info-users span {
-  color: #9D6B26;
+  color: #ffbc00;
   font-family: Poppins;
   font-size: 15px;
   font-style: normal;

@@ -64,7 +64,7 @@ export default {
     align-items: center;
     padding: 30px 30px 0 30px;
     border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% -30%, #9D6B2633 0%, #00000000 100%),
+    background: radial-gradient(100% 100% at 50% -30%, #ffbc0033 0%, #00000000 100%),
         linear-gradient(255deg, #07263d 0%, #07243a 100%);
 }
 

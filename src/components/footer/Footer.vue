@@ -69,8 +69,8 @@
                 <defs>
                   <linearGradient id="paint0_linear_103_950" x1="8.81457" y1="0.209717" x2="8.81457" y2="12.9517"
                     gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#9D6B26" />
-                    <stop offset="1" stop-color="#9D6B26" />
+                    <stop stop-color="#ffbc00" />
+                    <stop offset="1" stop-color="#ffbc00" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -264,7 +264,7 @@ footer#footer .section-title {
 
   font-size: 17px;
   font-weight: 400;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .section-group {
@@ -341,7 +341,7 @@ footer#footer .section-content a .link-new {
 }
 
 footer#footer .section-content a .link-new {
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 footer#footer .section-content a .link-hot,
@@ -379,7 +379,7 @@ footer#footer .section-content a.link-youtube {
 }
 
 footer#footer .section-content a.link-youtube svg {
-  background: #9D6B26;
+  background: #ffbc00;
   width: 20px;
   height: 15px;
   fill: #02140a;
@@ -405,7 +405,7 @@ footer#footer .section-content a.link-kick svg {
 }
 
 footer#footer .section-content a.link-discord {
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 footer#footer .section-content a.link-twitter,

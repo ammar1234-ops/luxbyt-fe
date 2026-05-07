@@ -173,7 +173,7 @@ export default {
     align-items: center;
     padding: 35px 30px 30px 30px;
     border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% 0%, #9D6B2640 0%, #07263D00 80%),
+    background: radial-gradient(100% 100% at 50% 0%, #ffbc0040 0%, #07263D00 80%),
         linear-gradient(256deg, #07263d 0%, #07243a 100%);
 }
 
@@ -302,7 +302,7 @@ export default {
 }
 
 .modal-vault .balance-inner {
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .modal-vault .vaulted-inner {
@@ -350,7 +350,7 @@ export default {
     font-size: 14px;
     font-weight: 600;
     color: #ffffff;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .modal-vault .vault-amount input::placeholder {
@@ -407,7 +407,7 @@ export default {
 }
 
 .modal-vault button.button-deposit .button-inner {
-    background: #9D6B26;
+    background: #ffbc00;
 }
 
 .modal-vault button.button-withdraw .button-inner {

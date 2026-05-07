@@ -190,7 +190,7 @@ nav#sidebar .sidebar-main::-webkit-scrollbar-track {
     height: calc(100% - 79.5px - 65px);
     position: fixed;
     border-right: 1px solid #435758;
-    background: #151A23;
+    background: #0d0d0d;
     left: 0;
     z-index: 10;
     transition: all 0.3s ease;

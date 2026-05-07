@@ -139,7 +139,7 @@ export default {
     align-items: center;
     padding: 35px 80px 48px 80px;
     border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% 0%, #9D6B2633 0%, #07263D00 80%),
+    background: radial-gradient(100% 100% at 50% 0%, #ffbc0033 0%, #07263D00 80%),
         linear-gradient(256deg, #07263d 0%, #07243a 100%);
 }
 
@@ -293,14 +293,14 @@ export default {
 }
 
 .modal-link-roblox button.button-toggle.button-active .button-inner {
-    color: #9D6B26;
-    background: radial-gradient(60% 60% at 50% 50%, #9D6B2633 0%, #00000000 100%),
-        #9D6B260D;
+    color: #ffbc00;
+    background: radial-gradient(60% 60% at 50% 50%, #ffbc0033 0%, #00000000 100%),
+        #ffbc000D;
 }
 
 .modal-link-roblox button.button-action .button-inner {
     color: #ffffff;
-    background: #9D6B26;
+    background: #ffbc00;
 }
 
 @media only screen and (max-width: 793px) {

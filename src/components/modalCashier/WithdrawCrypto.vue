@@ -215,7 +215,7 @@ export default {
 
 .withdraw-crypto .title-value span {
   font-size: 26px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .withdraw-crypto .title-bonus {
@@ -257,7 +257,7 @@ export default {
   position: relative;
   margin-right: 12px;
   border-radius: 50%;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 
@@ -266,7 +266,7 @@ export default {
   height: 20px;
   position: relative;
   border-radius: 3px;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 

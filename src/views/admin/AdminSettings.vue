@@ -90,7 +90,7 @@ export default {
     width: 100%;
     padding: 15px 10px;
     border-radius: 5px;
-    background-color: #151A237a;
+    background-color: #0d0d0d7a;
     box-shadow: 0 2px 0 0 #191e27;
 }
 

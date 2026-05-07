@@ -314,7 +314,7 @@ export default {
   height: 200px;
   border-radius: 30%;
 
-  background: #222835;
+  background: #141414;
 
   padding: 5px;
   /* Space for the gradient border */
@@ -376,7 +376,7 @@ export default {
 .profile-overview .info-username {
   margin-top: 10px;
   font-size: 25px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .profile-overview .info-username span.user-rank {
@@ -455,13 +455,13 @@ export default {
   width: calc(100% - 98px);
   height: 6px;
   border-radius: 3px;
-  background: #9D6B2680;
+  background: #ffbc0080;
 }
 
 .profile-overview .progress-inner {
   height: 100%;
   border-radius: 3px;
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 20px;
 }
 
@@ -486,7 +486,7 @@ export default {
 .profile-overview .element-title {
   /*    */
   font-size: 16px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .profile-overview .stats-element.element-profit .element-title {
@@ -508,11 +508,11 @@ export default {
   font-size: 15px;
   font-weight: 600;
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .profile-overview .stats-element.element-profit .element-value {
-  color: #9D6B26;
+  color: #ffbc00;
   background: #726b487e;
 }
 
@@ -575,8 +575,8 @@ export default {
 
   font-size: 18px;
 
-  color: #9D6B26;
-  background: #151A23;
+  color: #ffbc00;
+  background: #0d0d0d;
   justify-content: center;
   box-shadow: 0 4px 6px #00000033;
   transition: all 0.3s ease;
@@ -599,7 +599,7 @@ export default {
 
 .save-profile-image {
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   color: white;
   transition: all 0.3s ease;
   /* width: 90px; */

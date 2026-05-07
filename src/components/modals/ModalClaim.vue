@@ -115,7 +115,7 @@ export default {
     align-items: center;
     padding: 35px 30px 30px 30px;
     border-radius: 17px;
-    background: #222835;
+    background: #141414;
 
 }
 
@@ -132,7 +132,7 @@ export default {
     padding: 0 16px;
     border-radius: 5px;
     font-size: 12px;
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .modal-claim .claim-close button:hover {
@@ -141,7 +141,7 @@ export default {
 
 .modal-claim .claim-close button svg {
     margin-right: 8px;
-    fill: #9D6B26;
+    fill: #ffbc00;
     transition: all 0.3s ease;
 }
 
@@ -176,7 +176,7 @@ export default {
     text-align: center;
     font-size: 32px;
   
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .modal-claim .claim-info {
@@ -239,7 +239,7 @@ export default {
     font-size: 16px;
     font-weight: 600;
     color: #ffffff;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .modal-claim .input-content input::placeholder {
@@ -276,9 +276,9 @@ export default {
     font-size: 14px;
   
     color: #ffffff;
-    background: #9D6B26;
+    background: #ffbc00;
     border-radius: 9.583px;
-    border-bottom: 2px solid #9D6B26;
+    border-bottom: 2px solid #ffbc00;
 
 }
 

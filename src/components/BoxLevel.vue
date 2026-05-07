@@ -44,7 +44,7 @@ export default {
     color: #fff;
     border-radius: 5px;
     background: #BDB1D1;
-    background: linear-gradient(180deg, #151A23 0%, #33717a 100%);
+    background: linear-gradient(180deg, #0d0d0d 0%, #33717a 100%);
     /* border: 0.1px solid #3a7e88; */
     box-shadow: 0px 2.11px 0px 0px #a7a5a826;
 }

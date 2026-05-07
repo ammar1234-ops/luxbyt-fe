@@ -603,7 +603,7 @@ export default {
 }
 
 .nav-button {
-  background-color: #0E1318;
+  background-color: #060606;
   border: 1px solid #CFCACA;
   color: #CFCACA;
   border-radius: 8px;
@@ -636,7 +636,7 @@ export default {
   width: 250px;
   height: auto;
   color: #CFCACA;
-  background: #232B3A;
+  background: #1a1a1a;
   align-items: center;
   justify-content: center;
   padding: 10px;

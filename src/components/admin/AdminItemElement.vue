@@ -66,7 +66,7 @@ export default {
     font-size: 16px;
     font-weight: 600;
     color: #ffffff;
-    background: #151A23;
+    background: #0d0d0d;
     border: 1px dashed #333;
 }
 
@@ -83,7 +83,7 @@ export default {
     font-size: 14px;
   
     color: #999;
-    background: #151A23;
+    background: #0d0d0d;
     border: 1px dashed #333;
 }
 

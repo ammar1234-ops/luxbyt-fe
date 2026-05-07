@@ -269,7 +269,7 @@ export default {
 }
 
 .admin-leaderboards .list-pagination button .button-inner svg {
-    fill: #9D6B26;
+    fill: #ffbc00;
 }
 
 .admin-leaderboards .list-pagination button:disabled .button-inner svg {
@@ -300,7 +300,7 @@ export default {
     font-size: 16px;
     font-weight: 600;
     color: #ffffff;
-    background: #151A23;
+    background: #0d0d0d;
     border: 1px dashed #333;
 }
 
@@ -331,7 +331,7 @@ export default {
 
 .admin-leaderboards .filters-create button.button-add {
     color: #5f6779;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .admin-leaderboards .filters-create button.button-create {

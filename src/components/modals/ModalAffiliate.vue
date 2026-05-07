@@ -286,7 +286,7 @@ export default {
   border-radius: 5px;
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
   /* background: #382f48; */
 }
 
@@ -296,7 +296,7 @@ export default {
 
 .modal-affiliates .affiliates-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -314,7 +314,7 @@ export default {
 .modal-affiliates .content-title {
   font-weight: 600;
   font-size: 26px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-affiliates .content-code {
@@ -355,7 +355,7 @@ export default {
   font-size: 13px;
 
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .modal-affiliates .code-inner input:disabled {
@@ -387,7 +387,7 @@ export default {
   font-size: 14px;
   font-family: ADLaM Display;
   font-weight: 400;
-  color: #9D6B26;
+  color: #ffbc00;
   background: #284654;
 
   border: 1.5px solid #b4ff00;
@@ -466,7 +466,7 @@ export default {
 
   font-size: 14px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-affiliates button.button-copy:hover {
@@ -508,7 +508,7 @@ export default {
   font-family: ADLaM Display;
   font-size: 12px;
   font-weight: 400;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-affiliates .element-value {
@@ -571,7 +571,7 @@ export default {
   align-items: center;
   padding: 7px 7px 7px 78px;
   border-radius: 8px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .modal-affiliates .inner-coin {
@@ -656,7 +656,7 @@ export default {
 }
 
 .modal-affiliates .inner-info button.button-claim.button-loading {
-  background: #0E1318;
+  background: #060606;
   cursor: not-allowed;
 }
 

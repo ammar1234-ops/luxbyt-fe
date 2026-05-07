@@ -124,7 +124,7 @@ export default {
 
   font-size: 14px;
   font-weight: 500;
-  color: #9D6B26;
+  color: #ffbc00;
   background:#0D1318;
 
   
@@ -137,12 +137,12 @@ export default {
 
 .battles-overview .header-sort button:hover {
   color: #fff;
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 .battles-overview .header-sort button.button-active {
   color: #fff;
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 .battles-overview .header-active {
@@ -152,7 +152,7 @@ export default {
   align-items: center;
   font-size: 14px;
   font-weight: 300;
-  color: #9D6B26;
+  color: #ffbc00;
   gap: 10px;
 }
 
@@ -174,7 +174,7 @@ export default {
   font-size: 14px;
   font-weight: 500;
   color: #eee;
-  background: #0E1318;
+  background: #060606;
 
   transition: all 0.3s ease;
   font-weight: 400;
@@ -185,7 +185,7 @@ export default {
 
 .battles-overview a.link-create:hover {
   color: #fff;
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 .battles-overview .overview-content {
@@ -212,7 +212,7 @@ export default {
   position: relative;
   margin-top: 16px;
   border-radius: 5px;
-  background: #0E1318;
+  background: #060606;
   overflow: hidden;
 }
 

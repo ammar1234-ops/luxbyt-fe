@@ -220,7 +220,7 @@ export default {
   border-radius: 5px;
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-chat-user .user-close button:hover {
@@ -229,7 +229,7 @@ export default {
 
 .modal-chat-user .user-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -250,7 +250,7 @@ export default {
   align-items: center;
   font-size: 15px;
 
-  color: #9D6B26;
+  color: #ffbc00;
   gap: 8px;
 }
 
@@ -325,7 +325,7 @@ export default {
   font-size: 12px;
 
   color: #767c8b;
-  background: #151A23;
+  background: #0d0d0d;
   border-bottom: 2px solid #191e27;
 }
 
@@ -380,7 +380,7 @@ export default {
 
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-chat-user .stats-element.element-profit .element-title {
@@ -403,7 +403,7 @@ export default {
   font-size: 15px;
   font-weight: 600;
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .modal-chat-user .stats-element.element-profit .element-hidden,

@@ -130,7 +130,7 @@ export default {
 .cases-box .items-title {
     font-size: 15px;
     font-weight: 600;
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .items-content {

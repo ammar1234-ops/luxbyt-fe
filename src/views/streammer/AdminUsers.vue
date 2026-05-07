@@ -229,7 +229,7 @@ export default {
 }
 
 .admin-users .list-pagination button:disabled:before {
-    /* background: #151A23; */
+    /* background: #0d0d0d; */
 }
 
 .admin-users .list-pagination button .button-inner {
@@ -238,11 +238,11 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    /* background: #151A23; */
+    /* background: #0d0d0d; */
 }
 
 .admin-users .list-pagination button:disabled .button-inner {
-    /* background: #151A23; */
+    /* background: #0d0d0d; */
     /* box-shadow: inset 0px 2px 4px #00000059; */
 }
 

@@ -85,7 +85,7 @@ export default {
     align-items: center;
     padding: 35px 80px 48px 80px;
     border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% 0%, #9D6B2633 0%, #07263D00 80%),
+    background: radial-gradient(100% 100% at 50% 0%, #ffbc0033 0%, #07263D00 80%),
         linear-gradient(256deg, #07263d 0%, #07243a 100%);
 }
 
@@ -158,7 +158,7 @@ export default {
     font-size: 18px;
   
     color: #ffffff;
-    background: #9D6B26;
+    background: #ffbc00;
     clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 25%, 100% 75%, calc(100% - 11px) 100%, 11px 100%, 0 75%, 0 25%);
 }
 

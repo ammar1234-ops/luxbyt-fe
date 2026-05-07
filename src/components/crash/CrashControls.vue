@@ -70,7 +70,7 @@
               fill="url(#paint0_linear_213_8454)" />
             <path
               d="M22.1798 0.842839C26.8709 0.842839 31.5639 2.38696 35.4252 5.479C36.4161 6.27285 36.4843 7.76014 35.5862 8.6582L8.77526 35.4691C7.87721 36.3672 6.38992 36.3009 5.59606 35.3081C2.50402 31.4468 0.958008 26.7557 0.958008 22.0646C0.958008 16.6327 3.03075 11.2027 7.17431 7.05724C11.3179 2.91179 16.7498 0.840942 22.1817 0.840942L22.1798 0.842839Z"
-              fill="#9D6B26" />
+              fill="#ffbc00" />
             <path
               d="M29.3964 4.79314L4.90831 29.2813C3.97805 30.2115 2.38467 29.8402 1.98111 28.5878C1.29905 26.4715 0.958008 24.2681 0.958008 22.0646C0.958008 16.6327 3.03075 11.2027 7.17431 7.05724C11.3179 2.91179 16.7498 0.840942 22.1817 0.840942C24.3851 0.840942 26.5886 1.18198 28.7049 1.86405C29.9553 2.26761 30.3267 3.86098 29.3983 4.79125L29.3964 4.79314Z"
               fill="url(#paint1_linear_213_8454)" />
@@ -104,33 +104,33 @@
             <defs>
               <linearGradient id="paint0_linear_213_8454" x1="22.1786" y1="0.843628" x2="22.1786" y2="43.2872"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
               </linearGradient>
               <linearGradient id="paint1_linear_213_8454" x1="15.4374" y1="0.840942" x2="15.4374" y2="29.801"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
               </linearGradient>
               <linearGradient id="paint2_linear_213_8454" x1="25.2855" y1="7.05914" x2="25.2855" y2="43.2888"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
               </linearGradient>
               <linearGradient id="paint3_linear_213_8454" x1="27.0522" y1="10.5823" x2="27.0522" y2="43.2878"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
               </linearGradient>
               <linearGradient id="paint4_linear_213_8454" x1="29.5196" y1="15.5227" x2="29.5196" y2="43.2894"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
               </linearGradient>
               <linearGradient id="paint5_linear_213_8454" x1="22.2503" y1="12.5608" x2="22.2503" y2="30.6941"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
               </linearGradient>
             </defs>
           </svg>
@@ -512,7 +512,7 @@ export default {
   padding: 15px 10px;
   border-bottom-right-radius: 5px;
   border-top-right-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .crash-controls .controls-mode {
@@ -526,7 +526,7 @@ export default {
   width: calc(50% - 7px);
   height: 45px;
   position: relative;
-  filter: drop-shadow(0px 1px 3px #232B3A);
+  filter: drop-shadow(0px 1px 3px #1a1a1a);
   transition: all 0.3s ease;
 }
 
@@ -542,7 +542,7 @@ export default {
   position: absolute;
   top: 0;
   left: 0;
-  background-color: #0E1318;
+  background-color: #060606;
   clip-path: polygon(9px 0,
       calc(100% - 9px) 0,
       100% 25%,
@@ -560,7 +560,7 @@ export default {
   position: absolute;
   top: 1px;
   left: 1px;
-  background-color: #232B3A;
+  background-color: #1a1a1a;
   clip-path: polygon(9px 0,
       calc(100% - 9px) 0,
       100% 25%,
@@ -580,7 +580,7 @@ export default {
   justify-content: center;
   align-items: center;
 
-  background-color: #0E1318;
+  background-color: #060606;
   clip-path: polygon(9px 0,
       calc(100% - 9px) 0,
       100% 25%,
@@ -599,14 +599,14 @@ export default {
   padding: 0 16px;
   font-size: 14px;
   color: #fff;
-  background-image: linear-gradient(to bottom, #0E1318);
+  background-image: linear-gradient(to bottom, #060606);
   text-align: center;
-  box-shadow: 0 0 10px 3px #9D6B2633;
+  box-shadow: 0 0 10px 3px #ffbc0033;
   transition: all 0.3s ease;
 }
 
 .crash-controls .controls-mode button.button-active .button-inner {
-  background: #0E1318;
+  background: #060606;
 }
 
 .crash-controls .controls-mode button .button-inner span {
@@ -616,7 +616,7 @@ export default {
 }
 
 .crash-controls .controls-mode button.button-active .button-inner span {
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -639,7 +639,7 @@ export default {
   /* identical to box height */
   text-transform: capitalize;
 
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -689,7 +689,7 @@ export default {
   font-size: 15px;
   font-weight: 600;
   color: #ffffff;
-  background-color: #0E1318;
+  background-color: #060606;
   border-radius: 5px;
 }
 
@@ -717,7 +717,7 @@ export default {
   width: 47px;
   height: 33px;
   border-radius: 3px;
-  background: #232B3A;
+  background: #1a1a1a;
 
   background-blend-mode: plus-lighter, normal;
   transition: all 0.2s;
@@ -790,12 +790,12 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 19.8742px;
 }
 
 .crash-controls .controls-manual button.button-bet:hover {
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 .crash-controls .controls-manual button.button-bet svg {
@@ -823,7 +823,7 @@ export default {
   height: 68.14px;
   color: white;
   font-size: x-large;
-  box-shadow: 0px 0px 10.6469px 3.19407px #9D6B2633;
+  box-shadow: 0px 0px 10.6469px 3.19407px #ffbc0033;
   text-shadow: 0px 3.833px 3.833px #0000003B;
   backdrop-filter: blur(9.93711px);
   /* Note: backdrop-filter has minimal browser support */

@@ -78,7 +78,7 @@ export default {
     position: relative;
     margin-top: 11px;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
     overflow: hidden
 }
 
@@ -245,7 +245,7 @@ export default {
     position: relative;
     margin-top: 11px;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
     overflow: hidden
 }
 
@@ -409,7 +409,7 @@ export default {
     position: relative;
     margin-top: 11px;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
     overflow: hidden
 }
 

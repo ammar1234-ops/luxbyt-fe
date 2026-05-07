@@ -224,7 +224,7 @@ export default {
   color: #fff;
 
 
-  background: #9D6B26;
+  background: #ffbc00;
   backdrop-filter: blur(5.06938px);
   border-radius: 5.68911px;
 }

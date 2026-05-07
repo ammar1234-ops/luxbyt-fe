@@ -90,9 +90,9 @@ export default {
   justify-content: center;
   padding: 25px 0 44px 0;
   border-radius: 18px;
-  background: #222835;
-  border-top: 32px solid #222835;
-  border-bottom: 32px solid #222835;
+  background: #141414;
+  border-top: 32px solid #141414;
+  border-bottom: 32px solid #141414;
 }
 
 .modal-captcha .captcha-close {
@@ -108,7 +108,7 @@ export default {
   padding: 0 16px;
   border-radius: 5px;
   font-size: 12px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-captcha .captcha-close button:hover {
@@ -117,7 +117,7 @@ export default {
 
 .modal-captcha .captcha-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -134,7 +134,7 @@ export default {
 
 .modal-captcha .content-title {
   font-size: 26px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-captcha .content-captcha {
@@ -142,7 +142,7 @@ export default {
   height: 78px;
   margin-top: 25px;
   border-radius: 3px;
-  background: #222835;
+  background: #141414;
 }
 
 @media only screen and (max-width: 650px) {

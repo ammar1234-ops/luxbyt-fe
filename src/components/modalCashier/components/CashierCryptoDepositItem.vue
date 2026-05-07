@@ -302,7 +302,7 @@ export default {
   gap: 10px;
   align-items: center;
   justify-content: space-between;
-  background: #151A23;
+  background: #0d0d0d;
   padding: 5px;
   font-size: small;
   border-radius: 10px;
@@ -321,7 +321,7 @@ export default {
   justify-content: center;
   align-content: center;
   color: #fff;
-  background: #0E1318;
+  background: #060606;
   border-radius: 9.583px;
 }
 
@@ -355,7 +355,7 @@ export default {
 .crypto-deposit-element .info-exchange .token-value,
 .crypto-deposit-element .info-exchange .usd-value,
 .crypto-deposit-element .info-exchange .crypto-value {
-  background: #0E1318;
+  background: #060606;
   height: 100%;
   padding: 5px;
   height: 100%;
@@ -367,7 +367,7 @@ export default {
 }
 
 .crypto-deposit-element .info-exchange .token-value {
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .crypto-deposit-element .info-exchange .crypto-value {
@@ -435,7 +435,7 @@ export default {
   position: relative;
   margin-right: 12px;
   border-radius: 50%;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 
@@ -444,7 +444,7 @@ export default {
   height: 20px;
   position: relative;
   border-radius: 3px;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 

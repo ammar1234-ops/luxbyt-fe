@@ -81,7 +81,7 @@ div.unbox-filter-select {
     height: 44px;
     position: relative;
     padding: 1px;
-    background: #151A23;
+    background: #0d0d0d;
     border: 1px solid #1c3a31;
     border-radius: 8px;
     display: flex;
@@ -124,7 +124,7 @@ div.unbox-filter-select .inner-value {
 div.unbox-filter-select .inner-value svg {
     width: 16px;
     margin-right: 8px;
-    fill: #9D6B26;
+    fill: #ffbc00;
 }
 
 div.unbox-filter-select .inner-value span {
@@ -152,7 +152,7 @@ div.unbox-filter-select .inner-value span {
 
 .unbox-filter-select .menu-inner {
     width: 100%;
-    background: #151A23;
+    background: #0d0d0d;
     border-radius: 8px;
     border: 1px solid #1c3a31;
 }

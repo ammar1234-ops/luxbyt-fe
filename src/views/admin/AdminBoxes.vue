@@ -336,7 +336,7 @@ export default {
 }
 
 .admin-boxes .list-pagination button .button-inner svg {
-    fill: #9D6B26;
+    fill: #ffbc00;
 }
 
 .admin-boxes .list-pagination button:disabled .button-inner svg {
@@ -369,7 +369,7 @@ export default {
     font-size: 16px;
     font-weight: 600;
     color: #ffffff;
-    background: #151A23;
+    background: #0d0d0d;
     border: 1px dashed #333;
 }
 

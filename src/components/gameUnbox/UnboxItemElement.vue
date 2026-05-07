@@ -156,7 +156,7 @@ export default {
     text-overflow: ellipsis;
     font-size: 13px;
     margin-bottom: 2%;
-    color: #9D6B26;
+    color: #ffbc00;
     gap: 3px;
 }
 

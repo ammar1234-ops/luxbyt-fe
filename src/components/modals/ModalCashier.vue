@@ -130,7 +130,7 @@ export default {
   max-height: 80vh;
   padding: 20px 20px 15px 20px;
   border-radius: 15px;
-  background: #222835;
+  background: #141414;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -153,7 +153,7 @@ export default {
   padding: 0 16px;
   border-radius: 5px;
   font-size: 12px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .top-container .cashier-close button:hover {
@@ -162,7 +162,7 @@ export default {
 
 .top-container .cashier-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -176,7 +176,7 @@ export default {
 
 .modal-cashier .modal-cashier-title {
   font-size: 32px;
-  color: #9D6B26;
+  color: #ffbc00;
   margin-bottom: 5px;
   text-align: center;
 }
@@ -193,7 +193,7 @@ export default {
   height: 46px;
   border-radius: 5px;
   color: #ffffff;
-  background: #151A23;
+  background: #0d0d0d;
   font-size: 16px;
   padding: 10px;
   border: none;
@@ -206,12 +206,12 @@ export default {
   border: none;
   margin-left: 10px;
   color: #ffffff;
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 9.583px;
 }
 
 .modal-cashier .cashier-redeem-button:hover {
-  background: #9D6B26;
+  background: #ffbc00;
   cursor: pointer;
 }
 
@@ -220,7 +220,7 @@ export default {
   height: 50px;
   justify-content: space-between;
   /* margin-top: 10px; */
-  background: #151A2349;
+  background: #0d0d0d49;
   border-radius: 10px;
   padding: 5px;
 }
@@ -229,13 +229,13 @@ export default {
   font-size: 16px;
   color: #eee;
   width: 30%;
-  background: #151A23;
+  background: #0d0d0d;
   border-radius: 5px;
   text-align: center;
 }
 
 .modal-cashier .cashier-option-tabs .cashier-option-tab:hover {
-  background: #232B3A;
+  background: #1a1a1a;
   color: #ccc;
   cursor: pointer;
 }
@@ -272,7 +272,7 @@ export default {
 .modal-cashier .cashier-marketplace-hint {
   margin-top: 6px;
   padding: 10px 12px;
-  background: #151A2349;
+  background: #0d0d0d49;
   border-radius: 6px;
   color: #cabfdd;
   font-size: 12px;

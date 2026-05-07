@@ -590,7 +590,7 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 20%;
-  background: #0E1318;
+  background: #060606;
 
   cursor: not-allowed;
 }

@@ -172,7 +172,7 @@ export default {
 .steam-trade-url {
   margin: 0 0 16px 0;
   padding: 14px;
-  background: #151a23;
+  background: #0d0d0d;
   border-radius: 6px;
 }
 
@@ -270,7 +270,7 @@ export default {
   align-items: center;
   padding: 10px 12px;
   margin-bottom: 6px;
-  background: #151a23;
+  background: #0d0d0d;
   border-radius: 5px;
 }
 
@@ -311,7 +311,7 @@ export default {
   align-items: center;
   padding: 10px 12px;
   margin-bottom: 6px;
-  background: #151a23;
+  background: #0d0d0d;
   border-radius: 5px;
 }
 

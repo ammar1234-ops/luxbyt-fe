@@ -38,7 +38,7 @@ export default {
     width: 100%;
     padding: 30px;
     border-radius: 15px;
-    background: #222835;
+    background: #141414;
 }
 
 .admin .container-header {
@@ -50,7 +50,7 @@ export default {
 
 .admin .container-header a.header-title {
     font-size: 32px;
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .admin .container-content {

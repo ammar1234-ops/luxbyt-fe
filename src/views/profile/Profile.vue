@@ -65,8 +65,8 @@ export default {
 
   font-size: 14px;
 
-  color: #9D6B26;
-  background: #151A23;
+  color: #ffbc00;
+  background: #0d0d0d;
   justify-content: center;
   transition: all 0.3s ease;
 }

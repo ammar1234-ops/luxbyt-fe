@@ -45,7 +45,7 @@ export default {
   margin-top: 5px;
   padding: 0 10px;
   border-radius: 10px;
-  background: #0E1318;
+  background: #060606;
 }
 
 .roll-bets-element:first-of-type {

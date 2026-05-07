@@ -331,7 +331,7 @@ export default {
     margin-top: 15px;
     padding: 0 20px;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 
@@ -344,7 +344,7 @@ export default {
     margin-top: 15px;
     padding: 0 20px;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .admin-user-settings .settings-element:first-of-type {
@@ -394,12 +394,12 @@ export default {
 }
 
 .admin-user-settings .settings-element.element-toggle button.button-active::before {
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .admin-user-settings .settings-element.element-toggle button.button-active::after {
     transform: translateX(26px);
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .admin-user-settings .settings-element.element-text .element-input,
@@ -464,7 +464,7 @@ export default {
   
     color: #fff;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .admin-user-settings .settings-element.element-button button.button-red .button-inner {
@@ -508,7 +508,7 @@ export default {
     font-size: 16px;
     font-weight: 600;
     color: #ffffff;
-    background: #151A23;
+    background: #0d0d0d;
     border: 1px dashed #333;
 }
 
@@ -544,7 +544,7 @@ export default {
     font-size: 12px;
     color: #fff;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
     margin-top: 20px;
     padding: 6px;
 }

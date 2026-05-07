@@ -199,7 +199,7 @@ export default {
     margin-top: 16px;
     border-radius: 18px;
 
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .cases-spinner:before {
@@ -212,7 +212,7 @@ export default {
     transform: translate(-50%);
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-top: 11px solid #9D6B26
+    border-top: 11px solid #ffbc00
 }
 
 .cases-spinner.spinner-2:before,
@@ -223,7 +223,7 @@ export default {
     transform: translateY(-50%);
     border-top: 8px solid transparent;
     border-bottom: 8px solid transparent;
-    border-left: 11px solid #9D6B26
+    border-left: 11px solid #ffbc00
 }
 
 .cases-spinner:after {
@@ -234,7 +234,7 @@ export default {
     bottom: 0;
     right: 50%;
     transform: translate(50%);
-    border-bottom: 11px solid #9D6B26;
+    border-bottom: 11px solid #ffbc00;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent
 }
@@ -247,7 +247,7 @@ export default {
     transform: translateY(50%);
     border-top: 8px solid transparent;
     border-bottom: 8px solid transparent;
-    border-right: 11px solid #9D6B26
+    border-right: 11px solid #ffbc00
 }
 
 .cases-spinner .spinner-element {

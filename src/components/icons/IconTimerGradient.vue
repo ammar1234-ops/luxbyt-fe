@@ -6,12 +6,12 @@
         <path d="M8.00056 6.6006V11.4006H3.20056C3.20056 12.3499 3.48208 13.278 4.00951 14.0673C4.53694 14.8567 5.28659 15.4719 6.16368 15.8352C7.04076 16.1985 8.00588 16.2936 8.93699 16.1084C9.8681 15.9232 10.7234 15.466 11.3947 14.7947C12.066 14.1234 12.5231 13.2681 12.7083 12.337C12.8935 11.4059 12.7985 10.4408 12.4352 9.56372C12.0719 8.68663 11.4566 7.93698 10.6673 7.40955C9.87794 6.88212 8.94991 6.6006 8.00056 6.6006Z" fill="url(#icon-timer-gradient-2)"/>
         <defs>
             <linearGradient id="icon-timer-gradient-1" x1="16" y1="-2.64514" x2="-3.29971" y2="0.784217" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-timer-gradient-2" x1="12.8006" y1="5.17838" x2="1.37505" y2="7.61569" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
         </defs>
     </svg>

@@ -106,8 +106,8 @@ rain-contentrgba<template>
               <defs>
                 <linearGradient id="paint0_linear_3734_2952" x1="12" y1="0" x2="-2.09436" y2="3.45416"
                   gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#9D6B26" />
-                  <stop offset="1" stop-color="#9D6B26" />
+                  <stop stop-color="#ffbc00" />
+                  <stop offset="1" stop-color="#ffbc00" />
                 </linearGradient>
               </defs>
             </svg>
@@ -355,7 +355,7 @@ export default {
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .chat-message-element .system-rank,
@@ -374,15 +374,15 @@ export default {
 }
 
 .chat-message-element .system-rank {
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .chat-message-element button.button-user.user-blue .user-rank {
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .chat-message-element button.button-user.user-green .user-rank {
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .chat-message-element button.button-user.user-orange .user-rank {
@@ -398,7 +398,7 @@ export default {
 }
 
 .chat-message-element button.button-user.user-mod .user-rank {
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 .chat-message-element button.button-user.user-admin .user-rank {
@@ -420,7 +420,7 @@ export default {
   font-size: 18px;
   margin-left: 5px;
 
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   white-space: nowrap;
@@ -453,11 +453,11 @@ export default {
 .chat-message-element button.button-mute {
   margin-right: 5px;
 
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 .chat-message-element button.button-remove {
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 .chat-message-element button.button-mute svg,
@@ -524,7 +524,7 @@ export default {
   font-size: 13px;
   font-weight: 100;
   color: #e3e6e7;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .chat-message-element .element-rain .element-text .rain-header {
@@ -598,7 +598,7 @@ export default {
 
 .text-default-theme {
   font-family: ADLaM Display;
-  color: #9D6B26;
+  color: #ffbc00;
   font-size: 14px;
   font-weight: 400;
   line-height: normal;

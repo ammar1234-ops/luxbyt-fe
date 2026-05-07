@@ -77,7 +77,7 @@
         font-size: 16px;
         font-weight: 600;
         color: #ffffff;
-        background: #151A23;
+        background: #0d0d0d;
     }
 
     .admin-filter-item input::placeholder {
@@ -104,7 +104,7 @@
         padding: 3px;
         border-radius: 5px;
         overflow-x: scroll;
-        background: #151A23;
+        background: #0d0d0d;
     }
   
     .admin-filter-item .menu-inner button {

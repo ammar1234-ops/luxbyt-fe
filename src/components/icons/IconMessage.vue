@@ -8,16 +8,16 @@
         <path d="M5.54915 5.61865H0.838166C0.375277 5.61865 0 5.99393 0 6.45682C0 6.91971 0.375277 7.29499 0.838166 7.29499H5.54915C6.01204 7.29499 6.38731 6.91971 6.38731 6.45682C6.38731 5.99393 6.01204 5.61865 5.54915 5.61865Z" fill="url(#icon-message-gradient-3)" />
         <defs>
             <linearGradient id="icon-message-gradient-1" x1="26.8913" y1="-0.966759" x2="10.2379" y2="8.85183" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-message-gradient-2" x1="28.0008" y1="-0.459408" x2="2.30719" y2="11.2892" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-message-gradient-3" x1="6.38731" y1="5.37031" x2="1.6014" y2="9.26039" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
         </defs>
     </svg>

@@ -71,7 +71,7 @@ export default {
   /*    */
   font-size: 26px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-login .email-content {
@@ -80,7 +80,7 @@ export default {
 }
 
 .email-content .email-title {
-  color: #9D6B26;
+  color: #ffbc00;
   font-size: 14px;
 }
 
@@ -98,7 +98,7 @@ export default {
   font-size: 13px;
 
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
   border: 1px solid #1f1b29;
 }
 
@@ -168,7 +168,7 @@ export default {
   height: 40px;
   padding: 0px 20px;
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   color: #767c8b;
   text-shadow: 0px 15px 15px #00000026;
   font-family: Poppins;

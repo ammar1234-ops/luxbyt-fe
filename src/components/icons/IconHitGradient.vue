@@ -7,24 +7,24 @@
         <path d="M12.3437 9.37601C12.3436 9.37601 12.3436 9.37601 12.3436 9.37601C12.1424 9.37601 11.947 9.3345 11.7629 9.25265L7.30735 7.27246H7.00606L9.00894 11.2782C9.13011 11.5206 9.0255 11.8167 8.77487 11.9277C8.54011 12.0316 8.26485 11.9222 8.15004 11.6926L5.93995 7.27246H3.90022C3.64349 7.27246 3.42258 7.07517 3.41051 6.81872C3.3976 6.54492 3.61578 6.3189 3.88674 6.3189H6.89821C7.05761 6.3189 7.20649 6.23921 7.29492 6.10657L7.58661 5.66902C7.7457 5.43041 7.65962 5.10635 7.40312 4.9781L3.54597 3.04953C3.33092 2.942 3.06942 3.01145 2.93605 3.21151L0.742196 6.50233C0.630629 6.66965 0.636065 6.889 0.755768 7.0506L4.26985 11.7946C4.35472 11.9091 4.38387 12.0557 4.34928 12.194L3.47741 15.6814C3.40218 15.9823 3.62979 16.2738 3.93995 16.2738H11.1507C11.414 16.2738 11.6275 16.0604 11.6275 15.797V13.2523C11.6275 13.0931 11.7069 12.9445 11.8392 12.856C11.8392 12.856 11.9588 12.776 12.1357 12.658C12.9201 12.1351 13.3884 11.2601 13.3884 10.3174V8.92192C13.1203 9.20929 12.7442 9.37601 12.3437 9.37601Z" fill="url(#icon-hit-gradient-5)"/>
         <defs>
             <linearGradient id="icon-hit-gradient-1" x1="6.80523" y1="0" x2="3.17179" y2="0.9129" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-hit-gradient-2" x1="9.40183" y1="1.68066" x2="6.00708" y2="2.56476" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-hit-gradient-3" x1="11.7939" y1="3.36053" x2="7.7012" y2="4.24852" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-hit-gradient-4" x1="14.1867" y1="4.90948" x2="10.3995" y2="5.75279" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-hit-gradient-5" x1="13.3884" y1="2.99915" x2="-1.62786" y2="6.52722" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
         </defs>
     </svg>

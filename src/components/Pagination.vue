@@ -94,7 +94,7 @@ export default {
   font-size: 20px;
 
   color: #fff;
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 .pagination button:not([disabled]):hover {

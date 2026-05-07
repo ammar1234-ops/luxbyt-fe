@@ -72,7 +72,7 @@ export default {
 }
 
 .app-maintenance .maintenance-text span.gradient-green {
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -93,7 +93,7 @@ export default {
   justify-content: center;
   align-items: center;
   margin-right: 15px;
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 7px;
 }
 

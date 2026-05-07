@@ -148,7 +148,7 @@ export default {
 }
 
 .admin-user-addresses .addresses-pagination button .button-inner svg {
-    fill: #9D6B26;
+    fill: #ffbc00;
 }
 
 .admin-user-addresses .addresses-pagination button:disabled .button-inner svg {

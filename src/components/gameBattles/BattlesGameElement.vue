@@ -261,7 +261,7 @@ export default {
   grid-template-columns: 340px calc(100% - 680px) 340px;
   margin-top: 15px;
   border-radius: 8px;
-  background: #0E1318;
+  background: #060606;
   backdrop-filter: blur(14.123956680297852px);
   animation: fadeIn 1s ease-in-out;
 }
@@ -517,10 +517,10 @@ export default {
   width: 100%;
 
   color: #fff;
-  background: #9D6B26;
+  background: #ffbc00;
   backdrop-filter: blur(11.326859474182129px);
 
-  box-shadow: 0px 0px 6.07px 1.82px #9D6B2633;
+  box-shadow: 0px 0px 6.07px 1.82px #ffbc0033;
 }
 
 .battles-game-element a.button-join:hover {
@@ -530,10 +530,10 @@ export default {
 .battles-game-element a.link-watch {
   width: 46px;
   color: #fff;
-  background: #0E1318;
+  background: #060606;
   backdrop-filter: blur(11.326859474182129px);
 
-  box-shadow: 0px 0px 6.07px 1.82px #9D6B2633;
+  box-shadow: 0px 0px 6.07px 1.82px #ffbc0033;
 }
 
 .battles-game-element a.link-watch.link-full {
@@ -542,7 +542,7 @@ export default {
 
 .battles-game-element a.link-watch:hover {
   color: #fff;
-  background: #232B3A;
+  background: #1a1a1a;
   border: 1px solid #ffffff;
 }
 

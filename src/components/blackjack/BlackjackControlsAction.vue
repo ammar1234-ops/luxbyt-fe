@@ -198,7 +198,7 @@ export default {
   transform: translate(-50%, 0);
   padding: 0 5px;
   border-radius: 10px;
-  background: #151A23;
+  background: #0d0d0d;
   box-shadow: 0 0 20px 3px #0000009F;
   z-index: -1;
   display: flex;
@@ -261,7 +261,7 @@ export default {
   border-radius: 10px;
 
   transition: background 0.3s ease;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .blackjack-controls-action .container-normal button:disabled .button-inner {

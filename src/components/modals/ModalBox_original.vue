@@ -188,7 +188,7 @@ export default {
 .modal-box .header-title {
     font-size: 16px;
   
-    background: #9D6B26;
+    background: #ffbc00;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

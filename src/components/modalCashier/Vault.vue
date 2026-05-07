@@ -225,21 +225,21 @@ export default {
 }
 
 .button-deposit {
-    background: #151A23;
+    background: #0d0d0d;
     color: white;
 }
 
 .button-deposit:hover {
-    background: #232B3A;
+    background: #1a1a1a;
 }
 
 .button-withdraw {
-    background: #151A23;
+    background: #0d0d0d;
     color: white;
 }
 
 .button-withdraw:hover {
-    background: #232B3A;
+    background: #1a1a1a;
 }
 
 .button-inner {
@@ -273,7 +273,7 @@ export default {
     flex: 1;
     padding: 10px;
     border-radius: 10px;
-    background: #151A23;
+    background: #0d0d0d;
     color: white;
     border: none;
 }

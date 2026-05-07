@@ -8,16 +8,16 @@
         <rect y="10.6318" width="23" height="2.42105" fill="url(#icon-navbar-gradient-3)"/>
         <defs>
             <linearGradient id="icon-navbar-gradient-1" x1="23" y1="0.947266" x2="18.5398" y2="11.3315" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-navbar-gradient-2" x1="23" y1="5.78906" x2="18.5398" y2="16.1733" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-navbar-gradient-3" x1="23" y1="10.6318" x2="18.5398" y2="21.016" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
         </defs>
     </svg>

@@ -48,7 +48,7 @@ export default {
     align-items: center;
     padding: 35px 30px 30px 30px;
     border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% 0%, #9D6B2640 0%, #07263D00 80%),
+    background: radial-gradient(100% 100% at 50% 0%, #ffbc0040 0%, #07263D00 80%),
         linear-gradient(256deg, #07263d 0%, #07243a 100%);
 }
 
@@ -66,7 +66,7 @@ export default {
     justify-content: center;
     align-items: center;
     border-radius: 50%;
-    background: linear-gradient(255deg, #9D6B26330%, #9D6B2633 100%);
+    background: linear-gradient(255deg, #ffbc00330%, #ffbc0033 100%);
 }
 
 .modal-battles-modes .header-icon img {
@@ -113,7 +113,7 @@ export default {
     font-size: 14px;
   
     color: #ffffff;
-    background: linear-gradient(255deg, #9D6B26 0%, #9D6B26 75%);
+    background: linear-gradient(255deg, #ffbc00 0%, #ffbc00 75%);
     clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 25%, 100% 75%, calc(100% - 7px) 100%, 7px 100%, 0 75%, 0 25%);
 }
 

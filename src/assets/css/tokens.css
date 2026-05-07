@@ -1,0 +1,42 @@
+/* =====================================================
+ * Luxbyt Design Tokens
+ * Palette source: Luxbyt_New_Design (2026 redesign)
+ * ===================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-dark:        #060606;
+  --bg-card:        #0d0d0d;
+  --bg-chat:        #0a0a0a;
+  --bg-modal:       #141414;
+  --bg-active:      rgba(255, 188, 0, 0.08);
+
+  /* Brand */
+  --primary:        #ffbc00;
+  --secondary:      #ff9d00;
+  --accent:         #ff4757;
+
+  /* Text */
+  --text-main:      #ffffff;
+  --text-dim:       #9499b3;
+
+  /* Glass / borders */
+  --glass-bg:       rgba(13, 13, 13, 0.7);
+  --glass-border:   rgba(255, 255, 255, 0.03);
+  --hairline:       #1f1f1f;
+
+  /* Semantic */
+  --win:            #2ed573;
+  --loss:           #ff4757;
+
+  /* Gradients */
+  --grad-primary:   linear-gradient(135deg, #ffbc00, #ff9d00);
+}
+
+/* =====================================================
+ * Migration note: legacy bronze (#9D6B26 / #B8860B) and
+ * dark-blue surface tokens (#0E1318, #151A23, #222835,
+ * #232B3A, #172327, #EEEEEE) were swapped to the brand
+ * amber/near-black palette in a single pass. Prefer
+ * var(--primary), var(--bg-card), etc. in new code.
+ * ===================================================== */

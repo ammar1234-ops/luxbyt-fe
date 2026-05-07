@@ -107,7 +107,7 @@ export default {
   padding: 35px 30px 30px 30px;
   border-radius: 15px;
   background: radial-gradient(100% 100% at 50% 0%,
-      #9D6B2633 0%,
+      #ffbc0033 0%,
       #07263D00 80%),
     linear-gradient(256deg, #07263d 0%, #07243a 100%);
 }
@@ -126,7 +126,7 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 50%;
-  background: #9D6B2633;
+  background: #ffbc0033;
 }
 
 .modal-fair .header-icon img {
@@ -157,7 +157,7 @@ export default {
   flex-wrap: wrap;
   margin-top: 30px;
   padding: 4px;
-  background: #151A23;
+  background: #0d0d0d;
   clip-path: polygon(11px 0,
       calc(100% - 11px) 0,
       100% 14px,
@@ -191,7 +191,7 @@ export default {
   position: absolute;
   top: 0;
   left: 0;
-  background: #232B3A;
+  background: #1a1a1a;
   clip-path: polygon(9px 0,
       calc(100% - 9px) 0,
       100% 25%,
@@ -210,7 +210,7 @@ export default {
   position: absolute;
   top: 1px;
   left: 1px;
-  background-color: #232B3A;
+  background-color: #1a1a1a;
   clip-path: polygon(9px 0,
       calc(100% - 9px) 0,
       100% 25%,
@@ -241,9 +241,9 @@ export default {
 
 .modal-fair .fair-nav button.button-active .button-inner {
   background: radial-gradient(50% 50% at 50% 50%,
-      #9D6B2633 0%,
+      #ffbc0033 0%,
       #00000000 100%),
-    #9D6B260D;
+    #ffbc000D;
 }
 
 .modal-fair .fair-nav button .button-inner span {
@@ -253,7 +253,7 @@ export default {
 }
 
 .modal-fair .fair-nav button.button-active .button-inner span {
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

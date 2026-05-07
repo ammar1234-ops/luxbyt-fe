@@ -94,7 +94,7 @@ export default {
   padding: 8px;
   border-radius: 8px;
   backdrop-filter: blur(5px);
-  background: #0E1318;
+  background: #060606;
 }
 
 .battles-create button.button-add {
@@ -107,16 +107,16 @@ export default {
   border-radius: 8px;
   font-size: 14px;
   font-weight: 300;
-  color: #9D6B26;
-  background: #151A23;
-  border: 1px solid #151A23;
+  color: #ffbc00;
+  background: #0d0d0d;
+  border: 1px solid #0d0d0d;
 
 
 }
 
 .battles-create button.button-add span {
   margin-top: 10px;
-  background: #232B3A;
+  background: #1a1a1a;
   border-radius: 3px;
   width: 80px;
 }
@@ -128,9 +128,9 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 8px;
-  background: #232B3A;
+  background: #1a1a1a;
 
-  border: 1px solid #151A23;
+  border: 1px solid #0d0d0d;
 }
 
 .battles-create button.button-add .button-inner svg {
@@ -165,7 +165,7 @@ export default {
 }
 
 .battles-create button.button-toggle.button-active {
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 .battles-create button.button-toggle .toggle-slider {
@@ -181,7 +181,7 @@ export default {
 
 .battles-create button.button-toggle.button-active .toggle-slider {
   transform: translateX(20px);
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 @container main (max-width: 1100px) {

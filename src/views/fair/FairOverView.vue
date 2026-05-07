@@ -163,7 +163,7 @@ export default {
 .fair-seeds .server-title {
   font-size: 18px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .fair-seeds .server-title {
@@ -288,7 +288,7 @@ export default {
 .fair-overview .info-title {
   font-size: 18px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .fair-overview .info-text {

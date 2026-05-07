@@ -42,7 +42,7 @@
             fill="url(#paint0_linear_456_73353)" />
           <path
             d="M21.7444 0.85405C26.4634 0.85405 31.1843 2.40735 35.0685 5.51776C36.0652 6.31633 36.1339 7.81246 35.2305 8.71585L8.26019 35.6861C7.3568 36.5895 5.86067 36.5228 5.0621 35.5241C1.95169 31.6399 0.396484 26.9209 0.396484 22.2019C0.396484 16.7377 2.48154 11.2755 6.64972 7.10538C10.8179 2.93529 16.2821 0.852142 21.7463 0.852142L21.7444 0.85405Z"
-            fill="#9D6B26" />
+            fill="#ffbc00" />
           <path
             d="M29.0039 4.82783L4.37026 29.4615C3.43447 30.3973 1.83162 30.0237 1.42567 28.7639C0.739549 26.635 0.396484 24.4185 0.396484 22.2019C0.396484 16.7377 2.48154 11.2755 6.64972 7.10538C10.8179 2.93529 16.2821 0.852142 21.7463 0.852142C23.9628 0.852142 26.1794 1.19521 28.3082 1.88133C29.5661 2.28728 29.9397 3.89013 29.0058 4.82592L29.0039 4.82783Z"
             fill="url(#paint1_linear_456_73353)" />
@@ -76,33 +76,33 @@
           <defs>
             <linearGradient id="paint0_linear_456_73353" x1="21.7424" y1="0.854858" x2="21.7424" y2="43.5506"
               gradientUnits="userSpaceOnUse">
-              <stop stop-color="#9D6B26" />
-              <stop offset="1" stop-color="#9D6B26" />
+              <stop stop-color="#ffbc00" />
+              <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint1_linear_456_73353" x1="14.9619" y1="0.852142" x2="14.9619" y2="29.9843"
               gradientUnits="userSpaceOnUse">
-              <stop stop-color="#9D6B26" />
-              <stop offset="1" stop-color="#9D6B26" />
+              <stop stop-color="#ffbc00" />
+              <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint2_linear_456_73353" x1="24.8682" y1="7.1073" x2="24.8682" y2="43.5522"
               gradientUnits="userSpaceOnUse">
-              <stop stop-color="#9D6B26" />
-              <stop offset="1" stop-color="#9D6B26" />
+              <stop stop-color="#ffbc00" />
+              <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint3_linear_456_73353" x1="26.6445" y1="10.6514" x2="26.6445" y2="43.5512"
               gradientUnits="userSpaceOnUse">
-              <stop stop-color="#9D6B26" />
-              <stop offset="1" stop-color="#9D6B26" />
+              <stop stop-color="#ffbc00" />
+              <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint4_linear_456_73353" x1="29.128" y1="15.6212" x2="29.128" y2="43.5529"
               gradientUnits="userSpaceOnUse">
-              <stop stop-color="#9D6B26" />
-              <stop offset="1" stop-color="#9D6B26" />
+              <stop stop-color="#ffbc00" />
+              <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint5_linear_456_73353" x1="21.8124" y1="12.6414" x2="21.8124" y2="30.8825"
               gradientUnits="userSpaceOnUse">
-              <stop stop-color="#9D6B26" />
-              <stop offset="1" stop-color="#9D6B26" />
+              <stop stop-color="#ffbc00" />
+              <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
           </defs>
         </svg>
@@ -281,7 +281,7 @@ export default {
   width: 100%;
   padding: 15px 20px;
   border-radius: 15px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .roll-controls .controls-bet-amount-title {
@@ -314,7 +314,7 @@ export default {
   padding: 1px;
   border-radius: 10px;
   overflow: hidden;
-  background: #0E1318;
+  background: #060606;
 }
 
 .roll-controls .controls-amount input {
@@ -361,7 +361,7 @@ export default {
   min-width: 45px;
   height: 35px;
   margin-right: 5px;
-  background: #0E1318;
+  background: #060606;
 
   border-radius: 7px;
   transition: all 0.2s;
@@ -371,7 +371,7 @@ export default {
   min-width: 37px;
   height: 37px;
   margin-right: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   border-radius: 7px;
   transition: all 0.2s;
   display: flex;
@@ -416,7 +416,7 @@ export default {
   font-size: 12px;
   font-weight: 400;
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 
   border-radius: 3px;
 }
@@ -440,7 +440,7 @@ export default {
   padding: 1px;
   border-radius: 10px;
   overflow: hidden;
-  background: #0E1318;
+  background: #060606;
 }
 
 .roll-controls .bet-multiplier input {
@@ -463,7 +463,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 20px;
 
   font-size: 20.83px;

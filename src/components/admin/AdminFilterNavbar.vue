@@ -86,7 +86,7 @@ export default {
   align-items: center;
   padding: 0 20px;
   border-radius: 8px;
-  background: #151A23;
+  background: #0d0d0d;
   border: 1px solid #185e49;
 }
 
@@ -122,7 +122,7 @@ export default {
 .admin-filter-navbar .menu-inner {
   width: 100%;
   padding: 3px;
-  background: #151A23;
+  background: #0d0d0d;
   border-radius: 8px;
   border: 1px solid #185e49;
 }

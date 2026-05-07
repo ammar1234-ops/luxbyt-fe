@@ -10,20 +10,20 @@
         <path d="M15.8549 12.0276H11.3262L9.21631 14.1374H15.8549V12.0276Z" fill="url(#icon-admin-gradient-4)" />
         <defs>
             <linearGradient id="icon-admin-gradient-1" x1="18" y1="0" x2="-1.29306" y2="7.75634" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-admin-gradient-2" x1="8.99562" y1="10.136" x2="7.78637" y2="12.1303" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-admin-gradient-3" x1="8.77973" y1="12.0276" x2="3.59635" y2="16.0246" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-admin-gradient-4" x1="15.8549" y1="12.0276" x2="10.6715" y2="16.0246" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
         </defs>
     </svg>

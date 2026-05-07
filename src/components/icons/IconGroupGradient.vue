@@ -6,20 +6,20 @@
         <path d="M6.66638 0.452784C6.71838 0.400785 6.7734 0.352996 6.83062 0.308595L6.625 0.102977C6.51807 -0.00404281 6.35448 -0.0305003 6.21926 0.0370625L5.35156 0.470911L5.99991 1.11935L6.66638 0.452784Z" fill="url(#icon-group-gradient-4)"/>
         <defs>
             <linearGradient id="icon-group-gradient-1" x1="12.0002" y1="6.87354" x2="6.0504" y2="8.44267" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-group-gradient-2" x1="10.5937" y1="0.65332" x2="-1.89667" y2="3.60932" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-group-gradient-3" x1="6.56159" y1="0.731445" x2="0.277643" y2="2.03791" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-group-gradient-4" x1="6.83062" y1="0" x2="5.16387" y2="0.539744" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
         </defs>
     </svg>

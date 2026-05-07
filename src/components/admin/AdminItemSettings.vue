@@ -174,7 +174,7 @@ export default {
     margin-top: 15px;
     padding: 0 20px;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 
@@ -187,7 +187,7 @@ export default {
     margin-top: 15px;
     padding: 0 20px;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .admin-user-settings .settings-element:first-of-type {

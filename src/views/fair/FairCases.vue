@@ -65,7 +65,7 @@ export default {
 .fair-cases .cases-title {
   font-size: 18px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .fair-cases .cases-text {
@@ -96,7 +96,7 @@ export default {
   margin-top: 20px;
   padding: 5px 0;
   border-radius: 8px;
-  background: #151A23;
+  background: #0d0d0d;
   overflow-x: scroll;
 }
 

@@ -129,13 +129,13 @@ export default {
   align-items: center;
   padding: 0 16px;
   border-radius: 5px;
-  background: #0E1318;
+  background: #060606;
 }
 
 .battles-filter-mode button.button-toggle .button-text {
   font-size: 14px;
   font-weight: 300;
-  color: #EEEEEE;
+  color: #ffffff;
 }
 
 .battles-filter-mode button.button-toggle .button-text span {
@@ -172,7 +172,7 @@ export default {
   width: 100%;
   padding: 3px;
   border-radius: 5px;
-  background: #0E1318;
+  background: #060606;
 }
 
 .battles-filter-mode .menu-inner button {
@@ -220,7 +220,7 @@ export default {
   align-items: center;
   font-size: 14px;
   font-weight: 300;
-  color: #EEEEEE;
+  color: #ffffff;
 }
 
 .battles-create .filters-cases span {
@@ -241,8 +241,8 @@ export default {
 
   font-size: 14px;
   font-weight: 300;
-  color: #EEEEEE;
-  background: #0E1318;
+  color: #ffffff;
+  background: #060606;
   transition: fill 0.3s ease;
 }
 
@@ -256,7 +256,7 @@ export default {
 
 .battles-create button.button-type.button-active {
   color: #fff;
-  background: #232B3A;
+  background: #1a1a1a;
   transition: fill 0.3s ease;
 }
 
@@ -286,8 +286,8 @@ export default {
   border-radius: 8px;
   font-size: 14px;
 
-  color: #EEEEEE;
-  background: #151A23;
+  color: #ffffff;
+  background: #0d0d0d;
 }
 
 .battles-create button.button-add span {
@@ -369,7 +369,7 @@ export default {
 }
 
 .battles-create button.button-toggle.button-active {
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 .battles-create button.button-toggle .toggle-slider {

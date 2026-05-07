@@ -380,7 +380,7 @@ export default {
   top: 0;
   font-weight: 600;
   font-size: 26px;
-  color: #9D6B26;
+  color: #ffbc00;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -394,7 +394,7 @@ export default {
   position: absolute;
   bottom: 0;
 
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 .modal-battles-select .select-filters {
@@ -421,7 +421,7 @@ export default {
   border-radius: 5px;
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
   /* background: #191e27; */
 }
 
@@ -431,7 +431,7 @@ export default {
 
 .modal-battles-select .select-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -518,7 +518,7 @@ export default {
   /* line-height: 40px; */
   text-transform: uppercase;
   color: #FFFFFF;
-  background: #9D6B26;
+  background: #ffbc00;
   backdrop-filter: blur(13.146px);
   border-radius: 14.7531px;
   gap: 8px;
@@ -544,7 +544,7 @@ export default {
 }
 
 .modal-battles-select .battles-value-cases .battles-cases-count {
-  color: #9D6B26;
+  color: #ffbc00;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -580,7 +580,7 @@ export default {
   top: 50%;
   left: 16px;
   transform: translateY(-50%);
-  fill: #9D6B26;
+  fill: #ffbc00;
 }
 
 .battles-filter-search input {
@@ -591,7 +591,7 @@ export default {
   font-size: 14px;
   font-weight: 500;
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .battles-filter-search input::-moz-placeholder {

@@ -136,7 +136,7 @@ export default {
   margin-right: 12px;
   padding: 15px 20px;
   border-radius: 8px;
-  background: #0E1318;
+  background: #060606;
   backdrop-filter: blur(5px);
 }
 

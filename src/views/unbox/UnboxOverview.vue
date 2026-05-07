@@ -130,7 +130,7 @@ export default {
     position: relative;
 
     border-radius: 18px;
-    background: #0E1318;
+    background: #060606;
     overflow: hidden
 }
 

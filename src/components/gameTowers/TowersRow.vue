@@ -135,7 +135,7 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 5px;
-  background: #0E1318;
+  background: #060606;
 
   box-shadow: 0px 3.84px 3.84px 0px #00000040;
   width: 141.12px;
@@ -158,13 +158,13 @@ export default {
 }
 
 .towers-row.row-revealed button.row-button {
-  background: #9D6B264d;
+  background: #ffbc004d;
   height: 43.2px;
   left: 310.37px;
   gap: 0px;
   border-radius: 20.83px;
 
-  border: 0.96px solid #9D6B26;
+  border: 0.96px solid #ffbc00;
   opacity: 1;
 }
 
@@ -174,9 +174,9 @@ export default {
 
 .towers-row button.row-button.button-won {
   opacity: 1;
-  background: #9D6B26;
+  background: #ffbc00;
 
-  /* border: 0.96px solid #9D6B26; */
+  /* border: 0.96px solid #ffbc00; */
   border: none;
   box-shadow: none;
 }

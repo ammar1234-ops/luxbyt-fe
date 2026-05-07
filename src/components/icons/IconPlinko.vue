@@ -21,8 +21,8 @@
         y2="23.0336"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#9D6B26" />
-        <stop offset="1" stop-color="#9D6B26" />
+        <stop stop-color="#ffbc00" />
+        <stop offset="1" stop-color="#ffbc00" />
       </linearGradient>
     </defs>
   </svg>

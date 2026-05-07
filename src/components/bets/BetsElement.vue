@@ -30,8 +30,8 @@
         <defs>
           <linearGradient id="paint0_linear_103_473" x1="13.3898" y1="1.87488" x2="13.3898" y2="24.8147"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
         </defs>
       </svg>
@@ -59,23 +59,23 @@
         <defs>
           <linearGradient id="paint0_linear_103_514" x1="14.0689" y1="2.42969" x2="14.0689" y2="24.3025"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint1_linear_103_514" x1="14.0689" y1="2.42969" x2="14.0689" y2="24.3025"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint2_linear_103_514" x1="14.0689" y1="2.42969" x2="14.0689" y2="24.3025"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint3_linear_103_514" x1="14.0689" y1="2.42969" x2="14.0689" y2="24.3025"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <clipPath id="clip0_103_514">
             <rect x="0.198303" y="0.0289307" width="27.8867" height="26.6742" rx="13.3371" fill="white" />
@@ -368,7 +368,7 @@ export default {
 }
 
 .bets-element .info-rank.rank-mod {
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 .bets-element .info-rank.rank-admin {
@@ -422,7 +422,7 @@ export default {
   align-items: center;
   justify-content: center;
 
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 7.70085px;
 }
 
@@ -446,7 +446,7 @@ export default {
   align-items: center;
   justify-content: center;
 
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 7.70085px;
 }
 
@@ -487,7 +487,7 @@ export default {
   align-items: center;
   justify-content: center;
 
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 7.70085px;
 }
 
@@ -535,8 +535,8 @@ export default {
   margin-left: 8px;
   font-family: ADLaM Display;
   font-size: 10px;
-  background: #9D6B26;
-  box-shadow: 0px 0px 7.38095px 2.21429px #9D6B2633;
+  background: #ffbc00;
+  box-shadow: 0px 0px 7.38095px 2.21429px #ffbc0033;
   backdrop-filter: blur(6.88889px);
   align-items: center;
   justify-content: center;
@@ -683,13 +683,13 @@ export default {
   .bets-element .payout-amount.payout-positive {
     display: flex;
     font-size: 11px;
-    color: #9D6B26;
+    color: #ffbc00;
 
   }
 
   .bets-element .payout-amount.payout-positive span.amount-value {
     font-size: 11px;
-    color: #9D6B26;
+    color: #ffbc00;
   }
 }
 

@@ -375,7 +375,7 @@ export default {
 
 .blackjack-seat-element .element-user button.button-join {
   position: relative;
-  background: #9D6B26;
+  background: #ffbc00;
   width: 100%;
   height: 100%;
   display: flex;
@@ -400,7 +400,7 @@ export default {
   right: 4px;
   bottom: 4px;
   left: 4px;
-  background: #232B3A;
+  background: #1a1a1a;
   z-index: 1;
   border-radius: 50%;
 }
@@ -415,7 +415,7 @@ export default {
   border-radius: 50%;
   /* background-color: #0d1019; */
   border: 4px solid transparent;
-  background: #9D6B26;
+  background: #ffbc00;
   z-index: 0;
 }
 

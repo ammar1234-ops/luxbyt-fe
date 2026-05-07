@@ -44,7 +44,7 @@ export default {
   align-items: center;
   padding: 0 8px;
   border-radius: 6px;
-  background: #0E1318;
+  background: #060606;
   margin-bottom: 4px;
 }
 

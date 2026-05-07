@@ -113,7 +113,7 @@ export default {
   height: 510px;
   position: relative;
   border-radius: 15px;
-  background: #0E1318;
+  background: #060606;
   overflow: hidden;
 }
 

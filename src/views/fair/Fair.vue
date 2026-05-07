@@ -45,13 +45,13 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 12px;
-  border-bottom: 1px solid #9D6B26;
+  border-bottom: 1px solid #ffbc00;
 }
 
 .fair .header-title {
   font-size: 24px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .fair .fair-nav {
@@ -71,10 +71,10 @@ export default {
 
   font-size: 14px;
 
-  color: #9D6B26;
-  background: #151A23;
+  color: #ffbc00;
+  background: #0d0d0d;
 
-  border: 1.5px solid #172327;
+  border: 1.5px solid #1f1f1f;
   transition: all 0.3s ease;
 }
 
@@ -96,7 +96,7 @@ export default {
 .fair .fair-nav a.link-upgrader.router-link-active,
 .fair .fair-nav a.router-link-exact-active {
   color: #fff;
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 .fair .fair-content {

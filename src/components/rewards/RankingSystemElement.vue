@@ -166,7 +166,7 @@ export default {
     flex-direction: column;
     align-items: center;
     padding: 22px 10px 10px 10px;
-    background: #151A23;
+    background: #0d0d0d;
     box-shadow: 0px 6px 10px #F1F1F126;
     z-index: 1;
 }
@@ -185,7 +185,7 @@ export default {
     font-size: 11px;
     font-weight: 700;
     color: #fff;
-    /* background: #9D6B26;
+    /* background: #ffbc00;
         clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 25%, 100% 75%, calc(100% - 4px) 100%, 4px 100%, 0 75%, 0 25%); */
 }
 
@@ -292,7 +292,7 @@ export default {
     position: absolute;
     top: 1px;
     left: 1px;
-    background-color: #9D6B26;
+    background-color: #ffbc00;
     clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 25%, 100% 75%, calc(100% - 6px) 100%, 6px 100%, 0 75%, 0 25%);
     z-index: -1;
 }

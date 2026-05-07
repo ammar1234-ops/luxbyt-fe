@@ -208,7 +208,7 @@ export default {
   position: relative;
   margin-top: 16px;
   border-radius: 8px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .roulette-controls .controls-amount img {
@@ -246,7 +246,7 @@ export default {
   /* margin: 0 15px; */
   font-size: 14px;
   font-weight: 300;
-  background: #0E1318;
+  background: #060606;
   color: #ffffff;
 }
 
@@ -278,7 +278,7 @@ export default {
   padding: 0 4px;
   border-radius: 5px;
 
-  background: #151A23;
+  background: #0d0d0d;
   box-shadow: 0px 0px 2px 1px #161A221A, 0px 1px 0px 0px #131c20e1;
 }
 

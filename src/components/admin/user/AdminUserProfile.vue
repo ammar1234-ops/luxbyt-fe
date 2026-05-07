@@ -294,7 +294,7 @@ export default {
     font-size: 12px;
     font-weight: 600;
     color: #767c8b;
-    background: #151A237a;
+    background: #0d0d0d7a;
     z-index: 1;
 }
 

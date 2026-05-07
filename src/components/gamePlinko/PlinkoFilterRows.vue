@@ -77,7 +77,7 @@ export default {
   border-radius: 8px;
   font-size: 15px;
   color: #ffffff;
-  background-color: #0E1318;
+  background-color: #060606;
 }
 
 .plinko-filter-rows button.button-toggle:disabled {
@@ -123,7 +123,7 @@ export default {
   position: relative;
   padding: 5px 0;
   border-radius: 5px;
-  background-color: #0E1318;
+  background-color: #060606;
 }
 
 .plinko-filter-rows .menu-inner button {
@@ -142,7 +142,7 @@ export default {
 }
 
 .plinko-filter-rows .menu-inner button:hover {
-  background-color: #151A23;
+  background-color: #0d0d0d;
 }
 
 @container main (max-width: 1024px) {

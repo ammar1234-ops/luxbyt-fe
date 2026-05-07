@@ -82,7 +82,7 @@ div.battles-filter-sort-cases {
     height: 44px;
     position: relative;
     padding: 1px;
-    background: #151A23;
+    background: #0d0d0d;
     border-radius: 8px;
     display: flex;
 }
@@ -121,7 +121,7 @@ div.battles-filter-sort-cases .inner-value {
 div.battles-filter-sort-cases .inner-value svg {
     width: 16px;
     margin-right: 8px;
-    fill: #9D6B26;
+    fill: #ffbc00;
 }
 
 div.battles-filter-sort-cases .inner-value span {
@@ -149,7 +149,7 @@ div.battles-filter-sort-cases .inner-value span {
 
 .battles-filter-sort-cases .menu-inner {
     width: 100%;
-    background: #151A23;
+    background: #0d0d0d;
     border-radius: 8px;
     border: 1px solid #1c3a31;
 }

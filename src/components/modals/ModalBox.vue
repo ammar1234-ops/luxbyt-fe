@@ -117,13 +117,13 @@ export default {
     align-items: center;
     padding: 0 16px;
     font-size: 12px;
-    color: #9D6B26;
+    color: #ffbc00;
 
 }
 
 .modal-box button.button-close .button-inner svg {
     margin-right: 8px;
-    fill: #9D6B26;
+    fill: #ffbc00;
     transition: all 0.3s ease;
 }
 
@@ -202,7 +202,7 @@ export default {
 .modal-box .header-title {
     font-weight: 600;
     font-size: 26px;
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .modal-box .box-items {

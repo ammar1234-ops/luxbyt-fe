@@ -379,7 +379,7 @@ export default {
     font-size: 13px;
   
     color: #767c8b;
-    background: #151A23;
+    background: #0d0d0d;
     border-bottom: 2px solid #191e27
 }
 

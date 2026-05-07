@@ -70,7 +70,7 @@
         height: 47px;
         position: relative;
         border-radius: 5px;
-        background: #151A23;
+        background: #0d0d0d;
     }
 
     .admin-filter-search svg {

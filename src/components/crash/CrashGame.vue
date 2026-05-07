@@ -342,7 +342,7 @@ export default {
 
 .crash-game .completed-multiplier,
 .crash-game .rolling-multiplier {
-  color: #9D6B26;
+  color: #ffbc00;
   text-shadow: 0px 7px 15px #00000026;
   font-size: 75px;
   font-style: normal;
@@ -390,7 +390,7 @@ export default {
 }
 
 .crash-game .waiting-status {
-  color: #9D6B26;
+  color: #ffbc00;
   text-shadow: 0px 7px 15px #00000026;
   font-size: 53px;
   font-style: normal;

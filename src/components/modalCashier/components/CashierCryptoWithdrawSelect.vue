@@ -120,7 +120,7 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 10px;
-    background: #232B3A;
+    background: #1a1a1a;
     box-shadow: 0px 1px 1px 1px #010D119C;
 }
 
@@ -184,7 +184,7 @@ export default {
     overflow-y: scroll;
     padding: 3px;
     border-radius: 10px;
-    background: #232B3A;
+    background: #1a1a1a;
     box-shadow: 0px 1px 1px 1px #010D119C;
 }
 

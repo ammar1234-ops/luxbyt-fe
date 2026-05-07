@@ -312,7 +312,7 @@ export default {
   grid-column: 2/2;
   grid-row: 1/1;
   font-size: 12px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .game-info .info-text {
@@ -327,7 +327,7 @@ export default {
 }
 
 .game-info .info-text.group {
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .game-info .info-text.terminal {
@@ -347,7 +347,7 @@ export default {
   grid-column: 2/2;
   grid-row: 2/2;
   height: 35px;
-  background: #151A23;
+  background: #0d0d0d;
   border-radius: 5px;
   overflow-x: auto;
 }
@@ -368,7 +368,7 @@ export default {
   font-size: 22.2045px;
   line-height: 29px;
   -webkit-text-stroke: 1px #F3C624;
-  -webkit-text-fill-color: #9D6B26;
+  -webkit-text-fill-color: #ffbc00;
 }
 
 .game-info .cases-list {
@@ -394,7 +394,7 @@ export default {
   grid-column: 1/5;
   grid-row: 3/3;
   height: 62px;
-  background: #0E1318;
+  background: #060606;
 }
 
 /* comes from BattlesGameBoxes */
@@ -465,9 +465,9 @@ export default {
   /*    */
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 
@@ -488,7 +488,7 @@ export default {
 .game-info a.link-back .actions-text,
 .game-info button.button-copy .actions-text,
 .game-info button.button-fair .actions-text {
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 @container main (max-width: 768px) {

@@ -53,9 +53,9 @@ export default {
   justify-content: center;
   padding: 25px 0 44px 0;
   border-radius: 18px;
-  background: #222835;
-  border-top: 32px solid #222835;
-  border-bottom: 32px solid #222835;
+  background: #141414;
+  border-top: 32px solid #141414;
+  border-bottom: 32px solid #141414;
   box-shadow: 0 8px 20px #00000080;
 }
 
@@ -72,7 +72,7 @@ export default {
   padding: 0 16px;
   border-radius: 5px;
   font-size: 12px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-chat-rules .rules-close button:hover {
@@ -81,7 +81,7 @@ export default {
 
 .modal-chat-rules .rules-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -100,7 +100,7 @@ export default {
 
   font-size: 26px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-chat-rules .content-text {

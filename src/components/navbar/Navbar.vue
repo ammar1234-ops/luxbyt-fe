@@ -60,8 +60,8 @@
             <defs>
               <linearGradient id="paint0_linear_103_963" x1="9.0625" y1="0.0584602" x2="9.0625" y2="16.9415"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
               </linearGradient>
             </defs>
           </svg>
@@ -308,7 +308,7 @@ nav#navbar .navbar-primary {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  background: #13161d;
+  background: #0d0d0d;
   padding: 8px 20px;
   gap: 20px;
   box-sizing: border-box;
@@ -364,8 +364,8 @@ nav#navbar .navbar-primary .navbar-middle .user-balance-center {
   align-items: center;
   padding: 0 20px;
   height: 40px;
-  background: #232B3A;
-  border: 1px solid #0D1318;
+  background: #1a1a1a;
+  border: 1px solid #1f1f1f;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -378,8 +378,8 @@ nav#navbar .navbar-primary .navbar-middle .user-balance-center {
 }
 
 nav#navbar .navbar-primary .navbar-middle .user-balance-center:hover {
-  background: #2a3445;
-  border-color: #9D6B26;
+  background: #141414;
+  border-color: #ffbc00;
 }
 
 nav#navbar .navbar-primary .navbar-middle .user-balance-center img {
@@ -401,7 +401,7 @@ nav#navbar .navbar-primary .router-link.leaderboard-active {
   display: flex;
   align-items: center;
   border-radius: 8px;
-  background: #151A23;
+  background: #0d0d0d;
   width: 170px;
   gap: 10px;
   justify-content: center;
@@ -500,8 +500,8 @@ nav#navbar .content-user {
 .navbar-user a.link-withdraw {
   color: #d4d1d0;
   background-image: radial-gradient(100% 100% at 70% 80%,
-      #9D6B26 30%,
-      #9D6B26 100%);
+      #ffbc00 30%,
+      #ffbc00 100%);
 
   transition: all 0.3s ease;
 }
@@ -522,11 +522,11 @@ nav#navbar .content-user {
   left: 83px;
 
   border-radius: 8px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .navbar-user button.link-deposit svg {
-  fill: #9D6B26;
+  fill: #ffbc00;
 }
 
 .navbar-user button.link-deposit .text {
@@ -535,7 +535,7 @@ nav#navbar .content-user {
   font-size: 15px;
   line-height: 13px;
   letter-spacing: 0%;
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   width: 60px;
@@ -556,7 +556,7 @@ nav#navbar .content-user {
 
 .navbar-user a.link-deposit:hover {
   scale: 1.1;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .navbar-user a.link-deposit .link-bonus {
@@ -569,7 +569,7 @@ nav#navbar .content-user {
   font-size: 11px;
 
   color: #fff;
-  background: #fd3b31;
+  background: #ff4757;
 }
 
 .navbar-user .user-actions:after {
@@ -580,7 +580,7 @@ nav#navbar .content-user {
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  background: #262c3a;
+  background: #1f1f1f;
 }
 
 .navbar-user .user-balance {
@@ -593,8 +593,8 @@ nav#navbar .content-user {
   left: 0px;
   top: 0px;
   align-items: center;
-  background: #232B3A;
-  border: 2px solid#0D1318;
+  background: #1a1a1a;
+  border: 2px solid#1f1f1f;
   border-radius: 8px;
 
   width: 107px;
@@ -616,7 +616,7 @@ nav#navbar .content-user {
   width: 16;
   height: 16;
   border-radius: 100%;
-  border: 0.2px solid #9D6B26;
+  border: 0.2px solid #ffbc00;
 
   left: 6px;
 }
@@ -647,8 +647,8 @@ nav#navbar .content-user {
   font-size: 13px;
   color: #ddd;
   border-radius: 9.583px;
-  border: 0.957px solid #2b2339;
-  background: #181420;
+  border: 0.957px solid #1f1f1f;
+  background: #0d0d0d;
   transition: all 0.3s ease;
 }
 
@@ -676,7 +676,7 @@ nav#navbar .navbar-primary .navbar-left button.button-chat {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #151A23;
+  background: #0d0d0d;
   display: flex;
 }
 
@@ -712,9 +712,9 @@ nav#navbar .games-dropdown-button {
 }
 
 nav#navbar .games-dropdown-button.active {
-  background: rgba(157, 107, 38, 0.2);
-  border-color: #9D6B26;
-  color: #9D6B26;
+  background: rgba(255, 188, 0, 0.2);
+  border-color: #ffbc00;
+  color: #ffbc00;
 }
 
 nav#navbar .games-dropdown-button .games-button-text {
@@ -761,7 +761,7 @@ nav#navbar .navbar-primary .navbar-left a.link-home {
   z-index: 1;
   transition: all 0.2s;
   box-shadow: 0px 8.609px 33.096px 0px #0000001F;
-  background: #382f48;
+  background: #0d0d0d;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -797,7 +797,7 @@ nav#navbar button.button-toggle {
   justify-content: center;
   align-items: center;
   border-radius: 5px;
-  background: #2d263a;
+  background: #1a1a1a;
 }
 
 nav#navbar button.button-toggle svg {
@@ -987,7 +987,7 @@ nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-butt
     display: flex;
     bottom: 0;
     align-content: center;
-    background: #151A23;
+    background: #0d0d0d;
     transition: all 0.3s ease;
     z-index: 1000 !important;
   }
@@ -1093,7 +1093,7 @@ nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-butt
   padding: 0 5px;
   font-size: 14px;
   font-weight: 200;
-  color: #ffc701;
+  color: #ffbc00;
 }
 
 .info-current svg,
@@ -1108,19 +1108,19 @@ nav#navbar .navbar-secondary .games-dropdown-wrapper-bottom .games-dropdown-butt
   width: 100%;
   height: 8px;
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   box-sizing: border-box;
   height: 7px;
   left: 0px;
   padding: 0 2px 2px;
-  background: #9D6B2680;
+  background: #ffbc0080;
 }
 
 .progress-inner {
   width: calc(100% - 4px);
   height: 3px;
   margin-top: 2px;
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 20px;
 }
 

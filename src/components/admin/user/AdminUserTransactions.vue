@@ -235,7 +235,7 @@ export default {
 }
 
 .admin-user-transactions .transactions-pagination button .button-inner svg {
-    fill: #9D6B26;
+    fill: #ffbc00;
 }
 
 .admin-user-transactions .transactions-pagination button:disabled .button-inner svg {

@@ -81,7 +81,7 @@ export default {
 
 .profile-transactions-element:nth-child(odd) {
   border-radius: 8px;
-  background: #151A237a;
+  background: #0d0d0d7a;
 }
 
 .profile-element-element .element-section {

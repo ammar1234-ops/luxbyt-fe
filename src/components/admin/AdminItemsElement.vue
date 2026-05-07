@@ -79,11 +79,11 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 5px;
-    /* background: #151A23; */
+    /* background: #0d0d0d; */
 }
 
 .admin-boxes-element:nth-child(even) {
-    background: #151A237a;
+    background: #0d0d0d7a;
 }
 
 .admin-boxes-element .element-section {
@@ -153,7 +153,7 @@ export default {
 }
 
 .admin-boxes-element .element-section.section-state.state-active .section-content {
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .admin-boxes-element .element-section.section-state.state-paused .section-content {

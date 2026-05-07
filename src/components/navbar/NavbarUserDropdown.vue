@@ -225,7 +225,7 @@ export default {
 }
 
 .navbar-user-dropdown.dropdown-green .button-avatar {
-  border: 2px solid #9D6B26;
+  border: 2px solid #ffbc00;
 }
 
 .navbar-user-dropdown.dropdown-orange .button-avatar {
@@ -245,11 +245,11 @@ export default {
 }
 
 .navbar-user-dropdown.dropdown-mod .button-avatar {
-  border: 2px solid #9D6B26;
+  border: 2px solid #ffbc00;
 }
 
 .navbar-user-dropdown.dropdown-admin .button-avatar {
-  border: 2px solid #9D6B26;
+  border: 2px solid #ffbc00;
 
   border: 2px solid #ff4e4e;
 }
@@ -265,7 +265,7 @@ export default {
   display: flex;
   align-items: center;
   font-size: 16px;
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

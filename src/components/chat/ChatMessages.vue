@@ -123,7 +123,7 @@ aside#chat .chat-toggle {
 aside#chat .chat-toggle button {
   width: 50px;
   height: 50px;
-  filter: drop-shadow(0px 4px 25px #9D6B2626) drop-shadow(0px 1px 3px #00000059);
+  filter: drop-shadow(0px 4px 25px #ffbc0026) drop-shadow(0px 1px 3px #00000059);
 }
 
 aside#chat .chat-toggle button .button-inner {
@@ -132,7 +132,7 @@ aside#chat .chat-toggle button .button-inner {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(255deg, #9D6B26 0%, #9D6B26 75%);
+  background: linear-gradient(255deg, #ffbc00 0%, #ffbc00 75%);
   clip-path: polygon(25% 0,
       75% 0,
       100% 25%,
@@ -245,7 +245,7 @@ aside#chat .content-lock button.button-lock {
   height: 30px;
   position: relative;
   padding: 1px;
-  filter: drop-shadow(0px 2px 10px #9D6B2626) drop-shadow(0px 4px 25px #0F293F59);
+  filter: drop-shadow(0px 2px 10px #ffbc0026) drop-shadow(0px 4px 25px #0F293F59);
   z-index: 1;
 }
 
@@ -330,7 +330,7 @@ aside#chat .user-avatar {
   margin-right: 13px;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #0E1318;
+  background-color: #060606;
 }
 
 aside#chat .user-username {
@@ -339,7 +339,7 @@ aside#chat .user-username {
   position: relative;
   border-radius: 5px;
   overflow: hidden;
-  background-color: #0E1318;
+  background-color: #060606;
 }
 
 aside#chat .placeholder-text {
@@ -349,7 +349,7 @@ aside#chat .placeholder-text {
   margin-top: 8px;
   border-radius: 5px;
   overflow: hidden;
-  background-color: #0E1318;
+  background-color: #060606;
 }
 
 aside#chat .user-avatar::after,
@@ -466,7 +466,7 @@ aside#chat .footer-actions button.button-rules {
 
 aside#chat .footer-actions button.button-rules {
   margin-right: 15px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 aside#chat .footer-actions button.button-rules svg {

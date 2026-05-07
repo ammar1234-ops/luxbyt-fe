@@ -4,12 +4,12 @@
         <path d="M3.66294 5.28135L0.117702 8.47207C0.0425426 8.54013 -1.12896e-07 8.63515 -1.08494e-07 8.73583L-1.55141e-08 10.863C-9.40844e-09 11.0027 0.0822495 11.1296 0.209878 11.187C0.338216 11.2437 0.487824 11.2203 0.591345 11.1267L3.89976 8.14945L7.20747 11.1267C7.3117 11.2203 7.4613 11.2444 7.58893 11.187C7.71727 11.1296 7.79952 11.0027 7.79952 10.863L7.79952 8.73583C7.79952 8.63515 7.75627 8.54013 7.68253 8.47207L4.13729 5.28135C4.00257 5.16011 3.79695 5.16011 3.66294 5.28135Z" fill="url(#icon-upgrader-mode-gradient-2)"/>
         <defs>
             <linearGradient id="icon-upgrader-mode-gradient-1" x1="-2.63469e-07" y1="0.581592" x2="1.37212" y2="7.82638" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
             <linearGradient id="icon-upgrader-mode-gradient-2" x1="-2.63469e-07" y1="5.19042" x2="1.37212" y2="12.4352" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26"/>
-                <stop offset="1" stop-color="#9D6B26"/>
+                <stop stop-color="#ffbc00"/>
+                <stop offset="1" stop-color="#ffbc00"/>
             </linearGradient>
         </defs>
     </svg>

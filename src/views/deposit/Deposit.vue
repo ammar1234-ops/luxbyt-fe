@@ -123,7 +123,7 @@ export default {
   border-radius: 5px;
   font-size: 14px;
 
-  color: #9D6B26;
+  color: #ffbc00;
   background: #284654;
 
   border: 2px solid #b4ff00;
@@ -358,7 +358,7 @@ export default {
   position: relative;
   margin-top: 11px;
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 
@@ -429,7 +429,7 @@ export default {
   margin-top: 11px;
   padding: 0 12px;
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .crypto-transaction-element:first-of-type {
@@ -528,7 +528,7 @@ export default {
   position: relative;
   margin-top: 11px;
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 
@@ -599,7 +599,7 @@ export default {
   margin-top: 11px;
   padding: 0 12px;
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .gift-transaction-element:first-of-type {
@@ -695,7 +695,7 @@ export default {
   position: relative;
   margin-top: 11px;
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 

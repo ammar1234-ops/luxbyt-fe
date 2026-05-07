@@ -169,7 +169,7 @@ export default {
   align-items: center;
   border-radius: 18px;
 
-  background: #151A23;
+  background: #0d0d0d;
 
   mix-blend-mode: lighten;
 }

@@ -296,7 +296,7 @@ export default {
   top: 0px;
   height: 100%;
   width: 200px;
-  background: linear-gradient(to right, #0E1318 0%, #0E1318 50%, #0E1318E6 70%, #0E1318B3 85%, #0E131866 95%, #0E131800 100%);
+  background: linear-gradient(to right, #060606 0%, #060606 50%, #060606E6 70%, #060606B3 85%, #06060666 95%, #06060600 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -308,7 +308,7 @@ export default {
   top: 0px;
   height: 100%;
   width: 200px;
-  background: linear-gradient(to left, #0E1318 0%, #0E1318 50%, #0E1318E6 70%, #0E1318B3 85%, #0E131866 95%, #0E131800 100%);
+  background: linear-gradient(to left, #060606 0%, #060606 50%, #060606E6 70%, #060606B3 85%, #06060666 95%, #06060600 100%);
   pointer-events: none;
   z-index: 1;
 }

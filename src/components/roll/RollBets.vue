@@ -91,7 +91,7 @@ export default {
   margin-top: 15px;
   padding: 18px 15px;
   border-radius: 15px;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .roll-bets .bets-highest {

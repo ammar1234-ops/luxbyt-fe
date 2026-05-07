@@ -61,7 +61,7 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 5px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .admin-rain-element:nth-child(even) {
@@ -136,7 +136,7 @@ export default {
 }
 
 .admin-rain-element .element-section.section-state.state-completed .section-content {
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .admin-rain-element .element-section.section-state.state-canceled .section-content {

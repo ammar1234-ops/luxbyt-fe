@@ -18,28 +18,28 @@
         <defs>
             <linearGradient id="paint0_linear_719_5786" x1="12.0017" y1="0.127686" x2="12.0017" y2="17.863"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint1_linear_719_5786" x1="11.499" y1="2.17896" x2="11.499" y2="5.30817"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint2_linear_719_5786" x1="8.84856" y1="3.62061" x2="8.84856" y2="5.52236"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint3_linear_719_5786" x1="14.2116" y1="3.6626" x2="14.2116" y2="5.53001"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint4_linear_719_5786" x1="8.77371" y1="7.82788" x2="8.77371" y2="9.96338"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
         </defs>
     </svg>

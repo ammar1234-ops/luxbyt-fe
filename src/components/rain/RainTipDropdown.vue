@@ -240,7 +240,7 @@ export default {
     #252015 20%, 
     #1F1B14 30%, 
     #1A1812 40%, 
-    #151A23 100%);
+    #0d0d0d 100%);
   z-index: 12;
   box-shadow: 2px 2px 4px 2px #00000080;
   overflow: visible;
@@ -303,7 +303,7 @@ export default {
 }
 
 .rain-amount .amount-title {
-  color: #9D6B26;
+  color: #ffbc00;
   font-family: ADLaM Display, sans-serif;
   font-size: 13px;
   font-style: normal;
@@ -404,7 +404,7 @@ export default {
 
 .rain-progress-bar .progress-fill {
   height: 100%;
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 0;
   transition: width 0.3s ease;
   position: relative;

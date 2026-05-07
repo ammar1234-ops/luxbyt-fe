@@ -58,7 +58,7 @@ export default {
 }
 
 .profile-settings-element.element-success .element-name svg {
-    fill: #9D6B26;
+    fill: #ffbc00;
 }
 
 .profile-settings-element .element-action {

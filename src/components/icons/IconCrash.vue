@@ -12,18 +12,18 @@
         <defs>
             <linearGradient id="paint0_linear_0_1335" x1="13.8188" y1="2" x2="13.8188" y2="18.3133"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint1_linear_0_1335" x1="10.479" y1="5.03278" x2="10.479" y2="22"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
             <linearGradient id="paint2_linear_0_1335" x1="13.0144" y1="6.22516" x2="13.0144" y2="15.6923"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
             </linearGradient>
         </defs>
     </svg>

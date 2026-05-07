@@ -171,7 +171,7 @@ export default {
 }
 
 .roll-game-win.win-low .win-box {
-    background: linear-gradient(180deg, #9D6B2680 0%, #9D6B2640 50%, #9D6B26 100%);
+    background: linear-gradient(180deg, #ffbc0080 0%, #ffbc0040 50%, #ffbc00 100%);
 }
 
 .roll-game-win .box-inner {
@@ -195,7 +195,7 @@ export default {
 }
 
 .roll-game-win.win-low .box-inner {
-    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #9D6B26BF -30%, #9D6B26BF -16%, #9D6B2642 30%, #00000000 100%), #062137;
+    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #ffbc00BF -30%, #ffbc00BF -16%, #ffbc0042 30%, #00000000 100%), #062137;
     box-shadow: inset 0px 0px 75px #23C26340;
 }
 
@@ -228,7 +228,7 @@ export default {
 }
 
 .roll-game-win.win-low .inner-card::before {
-    background: linear-gradient(180deg, #9D6B2680 0%, #9D6B2640 50%, #9D6B26 100%);
+    background: linear-gradient(180deg, #ffbc0080 0%, #ffbc0040 50%, #ffbc00 100%);
 }
 
 .roll-game-win .card-inner {
@@ -257,7 +257,7 @@ export default {
 }
 
 .roll-game-win.win-low .card-inner {
-    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #9D6B26BF -30%, #9D6B26BF -16%, #9D6B2642 30%, #00000000 100%), #062137;
+    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #ffbc00BF -30%, #ffbc00BF -16%, #ffbc0042 30%, #00000000 100%), #062137;
     box-shadow: inset 0px 0px 75px #23C26340;
 }
 

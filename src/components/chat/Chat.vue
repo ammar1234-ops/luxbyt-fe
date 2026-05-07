@@ -56,8 +56,8 @@
             <defs>
               <linearGradient id="paint0_linear_103_1212" x1="10.4641" y1="2.6582" x2="10.4641" y2="17.8481"
                 gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9D6B26" />
-                <stop offset="1" stop-color="#9D6B26" />
+                <stop stop-color="#ffbc00" />
+                <stop offset="1" stop-color="#ffbc00" />
               </linearGradient>
             </defs>
           </svg>
@@ -355,7 +355,7 @@ aside#chat {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-color: #151A23;
+  background-color: #0d0d0d;
   z-index: 10;
   transition: transform ease 0.3s;
 }
@@ -405,7 +405,7 @@ aside#chat .header-online {
   align-items: center;
   font-size: 15px;
   font-weight: 400;
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -426,7 +426,7 @@ aside#chat .online-dot:before {
   top: 5px;
   left: 5px;
   border-radius: 50%;
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 aside#chat .dot-wave {
@@ -457,8 +457,8 @@ aside#chat .dot-wave {
 aside#chat .footer-actions .button-rules {
   position: relative;
   width: 110px;
-  color: #9D6B26 !important;
-  -webkit-text-fill-color: #9D6B26 !important;
+  color: #ffbc00 !important;
+  -webkit-text-fill-color: #ffbc00 !important;
   background: none !important;
   background-color: transparent !important;
 }
@@ -599,7 +599,7 @@ aside#chat .content-lock button.button-lock::before {
   position: absolute;
   top: 0;
   left: 0;
-  background-color: #9D6B26;
+  background-color: #ffbc00;
   clip-path: polygon(7px 0,
       calc(100% - 7px) 0,
       100% 25%,
@@ -620,7 +620,7 @@ aside#chat .content-lock button.button-lock .button-inner {
   font-size: 10px;
 
   color: #ffffff;
-  background-color: #9D6B26;
+  background-color: #ffbc00;
   clip-path: polygon(7px 0,
       calc(100% - 7px) 0,
       100% 25%,
@@ -655,7 +655,7 @@ aside#chat .loading-placeholder {
   width: 100%;
   margin-top: 15px;
   padding-bottom: 15px;
-  border-bottom: 1px solid #9D6B26;
+  border-bottom: 1px solid #ffbc00;
 }
 
 aside#chat .loading-placeholder:first-of-type {
@@ -674,7 +674,7 @@ aside#chat .user-avatar {
   margin-right: 13px;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #9D6B26;
+  background-color: #ffbc00;
 
 }
 
@@ -740,7 +740,7 @@ aside#chat .chat-footer {
 
 aside#chat .footer-input {
   width: 100%;
-  background: #222835;
+  background: #141414;
 }
 
 aside#chat .footer-input input {
@@ -799,7 +799,7 @@ aside#chat .footer-actions button {
   font-family: "ADLaM Display";
   font-size: 12px;
   font-weight: 400;
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -810,7 +810,7 @@ aside#chat .footer-actions button {
 
 aside#chat .footer-actions button svg {
   margin-right: 6px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 

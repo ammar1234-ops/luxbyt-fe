@@ -164,7 +164,7 @@ export default {
   border-radius: 5px;
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-tip .tip-close button:hover {
@@ -173,7 +173,7 @@ export default {
 
 .modal-tip .tip-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -192,7 +192,7 @@ export default {
 
   font-size: 26px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-tip .content-info {
@@ -218,7 +218,7 @@ export default {
   margin-left: 5px;
   font-size: 14px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-tip .info-user span.info-username.username-mod {
@@ -243,7 +243,7 @@ export default {
   font-size: 13px;
 
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .modal-tip .content-input input::-moz-placeholder {

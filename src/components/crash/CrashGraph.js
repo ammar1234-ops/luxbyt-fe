@@ -266,7 +266,7 @@ Graph.prototype.drawGraph = function () {
 
   ctx.lineWidth = 3;
   var grad = ctx.createLinearGradient(25, 25, 125, 5);
-  grad.addColorStop(0, "#9D6B26");
+  grad.addColorStop(0, "#ffbc00");
   grad.addColorStop(1, "#74A338");
 
   ctx.strokeStyle = grad;

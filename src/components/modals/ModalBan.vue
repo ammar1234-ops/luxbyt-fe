@@ -180,7 +180,7 @@ export default {
   text-align: center;
   font-size: 32px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-ban .ban-avatar {
@@ -282,7 +282,7 @@ export default {
 }
 
 .modal-ban .avatar-content.content-admin {
-  border: 2px solid #9D6B26;
+  border: 2px solid #ffbc00;
 }
 
 .modal-ban .avatar-content .avatar-image {
@@ -395,7 +395,7 @@ export default {
   font-size: 14px;
 
   color: #ffffff;
-  background: linear-gradient(255deg, #9D6B26 0%, #9D6B26 75%);
+  background: linear-gradient(255deg, #ffbc00 0%, #ffbc00 75%);
   clip-path: polygon(7px 0,
       calc(100% - 7px) 0,
       100% 25%,

@@ -184,7 +184,7 @@ export default {
   align-items: center;
   margin-top: 10px;
   border-radius: 10px;
-  background: #151A23;
+  background: #0d0d0d;
   backdrop-filter: blur(3px);
   box-shadow: 0 0 30px 3px black;
   padding: 10px;
@@ -198,7 +198,7 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 10px;
-  background: #0E1318;
+  background: #060606;
 }
 
 .blackjack-controls-bet .container-amount button {
@@ -269,7 +269,7 @@ export default {
 .blackjack-controls-bet .container-buttons button.button-clear .button-inner,
 .blackjack-controls-bet .container-buttons button.button-redo .button-inner {
   border-radius: 10px;
-  background: #9D6B26;
+  background: #ffbc00;
   box-shadow: 0 0 20px 3px #0000009F;
   transition: color 0.3s ease;
   color: #ffffff;
@@ -283,7 +283,7 @@ export default {
 
 .blackjack-controls-bet .container-buttons button.button-max .button-inner {
   border-radius: 10px;
-  background: #9D6B26;
+  background: #ffbc00;
   box-shadow: 0 0 20px 3px #0000009F;
   color: #fff;
   font-family: Poppins;

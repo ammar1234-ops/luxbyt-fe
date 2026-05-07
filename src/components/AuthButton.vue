@@ -7,7 +7,7 @@
           fill="url(#paint0_linear_0_1186)" />
         <path
           d="M14.9336 0.734672C18.2345 0.734672 21.5367 1.82119 24.2537 3.99689C24.951 4.55549 24.9989 5.60202 24.367 6.23393L5.50157 25.0994C4.86965 25.7313 3.82313 25.6846 3.26453 24.9861C1.08883 22.2691 0.000976562 18.9682 0.000976562 15.6673C0.000976562 11.8452 1.45945 8.02436 4.37506 5.10742C7.29067 2.19048 11.1128 0.733337 14.935 0.733337L14.9336 0.734672Z"
-          fill="#9D6B26" />
+          fill="#ffbc00" />
         <path
           d="M20.0116 3.51429L2.7806 20.7453C2.12602 21.3999 1.00484 21.1386 0.720883 20.2574C0.240947 18.7682 0.000976562 17.2178 0.000976562 15.6673C0.000976562 11.8452 1.45945 8.02436 4.37506 5.10742C7.29067 2.19048 11.1128 0.733337 14.935 0.733337C16.4854 0.733337 18.0359 0.973308 19.525 1.45324C20.4049 1.73721 20.6662 2.85838 20.0129 3.51296L20.0116 3.51429Z"
           fill="url(#paint1_linear_0_1186)" />
@@ -35,43 +35,43 @@
         <defs>
           <linearGradient id="paint0_linear_0_1186" x1="14.9326" y1="0.735344" x2="14.9326" y2="30.6007"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint1_linear_0_1186" x1="10.1893" y1="0.733337" x2="10.1893" y2="21.111"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint2_linear_0_1186" x1="17.119" y1="5.1087" x2="17.119" y2="30.6016"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint3_linear_0_1186" x1="18.3621" y1="7.58783" x2="18.3621" y2="30.601"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint4_linear_0_1186" x1="20.0981" y1="11.0641" x2="20.0981" y2="30.6021"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint5_linear_0_1186" x1="15" y1="7.20001" x2="15" y2="23.2"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint6_linear_0_1186" x1="15" y1="7.20001" x2="15" y2="23.2"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
           <linearGradient id="paint7_linear_0_1186" x1="15" y1="7.20001" x2="15" y2="23.2"
             gradientUnits="userSpaceOnUse">
-            <stop stop-color="#9D6B26" />
-            <stop offset="1" stop-color="#9D6B26" />
+            <stop stop-color="#ffbc00" />
+            <stop offset="1" stop-color="#ffbc00" />
           </linearGradient>
         </defs>
       </svg>
@@ -109,7 +109,7 @@ button.auth-button {
   letter-spacing: 0%;
   color: #fff;
   text-shadow: 0px 3.833px 3.833px #0000003B;
-  background: #9D6B26;
+  background: #ffbc00;
   text-align: center;
   transition: all 0.3s ease;
 }

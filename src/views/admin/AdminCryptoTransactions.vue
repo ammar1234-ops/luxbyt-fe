@@ -150,14 +150,14 @@ export default {
 }
 
 .filters-container .filter-button.button-active {
-  color: #9D6B26;
-  background: #9D6B261A;
-  border-color: #9D6B264D;
+  color: #ffbc00;
+  background: #ffbc001A;
+  border-color: #ffbc004D;
 }
 
 .filters-container .filter-button.button-active:hover {
-  background: #9D6B2626;
-  border-color: #9D6B2666;
+  background: #ffbc0026;
+  border-color: #ffbc0066;
 }
 
 @media only screen and (max-width: 768px) {
@@ -311,7 +311,7 @@ export default {
 }
 
 .admin-stats .list-pagination button .button-inner svg {
-  fill: #9D6B26;
+  fill: #ffbc00;
 }
 
 .admin-stats .list-pagination button:disabled .button-inner svg {

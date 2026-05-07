@@ -118,15 +118,15 @@ export default {
     border-radius: 5px;
     font-size: 14px;
   
-    color: #9D6B26;
+    color: #ffbc00;
 
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .cases-controls .controls-count button:hover,
 .cases-controls .controls-count button.button-active {
     color: #fff;
-    background: #232B3A;
+    background: #1a1a1a;
 }
 
 .cases-controls button.button-demo,
@@ -156,7 +156,7 @@ export default {
     font-size: 14px;
     font-weight: 500;
     color: #eee;
-    background:#151A23;
+    background:#0d0d0d;
     box-shadow: 0px 0px 10.6469px 3.19407px#0D1318;
     /* border-radius: 13px; */
     transition: all 0.3s ease;
@@ -170,7 +170,7 @@ export default {
 
 .cases-controls button.button-open:hover {
     color: #fff;
-    background: #232B3A;
+    background: #1a1a1a;
 }
 
 .cases-controls button.button-open img {
@@ -192,12 +192,12 @@ export default {
 }
 
 .cases-controls button.button-demo {
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .cases-controls button.button-demo:hover {
     color: #fff;
-    ackground: #232B3A;
+    ackground: #1a1a1a;
 }
 
 @container main (max-width: 750px) {

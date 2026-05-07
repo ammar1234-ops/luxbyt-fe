@@ -472,7 +472,7 @@ export default {
   margin-top: -180px;
   /* padding: 15px; */
   border-radius: 8px;
-  background: #151A23;
+  background: #0d0d0d;
   z-index: 0;
 }
 
@@ -484,7 +484,7 @@ export default {
   padding: 0 40px;
   align-items: center;
   background: #151B21;
-  border-bottom: 3px solid #9D6B26;
+  border-bottom: 3px solid #ffbc00;
 }
 
 .leaderboard .header-element {

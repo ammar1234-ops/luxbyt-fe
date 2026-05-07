@@ -117,7 +117,7 @@ export default {
 
   font-size: 14px;
 
-  color: #9D6B26;
+  color: #ffbc00;
   background: #284654;
 
   border: 1.5px solid #b4ff00;
@@ -144,7 +144,7 @@ export default {
   align-items: center;
   font-size: 14px;
   font-weight: 300;
-  color: #9D6B26;
+  color: #ffbc00;
   gap: 10px;
 }
 
@@ -164,7 +164,7 @@ export default {
   font-size: 14px;
 
   color: #eee;
-  background: #9D6B26;
+  background: #ffbc00;
   border-bottom: 2px solid #44c544;
   transition: all 0.3s ease;
 }
@@ -199,7 +199,7 @@ export default {
   position: relative;
   margin-top: 16px;
   border-radius: 5px;
-  background: #0E1318;
+  background: #060606;
   overflow: hidden;
 }
 

@@ -87,9 +87,9 @@ export default {
   justify-content: center;
   padding: 25px 0 44px 0;
   border-radius: 18px;
-  background: #222835;
-  border-top: 32px solid #222835;
-  border-bottom: 32px solid #222835;
+  background: #141414;
+  border-top: 32px solid #141414;
+  border-bottom: 32px solid #141414;
 }
 
 .modal-rain-tip .tip-close {
@@ -105,7 +105,7 @@ export default {
   padding: 0 16px;
   border-radius: 5px;
   font-size: 12px;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-rain-tip .tip-close button:hover {
@@ -114,7 +114,7 @@ export default {
 
 .modal-rain-tip .tip-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -132,7 +132,7 @@ export default {
 
 .modal-rain-tip .content-title {
   font-size: 26px;
-  color: #9D6B26;
+  color: #ffbc00;
   font-family: ADLaM Display;
   font-weight: 400;
 }
@@ -153,7 +153,7 @@ export default {
   max-width: 370px;
   height: 48px;
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   position: relative;
   margin-top: 25px;
   display: flex;
@@ -193,7 +193,7 @@ export default {
   width: 50px;
   height: 30px;
   border-radius: 11px;
-  background: #9D6B26;
+  background: #ffbc00;
   box-shadow: 0px 1.472px 0px 0px #382d0c88;
   color: #fff;
   text-shadow: 0px 2.821px 2.821px #0000003B;

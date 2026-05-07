@@ -68,7 +68,7 @@ export default {
 }
 
 .fair-unbox .unbox-text p span {
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .fair-unbox .unbox-code {
@@ -77,7 +77,7 @@ export default {
     margin-top: 25px;
     padding: 16px 4px 16px 16px;
     border-radius: 8px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .fair-unbox .unbox-code pre {
@@ -88,7 +88,7 @@ export default {
 
 .fair-unbox .unbox-code pre::-webkit-scrollbar-thumb {
     border-radius: 2px;
-    background: #151A23;
+    background: #0d0d0d;
 }
 
 .fair-unbox .unbox-code pre::-webkit-scrollbar {

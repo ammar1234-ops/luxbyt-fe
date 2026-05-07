@@ -122,11 +122,11 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 5px;
-    /* background: #151A23; */
+    /* background: #0d0d0d; */
 }
 
 .admin-users-element:nth-child(odd) {
-    background: #151A237a;
+    background: #0d0d0d7a;
 }
 
 .admin-users-element .element-user {

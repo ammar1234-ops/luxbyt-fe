@@ -102,7 +102,7 @@ export default {
     padding: 13px;
     border-radius: 15px;
 
-    background: radial-gradient(163.2% 163.2% at 50% -31.45%, #9D6B2633 0%, #00000000 100%), linear-gradient(256.23deg, #07263d 0%, #07243a 100%);
+    background: radial-gradient(163.2% 163.2% at 50% -31.45%, #ffbc0033 0%, #00000000 100%), linear-gradient(256.23deg, #07263d 0%, #07243a 100%);
     box-shadow: 0px 4px 15px #00000040;
 }
 

@@ -109,7 +109,7 @@ export default {
   /*    */
   font-size: 26px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-login .email-content {
@@ -118,7 +118,7 @@ export default {
 }
 
 .email-content .email-title {
-  color: #9D6B26;
+  color: #ffbc00;
   font-size: 14px;
 }
 
@@ -136,7 +136,7 @@ export default {
   font-size: 13px;
   font-weight: 300;
   color: #fff;
-  background: #222835;
+  background: #141414;
 }
 
 .modal-login .email-input input::-moz-placeholder {
@@ -157,7 +157,7 @@ export default {
 }
 
 .password-content .password-title {
-  color: #9D6B26;
+  color: #ffbc00;
   font-size: 14px;
 }
 
@@ -178,7 +178,7 @@ export default {
   font-size: 13px;
   font-weight: 300;
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .modal-login .password-input input::-moz-placeholder {
@@ -223,7 +223,7 @@ export default {
 
 .modal-login .content-info {
   margin-top: 10px;
-  color: #9D6B26;
+  color: #ffbc00;
   font-family: Poppins;
   font-size: 10.673px;
   font-style: normal;

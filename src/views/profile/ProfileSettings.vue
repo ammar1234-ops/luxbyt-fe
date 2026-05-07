@@ -153,7 +153,7 @@ export default {
   margin-top: 10px;
   padding: 10px;
   border-radius: 5px;
-  /* background: #151A23; */
+  /* background: #0d0d0d; */
   display: flex;
   flex-direction: row;
 }
@@ -184,7 +184,7 @@ export default {
 
   font-size: 14px;
   font-weight: 600;
-  color: #9D6B26
+  color: #ffbc00
 }
 
 .profile-settings .roblox-info {
@@ -399,14 +399,14 @@ export default {
   height: 100%;
   border-radius: 7px;
   padding: 0px 20px;
-  background: #151A23;
+  background: #0d0d0d;
   color: white;
   transition: all 0.3s ease;
 }
 
 .profile-settings .element-username-input button {
   border-radius: 5px;
-  background: #232B3A;
+  background: #1a1a1a;
   color: white;
   transition: all 0.3s ease;
   width: 90px;

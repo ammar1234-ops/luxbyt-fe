@@ -445,7 +445,7 @@ export default {
   display: flex;
   align-items: center;
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   color: #fff;
   font-family: Poppins;
   font-size: 15px;
@@ -482,7 +482,7 @@ export default {
 .accordion-inner .currency-conversion .currency-input {
   width: 30%;
   min-height: 46px;
-  background: #151A23;
+  background: #0d0d0d;
   border-radius: 5px;
   overflow: hidden;
 
@@ -498,7 +498,7 @@ export default {
 
 .accordion-inner .currency-conversion .currency-input .currency-input-inner input {
   border-radius: 5px;
-  background: #151A23;
+  background: #0d0d0d;
   width: 100%;
   height: 46px;
   padding: 0px 20px;
@@ -548,7 +548,7 @@ export default {
   border: none;
   margin-top: 5px;
   color: #ffffff;
-  background: #9D6B26;
+  background: #ffbc00;
   border-radius: 9.583px;
 
 }

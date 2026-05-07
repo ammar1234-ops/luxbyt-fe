@@ -211,7 +211,7 @@ export default {
   border-radius: 5px;
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-mute .mute-close button:hover {
@@ -220,7 +220,7 @@ export default {
 
 .modal-mute .mute-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -239,7 +239,7 @@ export default {
 
   font-size: 26px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-mute .mute-avatar {
@@ -341,7 +341,7 @@ export default {
 }
 
 .modal-mute .avatar-content.content-admin {
-  border: 2px solid #9D6B26;
+  border: 2px solid #ffbc00;
 }
 
 .modal-mute .avatar-content .avatar-image {
@@ -408,7 +408,7 @@ export default {
   font-size: 16px;
   font-weight: 600;
   color: #ffffff;
-  background-color: #151A23;
+  background-color: #0d0d0d;
   box-shadow: 0 2px 0 0 #0b0c0ebe;
   padding-left: 16px;
   padding-right: 16px;
@@ -431,7 +431,7 @@ export default {
 
   border-radius: 5px;
   color: #fff;
-  background: #9D6B26;
+  background: #ffbc00;
   border-bottom: 2px solid #44c544;
 }
 

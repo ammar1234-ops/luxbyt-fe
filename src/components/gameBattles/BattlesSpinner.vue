@@ -423,7 +423,7 @@ export default {
   height: 350px;
   position: relative;
   border-radius: 8px;
-  background: #0E1318;
+  background: #060606;
 }
 
 .battles-spinner:after,
@@ -504,7 +504,7 @@ export default {
   height: 100%;
   position: relative;
   display: flex;
-  border-right: 1px solid #151A23;
+  border-right: 1px solid #0d0d0d;
 }
 
 .battles-spinner .game-element svg.vs-icon {
@@ -575,8 +575,8 @@ export default {
 }
 
 .battles-game .element-completed.completed-winner .completed-avatar .avatar-image {
-  border: 2px solid #9D6B26;
-  box-shadow: 0px 0px 10px 0px #9D6B26;
+  border: 2px solid #ffbc00;
+  box-shadow: 0px 0px 10px 0px #ffbc00;
 }
 
 .battles-game .game-element:nth-child(2n-1) .element-completed.completed-winner .completed-avatar .avatar-image {
@@ -681,7 +681,7 @@ export default {
   position: absolute;
   top: 0;
   left: 0;
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 .battles-game button.button-recreate .button-inner,
@@ -710,7 +710,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #9D6B26;
+  background: #ffbc00;
 }
 
 .battles-game button.button-recreate .button-loading.fade-leave-active {
@@ -755,11 +755,11 @@ export default {
   width: 1px;
   height: 100%;
   position: relative;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .battles-game.game-created .battles-spinner .element-seperator {
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .battles-spinner .inner-element:last-child .element-seperator {
@@ -783,7 +783,7 @@ export default {
   position: absolute;
   top: 0;
   left: 0;
-  background: #9D6B26;
+  background: #ffbc00;
   -webkit-clip-path: polygon(5px 0,
       calc(100% - 5px) 0,
       100% 25%,
@@ -803,7 +803,7 @@ export default {
 }
 
 .battles-game.game-created .battles-spinner .seperator-box:before {
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .battles-spinner .box-inner {

@@ -57,7 +57,7 @@ export default {
   left: 0;
   width: 200px;
   max-height: calc(100vh - 100px);
-  background: #151A23;
+  background: #0d0d0d;
   border: 1px solid #435758;
   border-radius: 8px;
   overflow-y: auto;

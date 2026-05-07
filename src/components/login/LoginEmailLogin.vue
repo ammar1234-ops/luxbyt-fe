@@ -147,7 +147,7 @@ export default {
   /*    */
   font-size: 26px;
   font-weight: 600;
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-login .email-content {
@@ -156,7 +156,7 @@ export default {
 }
 
 .email-content .email-title {
-  color: #9D6B26;
+  color: #ffbc00;
   font-size: 14px;
 }
 
@@ -174,7 +174,7 @@ export default {
   font-size: 13px;
   font-weight: 300;
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .modal-login .email-input input::-moz-placeholder {
@@ -195,7 +195,7 @@ export default {
 }
 
 .password-content .password-title {
-  color: #9D6B26;
+  color: #ffbc00;
   font-size: 14px;
 }
 
@@ -216,7 +216,7 @@ export default {
   font-size: 13px;
   font-weight: 300;
   color: #fff;
-  background: #151A23;
+  background: #0d0d0d;
 }
 
 .modal-login .password-input input::-moz-placeholder {
@@ -243,7 +243,7 @@ export default {
   padding: 0px 20px;
   border-radius: 5px;
 
-  background: #9D6B26;
+  background: #ffbc00;
 
   color: #eee;
   font-family: Poppins;
@@ -260,7 +260,7 @@ export default {
 
 .modal-login .content-info {
   margin-top: 10px;
-  color: #9D6B26;
+  color: #ffbc00;
   font-family: Poppins;
   font-size: 10.673px;
   font-style: normal;
@@ -279,7 +279,7 @@ export default {
 .modal-login .content-buttons .button-register {
   border-radius: 9.583px;
 
-  background: #0E1318;
+  background: #060606;
   padding: 10px 18px;
   color: #eee;
   font-family: Poppins;
@@ -293,13 +293,13 @@ export default {
 
 .modal-login .content-buttons .button-register:hover {
   color: #fff;
-  background: #232B3A;
+  background: #1a1a1a;
 }
 
 .modal-login .content-buttons .button-login {
   border-radius: 9.583px;
 
-  background: #9D6B26;
+  background: #ffbc00;
   padding: 10px 22px;
   color: #fff;
   font-family: Poppins;
@@ -320,7 +320,7 @@ export default {
   display: flex;
   align-items: center;
   margin-top: 18px;
-  color: #9D6B26;
+  color: #ffbc00;
   font-family: Poppins;
   font-size: 11px;
   font-weight: 600;
@@ -354,7 +354,7 @@ export default {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: #151A23;
+  background: #0d0d0d;
   transition: background 0.2s ease, transform 0.15s ease;
 }
 

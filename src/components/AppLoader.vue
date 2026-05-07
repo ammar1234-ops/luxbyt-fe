@@ -24,7 +24,7 @@ export default {
   align-items: center;
   top: 0;
   left: 0;
-  background: #0E1318;
+  background: #060606;
   z-index: 100;
   opacity: 1;
 }

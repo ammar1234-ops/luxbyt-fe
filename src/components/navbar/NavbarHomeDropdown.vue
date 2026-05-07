@@ -243,7 +243,7 @@ export default {
     padding: 0 14px;
     border-radius: 4px;
     font-size: 12px;
-    color: #9D6B26;
+    color: #ffbc00;
     transition: all 0.3s ease;
 }
 

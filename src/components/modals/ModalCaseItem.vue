@@ -66,7 +66,7 @@ export default {
   border-radius: 5px;
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-close button:hover {
@@ -75,7 +75,7 @@ export default {
 
 .modal-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -87,7 +87,7 @@ export default {
 
   font-size: 26px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-content {
@@ -126,7 +126,7 @@ export default {
   justify-content: center;
   top: 1px;
   left: 1px;
-  background: #151A23;
+  background: #0d0d0d;
   box-shadow: 0 2px 0 0 #191e27;
   border-radius: 5px;
   transition: all 0.3s ease;

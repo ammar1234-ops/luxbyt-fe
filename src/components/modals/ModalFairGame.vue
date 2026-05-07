@@ -135,7 +135,7 @@ export default {
   padding-left: 22px;
   font-size: 18px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-fair-info .info-close {
@@ -152,7 +152,7 @@ export default {
   border-radius: 5px;
   font-size: 12px;
 
-  color: #9D6B26;
+  color: #ffbc00;
 }
 
 .modal-fair-info .info-close button:hover {
@@ -161,7 +161,7 @@ export default {
 
 .modal-fair-info .info-close button svg {
   margin-right: 8px;
-  fill: #9D6B26;
+  fill: #ffbc00;
   transition: all 0.3s ease;
 }
 
@@ -221,7 +221,7 @@ export default {
   font-size: 15px;
   font-weight: 300;
   color: #ddd;
-  background: #151A23;
+  background: #0d0d0d;
   overflow: hidden;
 }
 

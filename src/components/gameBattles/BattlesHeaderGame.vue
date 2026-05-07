@@ -190,7 +190,7 @@ export default {
   font-size: 14px;
 
   color: #767c8b;
-  background: #151A23;
+  background: #0d0d0d;
   box-shadow: 0 2px 0 0 #191e27;
 }
 

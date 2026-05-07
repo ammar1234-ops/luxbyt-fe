@@ -55,7 +55,7 @@ export default {
     height: 230px;
     margin-right: 30px;
     border-radius: 15px;
-    background: #151A237a;
+    background: #0d0d0d7a;
     box-shadow: 0px 1.5px 1px 0.2px #000000BB;
 }
 
@@ -121,7 +121,7 @@ export default {
     text-align: center;
     font-size: 16px;
   
-    color: #9D6B26;
+    color: #ffbc00;
 }
 
 .admin-profit-element .element-date {
