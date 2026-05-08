@@ -1,98 +1,110 @@
 <template>
-  <aside id="chat" v-bind:class="{
-    'chat-hidden-mobile': !generalChatMobileShow,
-    'chat-hidden-desktop': !generalChatDesktopShow,
-    'chat-rain': generalRain.active !== null,
-  }">
-
-    <div class="chat-toggle">
-      <button v-on:click="generalChatDesktopShow ? chatHide() : generalSetChatDesktopShow(true)" v-bind:class="{ 'chat-visible': generalChatDesktopShow }">
-        <!-- Arrow icon - points right when hidden, left when visible -->
-        <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" class="chat-toggle-arrow">
-          <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path>
-        </svg>
-      </button>
-    </div>
-    <div class="chat-room">
-      <RainTipDropdown v-if="isRainEnabled" />
-    </div>
-    <div class="chat-overlay"></div>
-
-    <div class="chat-content"
-      v-bind:class="{ 'rain-enabled': isRainEnabled, 'rain-join-layout': generalRain.active !== null }">
-      <!-- <div v-if="generalRain.active !== null" class="content-rain">
-        <transition name="fade-slide" mode="out-in">
-          <RainJoin v-if="generalRain.active !== null && isRainEnabled" />
-        </transition>
-      </div> -->
-      <div v-on:scroll="chatHandleScroll()" class="content-messages" ref="chatMessages">
-        <transition name="fade" mode="out-in">
-          <div v-if="chatMessages.data === null || chatMessages.loading === true" class="messages-loading"
-            key="loading">
-            <div v-for="index in 4" v-bind:key="index" class="loading-placeholder">
-              <div class="placeholder-user">
-                <div class="user-avatar"></div>
-                <div class="user-username"></div>
-              </div>
-              <div class="placeholder-text"></div>
-            </div>
-          </div>
-          <div v-else class="messages-list" key="list">
-            <ChatMessageElement v-for="message in chatMessages.data" v-bind:key="message._id"
-              v-bind:rainEnabled="isRainEnabled" v-bind:message="message" />
-          </div>
-        </transition>
+  <div class="chat-shell">
+    <aside
+      id="chat"
+      class="chat-sidebar"
+      v-bind:class="{
+        'chat-hidden-mobile': !generalChatMobileShow,
+        'chat-hidden-desktop': !generalChatDesktopShow,
+      }"
+    >
+      <!-- Header -->
+      <div class="chat-header">
+        <h3>
+          <i class="fas fa-comments"></i>
+          <span>Global Chat</span>
+        </h3>
+        <button class="icon-btn" v-on:click="chatHide" aria-label="Close chat">
+          <i class="fas fa-times"></i>
+        </button>
       </div>
+
+    <!-- Rain element:
+         - active rain (2 min): show the LIVE RAIN card with countdown + JOIN button
+         - cooldown (28 min):    show the rain pool + progress + tip button -->
+    <template v-if="isRainEnabled">
+      <RainJoin v-if="generalRain.active !== null" />
+      <RainTipDropdown v-else />
+    </template>
+
+    <!-- Messages -->
+    <div class="chat-messages" v-on:scroll="chatHandleScroll" ref="chatMessages">
+      <transition name="fade" mode="out-in">
+        <div
+          v-if="chatMessages.data === null || chatMessages.loading === true"
+          class="messages-loading"
+          key="loading"
+        >
+          <div v-for="index in 4" v-bind:key="index" class="loading-placeholder">
+            <div class="placeholder-row">
+              <div class="placeholder-avatar"></div>
+              <div class="placeholder-username"></div>
+            </div>
+            <div class="placeholder-text"></div>
+          </div>
+        </div>
+        <div v-else class="messages-list" key="list">
+          <ChatMessageElement
+            v-for="message in chatMessages.data"
+            v-bind:key="message._id"
+            v-bind:rainEnabled="isRainEnabled"
+            v-bind:message="message"
+          />
+        </div>
+      </transition>
     </div>
-    <div class="chat-footer">
-      <div class="footer-input">
-        <input v-model="chatMessage" v-on:keyup.enter="chatMessageButton" type="text"
-          placeholder="Enter your message here..." />
-        <button v-on:click="chatMessageButton()">
-          <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M4.13283 17.7089L18.0651 11.4958C19.1822 10.9976 19.1822 9.50866 18.0651 9.01049L4.13283 2.79741C2.87053 2.23449 1.56119 3.48448 2.18644 4.65558L4.84639 9.63762C5.05326 10.0251 5.05327 10.4812 4.84639 10.8687L2.18644 15.8507C1.56119 17.0218 2.87053 18.2718 4.13283 17.7089Z"
-              fill="url(#paint0_linear_103_1212)" />
-            <defs>
-              <linearGradient id="paint0_linear_103_1212" x1="10.4641" y1="2.6582" x2="10.4641" y2="17.8481"
-                gradientUnits="userSpaceOnUse">
-                <stop stop-color="#ffbc00" />
-                <stop offset="1" stop-color="#ffbc00" />
-              </linearGradient>
-            </defs>
-          </svg>
+
+    <!-- Input area -->
+    <div class="chat-input-area">
+      <div class="input-row">
+        <input
+          class="chat-input"
+          v-model="chatMessage"
+          v-on:keyup.enter="chatMessageButton"
+          type="text"
+          placeholder="Type a message..."
+          maxlength="200"
+        />
+        <button class="send-btn" v-on:click="chatMessageButton" aria-label="Send">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+      <div class="chat-footer">
+        <ChatRoomDropdown />
+        <button class="rules-btn" v-on:click="modalsSetShow('ChatRules')" title="Chat rules">
+          <i class="fas fa-scroll"></i>
         </button>
       </div>
     </div>
-  </aside>
+
+    </aside>
+
+    <!-- Floating reopen button — visible only when chat is closed -->
+    <button
+      v-show="!generalChatDesktopShow"
+      class="open-chat-btn"
+      v-on:click="generalSetChatDesktopShow(true)"
+      aria-label="Open chat"
+    >
+      <i class="fas fa-comments"></i>
+    </button>
+  </div>
 </template>
 
 <script>
 import { mapGetters, mapActions } from "vuex";
-import IconChatGradient from "@/components/icons/IconChatGradient";
-import IconClose from "@/components/icons/IconClose";
-import IconUsers from "@/components/icons/IconUsers";
-import IconMessage from "@/components/icons/IconMessage";
-import IconRules from "@/components/icons/IconRules";
 import ChatRoomDropdown from "@/components/chat/ChatRoomDropdown";
 import ChatMessageElement from "@/components/chat/ChatMessageElement";
-import ChatEmojisDropdown from "@/components/chat/ChatEmojisDropdown";
-import RainTipDropdown from "@/components/rain/RainTipDropdown";
 import RainJoin from "@/components/rain/RainJoin";
+import RainTipDropdown from "@/components/rain/RainTipDropdown";
 
 export default {
   name: "Chat",
   components: {
-    IconChatGradient,
-    IconClose,
-    IconUsers,
-    IconMessage,
-    IconRules,
     ChatRoomDropdown,
     ChatMessageElement,
-    ChatEmojisDropdown,
-    RainTipDropdown,
     RainJoin,
+    RainTipDropdown,
   },
   data() {
     return {
@@ -104,7 +116,6 @@ export default {
       "notificationShow",
       "modalsSetShow",
       "modalsSetData",
-      "generalSetSidebarMobile",
       "chatSetScroll",
       "chatGetMessagesSocket",
       "chatSendMessageSocket",
@@ -118,19 +129,15 @@ export default {
     ]),
     chatScrollToBottom() {
       this.$nextTick(() => {
-        let container = this.$refs.chatMessages;
-        container.scrollTop = container.scrollHeight;
+        const container = this.$refs.chatMessages;
+        if (container) container.scrollTop = container.scrollHeight;
       });
     },
-    chatAddEmoji(emoji) {
-      this.chatMessage = this.chatMessage + emoji;
-    },
     chatHandleScroll() {
-      let container = this.$refs.chatMessages;
+      const container = this.$refs.chatMessages;
+      if (!container) return;
       this.chatSetScroll(
-        container.scrollHeight -
-        (container.scrollTop + container.clientHeight) <
-        100
+        container.scrollHeight - (container.scrollTop + container.clientHeight) < 100
       );
     },
     chatHandleCommand(command) {
@@ -147,69 +154,44 @@ export default {
           args[1].trim() === "" ||
           args[1].match(/^[0-9a-fA-F]{24}$/) === null
         ) {
-          this.notificationShow({
-            type: "error",
-            message: "You need to provide a valid user id.",
-          });
+          this.notificationShow({ type: "error", message: "You need to provide a valid user id." });
           return;
         }
 
         const data = { userId: args[1] };
         this.generalGetUserInfoSocket(data);
 
-        if (args[0] === "/tip") {
-          this.modalsSetShow("Tip");
-        } else if (args[0] === "/mute") {
-          this.modalsSetShow("Mute");
-        } else if (args[0] === "/ban") {
-          this.modalsSetShow("Ban");
-        }
+        if (args[0] === "/tip") this.modalsSetShow("Tip");
+        else if (args[0] === "/mute") this.modalsSetShow("Mute");
+        else if (args[0] === "/ban") this.modalsSetShow("Ban");
       } else if (args[0] === "/rain") {
         const data = { amount: Math.floor(args[1] * 1000) };
         this.generalSendRainCreateSocket(data);
       } else if (args[0] === "/clear") {
-        const data = {};
-        this.chatSendClearSocket(data);
+        this.chatSendClearSocket({});
       } else if (args[0] === "/lock") {
-        const data = { value: false };
-        this.chatSendLockSocket(data);
+        this.chatSendLockSocket({ value: false });
       } else if (args[0] === "/unlock") {
-        const data = { value: true };
-        this.chatSendLockSocket(data);
+        this.chatSendLockSocket({ value: true });
       }
     },
     chatMessageButton() {
       if (this.authUser.user === null) {
-        this.notificationShow({
-          type: "error",
-          message: "Please sign in to perform this action.",
-        });
+        this.notificationShow({ type: "error", message: "Please sign in to perform this action." });
         return;
       }
-
-      if (
-        this.generalSettings.chat.enabled === false &&
-        this.authUser.user.rank !== "admin"
-      ) {
-        this.notificationShow({
-          type: "error",
-          message: "Chatting is disabled by System.",
-        });
+      if (this.generalSettings.chat.enabled === false && this.authUser.user.rank !== "admin") {
+        this.notificationShow({ type: "error", message: "Chatting is disabled by System." });
         return;
       }
-
       if (
         this.generalSettings.chat.mode === "normal" &&
         this.authUser.user.rank !== "admin" &&
         new Date().getTime() - this.chatLastMessage < 3000
       ) {
-        this.notificationShow({
-          type: "error",
-          message: "You can only send 1 message every 3 seconds.",
-        });
+        this.notificationShow({ type: "error", message: "You can only send 1 message every 3 seconds." });
         return;
       }
-
       if (
         this.generalSettings.chat.mode === "slow" &&
         this.authUser.user.rank !== "admin" &&
@@ -217,681 +199,370 @@ export default {
       ) {
         this.notificationShow({
           type: "error",
-          message:
-            "You can only send 1 message every 6 seconds because the chat is in slow mode.",
+          message: "You can only send 1 message every 6 seconds because the chat is in slow mode.",
         });
         return;
       }
 
       const message = this.chatMessage.trim();
-
       if (message === "") {
-        this.notificationShow({
-          type: "error",
-          message: "Please enter a message.",
-        });
+        this.notificationShow({ type: "error", message: "Please enter a message." });
         return;
       }
 
-      if (["/tip", "/rain"].includes(message.split(" ")[0]) === true) {
+      const verb = message.split(" ")[0];
+      if (["/tip", "/rain"].includes(verb)) {
         this.chatHandleCommand(message);
       } else if (
-        ["mod", "admin"].includes(this.authUser.user.rank) === true &&
-        ["/clear", "/lock", "/unlock", "/mute", "/ban"].includes(
-          message.split(" ")[0]
-        ) === true
+        ["mod", "admin"].includes(this.authUser.user.rank) &&
+        ["/clear", "/lock", "/unlock", "/mute", "/ban"].includes(verb)
       ) {
         this.chatHandleCommand(message);
       } else {
-        const data = { message: message };
-        this.chatSendMessageSocket(data);
+        this.chatSendMessageSocket({ message });
       }
 
       this.chatMessage = "";
     },
     chatHide() {
-      if (window.innerWidth > 1024) {
-        this.generalSetChatDesktopShow(false);
-      } else {
-        this.generalSetChatMobileShow(false);
-      }
-    },
-    isChatHidden() {
-      if (window.innerWidth > 1024) {
-        return !this.generalChatDesktopShow;
-      } else {
-        return !this.generalChatMobileShow;
-      }
+      if (window.innerWidth > 1024) this.generalSetChatDesktopShow(false);
+      else this.generalSetChatMobileShow(false);
     },
   },
   computed: {
     ...mapGetters([
       "socketSendLoading",
-      "generalSidebarMobile",
       "generalSettings",
       "authUser",
       "chatScroll",
       "chatRoom",
-      "chatOnline",
       "chatMessages",
       "chatLastMessage",
       "generalRain",
       "generalChatDesktopShow",
       "generalChatMobileShow",
     ]),
-    chatGetOnline() {
-      let online = 0;
-
-      for (const [key, value] of Object.entries(this.chatOnline)) {
-        online = online + value;
-      }
-
-      return online;
-    },
     isRainEnabled() {
       return this.generalSettings?.general?.rain?.enabled ?? false;
-    }
+    },
   },
   watch: {
     "chatMessages.data": {
-      handler(state, oldState) {
-        const message =
-          this.chatMessages.data[this.chatMessages.data.length - 1];
+      handler() {
+        const list = this.chatMessages.data;
+        if (!list) return;
+        const last = list[list.length - 1];
         if (
           this.chatScroll === true ||
-          this.chatMessages.data.length === 0 ||
+          list.length === 0 ||
           (this.authUser.user !== null &&
-            message !== undefined &&
-            message.type === "user" &&
-            message.user._id === this.authUser.user._id)
+            last !== undefined &&
+            last.type === "user" &&
+            last.user._id === this.authUser.user._id)
         ) {
-          setTimeout(() => {
-            this.chatScrollToBottom();
-          }, 200);
+          setTimeout(() => this.chatScrollToBottom(), 200);
         }
       },
       deep: true,
     },
     "generalRain.active": {
-      handler(state, oldState) {
-        setTimeout(() => {
-          this.chatScrollToBottom();
-        }, 125);
+      handler() {
+        setTimeout(() => this.chatScrollToBottom(), 125);
       },
       deep: true,
     },
-    "generalChatMobileShow": {
-      handler(state, oldState) {
-        if (this.generalChatMobileShow === true) {
-          this.chatScrollToBottom();
-        }
-      },
+    generalChatMobileShow(state) {
+      if (state === true) this.chatScrollToBottom();
     },
-    "generalChatDesktopShow": {
-      handler(state, oldState) {
-        if (this.generalChatDesktopShow === true) {
-          this.chatScrollToBottom();
-        }
-      },
+    generalChatDesktopShow(state) {
+      if (state === true) this.chatScrollToBottom();
     },
   },
   mounted() {
     this.chatScrollToBottom();
-    window.addEventListener("resize", this.isChatHidden);
   },
-
-
 };
 </script>
 
 <style scoped>
-aside#chat {
+/* ============ Sidebar shell ============ */
+aside#chat.chat-sidebar {
   width: 320px;
-  height: calc(100% - 90px);
+  height: calc(100% - 80px);
   position: fixed;
-  top: 90px;
-  left: 9px;
-  background-image: url("~@/assets/img/chat_background.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: #0d0d0d;
+  top: 80px;
+  left: 0;
   z-index: 10;
-  transition: transform ease 0.3s;
-}
-
-aside#chat .chat-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(21, 26, 35, 0.75);
-  z-index: 1;
-  pointer-events: none;
-}
-
-aside#chat.chat-hidden-mobile {
-  transform: translateX(0);
-}
-
-aside#chat.chat-hidden-desktop {
-  transform: translateX(-329px);
-}
-
-.mobile-blank {
-  display: none;
-  position: fixed;
-  top: 67px;
-  left: 0px;
-  width: 100%;
-  height: 100%;
-  background: #0000009A;
-  z-index: 0;
-}
-
-aside#chat .chat-toggle {
-  position: absolute;
-  display: block;
-  left: 330px;
-  bottom: 10px;
-  z-index: 100;
-}
-
-aside#chat .header-online {
-  width: 120px;
-  font-family: ADLaM Display;
   display: flex;
-  align-items: center;
-  font-size: 15px;
-  font-weight: 400;
-  background: #ffbc00;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-aside#chat .online-dot {
-  width: 15px;
-  height: 20px;
-  position: relative;
-  margin-right: 10px;
-}
-
-aside#chat .online-dot:before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  border-radius: 50%;
-  background: #ffbc00;
-}
-
-aside#chat .dot-wave {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  animation: online-counter-91702dd6 2s linear infinite forwards;
-}
-
-
-@keyframes online-counter-91702dd6 {
-  0% {
-    transform: scale(0.2);
-    background: #00C74D33;
-  }
-
-  50% {
-    transform: scale(0.7);
-    background: #00C74D33;
-  }
-
-  100% {
-    transform: scale(1.2);
-    background: #00C74D00;
-  }
-}
-
-aside#chat .footer-actions .button-rules {
-  position: relative;
-  width: 110px;
-  color: #ffbc00 !important;
-  -webkit-text-fill-color: #ffbc00 !important;
-  background: none !important;
-  background-color: transparent !important;
-}
-
-aside#chat .header-socials {
-  display: flex;
-}
-
-aside#chat .header-socials a.socials-twitter svg {
-  fill: #53b5ff;
-}
-
-aside#chat .header-socials a {
-  width: 25px;
-  height: 25px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 5px;
-  z-index: 100;
-  background: #2f3762;
-}
-
-aside#chat .header-socials a.socials-twitter,
-aside#chat .header-socials a.socials-telegram {
-  margin-left: 10px;
-}
-
-aside#chat .header-socials a.socials-telegram img {
-  width: 15px;
-  height: 15px;
-}
-
-aside#chat .header-socials a.socials-discord svg {
-  fill: #a4b1ff;
-}
-
-aside#chat .chat-room {
-  width: 100%;
-  position: relative;
-  z-index: 2;
-}
-
-aside#chat .chat-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: calc(100% - 48px);
-  background-color: rgba(21, 26, 35, 0.95);
-  z-index: 1;
-  pointer-events: none;
-}
-
-aside#chat .chat-content {
-  width: 100%;
-  height: calc(100% - 48px);
-  position: relative;
-  z-index: 2;
-}
-
-aside#chat .chat-content.rain-enabled {
-  height: calc(100% - 173px);
-}
-
-aside#chat .chat-content::before {
-  content: "";
-  width: 100%;
-  height: 10px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  /* background: linear-gradient(180deg, #16121E80); */
-  z-index: 10;
-}
-
-aside#chat .chat-content .content-messages {
-  height: 100%;
-  padding: 10px 10px 8px 10px;
-  overflow-x: hidden;
-  overflow-y: scroll;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  scroll-behavior: smooth;
-  transition: height 0.2s ease;
-}
-
-aside#chat .chat-content.rain-enabled.rain-join-layout .content-messages {
-  height: calc(100% - 170px);
-}
-
-aside#chat .content-messages::-webkit-scrollbar-track {
-  background-color: transparent;
-}
-
-aside#chat .content-messages::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-
-aside#chat .messages-loading {
-  width: 100%;
-  padding: 0 15px;
-}
-
-aside#chat .messages-loading.fade-leave-active {
-  transition: opacity 0.2s;
-}
-
-aside#chat .messages-loading.fade-leave-to {
-  opacity: 0;
-}
-
-aside#chat .content-lock {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translate(-50%, 0);
-}
-
-aside#chat.chat-rain .content-lock {
-  bottom: 157px;
-  z-index: 100;
-}
-
-aside#chat .content-lock button.button-lock {
-  height: 30px;
-  position: relative;
-  padding: 1px;
-  filter: drop-shadow(0px 2px 10px #01E6A926) drop-shadow(0px 4px 25px #0F293F59);
-  z-index: 1;
-}
-
-aside#chat .content-lock button.button-lock::before {
-  content: "";
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: #ffbc00;
-  clip-path: polygon(7px 0,
-      calc(100% - 7px) 0,
-      100% 25%,
-      100% 75%,
-      calc(100% - 7px) 100%,
-      7px 100%,
-      0 75%,
-      0 25%);
-  z-index: -1;
-}
-
-aside#chat .content-lock button.button-lock .button-inner {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  padding: 0 15px;
-  font-size: 10px;
-
-  color: #ffffff;
-  background-color: #ffbc00;
-  clip-path: polygon(7px 0,
-      calc(100% - 7px) 0,
-      100% 25%,
-      100% 75%,
-      calc(100% - 7px) 100%,
-      7px 100%,
-      0 75%,
-      0 25%);
-}
-
-aside#chat .content-rain {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  /* padding: 15px 15px 0 15px; */
-  padding: 10px 5px 0 5px;
-  z-index: 1;
-}
-
-aside#chat .content-rain .fade-slide-enter-active,
-aside#chat .content-rain .fade-slide-leave-active {
-  transition: all 0.3s ease;
-}
-
-aside#chat .content-rain .fade-slide-enter,
-aside#chat .content-rain .fade-slide-leave-to {
-  transform: translateY(-30px);
-  opacity: 0;
-}
-
-aside#chat .loading-placeholder {
-  width: 100%;
-  margin-top: 15px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #ffbc00;
-}
-
-aside#chat .loading-placeholder:first-of-type {
-  margin-top: 0;
-}
-
-aside#chat .placeholder-user {
-  display: flex;
-  align-items: center;
-}
-
-aside#chat .user-avatar {
-  width: 37px;
-  height: 37px;
-  position: relative;
-  margin-right: 13px;
-  border-radius: 50%;
+  flex-direction: column;
   overflow: hidden;
-  background-color: #ffbc00;
-
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 1px solid var(--glass-border);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-main);
+  transition: transform 0.3s ease;
 }
 
-aside#chat .user-username {
-  font-family: Poppins;
+/* Desktop: only chat-hidden-desktop drives the transform.
+   chat-hidden-mobile is ignored at this breakpoint so the two
+   classes can't cascade-fight each other on initial render. */
+aside#chat.chat-hidden-desktop { transform: translateX(-100%); }
+
+/* ============ Header ============ */
+.chat-header {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.chat-header h3 {
+  font-size: 14px;
   font-weight: 700;
-  width: 75px;
-  height: 20px;
-  position: relative;
-  border-radius: 5px;
-  overflow: hidden;
-  background-color: #F4F3F5;
-}
-
-aside#chat .placeholder-text {
-  width: 100%;
-  height: 19px;
-  position: relative;
-  margin-top: 8px;
-  border-radius: 5px;
-  overflow: hidden;
-  background-color: #F4F3F5;
-}
-
-aside#chat .user-avatar::after,
-aside#chat .user-username::after,
-aside#chat .placeholder-text::after {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  content: "";
-  top: 0;
-  left: 0;
-  animation-name: loading_animation;
-  animation-duration: 1s;
-  animation-timing-function: ease;
-  animation-iteration-count: infinite;
-  background: linear-gradient(to right,
-      #ffffff00 0%,
-      #FFFFFF1A 50%,
-      #ffffff00 100%);
-}
-
-aside#chat .messages-list {
-  width: 100%;
-}
-
-aside#chat .messages-list.fade-enter-active {
-  transition: opacity 0.1s;
-}
-
-aside#chat .messages-list.fade-enter-from {
-  opacity: 0;
-}
-
-aside#chat .chat-footer {
-  width: 100%;
-  height: 48px;
-  position: absolute;
-  bottom: 0;
-  z-index: 3;
-}
-
-aside#chat .footer-input {
-  width: 100%;
-  background: #141414;
-}
-
-aside#chat .footer-input input {
-  font-family: Inter;
-  width: 100%;
-  height: 48px;
-  padding: 0 56px 0 18px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #fff;
-  background: transparent;
-}
-
-aside#chat .footer-input input::placeholder {
-  color: #7e7e7e;
-}
-
-aside#chat .footer-input button {
-  position: absolute;
-  top: 50%;
-  right: 18px;
-  transform: translateY(-50%);
-  padding: 7px 9px;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  z-index: 100;
-  border-radius: 4.35px;
+}
 
+.chat-header h3 i { color: var(--primary); font-size: 14px; }
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ============ Messages list ============ */
+.chat-messages {
+  flex: 1;
+  padding: 20px;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: all 0.3s ease;
+  flex-direction: column;
+  gap: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 188, 0, 0.25) transparent;
 }
 
-aside#chat .footer-input button:hover {
-  background: #110f0775;
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-track { background: transparent; }
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 188, 0, 0.25);
+  border-radius: 4px;
 }
+.chat-messages::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
-aside#chat .footer-input button svg {
-  width: 18px;
-  height: 18px;
-}
-
-aside#chat .footer-actions {
-  width: 70%;
-  height: 43px;
+.messages-list {
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding-right: 8px;
-  margin-left: auto;
+  flex-direction: column;
+  gap: 10px;
 }
 
-aside#chat .footer-actions button {
+/* loading skeleton */
+.messages-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loading-placeholder {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.placeholder-row {
   display: flex;
   align-items: center;
-  font-family: "ADLaM Display";
-  font-size: 12px;
-  font-weight: 400;
-  background: #ffbc00;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-color:#0D1318;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.placeholder-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 100%);
+  background-size: 200% 100%;
+  animation: chat-shimmer 1.4s linear infinite;
+}
+
+.placeholder-username {
+  width: 80px;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 100%);
+  background-size: 200% 100%;
+  animation: chat-shimmer 1.4s linear infinite;
+}
+
+.placeholder-text {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 100%);
+  background-size: 200% 100%;
+  animation: chat-shimmer 1.4s linear infinite;
+}
+
+@keyframes chat-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity 0.2s ease; }
+.fade-enter, .fade-leave-to { opacity: 0; }
+
+/* ============ Input area ============ */
+.chat-input-area {
+  padding: 14px 20px;
+  background: var(--bg-chat);
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+  padding: 11px 14px;
   border-radius: 10px;
-  height: 35px;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-width: 0;
 }
 
-aside#chat .footer-actions button svg {
-  margin-right: 6px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.chat-input:focus { border-color: rgba(255, 188, 0, 0.4); }
+.chat-input::placeholder { color: var(--text-dim); opacity: 0.7; }
+
+.send-btn {
+  background: var(--primary);
+  color: #000;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
 }
 
+.send-btn:hover {
+  background: var(--secondary);
+  transform: scale(1.05);
+}
+
+.send-btn:active { transform: scale(0.97); }
+
+.chat-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rules-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.rules-btn:hover {
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ============ Floating reopen button (matches new design's open-chat-btn) ============ */
+.open-chat-btn {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #000;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3),
+              0 0 20px rgba(255, 188, 0, 0.25);
+  z-index: 100;
+  transition: all 0.2s ease;
+}
+
+.open-chat-btn:hover {
+  background: var(--secondary);
+  transform: scale(1.05);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35),
+              0 0 24px rgba(255, 188, 0, 0.4);
+}
+
+.open-chat-btn:active { transform: scale(0.97); }
+
+/* ============ Responsive ============ */
 @media only screen and (max-width: 1024px) {
-  aside#chat {
-    height: calc(100% - 65px);
-    top: 0;
-    left: 9px;
-    transition: transform ease 0.3s;
+  aside#chat.chat-sidebar {
+    height: calc(100% - 70px);
+    top: 70px;
+    left: 0;
   }
 
-  aside#chat .chat-toggle {
-    display: none;
-  }
+  /* Mobile uses the navbar's chat toggle instead of the floating button */
+  .open-chat-btn { display: none; }
 
-  aside#chat.chat-hidden-desktop {
-    transform: translateX(0);
-  }
-
-  aside#chat.chat-hidden-mobile {
-    transform: translateX(-100%);
-  }
+  aside#chat.chat-hidden-desktop { transform: translateX(0); }
+  aside#chat.chat-hidden-mobile  { transform: translateX(-100%); }
 }
 
 @media only screen and (max-width: 640px) {
-  aside#chat {
+  aside#chat.chat-sidebar {
     width: 100%;
-    height: calc(100% - 65px);
-    top: 0;
-    left: 0;
     z-index: 50;
   }
-
-  aside#chat.chat-hidden-mobile {
-    transform: translateX(-100%);
-  }
-}
-
-
-
-.button-rules svg {
-  margin-left: 8px;
-}
-
-aside#chat .chat-toggle button {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #ffffff28;
-  border: 1px solid #ffffff;
-  backdrop-filter: blur(3px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  padding: 0;
-}
-
-aside#chat .chat-toggle button:hover {
-  border: #fff 1px solid;
-  background: #ffffff40;
-}
-
-aside#chat .chat-toggle button svg {
-  width: 21px;
-  height: 21px;
-  fill: #ffffff;
-  transition: all 0.2s ease;
-}
-
-aside#chat .chat-toggle button.chat-visible svg {
-  transform: scaleX(-1);
-}
-
-aside#chat .chat-toggle button:hover svg {
-  transform: scale(1.1);
-  fill: #fff;
-}
-
-aside#chat .chat-toggle button.chat-visible:hover svg {
-  transform: scaleX(-1) scale(1.1);
 }
 </style>

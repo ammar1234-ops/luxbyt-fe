@@ -36,9 +36,6 @@
                 </svg>
               </div>
             </button>
-            <button v-on:click="rainJoinButton" class="button-join" v-bind:disabled="generalRain.active === null">
-              <div class="button-inner">Join</div>
-            </button>
           </div>
         </div>
       </div>
@@ -130,22 +127,6 @@ export default {
     rainTipModalButton() {
       this.modalsSetData({ type: "rainTip", data: {} });
       this.modalsSetShow("RainTip");
-    },
-    rainJoinButton() {
-      if (this.generalRain.active === null) {
-        return;
-      }
-
-      if (this.authUser.user === null) {
-        this.notificationShow({
-          type: "error",
-          message: "Please sign in to perform this action.",
-        });
-        return;
-      }
-
-      this.modalsSetData({ typeCaptcha: "rainJoin", data: {} });
-      this.modalsSetShow("Captcha");
     },
   },
   computed: {

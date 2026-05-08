@@ -1,35 +1,23 @@
 <template>
   <div class="modal-chat-rules">
-    <div class="rules-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
+    <div class="modal-header">
+      <h2><i class="fas fa-scroll"></i> Chat Rules</h2>
+      <button class="icon-btn" v-on:click="modalsSetShow(null)" aria-label="Close">
+        <i class="fas fa-times"></i>
       </button>
     </div>
-    <div class="rules-content">
-      <div class="content-title">CHAT RULES</div>
-      <div class="content-text">
-        <div class="text-rule"><span>1.</span> Be respectful to all users</div>
-        <div class="text-rule">
-          <span>2.</span> Don’t impersonate staff members
-        </div>
-        <div class="text-rule"><span>3.</span> Don’t beg</div>
-        <div class="text-rule">
-          <span>4.</span> Don’t promote your affiliate code
-        </div>
-        <div class="text-rule">
-          Violators will be muted or banned from using casino
-        </div>
-      </div>
-      <div class="content-button">
-        <button v-on:click="modalsSetShow(null)" class="button-accept">
-          ACCEPT
-        </button>
-      </div>
+
+    <div class="modal-body">
+      <ul class="rules-list">
+        <li v-for="(rule, i) in rules" v-bind:key="i">
+          <i class="fas fa-check-circle"></i>
+          <span>{{ rule }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="modal-footer">
+      <button class="understand-btn" v-on:click="modalsSetShow(null)">I UNDERSTAND</button>
     </div>
   </div>
 </template>
@@ -39,6 +27,18 @@ import { mapActions } from "vuex";
 
 export default {
   name: "ModalChatRules",
+  data() {
+    return {
+      rules: [
+        "Be respectful to all players and staff.",
+        "No spamming or flooding the chat.",
+        "No begging for coins or items.",
+        "No promotion of other sites or services.",
+        "No racism, sexism, or hate speech.",
+        "English only in the English room.",
+      ],
+    };
+  },
   methods: {
     ...mapActions(["modalsSetShow"]),
   },
@@ -47,116 +47,115 @@ export default {
 
 <style scoped>
 .modal-chat-rules {
-  width: 620px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 25px 0 44px 0;
-  border-radius: 18px;
-  background: #141414;
-  border-top: 32px solid #141414;
-  border-bottom: 32px solid #141414;
-  box-shadow: 0 8px 20px #00000080;
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-main);
+  animation: modal-appear 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.modal-chat-rules .rules-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+@keyframes modal-appear {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.modal-chat-rules .rules-close button {
-  height: 27px;
+.modal-header {
   display: flex;
   align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-  color: #ffbc00;
+  justify-content: space-between;
+  margin-bottom: 22px;
 }
 
-.modal-chat-rules .rules-close button:hover {
-  color: #fff;
+.modal-header h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--text-main);
 }
 
-.modal-chat-rules .rules-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.modal-header h2 i { color: var(--primary); font-size: 18px; }
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 16px;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
 }
 
-.modal-chat-rules .rules-close button:hover svg {
-  fill: #fff;
+.icon-btn:hover {
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
 }
 
-.modal-chat-rules .rules-content {
-  width: 100%;
+.modal-body { margin-bottom: 26px; }
+
+.rules-list {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
 }
 
-.modal-chat-rules .content-title {
-
-  font-size: 26px;
-
-  color: #ffbc00;
-}
-
-.modal-chat-rules .content-text {
-  width: 410px;
-  margin-top: 18px;
-}
-
-.modal-chat-rules .text-rule {
-  margin-top: 12px;
-  text-align: center;
-  font-size: 15px;
-
-  color: #fff;
-}
-
-.modal-chat-rules .text-rule:first-of-type {
-  margin-top: 0;
-}
-
-.modal-chat-rules .text-rule span {
-  color: #fd3b31;
-}
-
-.modal-chat-rules .content-button {
-  width: 370px;
-  margin-top: 18px;
-}
-
-.modal-chat-rules .content-button button.button-accept {
-  width: 100%;
-  height: 55px;
-  border-radius: 5px;
-
+.rules-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   font-size: 14px;
-
-  color: #fff;
-  background: linear-gradient(180deg, #f8fb3b 0%, #956723 100%);
-  border-bottom: 2px solid #c9a22e;
+  color: var(--text-dim);
+  line-height: 1.4;
 }
 
-.modal-chat-rules .content-button button.button-accept:hover {
-  background: #dbba56;
+.rules-list li i {
+  color: var(--primary);
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
-@media only screen and (max-width: 650px) {
-  .modal-chat-rules {
-    width: 100%;
-  }
+.understand-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #000;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(255, 188, 0, 0.3);
+}
 
-  .modal-chat-rules .rules-content {
-    padding: 0 20px;
-  }
+.understand-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 188, 0, 0.4);
+}
 
-  .modal-chat-rules .content-button,
-  .modal-chat-rules .content-text {
-    width: 100%;
-  }
+.understand-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 500px) {
+  .modal-chat-rules { padding: 22px; border-radius: 18px; }
+  .modal-header h2 { font-size: 18px; }
 }
 </style>

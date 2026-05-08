@@ -26,7 +26,7 @@ const state = {
   //new
   generalSidebarDesktopShow: false,
   generalChatMobileShow: false,
-  generalChatDesktopShow: false,
+  generalChatDesktopShow: true,
 };
 
 const getters = {

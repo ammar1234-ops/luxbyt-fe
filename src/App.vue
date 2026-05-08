@@ -11,6 +11,7 @@
       " class="app-page" v-bind:class="{
         'page-nochat': generalChatDesktopShow !== true,
         'page-full': generalChatDesktopShow !== true,
+        'page-notrades': !tradesShow,
       }" key="page">
         <!-- <div
         v-else-if="
@@ -23,6 +24,7 @@
       > -->
         <Navbar />
         <Chat />
+        <TradesSidebar :show="tradesShow" @toggle="tradesShow = !tradesShow" />
         <div v-if="generalChatMobileShow" class="mobile-blank"
           v-on:click="hideMobileChatSidebar()"></div>
         <main ref="mainContainer">
@@ -34,7 +36,6 @@
             <Footer />
           </div>
         </main>
-        <!-- <main v-bind:class="{ 'main-background': generalSidebarMobile !== 'Chat' }" ref="mainContainer"> -->
         <Modals />
         <Notifications />
       </div>
@@ -49,6 +50,7 @@ import AppLoader from "@/components/AppLoader";
 import AppMaintenance from "@/components/AppMaintenance";
 import Navbar from "@/components/navbar/Navbar";
 import Chat from "@/components/chat/Chat";
+import TradesSidebar from "@/components/trades/TradesSidebar";
 import Footer from "@/components/footer/Footer";
 import Modals from "@/components/modals/Modals";
 import Notifications from "@/components/notifications/Notifications";
@@ -60,10 +62,16 @@ export default {
     AppMaintenance,
     Navbar,
     Chat,
+    TradesSidebar,
     Footer,
     Modals,
     Notifications,
     Bets,
+  },
+  data() {
+    return {
+      tradesShow: true,
+    };
   },
   methods: {
     ...mapActions(["socketConnectGeneral", "generalSetChatMobileShow"]),
@@ -150,14 +158,14 @@ body .app-maintenance.fade-enter-from {
   opacity: 0;
 }
 
+/* Default layout: chat on left (320px) + trades on right (320px) */
 body .app-page main {
   position: absolute;
-  width: calc(100% - 320px - 9px);
-
   top: 90px;
-  left: 329px;
+  left: 320px;
+  right: 320px;
+  height: calc(100vh - 90px);
   transition: all 0.3s ease;
-  justify-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -165,21 +173,19 @@ body .app-page main {
   background-repeat: no-repeat;
   background-size: cover;
   z-index: -1;
-  height: calc(100vh - 90px);
   overflow-x: hidden;
   overflow-y: scroll;
 }
 
-body .app-page.page-nochat main {
-  width: calc(100% - 9px);
-  left: 9px;
-  justify-self: center;
+/* Chat closed → main expands to the left edge */
+body .app-page.page-nochat main,
+body .app-page.page-full main {
+  left: 0;
 }
 
-body .app-page.page-full main {
-  width: calc(100% - 9px);
-  left: 9px;
-  justify-self: center;
+/* Trades closed → main expands to the right edge */
+body .app-page.page-notrades main {
+  right: 0;
 }
 
 body .app-page .mobile-blank {
@@ -198,11 +204,11 @@ body .app-page .mobile-blank {
 .main-child {
   container-type: inline-size;
   container-name: main;
-  max-width: 1350px;
-  width: 95%;
+  max-width: 1400px;
+  width: 100%;
   padding: 10px 20px;
   justify-self: center;
-  /* overflow: hidden; */
+  box-sizing: border-box;
 }
 
 body .app-page main::-webkit-scrollbar-track {
@@ -227,24 +233,15 @@ body .app-page main .slide-fade-enter {
 }
 
 @media only screen and (max-width: 1024px) {
+  /* Mobile: main spans full width; both sidebars are off-screen anyway */
   body .app-page main {
-    width: 100%;
     left: 0;
+    right: 0;
   }
 
   .main-child {
     width: 98%;
     padding: 0 0px;
-  }
-
-  body .app-page.page-nochat main {
-    width: 100%;
-    left: 0;
-  }
-
-  body .app-page.page-full main {
-    width: 100%;
-    left: 0;
   }
 
   body .app-page .mobile-blank {
@@ -254,8 +251,8 @@ body .app-page main .slide-fade-enter {
 
 @media only screen and (max-width: 768px) {
   body .app-page main {
-    width: 100%;
     left: 0;
+    right: 0;
   }
 
   .main-child {

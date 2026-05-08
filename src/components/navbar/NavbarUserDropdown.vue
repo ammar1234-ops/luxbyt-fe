@@ -1,17 +1,15 @@
 <template>
   <div class="navbar-user-dropdown"
-    v-bind:class="[{ 'dropdown-open': navbarDropdown === true }, 'dropdown-' + navbarGetLevelColor, 'dropdown-' + authUser.user.rank]">
-    <button v-on:click="navbarSetDropdown(!navbarDropdown)" class="button-toggle">
-      <div class="button-avatar">
-        <AvatarImage v-bind:image="authUser.user.avatar" v-bind:level="navbarGetLevel" />
+    v-bind:class="{ 'dropdown-open': navbarDropdown === true }">
+    <button v-on:click="navbarSetDropdown(!navbarDropdown)" class="user-info" type="button">
+      <div class="user-avatar">
+        <AvatarImage v-bind:image="authUser.user.avatar" />
       </div>
-      <div class="button-info">
-        <div class="info-username">
-          <span v-html="authUser.user.username"></span>
-          <IconDropdown />
-        </div>
-        <div class="info-level">Level {{ navbarGetLevel }}</div>
+      <div class="user-meta">
+        <span v-html="authUser.user.username" class="user-name"></span>
+        <span class="level-badge">LVL {{ navbarGetLevel }}</span>
       </div>
+      <i class="fas fa-chevron-down chevron"></i>
     </button>
     <div class="dropdown-menu" v-bind:class="{ 'menu-admin': authUser.user.rank === 'admin' }">
       <div class="menu-inner">
@@ -107,7 +105,6 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import AvatarImage from "@/components/AvatarImage";
-import IconDropdown from "@/components/icons/IconDropdown";
 import IconSword from "@/components/icons/IconSword";
 import IconUser from "@/components/icons/IconUser";
 import IconVault from "@/components/icons/IconVault";
@@ -120,7 +117,6 @@ export default {
   name: "NavbarUserDropdown",
   components: {
     AvatarImage,
-    IconDropdown,
     IconSword,
     IconUser,
     IconVault,
@@ -165,23 +161,6 @@ export default {
       let level = Math.floor(Math.pow(this.authUser.user.xp / 1000 / 100, 1 / 3));
       return level >= 100 ? 100 : level;
     },
-    navbarGetLevelColor() {
-      let color = "";
-
-      if (this.navbarGetLevel >= 10 && this.navbarGetLevel < 26) {
-        color = "blue";
-      } else if (this.navbarGetLevel >= 26 && this.navbarGetLevel < 51) {
-        color = "green";
-      } else if (this.navbarGetLevel >= 51 && this.navbarGetLevel < 76) {
-        color = "orange";
-      } else if (this.navbarGetLevel >= 76 && this.navbarGetLevel < 100) {
-        color = "red";
-      } else if (this.navbarGetLevel >= 100) {
-        color = "purple";
-      }
-
-      return color;
-    },
   },
   created() {
     let self = this;
@@ -199,173 +178,70 @@ export default {
   position: relative;
 }
 
-.navbar-user-dropdown button.button-toggle {
+/* ============ Trigger (avatar + name + LVL badge + chevron) ============ */
+.navbar-user-dropdown .user-info {
   display: flex;
   align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-family: 'Outfit', sans-serif;
+  transition: background 0.3s ease;
 }
 
-.navbar-user-dropdown .button-avatar {
-  width: 50px;
-  height: 50px;
+.navbar-user-dropdown .user-info:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.navbar-user-dropdown .user-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.navbar-user-dropdown .user-meta {
   display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  /* margin-right: 20px; */
-  border-radius: 30%;
-  /* border: 2px solid #eee; */
-  overflow: hidden;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  min-width: 0;
 }
 
-.navbar-user-dropdown .button-avatar .avatar-image {
-  border-radius: 30%;
-}
-
-.navbar-user-dropdown.dropdown-blue .button-avatar {
-  border: 2px solid #559ee4;
-}
-
-.navbar-user-dropdown.dropdown-green .button-avatar {
-  border: 2px solid #ffbc00;
-}
-
-.navbar-user-dropdown.dropdown-orange .button-avatar {
-  border: 2px solid #fca311;
-}
-
-.navbar-user-dropdown.dropdown-red .button-avatar {
-  border: 2px solid #ff4e4e;
-}
-
-.navbar-user-dropdown.dropdown-purple .button-avatar {
-  border: 2px solid #6953f1;
-}
-
-.navbar-user-dropdown.dropdown-partner .button-avatar {
-  border: 2px solid #2f8abe;
-}
-
-.navbar-user-dropdown.dropdown-mod .button-avatar {
-  border: 2px solid #ffbc00;
-}
-
-.navbar-user-dropdown.dropdown-admin .button-avatar {
-  border: 2px solid #ffbc00;
-
-  border: 2px solid #ff4e4e;
-}
-
-.navbar-user-dropdown .button-avatar .avatar-image {
-  width: 100%;
-  height: 100%;
-}
-
-.navbar-user-dropdown .button-info {}
-
-.navbar-user-dropdown .info-username {
-  display: flex;
-  align-items: center;
-  font-size: 16px;
-  background: #ffbc00;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.navbar-user-dropdown .info-username span {
-  /* min-width: 77px; */
-  max-width: 107px;
-  padding-left: 10px;
-  justify-content: center;
-  /* padding: 0px 10px; */
+.navbar-user-dropdown .user-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-main);
+  max-width: 120px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  line-height: 1.2;
 }
 
-.navbar-user-dropdown .info-username svg {
-  width: 10px;
-  margin-left: 5px;
-  fill: #ffffff;
-  transition: all 0.3s ease;
+.navbar-user-dropdown .level-badge {
+  background: rgba(255, 188, 0, 0.15);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  width: fit-content;
+  letter-spacing: 0.3px;
 }
 
-.navbar-user-dropdown.dropdown-open .info-username svg {
+.navbar-user-dropdown .chevron {
+  font-size: 11px;
+  color: var(--text-dim);
+  transition: transform 0.3s ease;
+}
+
+.navbar-user-dropdown.dropdown-open .chevron {
   transform: rotate(180deg);
-}
-
-.navbar-user-dropdown .info-level {
-  height: 17px;
-  margin-top: 2px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 12px;
-  color: #eee;
-}
-
-.navbar-user-dropdown.dropdown-blue .info-level {
-  color: #559ee4;
-}
-
-.navbar-user-dropdown.dropdown-green .info-level {
-  color: #b8e92d;
-}
-
-.navbar-user-dropdown.dropdown-orange .info-level {
-  color: #fca311;
-}
-
-.navbar-user-dropdown.dropdown-red .info-level {
-  color: #ff4e4e;
-}
-
-.navbar-user-dropdown.dropdown-purple .info-level {
-  color: #6953f1;
-}
-
-.navbar-user-dropdown.dropdown-partner .info-level {
-  color: #eca822;
-}
-
-.navbar-user-dropdown.dropdown-mod .info-level {
-  color: #ffb703;
-}
-
-.navbar-user-dropdown.dropdown-admin .info-level {
-  color: #0dd4b1;
-}
-
-.navbar-user-dropdown .rank-box {
-  width: 22px;
-  height: 16px;
-  position: relative;
-  margin-left: 6px;
-  padding: 1px;
-}
-
-.navbar-user-dropdown .rank-box svg {
-  width: 8px;
-}
-
-.navbar-user-dropdown .rank-box::before {
-  content: "";
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: #ffb703;
-  clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 25%, 100% 75%, calc(100% - 3px) 100%, 3px 100%, 0 75%, 0 25%);
-  z-index: -1;
-}
-
-.navbar-user-dropdown .rank-box .box-inner {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #112531;
-  clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 25%, 100% 75%, calc(100% - 3px) 100%, 3px 100%, 0 75%, 0 25%);
+  color: var(--primary);
 }
 
 .navbar-user-dropdown .dropdown-menu {
