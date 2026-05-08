@@ -92,7 +92,7 @@
       v-on:click="$emit('toggle')"
       aria-label="Open trades"
     >
-      <i class="fas fa-cart-shopping"></i>
+      <img src="@/assets/img/trade.png" alt="Trades" class="open-trades-icon" />
     </button>
   </div>
 </template>
@@ -476,47 +476,47 @@ aside#trades.trades-hidden { transform: translateX(100%); }
   background: rgba(46, 213, 115, 0.4);
 }
 
-/* ============ Floating reopen button ============ */
+/* ============ Floating reopen button — uses trade.png as-is (no button chrome) ============ */
 .open-trades-btn {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #000;
+  right: 16px;
+  bottom: 16px;
+  width: 38px;
+  height: 38px;
+  background: transparent;
   border: none;
+  padding: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3),
-              0 0 20px rgba(255, 188, 0, 0.25);
   z-index: 100;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
-.open-trades-btn:hover {
-  background: var(--secondary);
-  transform: scale(1.05);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35),
-              0 0 24px rgba(255, 188, 0, 0.4);
+.open-trades-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
-.open-trades-btn:active {
-  transform: scale(0.97);
-}
+.open-trades-btn:hover { transform: scale(1.05); }
+.open-trades-btn:active { transform: scale(0.95); }
 
 /* ============ Responsive ============ */
 @media only screen and (max-width: 1024px) {
   aside#trades.trades-sidebar {
-    height: calc(100% - 70px);
+    /* On mobile the sidebar takes the full width as a sheet; the show prop
+       still controls the slide-in transform via .trades-hidden.
+       70px navbar at top + 64px MobileTabBar at bottom. */
+    width: 100%;
+    height: calc(100% - 70px - 64px);
     top: 70px;
   }
-  /* Hide trades on mobile entirely; reopen button also hidden */
-  aside#trades.trades-sidebar { transform: translateX(100%); }
-  .open-trades-btn { display: none; }
+
+  /* On mobile the floating trade button is hidden — the MobileTabBar
+     provides the "open trades" action via its rightmost tab. */
+  .open-trades-btn { display: none !important; }
 }
 </style>

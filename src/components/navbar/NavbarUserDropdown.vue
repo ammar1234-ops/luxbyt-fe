@@ -324,17 +324,27 @@ export default {
   fill: #F4F3F5;
 }
 
-@media only screen and (max-width: 500px) {
-  .navbar-user-dropdown .button-avatar {
+/* ============ Mobile (≤ 768px) — avatar-only trigger ============
+   Hide username + LVL badge + chevron, show only the round avatar.
+   Tap on the avatar still toggles the dropdown menu. */
+@media only screen and (max-width: 768px) {
+  .navbar-user-dropdown .user-info {
+    gap: 0;
+    padding: 0;
+  }
+
+  .navbar-user-dropdown .user-info:hover {
+    background: transparent;
+  }
+
+  .navbar-user-dropdown .user-meta,
+  .navbar-user-dropdown .chevron {
     display: none;
   }
 
-  .navbar-user-dropdown .dropdown-menu {
-    top: 56px;
-  }
-
-  .navbar-user-dropdown .info-username span {
-    padding-left: 0;
+  .navbar-user-dropdown .user-avatar {
+    width: 36px;
+    height: 36px;
   }
 }
 </style>

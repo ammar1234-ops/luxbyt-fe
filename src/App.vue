@@ -12,6 +12,8 @@
         'page-nochat': generalChatDesktopShow !== true,
         'page-full': generalChatDesktopShow !== true,
         'page-notrades': !tradesShow,
+        'mobile-chat-open': generalChatMobileShow,
+        'mobile-trades-open': tradesShow,
       }" key="page">
         <!-- <div
         v-else-if="
@@ -38,6 +40,10 @@
         </main>
         <Modals />
         <Notifications />
+        <MobileTabBar
+          :tradesShow="tradesShow"
+          @toggle-trades="tradesShow = !tradesShow"
+        />
       </div>
       <AppMaintenance v-else key="maintenance" />
     </transition>
@@ -51,6 +57,7 @@ import AppMaintenance from "@/components/AppMaintenance";
 import Navbar from "@/components/navbar/Navbar";
 import Chat from "@/components/chat/Chat";
 import TradesSidebar from "@/components/trades/TradesSidebar";
+import MobileTabBar from "@/components/MobileTabBar";
 import Footer from "@/components/footer/Footer";
 import Modals from "@/components/modals/Modals";
 import Notifications from "@/components/notifications/Notifications";
@@ -63,6 +70,7 @@ export default {
     Navbar,
     Chat,
     TradesSidebar,
+    MobileTabBar,
     Footer,
     Modals,
     Notifications,
@@ -70,7 +78,9 @@ export default {
   },
   data() {
     return {
-      tradesShow: true,
+      // Default closed on mobile so it doesn't cover the home page on first
+      // load; user opens via the floating trade.png button. Open on desktop.
+      tradesShow: typeof window !== "undefined" ? window.innerWidth > 1024 : true,
     };
   },
   methods: {
@@ -233,10 +243,13 @@ body .app-page main .slide-fade-enter {
 }
 
 @media only screen and (max-width: 1024px) {
-  /* Mobile: main spans full width; both sidebars are off-screen anyway */
+  /* Mobile: main spans full width; both sidebars are off-screen anyway.
+     Reserve 64px at the bottom for the MobileTabBar so the last bit of the
+     scrolling content isn't hidden behind it. */
   body .app-page main {
     left: 0;
     right: 0;
+    padding-bottom: 64px;
   }
 
   .main-child {

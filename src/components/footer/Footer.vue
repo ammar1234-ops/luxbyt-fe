@@ -304,26 +304,119 @@ export default {
 
 /* ============ Responsive ============ */
 @media (max-width: 1024px) {
-  .footer { padding: 60px 0 30px; margin-top: 60px; }
+  .footer { padding: 56px 0 28px; margin-top: 56px; }
   .footer-top {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
+    margin-bottom: 36px;
   }
 }
 
+/* ============ Mobile (≤ 768px) ============ */
 @media (max-width: 768px) {
-  .footer-container { padding: 0 16px; }
-  .footer-top { gap: 30px; margin-bottom: 40px; }
-  .footer-links {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+  .footer { padding: 40px 0 24px; margin-top: 40px; }
+  .footer-container { padding: 0 18px; }
+
+  /* Brand block: centered, tighter */
+  .footer-brand {
+    align-items: center;
+    text-align: center;
+    gap: 16px;
   }
-  .link-logo { font-size: 28px; }
-  .link-logo .logo-img { height: 32px; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .link-logo {
+    font-size: 26px;
+    margin-bottom: 0;
+  }
+  .link-logo .logo-img { height: 30px; }
+
+  .footer-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .footer-legal-info {
+    margin-top: 4px;
+    gap: 10px;
+  }
+  .footer-legal-text {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* Links: 2-col grid; Games (col 2) spans full width since it has 8 items */
+  .footer-top { gap: 28px; margin-bottom: 28px; }
+  .footer-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 20px;
+  }
+  .footer-links .link-group:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .footer-links .link-group:nth-child(2) {
+    /* Games items inline so the row stays compact instead of going 8 tall */
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  .footer-links .link-group:nth-child(2) h4 {
+    flex-basis: 100%;
+    margin-bottom: 0;
+  }
+  .link-group h4 { font-size: 14px; letter-spacing: 0.8px; }
+  .link-group a { font-size: 13px; }
+
+  /* Socials: centered */
+  .footer-socials {
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .footer-socials a {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+
+  /* Bottom: stacked + centered */
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding-top: 22px;
+  }
+  .footer-copy { font-size: 12px; order: 2; }
+  .footer-legal { order: 1; }
 }
 
-@media (max-width: 500px) {
-  .footer-links { grid-template-columns: 1fr; }
+/* ============ Small phones (≤ 480px) ============ */
+@media (max-width: 480px) {
+  .footer { padding: 32px 0 20px; }
+  .footer-container { padding: 0 14px; }
+
+  /* Stack link groups vertically */
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .footer-links .link-group {
+    align-items: center;
+    text-align: center;
+  }
+  .footer-links .link-group:nth-child(2) {
+    /* Games stays inline (chip-row) for compactness even at 1-col */
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+  }
+
+  .footer-desc { font-size: 12.5px; }
+  .footer-legal-text { font-size: 10.5px; }
+
+  .link-logo { font-size: 24px; }
+  .link-logo .logo-img { height: 28px; }
 }
 </style>

@@ -209,10 +209,10 @@ export default {
 .activity-table th.col-multi { width: 16%; text-align: right; }
 
 /* Trades table column widths */
-.trades-table th.col-user   { width: 22%; }
-.trades-table th.col-item   { width: 44%; }
-.trades-table th.col-time   { width: 16%; }
-.trades-table th.col-action { width: 18%; text-align: right; }
+.trades-table th.col-user   { width: 26%; }
+.trades-table th.col-item   { width: 36%; }
+.trades-table th.col-time   { width: 18%; }
+.trades-table th.col-action { width: 20%; text-align: right; }
 
 /* Trade row cells */
 .trade-row td {
@@ -358,9 +358,9 @@ export default {
   .activity-table th.col-win   { width: 22%; }
 
   /* Trades table mobile */
-  .trades-table th.col-user   { width: 30%; }
-  .trades-table th.col-item   { width: 50%; }
-  .trades-table th.col-action { width: 20%; }
+  .trades-table th.col-user   { width: 34%; }
+  .trades-table th.col-item   { width: 42%; }
+  .trades-table th.col-action { width: 24%; }
   .trade-row td { padding: 10px 12px; font-size: 12px; }
   .trade-row .cell-time { display: none; }
 }

@@ -79,14 +79,24 @@
 
     </aside>
 
-    <!-- Floating reopen button — visible only when chat is closed -->
+    <!-- Floating reopen button (desktop): visible when desktop chat is hidden -->
     <button
       v-show="!generalChatDesktopShow"
-      class="open-chat-btn"
+      class="open-chat-btn open-chat-btn-desktop"
       v-on:click="generalSetChatDesktopShow(true)"
       aria-label="Open chat"
     >
-      <i class="fas fa-comments"></i>
+      <img src="@/assets/img/chat.png" alt="Chat" class="open-chat-icon" />
+    </button>
+
+    <!-- Floating reopen button (mobile): bound to mobile show state -->
+    <button
+      v-show="!generalChatMobileShow"
+      class="open-chat-btn open-chat-btn-mobile"
+      v-on:click="generalSetChatMobileShow(true)"
+      aria-label="Open chat"
+    >
+      <img src="@/assets/img/chat.png" alt="Chat" class="open-chat-icon" />
     </button>
   </div>
 </template>
@@ -513,47 +523,51 @@ aside#chat.chat-hidden-desktop { transform: translateX(-100%); }
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* ============ Floating reopen button (matches new design's open-chat-btn) ============ */
+/* ============ Floating reopen button — uses chat.png as-is (no button chrome) ============ */
 .open-chat-btn {
   position: fixed;
-  left: 20px;
-  bottom: 20px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #000;
+  left: 16px;
+  bottom: 16px;
+  width: 38px;
+  height: 38px;
+  background: transparent;
   border: none;
+  padding: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3),
-              0 0 20px rgba(255, 188, 0, 0.25);
   z-index: 100;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
-.open-chat-btn:hover {
-  background: var(--secondary);
-  transform: scale(1.05);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35),
-              0 0 24px rgba(255, 188, 0, 0.4);
+.open-chat-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
-.open-chat-btn:active { transform: scale(0.97); }
+.open-chat-btn:hover { transform: scale(1.05); }
+.open-chat-btn:active { transform: scale(0.95); }
+
+/* Two variants of the button: desktop one always desktop-only,
+   mobile one mobile-only (positioned above the bottom tab bar). */
+.open-chat-btn-mobile { display: none; }
 
 /* ============ Responsive ============ */
 @media only screen and (max-width: 1024px) {
   aside#chat.chat-sidebar {
-    height: calc(100% - 70px);
+    /* 70px navbar at top + 64px MobileTabBar at bottom */
+    height: calc(100% - 70px - 64px);
     top: 70px;
     left: 0;
   }
 
-  /* Mobile uses the navbar's chat toggle instead of the floating button */
-  .open-chat-btn { display: none; }
+  /* On mobile both floating chat buttons are hidden — the MobileTabBar
+     provides the "open chat" action via its leftmost tab. */
+  .open-chat-btn-desktop,
+  .open-chat-btn-mobile { display: none !important; }
 
   aside#chat.chat-hidden-desktop { transform: translateX(0); }
   aside#chat.chat-hidden-mobile  { transform: translateX(-100%); }

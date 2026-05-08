@@ -2,9 +2,10 @@
   <div class="home">
     <!-- Banner carousel -->
     <div class="banner-carousel">
-      <div class="carousel-track" :style="{ transform: `translateX(-${currentSlide * 100}%)` }">
-        <div v-for="(banner, idx) in banners" :key="idx" class="banner-slide">
-          <img :src="banner.bg" :alt="banner.tag" class="banner-bg" />
+      <div class="carousel-track" :style="trackStyle">
+        <div v-for="(banner, idx) in displayBanners" :key="idx" class="banner-slide">
+          <img :src="banner.bg" :alt="banner.tag" class="banner-bg banner-bg-desktop" />
+          <img :src="banner.bgMobile" :alt="banner.tag" class="banner-bg banner-bg-mobile" />
           <div class="banner-overlay"></div>
           <div class="banner-content">
             <span class="banner-tag">{{ banner.tag }}</span>
@@ -17,21 +18,16 @@
         </div>
       </div>
 
-      <button class="carousel-control prev" v-on:click="prevSlide" aria-label="Previous">
-        <i class="fas fa-chevron-left"></i>
-      </button>
-      <button class="carousel-control next" v-on:click="nextSlide" aria-label="Next">
-        <i class="fas fa-chevron-right"></i>
-      </button>
-
       <div class="carousel-indicators">
-        <span
+        <button
           v-for="(_, idx) in banners"
           :key="idx"
           class="indicator"
-          :class="{ active: idx === currentSlide }"
+          :class="{ active: idx === activeIndicator }"
           v-on:click="goToSlide(idx)"
-        ></span>
+          type="button"
+          aria-label="Go to slide"
+        ></button>
       </div>
     </div>
 
@@ -98,6 +94,10 @@
       <div class="payment-icons">
         <img v-for="(p, i) in paymentIconsLoop" :key="`p-${i}`" :src="p.src" :alt="p.alt" />
       </div>
+      <!-- Mobile-only second row, scrolling right→left -->
+      <div class="payment-icons payment-icons-reverse">
+        <img v-for="(p, i) in paymentIconsLoop" :key="`pr-${i}`" :src="p.src" :alt="p.alt" />
+      </div>
     </section>
   </div>
 </template>
@@ -118,6 +118,7 @@ export default {
   data() {
     return {
       currentSlide: 0,
+      transitionEnabled: true,
       autoScrollInterval: null,
       skinsScrolled: false,
       gamesScrolled: false,
@@ -126,6 +127,7 @@ export default {
       banners: [
         {
           bg: banner("marketplace.png"),
+          bgMobile: banner("marketplace-mobile.png"),
           tag: "MARKETPLACE",
           title: "Buy, Sell, and Trade CS2 Skins — Turn Your Inventory Into More",
           subtitle: "Trade instantly. Play on your terms. Withdraw anytime.",
@@ -135,6 +137,7 @@ export default {
         },
         {
           bg: banner("leaderboard.png"),
+          bgMobile: banner("leaderboard-mobile.png"),
           tag: "COMPETITION",
           title: "Monthly Leaderboard Race",
           subtitle: "Compete with other players and win a share of $50,000.",
@@ -144,6 +147,7 @@ export default {
         },
         {
           bg: banner("discord.png"),
+          bgMobile: banner("discord-mobile.png"),
           tag: "COMMUNITY",
           title: "Join Our Discord Community",
           subtitle: "Get exclusive giveaways, updates, and chat with thousands of players.",
@@ -153,6 +157,7 @@ export default {
         },
         {
           bg: banner("house-edge.png"),
+          bgMobile: banner("lowesthouseedge-mobile.png"),
           tag: "FAIR PLAY",
           title: "Lowest House Edge in the Market",
           subtitle: "We believe in fairness. Play with the best odds available today.",
@@ -207,14 +212,40 @@ export default {
     paymentIconsLoop() {
       return [...this.paymentIcons, ...this.paymentIcons];
     },
+    // Append a clone of the first banner so the last → first transition can
+    // animate forward instead of snapping back across all slides.
+    displayBanners() {
+      return [...this.banners, this.banners[0]];
+    },
+    activeIndicator() {
+      return this.currentSlide % this.banners.length;
+    },
+    trackStyle() {
+      return {
+        transform: `translateX(-${this.currentSlide * 100}%)`,
+        transition: this.transitionEnabled
+          ? "transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1)"
+          : "none",
+      };
+    },
   },
   methods: {
     ...mapActions(["modalsSetShow", "modalsSetData"]),
     nextSlide() {
-      this.currentSlide = (this.currentSlide + 1) % this.banners.length;
-    },
-    prevSlide() {
-      this.currentSlide = (this.currentSlide - 1 + this.banners.length) % this.banners.length;
+      this.currentSlide += 1;
+      // After animating onto the cloned slide, snap back to the real first
+      // slide with no transition so the loop appears seamless.
+      if (this.currentSlide === this.banners.length) {
+        setTimeout(() => {
+          this.transitionEnabled = false;
+          this.currentSlide = 0;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              this.transitionEnabled = true;
+            });
+          });
+        }, 600);
+      }
     },
     goToSlide(idx) {
       this.currentSlide = idx;
@@ -285,7 +316,6 @@ export default {
   display: flex;
   height: 100%;
   width: 100%;
-  transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 .banner-slide {
@@ -310,6 +340,9 @@ export default {
   z-index: 1;
 }
 
+/* Mobile banner is hidden by default, shown only on small viewports */
+.banner-bg-mobile { display: none; }
+
 .banner-overlay {
   position: absolute;
   inset: 0;
@@ -328,7 +361,7 @@ export default {
   font-weight: 800;
   letter-spacing: 2px;
   font-size: 12px;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
   display: block;
 }
 
@@ -370,26 +403,6 @@ export default {
   color: #fff;
 }
 
-.carousel-control {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
-  cursor: pointer;
-  z-index: 10;
-  backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
-}
-
-.carousel-control:hover { background: rgba(255, 255, 255, 0.2); }
-.carousel-control.prev { left: 24px; }
-.carousel-control.next { right: 24px; }
-
 .carousel-indicators {
   position: absolute;
   bottom: 26px;
@@ -402,11 +415,15 @@ export default {
 .indicator {
   width: 28px;
   height: 4px;
-  background: rgba(255, 255, 255, 0.2);
+  padding: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
   border-radius: 2px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
+
+.indicator:hover { background: rgba(255, 188, 0, 0.6); }
 
 .indicator.active {
   background: var(--primary);
@@ -423,7 +440,7 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .section-title {
@@ -452,12 +469,12 @@ export default {
 /* ============ Featured Skins ============ */
 .skins-carousel-wrapper {
   position: relative;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .skins-grid {
   display: flex;
-  gap: 20px;
+  gap: 15px;
   overflow-x: auto;
   scroll-behavior: smooth;
   padding-bottom: 18px;
@@ -467,11 +484,11 @@ export default {
 .skins-grid::-webkit-scrollbar { display: none; }
 
 .skin-card {
-  min-width: 180px;
+  min-width: 200px;
   background: var(--bg-card);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
-  padding: 14px;
+  padding: 15px;
   position: relative;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   cursor: pointer;
@@ -509,7 +526,7 @@ export default {
 }
 
 .skin-img-wrapper {
-  height: 120px;
+  height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -682,9 +699,19 @@ export default {
 .payment-icons:hover { animation-play-state: paused; }
 .payment-icons img:hover { filter: opacity(1); transform: scale(1.1); }
 
+/* Hidden by default; shown only on mobile as a second row going right→left */
+.payment-icons-reverse {
+  display: none;
+}
+
 @keyframes payment-scroll {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
+}
+
+@keyframes payment-scroll-reverse {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
 }
 
 /* ============ Responsive ============ */
@@ -699,22 +726,37 @@ export default {
 }
 
 @media (max-width: 768px) {
-  .banner-carousel { border-radius: 18px; }
+  /* Switch to the 1:1 mobile artwork: swap which <img> renders, and flip
+     the carousel's aspect-ratio to match (square). */
+  .banner-bg-desktop { display: none; }
+  .banner-bg-mobile  { display: block; }
+  .banner-carousel {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+    border-radius: 18px;
+    margin: 0 12px;
+  }
   .banner-slide { padding: 0 30px; }
   .banner-title { font-size: 24px; }
   .banner-subtitle { font-size: 13px; margin-bottom: 18px; }
   .banner-cta { padding: 11px 20px; font-size: 13px; }
-  .carousel-control { width: 38px; height: 38px; }
-  .carousel-control.prev { left: 8px; }
-  .carousel-control.next { right: 8px; }
   .carousel-indicators { left: 30px; bottom: 16px; }
   .indicator { width: 20px; }
   .indicator.active { width: 32px; }
 
-  .section { padding: 0 4px; }
+  .section { padding: 0 12px; }
   .section-title { font-size: 17px; }
-  .skin-card { min-width: 150px; padding: 12px; }
-  .skin-img-wrapper { height: 100px; }
+  .skin-card { min-width: 170px; padding: 14px; }
+  .skin-img-wrapper { height: 115px; }
   .game-card { min-width: 150px; height: 220px; }
+
+  /* Two-row payment strip: top row left→right, bottom row right→left */
+  .payment-strip { padding: 10px 0; display: flex; flex-direction: column; gap: 10px; }
+  .payment-icons { gap: 40px; padding: 0 20px; }
+  .payment-icons img { height: 18px; }
+  .payment-icons-reverse {
+    display: flex;
+    animation: payment-scroll-reverse 30s linear infinite;
+  }
 }
 </style>

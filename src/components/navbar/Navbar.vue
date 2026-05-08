@@ -1,6 +1,6 @@
 <template>
   <header id="navbar" class="main-header">
-    <!-- LEFT: logo + nav -->
+    <!-- LEFT: logo + (desktop only) nav -->
     <div class="header-left">
       <router-link to="/" class="logo">
         <span class="lux">LUX</span>
@@ -44,10 +44,6 @@
     <!-- RIGHT: leaderboard + notifications + user dropdown -->
     <div class="header-right">
       <template v-if="authUser.user !== null">
-        <button class="mobile-chat-btn" v-on:click="chatToggle" aria-label="Toggle chat">
-          <i class="fas fa-comments"></i>
-        </button>
-
         <router-link to="/leaderboard" class="leaderboard-btn">
           <i class="fas fa-crown"></i>
           <span>Leaderboard</span>
@@ -64,6 +60,7 @@
       </template>
       <AuthButton v-else />
     </div>
+
   </header>
 </template>
 
@@ -108,9 +105,6 @@ export default {
     ]),
     menuDropdownToggle() {
       this.menuDropdownOpen = !this.menuDropdownOpen;
-    },
-    chatToggle() {
-      this.generalSetChatMobileShow(!this.generalChatMobileShow);
     },
     notificationButtonClick() {
       // Placeholder — wire to notifications panel/modal.
@@ -399,27 +393,6 @@ export default {
   box-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
 }
 
-/* Mobile chat toggle (only visible <= 1024px) */
-.mobile-chat-btn {
-  display: none;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--glass-border);
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-dim);
-  font-size: 16px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.mobile-chat-btn:hover {
-  color: var(--primary);
-  border-color: rgba(255, 188, 0, 0.3);
-}
-
 /* ============ Responsive ============ */
 @media only screen and (max-width: 1280px) {
   #navbar.main-header { padding: 0 20px; gap: 16px; }
@@ -434,28 +407,63 @@ export default {
 }
 
 @media only screen and (max-width: 1024px) {
-  .mobile-chat-btn { display: inline-flex; }
   .leaderboard-btn span { display: none; }
   .leaderboard-btn { padding: 9px 12px; }
 }
 
+/* ============ Mobile (≤ 768px) — 3-section header ============
+   LEFT:   logo icon only (no LUX/BYT text)
+   CENTER: balance + CASHIER
+   RIGHT:  notification bell + avatar (NavbarUserDropdown is collapsed
+           to avatar-only via its own scoped CSS). */
 @media only screen and (max-width: 768px) {
-  #navbar.main-header { height: 70px; padding: 0 12px; gap: 10px; }
-  .logo { font-size: 22px; }
-  .logo-img { height: 26px; }
-  .main-nav { gap: 4px; }
-  .nav-btn { padding: 8px 10px; }
+  #navbar.main-header {
+    height: 64px;
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  /* Left: hide all desktop nav items, hide the LUX/BYT text spans,
+     keep only the icon image. */
+  .main-nav { display: none; }
+  .logo .lux,
+  .logo .byt { display: none; }
+  .logo { padding: 0; gap: 0; }
+  .logo-img { height: 32px; }
+  .header-left { gap: 0; flex: 0 0 auto; }
+
+  /* Center: tighter balance card */
+  .header-center { flex: 1; justify-content: center; }
   .balance-card { padding: 4px; }
-  .balance-info { padding: 0 10px; gap: 8px; }
-  .balance-amount { font-size: 14px; }
-  .cashier-btn { padding: 8px 14px; font-size: 12px; }
-  .header-right { gap: 10px; }
+  .balance-info { padding: 0 8px; gap: 6px; }
+  .balance-amount { font-size: 13px; }
+  .gem-icon { width: 16px; height: 16px; }
+  .cashier-btn {
+    padding: 7px 12px;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+  }
+
+  /* Right: hide the gold leaderboard button entirely (in menu sheet),
+     keep notification bell + user-avatar dropdown. */
+  .leaderboard-btn { display: none; }
+  .header-right {
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+  .notification-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
 }
 
-@media only screen and (max-width: 560px) {
-  .main-nav { display: none; }
-  .header-left { gap: 8px; }
-  .header-center { flex: 1; justify-content: flex-end; }
-  .leaderboard-btn { display: none; }
+@media only screen and (max-width: 380px) {
+  /* Smallest phones: drop the cashier label gap a touch more */
+  #navbar.main-header { padding: 0 8px; gap: 6px; }
+  .balance-info { padding: 0 6px; }
+  .balance-amount { font-size: 12px; }
+  .cashier-btn { padding: 6px 10px; font-size: 10.5px; }
 }
 </style>
