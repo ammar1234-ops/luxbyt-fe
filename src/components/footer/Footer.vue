@@ -97,7 +97,7 @@ export default {
   background: #0a0a0c;
   border-top: 1px solid var(--glass-border);
   padding: 80px 0 40px;
-  margin-top: 80px;
+  margin-top: 50px;
   font-family: 'Outfit', sans-serif;
   color: var(--text-main);
 }

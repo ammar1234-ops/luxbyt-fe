@@ -38,6 +38,7 @@ import FairTowers from "../views/fair/FairTowers.vue";
 import FairUpgrader from "../views/fair/FairUpgrader.vue";
 import Faq from "../views/Faq.vue";
 import Terms from "../views/Terms.vue";
+import Privacy from "../views/Privacy.vue";
 import Affiliate from "../views/Affiliate.vue";
 import Rewards from "../views/Rewards.vue";
 import Marketplace from "../views/Marketplace.vue";
@@ -351,7 +352,6 @@ const routes = [
     path: "/marketplace",
     name: "Marketplace",
     component: Marketplace,
-    meta: { auth: true }
   },
   {
     path: "/faq",
@@ -362,6 +362,11 @@ const routes = [
     path: "/terms",
     name: "Terms",
     component: Terms,
+  },
+  {
+    path: "/privacy",
+    name: "Privacy",
+    component: Privacy,
   },
   {
     path: "/admin",

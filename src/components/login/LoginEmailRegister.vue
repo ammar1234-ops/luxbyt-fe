@@ -145,9 +145,7 @@ export default {
     },
     loginTermsButton() {
       this.modalsSetShow(null);
-      setTimeout(() => {
-        this.modalsSetShow("Terms");
-      }, 300);
+      this.$router.push("/terms");
     },
     loginSteamAction() {
       window.location.href = `${process.env.VUE_APP_BACKEND_URL}/auth/steam`;
@@ -411,13 +409,15 @@ export default {
 
 .modal-login .button-oauth.button-google,
 .modal-login .button-oauth.button-steam {
-  background: #1b2838;
+  background: #0d0d0d;
+  border: 1px solid #1f1f1f;
   color: #fff;
 }
 
 .modal-login .button-oauth.button-google:hover,
 .modal-login .button-oauth.button-steam:hover {
-  background: #2a3f5f;
+  background: #1a1a1a;
+  border-color: #2a2a2a;
 }
 
 .modal-login .button-roblox {

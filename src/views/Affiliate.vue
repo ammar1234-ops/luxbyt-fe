@@ -461,8 +461,8 @@ export default {
           yAxisID: 'yUsers',
           data: [],
           fill: true,
-          backgroundColor: '#00C74D33',
-          borderColor: '#00c74d',
+          backgroundColor: 'rgba(255, 188, 0, 0.18)',
+          borderColor: '#ffbc00',
           pointRadius: 5,
           pointBorderColor: '#ffffff'
         }
@@ -574,7 +574,7 @@ export default {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: #0D1318;
+  background: #141414;
   border-radius: 10px;
   padding: 10px;
 }
@@ -677,7 +677,7 @@ export default {
   gap: 0.8%;
   border-radius: 10px;
   padding: 10px 20px 10px 10px;
-  background:#0D1318;
+  background:#141414;
 }
 
 .page-affiliates .stats-element {
@@ -699,15 +699,15 @@ export default {
 }
 
 .page-affiliates .element-title {
-  WIDTH: 100%;
-  HEIGHT: 50%;
+  width: 100%;
+  height: 50%;
   font-family: ADLaM Display;
   font-size: 13px;
   align-content: center;
   font-weight: 400;
-  color: #d6f09d;
+  color: #ffbc00;
   text-align: center;
-  border-bottom: #98cfad28 1px solid;
+  border-bottom: 1px solid rgba(255, 188, 0, 0.18);
   margin-bottom: 5px;
 }
 
@@ -759,19 +759,18 @@ export default {
 .page-affiliates .growth-wrapper {
   width: calc(100% - 410px);
   border-radius: 15px;
-  background: radial-gradient(180% 125% at 50% 15%, #032B4F00 0%, #131f1b 100%);
-  background:#0D1318;
+  background: #141414;
   padding: 10px;
   overflow: hidden;
-  box-shadow: 0px 16.112px 50.349px 0px #00000040;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.4);
 }
 
 .page-affiliates .affiliate-growth {
   width: 100%;
   height: 310px;
   border-radius: 10px;
-  background: radial-gradient(180% 125% at 50% 15%, #032B4F00 0%, #131f1b 100%);
-  border: 1px solid #134925;
+  background: radial-gradient(180% 125% at 50% 15%, rgba(255, 188, 0, 0.04) 0%, #0d0d0d 100%);
+  border: 1px solid rgba(255, 188, 0, 0.18);
   overflow: hidden;
 }
 
@@ -813,7 +812,7 @@ export default {
   width: 100%;
   height: 310px;
   border-radius: 5px;
-  background: radial-gradient(180% 125% at 50% 15%, #032B4F00 0%, #131f1b 100%);
+  background: radial-gradient(180% 125% at 50% 15%, rgba(255, 188, 0, 0.04) 0%, #0d0d0d 100%);
   overflow: hidden;
 }
 
@@ -821,8 +820,8 @@ export default {
   width: 100%;
   height: 100%;
   position: relative;
-  background: repeating-linear-gradient(#134b26 0 1px, transparent 1px 100%),
-    repeating-linear-gradient(90deg, #134b26 0 1px, transparent 1px 100%);
+  background: repeating-linear-gradient(rgba(255, 188, 0, 0.08) 0 1px, transparent 1px 100%),
+    repeating-linear-gradient(90deg, rgba(255, 188, 0, 0.08) 0 1px, transparent 1px 100%);
   background-size: 7.69% 41.66px;
 }
 
@@ -860,12 +859,12 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #03142245;
+  background: #0d0d0d;
 }
 
 .list-pagination button:disabled .button-inner {
-  background: #03142245;
-  box-shadow: inset 0px 2px 4px #00000059;
+  background: #060606;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
 }
 
 .list-pagination button .button-inner svg {

@@ -79,15 +79,33 @@ export default {
 <style scoped>
 div.battles-filter-sort-cases {
     width: 190px;
-    height: 44px;
+    height: 40px;
     position: relative;
-    padding: 1px;
-    background: #0d0d0d;
-    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
     display: flex;
+    font-family: 'Outfit', sans-serif;
+    transition: border-color 0.2s ease, background 0.2s ease;
 }
 
+div.battles-filter-sort-cases:hover {
+    border-color: rgba(255, 188, 0, 0.3);
+}
 
+div.battles-filter-sort-cases.filter-open {
+    border-color: rgba(255, 188, 0, 0.4);
+    background: rgba(255, 188, 0, 0.06);
+}
+
+div.battles-filter-sort-cases button.button-toggle {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
 
 div.battles-filter-sort-cases .button-inner {
     width: 100%;
@@ -95,97 +113,119 @@ div.battles-filter-sort-cases .button-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 15px;
-
+    padding: 0 14px;
 }
 
 div.battles-filter-sort-cases .button-inner svg.toggle-icon {
     width: 9px;
-    fill: #bbbfd0;
+    fill: var(--text-dim);
     transition: all 0.3s ease;
 }
 
-div.battles-filter-sort-cases.cases-lowest .button-inner svg.toggle-icon {
+div.battles-filter-sort-cases.filter-open .button-inner svg.toggle-icon {
     transform: rotate(180deg);
+    fill: var(--primary);
 }
 
 div.battles-filter-sort-cases .inner-value {
     display: flex;
     align-items: center;
-    font-size: 14px;
-
+    gap: 4px;
+    font-size: 12px;
     font-weight: 600;
-    color: #A4ABC0;
+    color: var(--text-dim);
 }
 
 div.battles-filter-sort-cases .inner-value svg {
-    width: 16px;
-    margin-right: 8px;
-    fill: #ffbc00;
+    width: 14px;
+    margin-right: 6px;
+    fill: var(--primary);
 }
 
 div.battles-filter-sort-cases .inner-value span {
     text-transform: uppercase;
-    margin-left: 5px;
-  
-    color: #fff;
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-main);
 }
 
 .battles-filter-sort-cases .sort-menu {
     width: 100%;
     min-width: 150px;
-    height: 0;
     position: absolute;
-    top: 51px;
+    top: calc(100% + 8px);
     right: 0;
-    overflow: hidden;
-    transition: height 0.2s ease;
-    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
 }
 
 .battles-filter-sort-cases.filter-open .sort-menu {
-    height: 237px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
 .battles-filter-sort-cases .menu-inner {
     width: 100%;
-    background: #0d0d0d;
-    border-radius: 8px;
-    border: 1px solid #1c3a31;
+    padding: 6px;
+    background: rgba(13, 13, 13, 0.96);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .battles-filter-sort-cases .menu-inner button {
     width: 100%;
-    height: 47px;
+    height: 36px;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    padding: 0 14px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #eee;
-    /* border-bottom: 1px solid #1c3a31; */
-    transition: all 0.3s ease;
-}
-
-.battles-filter-sort-cases .menu-inner button:last-child {
-    border-bottom: none;
+    padding: 0 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .battles-filter-sort-cases .menu-inner button:hover {
-    background: #13425826;
+    background: rgba(255, 188, 0, 0.08);
+    color: var(--primary);
 }
 
-@media only screen and (max-width: 768px) {
+@media (max-width: 768px) {
 
     div.battles-filter-sort-cases {
-        width: 63px;
-        /* margin-top: 8px; */
+        width: 44px;
+        flex-shrink: 0;
+    }
+
+    div.battles-filter-sort-cases .button-inner {
+        padding: 0 10px;
+        justify-content: center;
+        gap: 4px;
     }
 
     .battles-filter-sort-cases .button-inner .inner-value .text,
-    .battles-filter-sort-cases .button-inner .inner-value span,
-    .b {
+    .battles-filter-sort-cases .button-inner .inner-value span {
+        display: none;
+    }
+
+    .battles-filter-sort-cases .inner-value svg {
+        margin-right: 0;
+    }
+
+    .battles-filter-sort-cases .button-inner svg.toggle-icon {
         display: none;
     }
 

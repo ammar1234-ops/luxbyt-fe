@@ -101,7 +101,7 @@
 const skin = (file) => require(`@/assets/img/skins/${file}`);
 
 export default {
-  name: "TradesSidebar",
+  name: "TradeSidebar",
   props: {
     show: { type: Boolean, default: true },
   },
@@ -196,9 +196,9 @@ export default {
 /* ============ Sidebar shell ============ */
 aside#trades.trades-sidebar {
   width: 320px;
-  height: calc(100% - 90px);
+  height: calc(100% - 80px);
   position: fixed;
-  top: 90px;
+  top: 80px;
   right: 0;
   z-index: 10;
   display: flex;
@@ -511,8 +511,8 @@ aside#trades.trades-hidden { transform: translateX(100%); }
        still controls the slide-in transform via .trades-hidden.
        70px navbar at top + 64px MobileTabBar at bottom. */
     width: 100%;
-    height: calc(100% - 70px - 64px);
-    top: 70px;
+    height: calc(100% - 60px - 64px);
+    top: 60px;
   }
 
   /* On mobile the floating trade button is hidden — the MobileTabBar

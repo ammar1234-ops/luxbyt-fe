@@ -1,21 +1,25 @@
 <template>
   <div class="battles-overview">
     <div class="overview-header">
-      <div class="header-sort">
-        <button v-on:click="battlesSetFilterSortGames('price')"
-          v-bind:class="{ 'button-active': battlesFilterSortGames === 'price' }">
-          Price
-        </button>
-        <button v-on:click="battlesSetFilterSortGames('date')"
-          v-bind:class="{ 'button-active': battlesFilterSortGames === 'date' }">
-          Date
-        </button>
+      <div class="header-title">
+        <h2><i class="fas fa-fist-raised"></i> Case Battles</h2>
+        <span class="active-pill">{{ battlesGames.length }} active</span>
       </div>
-      <div class="header-active">
-        Active Battles <span>{{ battlesGames.length }}</span>
+      <div class="header-controls">
+        <div class="header-sort">
+          <button v-on:click="battlesSetFilterSortGames('price')"
+            v-bind:class="{ 'button-active': battlesFilterSortGames === 'price' }">
+            Price
+          </button>
+          <button v-on:click="battlesSetFilterSortGames('date')"
+            v-bind:class="{ 'button-active': battlesFilterSortGames === 'date' }">
+            Date
+          </button>
+        </div>
+        <router-link to="/battles/create" class="link-create">
+          <i class="fas fa-plus"></i> Create Battle
+        </router-link>
       </div>
-      <router-link to="/battles/create" class="link-create">
-        Create Battle</router-link>
     </div>
     <div class="overview-content">
       <transition name="fade" mode="out-in">
@@ -31,7 +35,12 @@
           <BattlesGameElement v-for="game of battlesGetGames" v-bind:key="game._id" v-bind:game="game" />
         </div>
         <div v-else class="content-empty" key="empty">
-          There are no battles.
+          <i class="fas fa-fist-raised"></i>
+          <h3>No active battles</h3>
+          <p>Be the first — start a battle and others will join.</p>
+          <router-link to="/battles/create" class="empty-cta">
+            <i class="fas fa-plus"></i> Create Battle
+          </router-link>
         </div>
       </transition>
     </div>
@@ -97,122 +106,142 @@ export default {
 
 <style scoped>
 .battles-overview {
-  margin-top: 30px;
   width: 100%;
+  max-width: 1400px;
+  font-family: 'Outfit', sans-serif;
 }
 
+/* ============ Header ============ */
 .battles-overview .overview-header {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  justify-self: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.battles-overview .header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.battles-overview .header-title h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-main);
+}
+
+.battles-overview .header-title h2 i { color: var(--primary); font-size: 18px; }
+
+.battles-overview .active-pill {
+  background: rgba(255, 188, 0, 0.12);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 188, 0, 0.2);
+}
+
+.battles-overview .header-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .battles-overview .header-sort {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
 }
 
 .battles-overview .header-sort button {
-  width: 100px;
-  height: 44px;
-  margin-right: 12px;
-  padding: 0 16px;
-  border-radius: 5px;
-
-  font-size: 14px;
-  font-weight: 500;
-  color: #ffbc00;
-  background:#0D1318;
-
-  
-  transition: all 0.3s ease-out;
-}
-
-.battles-overview .header-sort button:last-of-type {
-  margin-right: 0;
+  height: 100%;
+  min-width: 72px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .battles-overview .header-sort button:hover {
-  color: #fff;
-  background: #1a1a1a;
+  color: var(--text-main);
 }
 
 .battles-overview .header-sort button.button-active {
-  color: #fff;
-  background: #1a1a1a;
-}
-
-.battles-overview .header-active {
-  width: calc(100% - 520px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 300;
-  color: #ffbc00;
-  gap: 10px;
-}
-
-.battles-overview .header-active span {
-  font-size: 20px;
-  color: #fff;
+  color: #000;
+  background: var(--primary);
 }
 
 .battles-overview a.link-create {
-  height: 44px;
-  width: 200px;
-
-  display: flex;
-  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
+  display: inline-flex;
   align-items: center;
-  margin-left: 16px;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #eee;
-  background: #060606;
-
-  transition: all 0.3s ease;
-  font-weight: 400;
-  line-height: 27.01px;
-  text-shadow: 0px 3.833px 3.833px #0000003B;
   gap: 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #000;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(255, 188, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .battles-overview a.link-create:hover {
-  color: #fff;
-  background: #1a1a1a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 188, 0, 0.45);
+  filter: brightness(1.05);
 }
 
+.battles-overview a.link-create i { font-size: 12px; }
+
+/* ============ List ============ */
 .battles-overview .overview-content {
   width: 100%;
-  margin-top: 26px;
 }
 
 .battles-overview .content-list,
 .battles-overview .content-loading {
   width: 100%;
-}
-
-.battles-overview .content-loading.fade-leave-active {
-  transition: opacity 0.5s;
-}
-
-.battles-overview .content-loading.fade-leave-to {
-  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .battles-overview .loading-placeholder {
   width: 100%;
   height: 120px;
   position: relative;
-  margin-top: 16px;
-  border-radius: 5px;
-  background: #060606;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
   overflow: hidden;
 }
 
@@ -223,76 +252,112 @@ export default {
   content: "";
   top: 0;
   left: 0;
-  animation-name: loading_animation-067562f0;
-  animation-duration: 1s;
-  animation-timing-function: ease;
+  animation-name: battles-shimmer;
+  animation-duration: 1.4s;
+  animation-timing-function: linear;
   animation-iteration-count: infinite;
   background: linear-gradient(90deg,
-      hsla(0, 0%, 100%, 0) 0,
-      hsla(0, 0%, 100%, 0.1) 50%,
-      hsla(0, 0%, 100%, 0));
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(255, 255, 255, 0) 100%);
 }
 
-.battles-overview .loading-placeholder:first-child {
-  margin-top: 0;
+@keyframes battles-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
+/* ============ Empty state ============ */
 .battles-overview .content-empty {
   width: 100%;
-  height: 220px;
+  padding: 60px 20px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px dashed var(--glass-border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+}
 
-  font-size: 20px;
+.battles-overview .content-empty i {
+  font-size: 32px;
+  color: var(--primary);
+  opacity: 0.7;
+}
 
-  color: #ffffff;
-  /* text-shadow: 0 0 20px 3px #212732; */
+.battles-overview .content-empty h3 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.battles-overview .content-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.battles-overview .empty-cta {
+  margin-top: 8px;
+  height: 40px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #000;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(255, 188, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.battles-overview .empty-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 188, 0, 0.45);
 }
 
 .battles-overview .content-empty.fade-enter-active,
-.battles-overview .content-list.fade-enter-active {
-  transition: opacity 0.5s;
+.battles-overview .content-list.fade-enter-active,
+.battles-overview .content-loading.fade-leave-active {
+  transition: opacity 0.4s;
 }
 
 .battles-overview .content-empty.fade-enter-from,
-.battles-overview .content-list.fade-enter-from {
+.battles-overview .content-list.fade-enter-from,
+.battles-overview .content-loading.fade-leave-to {
   opacity: 0;
 }
 
-@keyframes loading_animation-067562f0 {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  50% {
-    transform: translateX(100%);
-  }
-
-  to {
-    transform: translateX(100%);
-  }
-}
-
-@container main (max-width: 1024px) {
-  .battles-overview {
-    margin-top: 10px;
-  }
-}
-
+/* ============ Responsive ============ */
 @container main (max-width: 768px) {
-  .battles-overview {
-    margin-top: 0px;
+  /* Match the actual battle card's mobile height (3 stacked rows). */
+  .battles-overview .loading-placeholder { height: 180px; }
+
+  .battles-overview .overview-header {
+    margin-bottom: 16px;
+    gap: 12px;
   }
 
-  .battles-overview .header-active {
-    width: auto;
+  .battles-overview .header-title h2 { font-size: 18px; }
+
+  .battles-overview .header-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
   }
+
+  .battles-overview .header-sort { flex: 1; justify-content: center; }
 
   .battles-overview a.link-create {
-    width: 100%;
-    margin-left: 0;
-    margin-top: 20px;
+    flex: 1;
+    justify-content: center;
   }
 }
 </style>

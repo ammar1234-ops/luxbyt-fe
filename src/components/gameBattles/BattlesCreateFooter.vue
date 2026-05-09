@@ -123,71 +123,74 @@ export default {
 <style scoped>
 .battles-create .create-options {
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 7px;
+  display: grid;
+  /* Always 3 columns. minmax(0, 1fr) allows cards to shrink instead of
+     wrapping when the container is narrow. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .battles-create .options-element {
-  width: calc(33.33% - 8px);
   display: flex;
   align-items: center;
-  margin-top: 8px;
-  margin-right: 12px;
-  padding: 15px 20px;
-  border-radius: 8px;
-  background: #060606;
-  backdrop-filter: blur(5px);
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.2s ease;
 }
 
-.battles-create .options-element:nth-child(3n) {
-  margin-right: 0;
+.battles-create .options-element:hover {
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .battles-create .options-element svg {
-  width: 28px;
-  height: 28px;
-  margin-right: 20px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
 }
 
-.battles-create .options-element.element-crazy svg {
-  fill: #fd3b31;
-}
-
-.battles-create .options-element.element-funding svg {
-  fill: #00c74d;
-}
-
-.battles-create .options-element.element-private svg {
-  fill: #5ae4cd;
-}
+/* Per-option SVG accent colors stay distinct so each option is recognizable */
+.battles-create .options-element.element-crazy svg { fill: var(--accent); }
+.battles-create .options-element.element-funding svg { fill: var(--primary); }
+.battles-create .options-element.element-private svg { fill: var(--text-dim); }
 
 .battles-create .element-text {
-  width: calc(100% - 102px);
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  margin-right: 10px;
-  font-size: 12px;
-  font-weight: 300;
-  color: #f8f8f8;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
+  line-height: 1.4;
+  word-break: break-word;
 }
 
 .battles-create .element-text span {
-  font-size: 16px;
-  font-weight: 650;
-  color: #46eb4e;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.2px;
 }
 
 .battles-create button.button-toggle {
-  width: 44px;
+  width: 42px;
   height: 24px;
   position: relative;
-  border-radius: 34px;
-  background: #FD833166;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
 }
 
 .battles-create button.button-toggle.button-active {
-  background: #00C74D66;
+  background: rgba(255, 188, 0, 0.3);
 }
 
 .battles-create button.button-toggle .toggle-slider {
@@ -197,37 +200,14 @@ export default {
   left: 3px;
   bottom: 3px;
   border-radius: 50%;
-  background: #ffd23e;
+  background: var(--text-dim);
   transition: all 0.3s ease;
 }
 
 .battles-create button.button-toggle.button-active .toggle-slider {
-  transform: translateX(20px);
-  background: #00c74d;
+  transform: translateX(18px);
+  background: var(--primary);
 }
 
-@container main (max-width: 950px) {
-  .battles-create .options-element {
-    width: calc(50% - 6px);
-  }
-
-  .battles-create .options-element:nth-child(3n) {
-    margin-right: 12px;
-  }
-
-  .battles-create .options-element:nth-child(2n) {
-    margin-right: 0;
-  }
-}
-
-@container main (max-width: 768px) {
-  .battles-create button.button-add {
-    width: calc(25% - 6px);
-  }
-
-  .battles-create .options-element {
-    width: 100%;
-    margin-right: 0 !important;
-  }
-}
+/* auto-fit handles the wrapping naturally — no breakpoint overrides needed. */
 </style>

@@ -1,9 +1,9 @@
-rain-contentrgba<template>
+<template>
   <div class="chat-message-element" v-bind:class="{
-    'element-rain': message.type === 'rainTip',
+    'element-rain': message.type === 'rainTip' || message.type === 'rainCompleted',
     'element-system': message.type === 'system',
   }">
-    <div v-if="message.type === 'rainTip'" class="element-rain">
+    <div v-if="message.type === 'rainTip' || message.type === 'rainCompleted'" class="element-rain">
       <div v-if="rainEnabled" class="rain-top">
         <button class="button-user">
           <AvatarImage v-bind:image="'system'" />

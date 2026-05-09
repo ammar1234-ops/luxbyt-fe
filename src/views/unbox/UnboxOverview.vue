@@ -111,9 +111,9 @@ export default {
     width: 100%;
     display: grid;
     justify-content: center;
-    grid-template-columns: repeat(4, minmax(150px, 350px));
-    column-gap: 20px;
-    row-gap: 10px;
+    grid-template-columns: repeat(5, minmax(140px, 280px));
+    column-gap: 16px;
+    row-gap: 16px;
 }
 
 .cases-overview .content-loading.fade-leave-active {
@@ -128,10 +128,10 @@ export default {
     width: 100%;
     aspect-ratio: 1;
     position: relative;
-
-    border-radius: 18px;
-    background: #060606;
-    overflow: hidden
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
 }
 
 .cases-overview .loading-placeholder:after {
@@ -141,23 +141,25 @@ export default {
     content: "";
     top: 0;
     left: 0;
-    animation-name: loading_animation-400baee6;
-    animation-duration: 1s;
-    animation-timing-function: ease;
+    animation-name: cases-shimmer;
+    animation-duration: 1.4s;
+    animation-timing-function: linear;
     animation-iteration-count: infinite;
-    background: linear-gradient(90deg, hsla(0, 0%, 100%, 0) 0, hsla(0, 0%, 100%, .1) 50%, hsla(0, 0%, 100%, 0))
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0) 100%);
 }
 
 .cases-overview .content-empty {
     width: 100%;
-    height: 220px;
+    padding: 60px 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-
+    border: 1px dashed var(--glass-border);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
     font-size: 14px;
-  
-    color: #626c7e
+    font-weight: 600;
+    color: var(--text-dim);
 }
 
 .cases-overview .content-empty.fade-enter-active,
@@ -170,25 +172,16 @@ export default {
     opacity: 0
 }
 
-@keyframes loading_animation-400baee6 {
-    0% {
-        transform: translateX(-100%)
-    }
-
-    50% {
-        transform: translateX(100%)
-    }
-
-    to {
-        transform: translateX(100%)
-    }
+@keyframes cases-shimmer {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
 }
 
 @container main (max-width: 1150px) {
 
     .cases-overview .content-list,
     .cases-overview .content-loading {
-        grid-template-columns: repeat(3, minmax(150px, 350px));
+        grid-template-columns: repeat(4, minmax(140px, 280px));
     }
 }
 
@@ -196,18 +189,11 @@ export default {
     .cases-overview {
         padding-top: 20px;
     }
-}
 
-
-
-@container main (max-width: 800px) {
-    /* .cases-overview .overview-content {
-        margin-top: 10px;
-    } */
-
+    /* Tablet: 3 per row */
     .cases-overview .content-list,
     .cases-overview .content-loading {
-        grid-template-columns: repeat(2, minmax(100px, 350px));
+        grid-template-columns: repeat(3, minmax(140px, 280px));
     }
 }
 
@@ -215,16 +201,13 @@ export default {
     .cases-overview {
         padding-top: 0px;
     }
-}
 
-@container main (max-width: 550px) {
-
+    /* Mobile: 2 per row */
     .cases-overview .content-list,
     .cases-overview .content-loading {
-        grid-template-columns: repeat(1, minmax(100px, 350px));
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+        row-gap: 12px;
     }
 }
-
-@container main (max-width: 425px) {}
 </style>

@@ -81,7 +81,7 @@ export default {
 
 .profile .profile-nav button.nav-link.router-link-exact-active {
   color: #fff;
-  background:#0D1318;
+  background:#141414;
 }
 
 .profile .profile-content {

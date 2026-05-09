@@ -43,8 +43,6 @@ import ModalFair from '@/components/modals/ModalFair';
 import ModalFairSeed from '@/components/modals/ModalFairSeed';
 import ModalFairGame from '@/components/modals/ModalFairGame';
 import ModalFaq from '@/components/modals/ModalFaq';
-import ModalTerms from '@/components/modals/ModalTerms';
-import ModalPrivacy from '@/components/modals/ModalPrivacy';
 import ModalBlackjackRules from '@/components/modals/ModalBlackjackRules';
 import ModalBattlesModes from '@/components/modals/ModalBattlesModes';
 import ModalBattlesSelect from '@/components/modals/ModalBattlesSelect';
@@ -87,8 +85,6 @@ export default {
         ModalFairSeed,
         ModalFairGame,
         ModalFaq,
-        ModalTerms,
-        ModalPrivacy,
         ModalBlackjackRules,
         ModalBattlesModes,
         ModalBattlesSelect,

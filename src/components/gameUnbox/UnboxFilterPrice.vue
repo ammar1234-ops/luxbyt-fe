@@ -3,7 +3,7 @@
         <button v-on:click="unboxToggleDropdown()" class="button-toggle">
             <div class="button-inner">
                 <div class="inner-value">
-                    <img src="@/assets/img/coins.webp" alt="icon" />
+                    <img src="@/assets/img/gem.png" alt="icon" />
                     <div class="text">Price Range:</div>
 
                     <span>{{ unboxFilterPrice }}</span>
@@ -67,21 +67,30 @@ export default {
 
 <style scoped>
 .unbox-filter-price {
-    width: 220px;
+    width: 200px;
     position: relative;
-    /* margin-right: 20px; */
     z-index: 5;
-    background: #0d0d0d;
-    border: 1px solid #1c3a31;
-    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
 }
 
 .unbox-filter-price button.button-toggle {
     width: 100%;
-    height: 44px;
+    height: 40px;
     position: relative;
-    /* padding: 1px; */
-    filter: drop-shadow(0px 1px 5px #0000001A);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    background: var(--bg-card);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.unbox-filter-price button.button-toggle:hover {
+    border-color: rgba(255, 188, 0, 0.3);
+}
+
+.unbox-filter-price.price-open button.button-toggle {
+    border-color: rgba(255, 188, 0, 0.4);
+    background: rgba(255, 188, 0, 0.06);
 }
 
 .unbox-filter-price button.button-toggle .button-inner {
@@ -90,100 +99,120 @@ export default {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 15px;
-
+    padding: 0 14px;
 }
 
 .unbox-filter-price button.button-toggle .button-inner svg {
     width: 9px;
-    fill: #bbbfd0;
+    fill: var(--text-dim);
     transition: all 0.3s ease;
 }
 
 .unbox-filter-price.price-open button.button-toggle .button-inner svg {
     transform: rotate(180deg);
+    fill: var(--primary);
 }
 
 .unbox-filter-price button.button-toggle .inner-value {
     display: flex;
     align-items: center;
-    font-size: 14px;
+    gap: 4px;
+    font-size: 12px;
     font-weight: 600;
-    color: #A4ABC0;
+    color: var(--text-dim);
 }
 
 .unbox-filter-price button.button-toggle .inner-value img {
-    width: 18px;
-    height: 18px;
-    margin-right: 6px;
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
 }
 
 .unbox-filter-price button.button-toggle .inner-value span {
-
-    margin-left: 5px;
-    font-size: 14px;
-  
-    color: #ffffff;
+    margin-left: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-main);
 }
 
 .unbox-filter-price .price-menu {
     width: 100%;
     min-width: 150px;
-    height: 0;
     position: absolute;
-    top: 51px;
+    top: calc(100% + 8px);
     right: 0;
-    overflow: hidden;
-    transition: height 0.2s ease;
-    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
 }
 
 .unbox-filter-price.price-open .price-menu {
-    height: 237px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
 .unbox-filter-price .menu-inner {
     width: 100%;
-    background: #0d0d0d;
-    border-radius: 8px;
-    border: 1px solid #1c3a31;
+    padding: 6px;
+    background: rgba(13, 13, 13, 0.96);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .unbox-filter-price .menu-inner button {
     width: 100%;
-    height: 47px;
+    height: 36px;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    padding: 0 14px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #eee;
-    /* border-bottom: 1px solid #1c3a31; */
-    transition: all 0.3s ease;
-}
-
-.unbox-filter-price .menu-inner button:last-child {
-    border-bottom: none;
+    padding: 0 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .unbox-filter-price .menu-inner button:hover {
-    background: #13425826;
+    background: rgba(255, 188, 0, 0.08);
+    color: var(--primary);
 }
 
-@container main (max-width: 768px) {
+@media (max-width: 768px) {
 
     div.unbox-filter-price {
-        width: 63px;
+        width: 44px;
+        flex-shrink: 0;
+    }
 
+    .unbox-filter-price .button-toggle .button-inner {
+        padding: 0 10px;
+        justify-content: center;
+        gap: 4px;
     }
 
     .unbox-filter-price .button-inner .inner-value .text,
-    .unbox-filter-price .button-inner .inner-value span,
-    .b {
+    .unbox-filter-price .button-inner .inner-value span {
         display: none;
     }
 
+    .unbox-filter-price .button-inner .inner-value img {
+        margin-right: 0;
+    }
+
+    .unbox-filter-price .button-toggle .button-inner > svg {
+        display: none;
+    }
 
 }
 </style>

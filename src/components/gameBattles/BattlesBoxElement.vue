@@ -99,41 +99,49 @@ export default {
 
 <style scoped>
 .battles-box-element {
-  /* width: calc(17% - 11.1px); */
   width: 100%;
   aspect-ratio: 10/9;
-  /* height: 270px; */
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 10px;
-  border-radius: 8px;
+  padding: 12px;
+  border-radius: 12px;
   position: relative;
-  background: #0e1218;
-  /* background: #181f28; */
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
   z-index: 0;
   overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
+
+/* Hover-only mild amber wash — same pattern as Home's FeaturedSkins cards. */
+.battles-box-element::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 188, 0, 0.05) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.battles-box-element:hover::before { opacity: 1; }
 
 .battles-box-element:hover {
-  border: 1px solid #b4ff00;
+  border-color: rgba(255, 188, 0, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 188, 0, 0.1);
 }
 
+/* Legacy ellipse: hide so the new wash isn't competing with the old amber blob */
 .battles-box-element .ellipse {
-  position: absolute;
-  width: 70%;
-  height: 70%;
-  top: 10%;
-  background: #02C5FF4D;
-  filter: blur(30px);
-  border-radius: 30%;
-  z-index: -1;
-}
-
-.battles-box-element:nth-child(6n) {
-  margin-right: 0;
+  display: none;
 }
 
 .battles-box-element .element-info {
@@ -167,50 +175,49 @@ export default {
 
 .battles-box-element .element-name {
   width: 100%;
-  font-size: 16px;
-  font-weight: 600;
-  color: #B4FF00;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
   z-index: 1;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-
 }
 
 .battles-box-element .element-select {
   width: 100%;
-  height: 43px;
+  height: 40px;
   display: flex;
   justify-content: center;
   align-items: center;
   margin-top: 8px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #197470 0%, #23957c 100%);
+  border-radius: 8px;
 }
 
 .battles-box-element .select-amount {
   height: 28px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
 }
 
-
 .battles-box-element .select-amount img {
-  width: 21px;
-  margin-right: 10px;
+  width: 16px;
+  height: 16px;
+  margin-right: 0;
 }
 
 .battles-box-element .amount-value {
   font-size: 12px;
-
-  color: #ddd;
+  font-weight: 600;
+  color: var(--text-dim);
 }
 
 .battles-box-element .amount-value span {
   font-size: 15px;
-
-  color: #fff;
+  font-weight: 800;
+  color: var(--text-main);
 }
 
 .battles-box-element .element-count button {
@@ -220,48 +227,61 @@ export default {
 .battles-box-element .element-select button.button-add {
   width: 100%;
   height: 100%;
-  font-size: 13px;
-  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #000;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 188, 0, 0.25);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
 
-
-  background: #ffbc00;
-  backdrop-filter: blur(5.06938px);
-  border-radius: 5.68911px;
+.battles-box-element .element-select button.button-add:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 18px rgba(255, 188, 0, 0.4);
 }
 
 .battles-box-element .element-count {
   width: 100%;
-  height: 43px;
+  height: 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  border-radius: 5px;
-  background: linear-gradient(180deg, #197470 0%, #23957c 100%);
-  padding: 7.5px;
-  color: #fff;
+  border-radius: 8px;
+  background: rgba(255, 188, 0, 0.1);
+  border: 1px solid rgba(255, 188, 0, 0.25);
+  padding: 5px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
 }
 
 .battles-box-element .element-count button.button-decrease,
 .battles-box-element .element-count button.button-increase {
   width: 30px;
   height: 30px;
-  border-radius: 5px;
+  border-radius: 6px;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: color 0.3s ease;
-  background: #151B21;
+  background: var(--bg-dark);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.battles-box-element .element-count button.button-decrease:hover,
+.battles-box-element .element-count button.button-increase:hover {
+  background: var(--bg-card);
 }
 
 .battles-box-element .element-count button.button-decrease svg,
 .battles-box-element .element-count button.button-increase svg {
-  fill: #fff;
+  fill: var(--primary);
   transition: fill 0.3s ease;
-}
-
-.battles-box-element .element-count button.button-decrease:hover svg,
-.battles-box-element .element-count button.button-increase:hover svg {
-  fill: #fff;
 }
 </style>

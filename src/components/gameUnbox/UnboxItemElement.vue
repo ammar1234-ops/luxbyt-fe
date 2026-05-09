@@ -17,7 +17,7 @@
                 {{ item.item.title ? item.item.title : 'title' }}</div>
             <div class="element-name">{{ item.item.name }}</div>
             <div class="element-price">
-                <img src="@/assets/img/coins.webp" alt="coins-image">
+                <img src="@/assets/img/gem.png" alt="gem">
                 <div class="price-amount"><span>{{ unboxFormatValue(item.item.amountFixed).split('.')[0] }}</span>.{{
                     unboxFormatValue(item.item.amountFixed).split('.')[1] }}</div>
             </div>
@@ -40,124 +40,125 @@ export default {
 
 <style scoped>
 .cases-item-element {
+    --rarity-color: rgba(255, 255, 255, 0.4);
+    --rarity-bg: rgba(255, 255, 255, 0.06);
     width: 100%;
     aspect-ratio: 3/4;
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 5%;
+    justify-content: flex-start;
+    gap: 6px;
     align-items: center;
-    padding-top: 5%;
-    border-radius: 10px;
-    background: #35343488;
-    box-shadow: 0px 1px 1px 0px #000000a6;
+    padding: 12px 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-top: 3px solid var(--rarity-color);
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
-.cases-item-element.element-gold {
-    background: #aa9d6563;
-}
+/* Rarity tokens — used for top accent + hover halo */
+.cases-item-element.element-gold   { --rarity-color: #ffbc00; --rarity-bg: rgba(255, 188, 0, 0.08); }
+.cases-item-element.element-green  { --rarity-color: #7BC026; --rarity-bg: rgba(123, 192, 38, 0.08); }
+.cases-item-element.element-red    { --rarity-color: #ff4757; --rarity-bg: rgba(255, 71, 87, 0.08); }
+.cases-item-element.element-purple { --rarity-color: #b843e3; --rarity-bg: rgba(184, 67, 227, 0.08); }
+.cases-item-element.element-blue   { --rarity-color: #4b90eb; --rarity-bg: rgba(75, 144, 235, 0.08); }
 
-.cases-item-element.element-green {
-    background: #6a88464b;
-}
-
-.cases-item-element.element-red {
-    background: #83212e59;
-}
-
-.cases-item-element.element-purple {
-    background: #65126d48;
-}
-
-.cases-item-element.element-blue {
-    background: #1d40915b;
-}
-
-.cases-item-element .ellipse {
+/* Hover-only mild rarity wash (same FeaturedSkins pattern, tinted per rarity) */
+.cases-item-element::before {
+    content: '';
     position: absolute;
-    width: 40%;
-    height: 40%;
-    top: 10%;
-    border-radius: 50%;
-    background: #92b3c0;
-    filter: blur(25px);
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, var(--rarity-bg) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
 }
 
-
-.cases-item-element.element-gold .ellipse {
-    background: #c4a830;
+.cases-item-element:hover {
+    transform: translateY(-3px);
+    border-color: var(--rarity-color);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4),
+                0 0 18px var(--rarity-bg);
 }
 
-.cases-item-element.element-green .ellipse {
-    background: #7BC026;
-}
+.cases-item-element:hover::before { opacity: 1; }
 
-.cases-item-element.element-red .ellipse {
-    background: #c23949;
-}
-
-.cases-item-element.element-purple .ellipse {
-    background: #d321c4;
-}
-
-.cases-item-element.element-blue .ellipse {
-    background: #4b90ebef;
-}
+/* Legacy ellipse — replaced by the ::before halo */
+.cases-item-element .ellipse { display: none; }
 
 .cases-item-element .element-percentage {
     position: absolute;
     top: 10px;
-    right: 14px;
-    display: flex;
-    font-size: 14px;
-    color: #ddd;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    z-index: 2;
 }
 
 .cases-item-element .element-image {
-    width: 90%;
-    height: 40%;
+    width: 80%;
+    aspect-ratio: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: url("~@/assets/img/battles/bg-logo.svg");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    margin-bottom: 5%;
-  
-    z-index: 0
+    margin-top: 6%;
+    z-index: 1;
 }
 
 .cases-item-element .element-image img {
-    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+.cases-item-element:hover .element-image img {
+    transform: scale(1.08) translateY(-2px);
 }
 
 .cases-item-element .element-info {
-    width: 90%;
-    height: 40%;
+    width: 100%;
+    margin-top: auto;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
-    gap: 2%;
+    gap: 3px;
     z-index: 2;
 }
 
 .cases-item-element .element-title {
     width: 100%;
     text-align: center;
-    display: flex;
-    justify-content: center;
-    text-transform: capitalize;
-    align-items: center;
+    text-transform: uppercase;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 13px;
-    margin-bottom: 2%;
-    color: #ffbc00;
-    gap: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--text-dim);
 }
 
 .cases-item-element .element-name {
@@ -166,29 +167,53 @@ export default {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 15px;
-    margin-bottom: 4%;
-    color: #B4FF00;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
 }
 
 .cases-item-element .element-price {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    margin-bottom: 8px;
+    gap: 6px;
+    margin-top: 4px;
 }
 
 .cases-item-element .element-price img {
-    width: 18px;
-    margin-right: 5px;
+    width: 13px;
+    height: 13px;
+    margin-right: 0;
 }
 
 .cases-item-element .price-amount {
-    font-size: 12px;
-    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-main);
 }
 
+/* Decimals match the integer style — one continuous number */
 .cases-item-element .price-amount span {
-    font-size: 15px;
-    color: #fff
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+}
+
+@media (max-width: 768px) {
+    .cases-item-element {
+        padding: 10px 8px 12px;
+        gap: 4px;
+    }
+
+    .cases-item-element .element-percentage {
+        top: 8px;
+        right: 8px;
+        font-size: 9px;
+        padding: 2px 5px;
+    }
+
+    .cases-item-element .element-name { font-size: 11px; }
+    .cases-item-element .element-title { font-size: 9px; }
+    .cases-item-element .element-price img { width: 11px; height: 11px; }
+    .cases-item-element .price-amount { font-size: 11px; }
 }
 </style>

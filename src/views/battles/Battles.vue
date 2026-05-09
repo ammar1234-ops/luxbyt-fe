@@ -33,19 +33,11 @@ export default {
 
 <style scoped>
 .battles {
-  width: calc(100% - 20px);
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px 16px 40px;
   display: flex;
   justify-content: center;
-  min-height: 100vh;
-  margin: 0 10px;
-  padding: 10px 10px;
-  border-radius: 15px;
-  background: #0d0d0d;
-  background-blend-mode: normal;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: local;
 }
 
 .battles .slide-fade-enter-active {

@@ -277,7 +277,7 @@ export default {
   width: 100%;
   border-radius: 8px;
 
-  background:#0D1318;
+  background:#141414;
   box-shadow: 0 4px 10px #0000004D;
   /* Adds a subtle shadow */
   color: #fff;
@@ -332,11 +332,8 @@ export default {
   width: 100%;
   height: 100%;
   border-radius: 30%;
-  /* Ensures the image is circular */
-  background-color: #15373d;
-  /* Fallback background color */
+  background-color: #0d0d0d;
   transition: transform 0.3s ease;
-  /* Smooth zoom effect */
 }
 
 .avatar-image:hover img {
@@ -381,11 +378,14 @@ export default {
 
 .profile-overview .info-username span.user-rank {
   margin-left: 10px;
-  font-size: 18px;
-  background: #d4ec7a;
-  padding: 3px 7px;
-  border-radius: 5px;
-  color: #333;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffbc00, #ff9d00);
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: #1a1300;
 }
 
 .profile-overview .info-username span.user-rank.rank-mod {
@@ -472,7 +472,7 @@ export default {
   justify-content: space-between;
   margin-top: 32px;
   padding: 25px 30px 25px 30px;
-  border-top: 1px solid #0d1416;
+  border-top: 1px solid rgba(255, 188, 0, 0.12);
 }
 
 .profile-overview .stats-element {
@@ -513,7 +513,8 @@ export default {
 
 .profile-overview .stats-element.element-profit .element-value {
   color: #ffbc00;
-  background: #726b487e;
+  background: rgba(255, 188, 0, 0.12);
+  border: 1px solid rgba(255, 188, 0, 0.18);
 }
 
 .profile-overview .stats-element.element-profit.element-negative .element-value {
@@ -555,38 +556,30 @@ export default {
 }
 
 .profile .profile-nav {
-  /* width: 180px; */
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
-  gap: 0px;
+  justify-content: stretch;
+  gap: 12px;
+  margin-top: 18px;
+  margin-bottom: 18px;
+  padding: 0 30px;
 }
 
 .profile .profile-nav button.nav-link {
-  width: calc(25% - 0px);
-  height: 55px;
+  width: calc(33.333% - 8px);
+  height: 50px;
   display: flex;
   align-items: center;
-  margin-left: 30px;
-  margin-right: 30px;
-  margin-bottom: 15px;
+  justify-content: center;
   padding: 0 16px;
-  border-radius: 8px;
-
-  font-size: 18px;
-
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
   color: #ffbc00;
   background: #0d0d0d;
-  justify-content: center;
-  box-shadow: 0 4px 6px #00000033;
-  transition: all 0.3s ease;
-}
-
-.profile-nav button.nav-link {
-  margin-top: 0;
-  box-shadow: 0 6px 10px #0000004D;
-  /* Stronger shadow on hover */
-  transform: translateY(-2px);
+  border: 1px solid #1f1f1f;
+  transition: all 0.25s ease;
 }
 
 .edit-image,
@@ -616,14 +609,15 @@ export default {
 
 .profile-nav button.nav-link:hover {
   color: #fff;
-  box-shadow: 0 2px 4px #00000033;
-  /* Reduced shadow on click */
-  transform: translateY(1px);
+  background: #1a1a1a;
+  border-color: rgba(255, 188, 0, 0.35);
+  transform: translateY(-1px);
 }
 
 .profile-nav button.nav-link.router-link-exact-active {
-  color: #fff;
-  background:#0D1318;
+  color: #1a1300;
+  background: linear-gradient(135deg, #ffbc00, #ff9d00);
+  border-color: transparent;
 }
 
 .Bronze-color {
@@ -686,12 +680,8 @@ export default {
   }
 
   .profile .profile-nav button.nav-link {
-    width: calc(33% - 0px);
-    margin-left: 5px;
-    margin-right: 5px;
-    margin-bottom: 10px;
-    padding: 0 3px;
-    font-size: 16px;
+    font-size: 14px;
+    padding: 0 8px;
   }
 
 }
@@ -723,13 +713,15 @@ export default {
     border-top: none;
   }
 
+  .profile .profile-nav {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
   .profile .profile-nav button.nav-link {
-    width: calc(33% - 0px);
-    margin-left: 5px;
-    margin-right: 5px;
-    margin-bottom: 10px;
-    padding: 0 3px;
-    font-size: 13px;
+    height: 44px;
+    font-size: 12px;
+    padding: 0 6px;
   }
 
   .Bronze-color {

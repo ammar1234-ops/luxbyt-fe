@@ -211,17 +211,29 @@ export default {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  gap: 10px;
   align-items: flex-start;
+  margin-top: 10px;
 }
 
 .roulette-bets .bets-section {
-  width: calc(25% - 15px);
-  padding: 12px 8px 8px 8px;
-  border-radius: 0 0 8px 8px;
-  /* border-radius: 10px; */
-  background: #151B21;
-  background-blend-mode: overlay, normal;
+  flex: 1 1 calc(25% - 10px);
+  min-width: calc(25% - 10px);
+  padding: 12px 10px 10px;
+  border-radius: 12px;
+  background: rgba(13, 13, 13, 0.6);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.roulette-bets .bets-section.section-won {
+  border-color: rgba(100, 154, 8, 0.6);
+  background: linear-gradient(180deg, rgba(100, 154, 8, 0.12), rgba(13, 13, 13, 0.6));
+}
+
+.roulette-bets .bets-section.section-lose {
+  border-color: rgba(166, 34, 36, 0.5);
+  background: linear-gradient(180deg, rgba(166, 34, 36, 0.1), rgba(13, 13, 13, 0.6));
 }
 
 .roulette-bets .section-info {
@@ -298,32 +310,29 @@ export default {
 }
 
 @container main (max-width: 1024px) {
+  .roulette-bets {
+    gap: 10px;
+  }
   .roulette-bets .bets-section {
-    width: calc(50% - 7.5px);
-    padding: 8px;
-    border-radius: 8px;
+    flex: 1 1 calc(50% - 5px);
+    min-width: calc(50% - 5px);
+    padding: 10px;
   }
 }
 
 @container main (max-width: 768px) {
-  .roulette-bets .bets-section {
-    width: calc(50% - 7.5px);
-    padding: 8px;
-    border-radius: 8px;
-  }
-
   .roulette-bets .info-left img {
     display: block;
   }
-
-  /* .roulette-bets .section-content {
-    display: none;
-  } */
 }
 
 @container main (max-width: 600px) {
+  .roulette-bets {
+    gap: 8px;
+  }
   .roulette-bets .bets-section {
-    width: 100%;
+    flex: 1 1 100%;
+    min-width: 100%;
   }
 }
 </style>

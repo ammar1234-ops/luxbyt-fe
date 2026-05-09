@@ -9,7 +9,7 @@
             <div v-if="index === 60 && running === false" class="element-info">
                 <span>{{ item.item.name }}</span>
                 <div class="info-amount">
-                    <img src="@/assets/img/coins.webp" alt="icon" />
+                    <img src="@/assets/img/gem.png" alt="icon" />
                     <div class="amount-value">
                         <span>{{ unboxFormatValue(item.item.amountFixed).split('.')[0] }}</span>.{{
                             unboxFormatValue(item.item.amountFixed).split('.')[1] }}
@@ -87,6 +87,21 @@ export default {
     opacity: 1
 }
 
+/* Landed (final) item — bigger scale + amber glow so the result pops.
+   !important is needed because .element-active also matches the same
+   item (when pos === 60) with transform: scale(1.15) at equal specificity
+   defined earlier in source order — without !important, that wins and
+   bg-active styling is silently overridden. */
+.cases-reel .reel-element.bg-active {
+    opacity: 1;
+}
+
+.cases-reel .reel-element.bg-active > img {
+    transform: scale(1.25) !important;
+    filter: drop-shadow(0 6px 22px rgba(255, 188, 0, 0.6));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
 .cases-reel .reel-element img {
     width: 115px;
     /* width: 100%; */
@@ -116,13 +131,38 @@ export default {
 
 
 
+/* Multi-spin: position name + price as an absolute overlay BELOW the image
+   (instead of side-by-side). This keeps the reel-element box height equal
+   to image height, preserving the reel's spin-animation math (which is
+   calibrated to ~125px-per-item). The info appears in the 40px margin gap
+   between this item and the next one in the column. */
+.cases-spinner.spinner-2 .reel-element,
+.cases-spinner.spinner-3 .reel-element,
+.cases-spinner.spinner-4 .reel-element {
+    position: relative;
+}
+
+/* Lift the landed item so (image + info below) is vertically centered
+   around the marker line — not the image alone with info hanging below. */
+.cases-spinner.spinner-2 .reel-element.bg-active,
+.cases-spinner.spinner-3 .reel-element.bg-active,
+.cases-spinner.spinner-4 .reel-element.bg-active {
+    transform: translateY(-18px);
+    transition: transform 0.3s ease;
+}
+
 .cases-spinner.spinner-2 .element-info,
 .cases-spinner.spinner-3 .element-info,
 .cases-spinner.spinner-4 .element-info {
-    width: auto;
-    max-width: calc(100% - 115px);
-    align-items: flex-start;
-    margin-left: 15px
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 100%;
+    margin: 4px 0 0 0;
+    align-items: center;
+    pointer-events: none;
 }
 
 .cases-reel .element-info.slide-fade-enter-active {
@@ -137,7 +177,8 @@ export default {
 .cases-spinner.spinner-2 .element-info.slide-fade-enter-from,
 .cases-spinner.spinner-3 .element-info.slide-fade-enter-from,
 .cases-spinner.spinner-4 .element-info.slide-fade-enter-from {
-    transform: translateX(-15px)
+    transform: translate(-50%, -10px);
+    opacity: 0;
 }
 
 .cases-reel .element-info span {
@@ -146,90 +187,86 @@ export default {
     text-overflow: ellipsis;
     white-space: nowrap;
     text-align: center;
-    font-size: 15px;
-    font-weight: 600;
-    color: #7AC62F
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.2px;
 }
 
+/* Multi-spin name: truncate at ~10 chars with ellipsis */
 .cases-spinner.spinner-2 .element-info span,
 .cases-spinner.spinner-3 .element-info span,
 .cases-spinner.spinner-4 .element-info span {
-    width: 100%;
-
+    width: auto;
+    max-width: 110px;
+    text-align: center;
 }
 
 .cases-reel .info-amount {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    margin-top: 3px
+    gap: 6px;
+    margin-top: 4px;
 }
 
 .cases-reel .info-amount img {
-    width: 18px;
-    height: 18px;
-    margin-right: 8px
+    width: 14px;
+    height: 14px;
+    margin-right: 0;
 }
 
 .cases-reel .amount-value {
-    font-size: 11px;
-    font-weight: 600;
-    color: #bbbfd0
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
 }
 
+/* Decimals match the integer style — one continuous number */
 .cases-reel .amount-value span {
-    font-size: 14px;
-  
-    color: #fff
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
 }
 
-@container main (max-width: 768px) {
+/* Tablet (≤1024px): scale typography down a touch.
+   Image width is NEVER changed on smaller viewports — the spin animation
+   math is hardcoded around the desktop image height. */
+@media (max-width: 1024px) {
+    .cases-reel .element-info span { font-size: 13px; }
+    .cases-reel .amount-value { font-size: 12px; }
+    .cases-reel .info-amount img { width: 12px; height: 12px; }
 
-    .cases-spinner.spinner-3 .reel-element.bg-active,
-    .cases-spinner.spinner-4 .reel-element.bg-active {
-        flex-direction: column;
-        transform: translateY(-20px);
-        transition: 0.3s;
-    }
-
-    .cases-spinner.spinner-3 .reel-element .element-info,
-    .cases-spinner.spinner-4 .reel-element .element-info {
-        margin-left: 0;
-        max-width: 100%;
-        align-items: center;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-
+    .cases-spinner.spinner-2 .element-info span,
+    .cases-spinner.spinner-3 .element-info span,
+    .cases-spinner.spinner-4 .element-info span {
+        max-width: 95px;
     }
 }
 
-@container main (max-width: 450px) {
+/* Mobile (≤768px): smaller text, tighter name truncation. Info still
+   appears below the image (absolute overlay), so layout is unchanged
+   and the spin still lands correctly. */
+@media (max-width: 768px) {
+    .cases-reel .element-info span { font-size: 12px; }
+    .cases-reel .info-amount img { width: 11px; height: 11px; }
+    .cases-reel .amount-value { font-size: 11px; }
 
-    .cases-spinner.spinner-2 .reel-element.bg-active {
-
-        flex-direction: column;
-        transform: translateY(-20px);
-        transition: 0.3s;
+    .cases-spinner.spinner-2 .element-info span,
+    .cases-spinner.spinner-3 .element-info span,
+    .cases-spinner.spinner-4 .element-info span {
+        max-width: 80px;
     }
+}
 
-    .cases-spinner.spinner-2 .reel-element .element-info {
-        margin-left: 0;
-        max-width: 100%;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+@media (max-width: 480px) {
+    .cases-reel .element-info span { font-size: 11px; }
 
-    .cases-spinner.spinner-3 .reel-element.bg-active,
-    .cases-spinner.spinner-4 .reel-element.bg-active {
-        flex-direction: column;
-        transform: none;
-
-    }
-
-    .cases-spinner.spinner-3 .reel-element .element-info,
-    .cases-spinner.spinner-4 .reel-element .element-info {
-        display: none;
+    .cases-spinner.spinner-2 .element-info span,
+    .cases-spinner.spinner-3 .element-info span,
+    .cases-spinner.spinner-4 .element-info span {
+        max-width: 70px;
     }
 }
 </style>

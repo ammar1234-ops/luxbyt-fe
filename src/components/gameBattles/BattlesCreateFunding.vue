@@ -66,167 +66,80 @@ export default {
       "battlesFilterTerminal",
     ]),
     gradientStyle() {
-      return `background-image: -webkit-gradient(linear, 0% 0%, 100% 0%, color-stop(${this.battlesFunding / 100
-        }, rgb(0, 199, 77)), color-stop(${this.battlesFunding / 100
-        }, rgb(25, 30, 39)));`;
+      return `background-image: linear-gradient(to right, #ffbc00 0%, #ffbc00 ${this.battlesFunding}%, rgba(255, 255, 255, 0.08) ${this.battlesFunding}%, rgba(255, 255, 255, 0.08) 100%);`;
     },
   },
 };
 </script>
 
 <style scoped>
-.battles-create .create-options {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 7px;
-}
-
-.battles-create .options-element {
-  width: calc(33.33% - 8px);
-  display: flex;
-  align-items: center;
-  margin-top: 8px;
-  margin-right: 12px;
-  padding: 15px 20px;
-  border-radius: 8px;
-  background: #1c202c;
-}
-
-.battles-create .options-element:nth-child(3n) {
-  margin-right: 0;
-}
-
-.battles-create .options-element svg {
-  width: 28px;
-  height: 28px;
-  margin-right: 20px;
-}
-
-.battles-create .options-element.element-crazy svg {
-  fill: #fd3b31;
-}
-
-.battles-create .options-element.element-funding svg {
-  fill: #00c74d;
-}
-
-.battles-create .options-element.element-private svg {
-  fill: #67c4f8;
-}
-
-.battles-create .element-text {
-  width: calc(100% - 102px);
-  display: flex;
-  flex-direction: column;
-  margin-right: 10px;
-  font-size: 12px;
-
-  color: #767c8b;
-}
-
-.battles-create .element-text span {
-  font-size: 15px;
-  color: #fff;
-}
-
-.battles-create button.button-toggle {
-  width: 44px;
-  height: 24px;
-  position: relative;
-  border-radius: 34px;
-  background: #FD3B3166;
-}
-
-.battles-create button.button-toggle.button-active {
-  background: #00C74D66;
-}
-
-.battles-create button.button-toggle .toggle-slider {
-  width: 18px;
-  height: 18px;
-  position: absolute;
-  left: 3px;
-  bottom: 3px;
-  border-radius: 50%;
-  background: #fd3b31;
-  transition: all 0.3s ease;
-}
-
-.battles-create button.button-toggle.button-active .toggle-slider {
-  transform: translateX(20px);
-  background: #00c74d;
-}
-
 .battles-create .create-funding {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 14px;
   margin-top: 10px;
-  padding: 15px 20px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 300;
-  color: #fad776;
-  background: #284654;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  background: rgba(255, 188, 0, 0.06);
+  border: 1px solid rgba(255, 188, 0, 0.2);
 }
 
 .battles-create .funding-content {
   display: flex;
   align-items: center;
-  font-size: 13px;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-main);
 }
 
 .battles-create .funding-content input {
   width: 350px;
-  height: 4px;
-  margin-left: 10px;
-  border-radius: 3px;
+  height: 6px;
+  border-radius: 4px;
   -webkit-appearance: none;
-  -moz-apperance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
 }
 
 .battles-create .funding-content input::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   -webkit-appearance: none;
   appearance: none;
-  border-radius: 100%;
-  background: #00c74d;
+  border-radius: 50%;
+  background: var(--primary);
   cursor: pointer;
+  border: 2px solid var(--bg-dark);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .battles-create .funding-content input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 100%;
-  background: #00c74d;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
   cursor: pointer;
+  border: 2px solid var(--bg-dark);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
-@container main (max-width: 950px) {
-  .battles-create .options-element {
-    width: calc(50% - 6px);
+@container main (max-width: 600px) {
+  .battles-create .create-funding {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 
-  .battles-create .options-element:nth-child(3n) {
-    margin-right: 12px;
-  }
-
-  .battles-create .options-element:nth-child(2n) {
-    margin-right: 0;
-  }
-}
-
-@container main (max-width: 768px) {
-  .battles-create button.button-add {
-    width: calc(25% - 6px);
-  }
-
-  .battles-create .options-element {
+  .battles-create .funding-content input {
     width: 100%;
-    margin-right: 0 !important;
   }
 }
 </style>

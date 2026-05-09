@@ -258,56 +258,81 @@ export default {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  margin-top: 50px;
+  gap: 10px;
+  margin-top: 24px;
 }
 
 .roulette-controls .bet-section {
-  width: calc(25% - 15px);
-  padding: 8px 8px 3px 8px;
-  border-radius: 7px 7px 0 0;
-  background: #151B21;
+  flex: 1 1 calc(25% - 10px);
+  min-width: calc(25% - 10px);
+  padding: 8px 8px 6px;
+  border-radius: 12px 12px 8px 8px;
+  background: rgba(13, 13, 13, 0.6);
+  border: 1px solid var(--glass-border);
 }
 
 .roulette-controls button.button-bet {
   width: 100%;
-  height: 40px;
+  height: 44px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 4px;
-  border-radius: 5px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.3px;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
 
-  background: #0d0d0d;
-  box-shadow: 0px 0px 2px 1px #161A221A, 0px 1px 0px 0px #131c20e1;
+.roulette-controls button.button-bet:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.roulette-controls button.button-bet:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.roulette-controls button.button-bet:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .roulette-controls .section-red button.button-bet {
-  background: #a62224;
+  background: linear-gradient(135deg, #d04b4b, #a62224);
+  box-shadow: 0 4px 12px rgba(166, 34, 36, 0.25);
 }
 
 .roulette-controls .section-black button.button-bet {
-  background: #02131f;
+  background: linear-gradient(135deg, #1c2a3d, #02131f);
+  box-shadow: 0 4px 12px rgba(2, 19, 31, 0.4);
 }
 
 .roulette-controls .section-green button.button-bet {
-  background: #649a08;
+  background: linear-gradient(135deg, #82c40e, #649a08);
+  box-shadow: 0 4px 12px rgba(100, 154, 8, 0.3);
 }
 
 .roulette-controls .section-bait button.button-bet {
-  background: rgb(106, 106, 110);
+  background: linear-gradient(135deg, #8a8a8e, #6a6a6e);
+  box-shadow: 0 4px 12px rgba(106, 106, 110, 0.25);
 }
 
 .roulette-controls button.button-bet .button-info {
-  font-size: 15px;
-  font-weight: 300;
+  font-size: 14px;
+  font-weight: 600;
   color: #ffffff;
 }
 
 .roulette-controls button.button-bet .button-multiplier {
-  font-size: 16px;
-  font-weight: 300;
+  font-size: 14px;
+  font-weight: 800;
   color: #ffffff;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 3px 10px;
+  border-radius: 6px;
 }
 
 @container main (max-width: 1024px) {
@@ -319,12 +344,14 @@ export default {
   }
 
   .roulette-controls .controls-bet {
-    margin-top: 25px;
+    margin-top: 18px;
+    gap: 10px;
   }
 
   .roulette-controls .bet-section {
-    width: calc(50% - 7.5px);
-    padding: 0;
+    flex: 1 1 calc(50% - 5px);
+    min-width: calc(50% - 5px);
+    padding: 6px 6px 4px;
   }
 }
 
@@ -346,12 +373,18 @@ export default {
   }
 
   .roulette-controls .controls-bet {
-    margin-top: 2px;
+    margin-top: 14px;
+    gap: 8px;
+  }
+
+  .roulette-controls .bet-section {
+    flex: 1 1 calc(50% - 4px);
+    min-width: calc(50% - 4px);
   }
 
   .roulette-controls button.button-bet {
-    height: 40px;
-    padding: 0 10px;
+    height: 42px;
+    padding: 0 12px;
   }
 
   .roulette-controls button.button-bet .button-info {
@@ -365,7 +398,8 @@ export default {
   }
 
   .roulette-controls button.button-bet .button-multiplier {
-    font-size: 14px;
+    font-size: 13px;
+    padding: 2px 8px;
   }
 }
 

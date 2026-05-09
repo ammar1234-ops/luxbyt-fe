@@ -108,8 +108,7 @@ export default {
             }
         },
         loginTermsButton() {
-            this.modalsSetShow(null);
-            setTimeout(() => { this.modalsSetShow('Terms'); }, 300);
+            window.open('/terms', '_blank', 'noopener');
         }
     },
     computed: {

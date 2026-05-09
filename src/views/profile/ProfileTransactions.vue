@@ -76,12 +76,12 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 0 12px;
-  background:#0D1318;
+  background: transparent;
 }
 
 .profile-transactions-element:nth-child(odd) {
   border-radius: 8px;
-  background: #0d0d0d7a;
+  background: rgba(13, 13, 13, 0.6);
 }
 
 .profile-element-element .element-section {
@@ -211,10 +211,10 @@ export default {
 
 .profile-transactions .transactions-content {
   width: 100%;
-  padding: 15px;
-  border-radius: 8px;
-
-  background:#0D1318;
+  padding: 18px;
+  border-radius: 10px;
+  background: #141414;
+  border: 1px solid #1f1f1f;
 }
 
 .profile-transactions .content-header {
@@ -322,12 +322,16 @@ export default {
   align-items: center;
   margin-right: 12px;
   padding: 0 16px;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 13px;
-
   color: #767c8b;
-  background: #49865b;
-  box-shadow: 0 1px 0 0 #172b29;
+  background: #0d0d0d;
+  border: 1px solid #1f1f1f;
+  transition: all 0.2s ease;
+}
+
+.pagination button:not([disabled]):hover {
+  border-color: rgba(255, 188, 0, 0.4);
 }
 
 .pagination button:not([disabled]):hover {

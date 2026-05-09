@@ -77,19 +77,32 @@ export default {
 
 <style scoped>
 div.unbox-filter-select {
-    width: 210px;
-    height: 44px;
+    width: 200px;
+    height: 40px;
     position: relative;
-    padding: 1px;
-    background: #0d0d0d;
-    border: 1px solid #1c3a31;
-    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
     display: flex;
+    font-family: 'Outfit', sans-serif;
+    transition: border-color 0.2s ease, background 0.2s ease;
 }
 
+div.unbox-filter-select:hover {
+    border-color: rgba(255, 188, 0, 0.3);
+}
+
+div.unbox-filter-select.filter-open {
+    border-color: rgba(255, 188, 0, 0.4);
+    background: rgba(255, 188, 0, 0.06);
+}
 
 div.unbox-filter-select .button-toggle {
     width: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
 }
 
 div.unbox-filter-select .button-inner {
@@ -98,100 +111,121 @@ div.unbox-filter-select .button-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 15px;
-
+    padding: 0 14px;
 }
 
 div.unbox-filter-select .button-inner svg.toggle-icon {
     width: 9px;
-    fill: #bbbfd0;
+    fill: var(--text-dim);
     transition: all 0.3s ease;
 }
 
 div.unbox-filter-select.filter-open .button-inner svg.toggle-icon {
     transform: rotate(180deg);
+    fill: var(--primary);
 }
 
 div.unbox-filter-select .inner-value {
     display: flex;
     align-items: center;
-    font-size: 14px;
-
+    gap: 4px;
+    font-size: 12px;
     font-weight: 600;
-    color: #A4ABC0;
+    color: var(--text-dim);
 }
 
 div.unbox-filter-select .inner-value svg {
-    width: 16px;
-    margin-right: 8px;
-    fill: #ffbc00;
+    width: 14px;
+    margin-right: 6px;
+    fill: var(--primary);
 }
 
 div.unbox-filter-select .inner-value span {
     text-transform: uppercase;
-    margin-left: 5px;
-  
-    color: #fff;
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-main);
 }
 
 .unbox-filter-select .select-menu {
     width: 100%;
     min-width: 150px;
-    height: 0;
     position: absolute;
-    top: 51px;
+    top: calc(100% + 8px);
     right: 0;
-    overflow: hidden;
-    transition: height 0.2s ease;
-    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
 }
 
 .unbox-filter-select.filter-open .select-menu {
-    height: 237px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
 .unbox-filter-select .menu-inner {
     width: 100%;
-    background: #0d0d0d;
-    border-radius: 8px;
-    border: 1px solid #1c3a31;
+    padding: 6px;
+    background: rgba(13, 13, 13, 0.96);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .unbox-filter-select .menu-inner button {
     width: 100%;
-    height: 47px;
+    height: 36px;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    padding: 0 14px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #eee;
-    /* border-bottom: 1px solid #1c3a31; */
-    transition: all 0.3s ease;
-}
-
-.unbox-filter-select .menu-inner button:last-child {
-    border-bottom: none;
+    padding: 0 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .unbox-filter-select .menu-inner button:hover {
-    background: #13425826;
+    background: rgba(255, 188, 0, 0.08);
+    color: var(--primary);
 }
 
-@container main (max-width: 768px) {
+@media (max-width: 768px) {
 
     div.unbox-filter-select {
-        width: 63px;
-        /* margin-top: 8px; */
+        width: 44px;
+        flex-shrink: 0;
+    }
+
+    div.unbox-filter-select .button-inner {
+        padding: 0 10px;
+        justify-content: center;
+        gap: 4px;
     }
 
     .unbox-filter-select .button-inner .inner-value .text,
-    .unbox-filter-select .button-inner .inner-value span,
-    .b {
+    .unbox-filter-select .button-inner .inner-value span {
         display: none;
     }
 
+    .unbox-filter-select .inner-value svg {
+        margin-right: 0;
+    }
+
+    .unbox-filter-select .button-inner svg.toggle-icon {
+        display: none;
+    }
 
 }
 </style>

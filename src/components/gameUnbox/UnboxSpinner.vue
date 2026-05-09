@@ -276,4 +276,44 @@ export default {
 .cases-spinner.spinner-4 .spinner-element {
     width: 25%
 }
+
+/* Mobile: wrap 3/4-spin reels into 2-per-row.
+   3 spins → 2 + 1; 4 spins → 2 + 2. Each reel keeps its 320px height.
+   Do NOT apply to spinner-2 — it already fits one row at 50%/50%, and
+   adding `flex-wrap` + `height: auto` subtly changes the spinner's
+   bounding-rect height, which breaks the reel's spin-position math. */
+@media (max-width: 768px) {
+    .cases-spinner.spinner-3,
+    .cases-spinner.spinner-4 {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .cases-spinner.spinner-3 .spinner-element,
+    .cases-spinner.spinner-4 .spinner-element {
+        width: 50%;
+        height: 320px;
+        border-right: none;
+    }
+
+    /* Vertical divider between left + right reels */
+    .cases-spinner.spinner-3 .spinner-element:nth-child(odd):not(:last-child),
+    .cases-spinner.spinner-4 .spinner-element:nth-child(odd) {
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Horizontal divider between row 1 and row 2 */
+    .cases-spinner.spinner-3 .spinner-element:nth-child(-n+2),
+    .cases-spinner.spinner-4 .spinner-element:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Original side markers were anchored to one row; hide on wrapped multi-spin */
+    .cases-spinner.spinner-3:before,
+    .cases-spinner.spinner-4:before,
+    .cases-spinner.spinner-3:after,
+    .cases-spinner.spinner-4:after {
+        display: none;
+    }
+}
 </style>

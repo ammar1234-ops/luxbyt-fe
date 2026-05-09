@@ -79,9 +79,10 @@ export default {
 
 <style scoped>
 .battles-create {
-  margin-top: 70px;
   width: 100%;
-
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Outfit', sans-serif;
 }
 
 .battles-create .create-cases {
@@ -89,12 +90,12 @@ export default {
   display: grid;
   justify-content: center;
   grid-template-columns: repeat(4, minmax(100px, 350px));
-  gap: 8px;
-  margin-top: 15px;
-  padding: 8px;
-  border-radius: 8px;
-  backdrop-filter: blur(5px);
-  background: #060606;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(13, 13, 13, 0.6);
+  border: 1px solid var(--glass-border);
 }
 
 .battles-create button.button-add {
@@ -104,42 +105,57 @@ export default {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 300;
-  color: #ffbc00;
-  background: #0d0d0d;
-  border: 1px solid #0d0d0d;
+  gap: 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--glass-border);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
 
-
+.battles-create button.button-add:hover {
+  border-color: rgba(255, 188, 0, 0.4);
+  color: var(--primary);
+  background: rgba(255, 188, 0, 0.05);
 }
 
 .battles-create button.button-add span {
-  margin-top: 10px;
-  background: #1a1a1a;
-  border-radius: 3px;
-  width: 80px;
+  margin-top: 0;
+  background: transparent;
+  border-radius: 0;
+  width: auto;
 }
 
 .battles-create button.button-add .button-inner {
-  width: 80px;
-  height: 80px;
+  width: 64px;
+  height: 64px;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 8px;
-  background: #1a1a1a;
-
-  border: 1px solid #0d0d0d;
+  border-radius: 12px;
+  background: rgba(255, 188, 0, 0.08);
+  border: 1px solid rgba(255, 188, 0, 0.2);
+  transition: all 0.2s ease;
 }
 
 .battles-create button.button-add .button-inner svg {
-  fill: #767c8b;
-  transition: fill 0.3s ease;
+  fill: var(--primary);
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s ease;
+}
+
+.battles-create button.button-add:hover .button-inner {
+  background: rgba(255, 188, 0, 0.15);
+  border-color: rgba(255, 188, 0, 0.4);
 }
 
 .battles-create button.button-add:hover .button-inner svg {
-  fill: #fff;
+  transform: scale(1.1);
 }
 
 .battles-create .create-options {

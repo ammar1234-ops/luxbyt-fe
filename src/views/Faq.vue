@@ -3,15 +3,15 @@
     <div class="faq-header">
       <div class="header-title">FREQUENTLY ASKED QUESTIONS</div>
       <div class="header-support">
-        Cant find anything related to you problem?
-        <a href="https://discord.gg/casino" target="_blank">Contact Support</a>
+        Can't find anything related to your problem?
+        <a href="https://discord.gg/luxbyt" target="_blank">Contact Support</a>
       </div>
     </div>
     <div class="faq-content">
       <div class="content-column">
         <div class="faq-question" v-bind:class="{ 'question-open': faqOpenedTab[0] === true }">
           <button class="button-toggle" v-on:click="faqSetOpenedTab(0)">
-            <span> What is casino?</span>
+            <span> What is Luxbyt?</span>
             <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512">
               <path
                 d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z">
@@ -20,9 +20,10 @@
           </button>
           <div class="question-content" v-bind:class="{ 'faq-opened-style': faqOpenedTab[0] === true }">
             <div class="content-inner">
-              casino is a virtual arcade designed for players to
-              multiply their coins! We are the most innovative arcade, and we
-              strive to bring you the best experiences.
+              Luxbyt is a skin marketplace and crypto gaming hub where you
+              can buy, sell, and trade CS2 skins, deposit and withdraw
+              crypto, and play provably-fair games on the same balance.
+              Trade instantly, play on your terms, withdraw anytime.
             </div>
           </div>
         </div>
@@ -37,13 +38,12 @@
           </button>
           <div class="question-content" v-bind:class="{ 'faq-opened-style': faqOpenedTab[1] === true }">
             <div class="content-inner">
-              When signing up for casino, providing an email address is essential for several key reasons. It
-              serves as a verification tool, confirming your identity and protecting your account from fraudulent
-              activity. Moreover, an email address
-              ensures smooth account recovery in case you forget your password or face issues accessing your account.
-              Finally, regulatory compliance often requires casino to verify user identities as part of
-              anti-fraud and anti-money laundering measures, with email verification playing a significant role in this
-              process.
+              Your email is how we secure and recover your Luxbyt account.
+              It verifies that you are a real person, lets you reset your
+              password if you lose access, and is the channel we use for
+              security alerts and withdrawal confirmations. It also helps
+              us meet anti-fraud and anti-money-laundering obligations
+              tied to crypto deposits and skin trading.
             </div>
           </div>
         </div>
@@ -58,9 +58,11 @@
           </button>
           <div class="question-content" v-bind:class="{ 'faq-opened-style': faqOpenedTab[2] === true }">
             <div class="content-inner">
-              Our balance is displayed as a coin, but it has a conversion rate
-              of 1 coin to 1 US$. We allow you to withdraw these coins to
-              crypto wallets at a 1-to-1 rate.
+              Your balance is displayed as coins. Coins represent your
+              spendable balance on Luxbyt — they're used to buy skins on
+              the marketplace, place wagers, and cash out via the crypto
+              cashier. The cashier shows the exact crypto value of your
+              coins at the moment you withdraw.
             </div>
           </div>
         </div>
@@ -75,13 +77,15 @@
           </button>
           <div class="question-content" v-bind:class="{ 'faq-opened-style': faqOpenedTab[9] === true }">
             <div class="content-inner">
-              We use a 3rd party payment provider(gateway) to facilitate the transactions
-              on our site.<br>
-              Deposits: The site generates a unique payment link or wallet address through the provider. Users send
-              their chosen cryptocurrency to this address, and the provider verifies the transaction. Once confirmed,
-              the funds are added to the user's account on casino.<br>
-              Withdrawals: For withdrawals, users request a payout, and the site processes it through the provider. The
-              provider then transfers the specified cryptocurrency amount to the user's wallet securely and efficiently.
+              We use a third-party crypto payment provider to facilitate
+              transactions.<br>
+              Deposits: the cashier generates a unique wallet address for
+              your chosen cryptocurrency. Send to that address and the
+              provider verifies the transaction on-chain; once confirmed,
+              the equivalent value is credited to your Luxbyt balance.<br>
+              Withdrawals: request a payout in the cashier and the
+              provider sends the requested amount to your wallet. Network
+              fees apply and confirmation times depend on the chain.
             </div>
           </div>
         </div>
@@ -130,12 +134,14 @@
           </button>
           <div class="question-content" v-bind:class="{ 'faq-opened-style': faqOpenedTab[4] === true }">
             <div class="content-inner">
-              Please ensure you've not given access to your casino account or
-              your Email account. In the case you are compromised, we will
-              assist you with regaining access to your account. Although, we do
-              not issue balance adjustments to compensate for the loss, as your
-              account security is your responsibility. If this involves a game
-              issue, open a ticket in the discord.
+              First make sure no one else has access to your Luxbyt account
+              or the email tied to it. If your account has been
+              compromised, contact support and we will help you regain
+              access. We do not issue balance adjustments to compensate
+              for losses caused by sharing credentials — securing your
+              account is your responsibility. If the issue is gameplay-
+              related, open a ticket on our Discord with screenshots and
+              the round/transaction ID.
             </div>
           </div>
         </div>
@@ -153,9 +159,11 @@
           </button>
           <div class="question-content" v-bind:class="{ 'faq-opened-style': faqOpenedTab[5] === true }">
             <div class="content-inner">
-              If you’ve still not received your deposit after 6 confirmations,
-              please open a ticket inside our discord explaining the situation
-              and providing transaction IDs.
+              If your deposit has not credited after 6 on-chain
+              confirmations, open a support ticket on our Discord with the
+              transaction hash, the asset and network you sent on, and the
+              wallet address you sent from. We'll trace it on-chain and
+              credit you once verified.
             </div>
           </div>
         </div>
@@ -257,7 +265,7 @@
         <div class="faq-question" v-bind:class="{ 'question-open': faqOpenedTab[13] === true }">
           <button class="button-toggle" v-on:click="faqSetOpenedTab(13)">
             <span>
-              How do I know that casino is fair & doesn't rig results?
+              How do I know that Luxbyt is fair & doesn't rig results?
             </span>
             <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512">
               <path
@@ -267,9 +275,11 @@
           </button>
           <div class="question-content" v-bind:class="{ 'faq-opened-style': faqOpenedTab[13] === true }">
             <div class="content-inner">
-              casino is a provably fair casino. You can check all game
-              results with our provably fair system, found at the bottom of our
-              website.
+              Luxbyt is a provably-fair platform. Every game result — Crash,
+              Mines, Towers, Roulette, Plinko, Cases, and Battles — is
+              generated from a server seed, your client seed, and a public
+              nonce. You can verify any past round on the Provably Fair
+              page linked at the bottom of the site.
             </div>
           </div>
         </div>

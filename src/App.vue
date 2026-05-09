@@ -25,8 +25,8 @@
         key="page"
       > -->
         <Navbar />
-        <Chat />
-        <TradesSidebar :show="tradesShow" @toggle="tradesShow = !tradesShow" />
+        <ChatSidebar />
+        <TradeSidebar :show="tradesShow" @toggle="tradesShow = !tradesShow" />
         <div v-if="generalChatMobileShow" class="mobile-blank"
           v-on:click="hideMobileChatSidebar()"></div>
         <main ref="mainContainer">
@@ -55,8 +55,8 @@ import { mapGetters, mapActions } from "vuex";
 import AppLoader from "@/components/AppLoader";
 import AppMaintenance from "@/components/AppMaintenance";
 import Navbar from "@/components/navbar/Navbar";
-import Chat from "@/components/chat/Chat";
-import TradesSidebar from "@/components/trades/TradesSidebar";
+import ChatSidebar from "@/components/sidebar/ChatSidebar";
+import TradeSidebar from "@/components/sidebar/TradeSidebar";
 import MobileTabBar from "@/components/MobileTabBar";
 import Footer from "@/components/footer/Footer";
 import Modals from "@/components/modals/Modals";
@@ -68,8 +68,8 @@ export default {
     AppLoader,
     AppMaintenance,
     Navbar,
-    Chat,
-    TradesSidebar,
+    ChatSidebar,
+    TradeSidebar,
     MobileTabBar,
     Footer,
     Modals,

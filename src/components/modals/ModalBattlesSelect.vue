@@ -16,13 +16,12 @@
 
     </div>
     <div class="select-close">
-      <button v-on:click="modalsSetShow(null)">
+      <button v-on:click="modalsSetShow(null)" aria-label="Close">
         <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd"
             d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
           </path>
         </svg>
-        CLOSE
       </button>
     </div>
     <div class="select-content">
@@ -368,75 +367,81 @@ export default {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 148px 0 80px 0;
-  border-radius: 8px;
-  background:#0D1318;
+  padding: 148px 0 86px 0;
+  border-radius: 16px;
+  background: rgba(13, 13, 13, 0.96);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-main);
 }
 
 .modal-battles-select .content-title {
   position: absolute;
   width: 100%;
-  height: 86px;
+  height: 80px;
   top: 0;
-  font-weight: 600;
-  font-size: 26px;
-  color: #ffbc00;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--text-main);
   display: flex;
   justify-content: center;
   align-items: center;
-
 }
 
 .modal-battles-select .content-title::after {
   content: '';
-  width: calc(100% - 24px);
+  width: calc(100% - 32px);
   height: 1px;
   position: absolute;
   bottom: 0;
-
-  background: #ffbc00;
+  background: var(--glass-border);
 }
 
 .modal-battles-select .select-filters {
-  width: calc(100% - 24px);
+  width: calc(100% - 32px);
   position: absolute;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  top: 96px;
-  left: 12px;
+  top: 92px;
+  left: 16px;
 }
 
 .modal-battles-select .select-close {
   position: absolute;
-  top: 17px;
-  right: 12px;
+  top: 22px;
+  right: 16px;
 }
 
 .modal-battles-select .select-close button {
-  height: 27px;
-  display: flex;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
   align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-
-  color: #ffbc00;
-  /* background: #191e27; */
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .modal-battles-select .select-close button:hover {
-  color: #fff;
+  color: var(--accent);
+  background: rgba(255, 71, 87, 0.08);
+  border-color: rgba(255, 71, 87, 0.3);
 }
 
 .modal-battles-select .select-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
-}
-
-.modal-battles-select .select-close button:hover svg {
-  fill: #fff;
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+  transition: fill 0.2s ease;
 }
 
 .modal-battles-select .select-content {
@@ -463,7 +468,7 @@ export default {
   display: grid;
   justify-content: center;
   grid-template-columns: repeat(3, minmax(100px, 350px));
-  gap: 8px;
+  gap: 12px;
 }
 
 .modal-battles-select .list-loading {
@@ -486,10 +491,9 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-
   font-size: 14px;
   font-weight: 600;
-  color: #626c7e;
+  color: var(--text-dim);
 }
 
 .modal-battles-select .list-data.fade-enter-active,
@@ -504,70 +508,88 @@ export default {
 
 .modal-battles-select .button-accept {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
+  bottom: 14px;
+  right: 16px;
   width: 200px;
-  height: 60px;
-  font-family: 'ADLaM Display';
-  display: flex;
+  height: 48px;
+  font-family: inherit;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 20px;
-  /* line-height: 40px; */
+  gap: 10px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #FFFFFF;
-  background: #ffbc00;
-  backdrop-filter: blur(13.146px);
-  border-radius: 14.7531px;
-  gap: 8px;
+  color: #000;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 188, 0, 0.35);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modal-battles-select .button-accept:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 28px rgba(255, 188, 0, 0.5);
 }
 
 .modal-battles-select .button-accept svg {
-  width: 35px;
-  height: 35px;
+  width: 22px;
+  height: 22px;
 }
+
+/* Recolor the ornate accept-icon SVG (was lime/cream) → black so it reads on amber */
+.modal-battles-select .button-accept svg path { fill: #000 !important; }
 
 .modal-battles-select .battles-value-cases {
   position: absolute;
-  bottom: 10px;
+  bottom: 14px;
   left: 20px;
-  width: 200px;
-  height: 60px;
-  gap: 15px;
-
+  height: 48px;
+  gap: 16px;
   display: flex;
   align-items: center;
-  font-size: 18px;
-  font-weight: 300;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .modal-battles-select .battles-value-cases .battles-cases-count {
-  color: #ffbc00;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 188, 0, 0.08);
+  border: 1px solid rgba(255, 188, 0, 0.2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--primary);
 }
 
 .modal-battles-select .battles-value-cases .battles-cases-count span {
-  color: #fbfff6;
-  font-size: 24px;
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 800;
 }
 
-
 .modal-battles-select .battles-value-cases .battles-value {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #fcfcfc;
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 800;
 }
 
 .modal-battles-select .battles-value-cases .battles-value img {
-  width: 20px;
+  width: 18px;
+  height: 18px;
 }
-
-
 
 .battles-filter-search {
   width: calc(100% - 410px - 20px);
@@ -575,35 +597,49 @@ export default {
 }
 
 .battles-filter-search svg {
-  width: 17px;
+  width: 16px;
   position: absolute;
   top: 50%;
-  left: 16px;
+  left: 14px;
   transform: translateY(-50%);
-  fill: #ffbc00;
+  fill: var(--text-dim);
+  pointer-events: none;
+  transition: fill 0.2s ease;
 }
 
 .battles-filter-search input {
   width: 100%;
-  height: 44px;
-  padding: 0 16px 0 49px;
-  border-radius: 8px;
-  font-size: 14px;
+  height: 40px;
+  padding: 0 14px 0 42px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 500;
-  color: #fff;
-  background: #0d0d0d;
+  color: var(--text-main);
+  background: var(--bg-card);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.battles-filter-search input:focus {
+  border-color: rgba(255, 188, 0, 0.4);
+}
+
+.battles-filter-search:focus-within svg {
+  fill: var(--primary);
 }
 
 .battles-filter-search input::-moz-placeholder {
-  font-size: 14px;
-  font-weight: 500;
-  color: #596076;
+  font-size: 13px;
+  color: var(--text-dim);
+  opacity: 0.7;
 }
 
 .battles-filter-search input::placeholder {
-  font-size: 14px;
-  font-weight: 500;
-  color: #b2b9cf;
+  font-size: 13px;
+  color: var(--text-dim);
+  opacity: 0.7;
 }
 
 @media only screen and (max-width: 1024px) {
@@ -612,49 +648,103 @@ export default {
   }
 
   .modal-battles-select .list-data {
-    display: grid;
-
     grid-template-columns: repeat(2, minmax(100px, 300px));
-    gap: 8px;
+    gap: 12px;
   }
 }
 
 @media only screen and (max-width: 768px) {
   .modal-battles-select {
-    width: calc(100vw - 20px);
+    width: calc(100vw - 16px);
+    height: calc(100vh - 32px);
+    padding: 130px 0 100px 0;
+    border-radius: 14px;
+  }
+
+  .modal-battles-select .content-title {
+    height: 64px;
+    font-size: 15px;
+  }
+
+  .modal-battles-select .select-close {
+    top: 16px;
+    right: 12px;
+  }
+
+  .modal-battles-select .select-filters {
+    width: calc(100% - 24px);
+    top: 72px;
+    left: 12px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  /* Search expands, dropdowns collapse to icon-only chips */
+  .battles-filter-search {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .modal-battles-select .select-content {
+    padding: 0 12px;
   }
 
   .modal-battles-select .list-data {
-    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
 
-    grid-template-columns: repeat(2, minmax(100px, 300px));
+  /* Bottom action bar: stack value left, accept right */
+  .modal-battles-select .battles-value-cases {
+    bottom: 16px;
+    left: 12px;
+    height: auto;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .modal-battles-select .battles-value-cases .battles-value {
+    font-size: 14px;
+  }
+
+  .modal-battles-select .button-accept {
+    width: auto;
+    min-width: 140px;
+    padding: 0 16px;
+    height: 42px;
+    bottom: 16px;
+    right: 12px;
+    font-size: 12px;
+  }
+
+  .modal-battles-select .button-accept svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media only screen and (max-width: 540px) {
+  .modal-battles-select {
+    padding: 124px 0 132px 0;
+  }
+
+  .modal-battles-select .list-data {
+    grid-template-columns: 1fr;
+  }
+
+  /* On very narrow screens, give value bar its own row above the accept button */
+  .modal-battles-select .battles-value-cases {
+    width: calc(100% - 24px);
+    flex-wrap: wrap;
+    bottom: 70px;
     gap: 8px;
   }
 
-  .battles-filter-search {
-    width: calc(100% - 126px - 20px);
-  }
-}
-
-@media only screen and (max-width:550px) {
-
-  .modal-battles-select .list-data {
-
-    grid-template-columns: repeat(1, minmax(100px, 300px));
-
-  }
-
-  .modal-battles-select .battles-value-cases {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
-}
-
-
-@media only screen and (max-width: 450px) {
-  .battles-filter-search {
-    width: 100%;
+  .modal-battles-select .button-accept {
+    width: calc(100% - 24px);
+    left: 12px;
+    right: 12px;
   }
 }
 </style>

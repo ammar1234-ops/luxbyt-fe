@@ -57,56 +57,81 @@ export default {
     width: 100%;
     display: flex;
     justify-content: space-between;
-    align-items: center
+    align-items: center;
+    gap: 12px;
+    font-family: 'Outfit', sans-serif;
 }
 
 .cases-overview .dropdown-box {
     display: flex;
     gap: 10px;
-
 }
 
 .cases-filter-search {
-    width: calc(100% - 650px);
-    position: relative
+    flex: 1;
+    min-width: 0;
+    position: relative;
 }
 
 .cases-filter-search svg {
-    width: 17px;
+    width: 16px;
     position: absolute;
     top: 50%;
-    left: 16px;
+    left: 14px;
     transform: translateY(-50%);
-    fill: #ffbc00;
+    fill: var(--text-dim);
+    pointer-events: none;
+    transition: fill 0.2s ease;
 }
 
 .cases-filter-search input {
     width: 100%;
-    height: 44px;
-    padding: 0 16px 0 49px;
-    border-radius: 8px;
-    font-size: 14px;
+    height: 40px;
+    padding: 0 14px 0 42px;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
     font-weight: 500;
-    color: #fff;
-    background: #0d0d0d;
-    border: 1.5px solid #358796;
+    color: var(--text-main);
+    background: var(--bg-card);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.cases-filter-search input:focus {
+    border-color: rgba(255, 188, 0, 0.4);
+}
+
+.cases-filter-search:focus-within svg {
+    fill: var(--primary);
 }
 
 .cases-filter-search input::-moz-placeholder {
-    font-size: 14px;
-    font-weight: 500;
-    color: #596076
+    font-size: 13px;
+    color: var(--text-dim);
+    opacity: 0.7;
 }
 
 .cases-filter-search input::placeholder {
-    font-size: 14px;
-    font-weight: 500;
-    color: #b2b9cf
+    font-size: 13px;
+    color: var(--text-dim);
+    opacity: 0.7;
 }
 
-@container main (max-width: 768px) {
+@media (max-width: 768px) {
+    .cases-overview .overview-header {
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
     .cases-filter-search {
-        width: calc(100% - 220px);
+        flex: 1 1 auto;
+    }
+
+    .cases-overview .dropdown-box {
+        flex-shrink: 0;
+        gap: 6px;
     }
 }
 </style>

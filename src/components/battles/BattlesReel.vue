@@ -21,7 +21,7 @@
         <span>{{ item.item.title ? item.item.title : 'title' }}</span>
         <span>{{ item.item.name }}</span>
         <div class="info-amount">
-          <img src="@/assets/img/coins.webp" alt="icon" />
+          <img src="@/assets/img/gem.png" alt="icon" />
           <div class="amount-value">
             <span>{{
               battlesFormatValue(item.item.amountFixed).split(".")[0]
@@ -138,40 +138,80 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+  font-family: 'Outfit', sans-serif;
 }
 
-.battles-reel .element-info span {
-  width: 100%;
+/* Title (sub-label) — small uppercase dim */
+.battles-reel .element-info span:first-child {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* Item name — bold white, truncates at ~10 chars */
+.battles-reel .element-info span:nth-child(2) {
+  max-width: 110px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.2px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: center;
-  font-size: 15px;
-  font-weight: 600;
-  color: #96D20E;
 }
 
 .battles-reel .info-amount {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
   margin-top: 3px;
 }
 
 .battles-reel .info-amount img {
-  width: 18px;
-  height: 18px;
-  margin-right: 8px;
+  width: 14px;
+  height: 14px;
+  margin-right: 0;
 }
 
 .battles-reel .amount-value {
-  font-size: 11px;
-  font-weight: 600;
-  color: #bbbfd0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
 }
 
+/* Decimals match the integer style — one continuous number */
 .battles-reel .amount-value span {
-  font-size: 14px;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
 
-  color: #ffffff;
+@media (max-width: 1024px) {
+  .battles-reel .element-info span:nth-child(2) {
+    max-width: 95px;
+    font-size: 12px;
+  }
+  .battles-reel .info-amount img { width: 12px; height: 12px; }
+  .battles-reel .amount-value { font-size: 12px; }
+}
+
+@media (max-width: 768px) {
+  .battles-reel .element-info span:first-child { font-size: 9px; }
+  .battles-reel .element-info span:nth-child(2) {
+    max-width: 80px;
+    font-size: 11px;
+  }
+  .battles-reel .info-amount img { width: 11px; height: 11px; }
+  .battles-reel .amount-value { font-size: 11px; }
+}
+
+@media (max-width: 480px) {
+  .battles-reel .element-info span:nth-child(2) { max-width: 70px; }
 }
 </style>

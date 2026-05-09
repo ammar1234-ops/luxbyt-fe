@@ -73,7 +73,7 @@ export default {
         },
         loginTermsButton() {
             this.modalsSetShow(null);
-            setTimeout(() => { this.modalsSetShow('Terms'); }, 300);
+            this.$router.push('/terms');
         }
     },
     computed: {

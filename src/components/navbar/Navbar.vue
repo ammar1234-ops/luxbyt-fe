@@ -14,14 +14,7 @@
           <span>Marketplace</span>
         </router-link>
 
-        <div class="dropdown" v-bind:class="{ active: menuDropdownOpen }">
-          <button class="nav-btn dropdown-trigger" v-on:click.stop="menuDropdownToggle">
-            <i class="fas fa-gamepad"></i>
-            <span>Games</span>
-            <i class="fas fa-chevron-down chevron"></i>
-          </button>
-          <NavbarMenuDropdown :menuDropdownOpen="menuDropdownOpen" @close="menuDropdownOpen = false" />
-        </div>
+        <GamesDropdown />
 
         <router-link to="/affiliate" class="nav-btn">
           <i class="fas fa-handshake"></i>
@@ -68,7 +61,7 @@
 import { mapGetters, mapActions } from "vuex";
 import AuthButton from "@/components/AuthButton";
 import NavbarUserDropdown from "@/components/navbar/NavbarUserDropdown";
-import NavbarMenuDropdown from "@/components/navbar/NavbarMenuDropdown";
+import GamesDropdown from "@/components/navbar/GamesDropdown";
 import AmountNumber from "@/components/AmountNumber";
 
 export default {
@@ -76,13 +69,8 @@ export default {
   components: {
     AuthButton,
     NavbarUserDropdown,
-    NavbarMenuDropdown,
+    GamesDropdown,
     AmountNumber,
-  },
-  data() {
-    return {
-      menuDropdownOpen: false,
-    };
   },
   computed: {
     ...mapGetters([
@@ -103,17 +91,9 @@ export default {
       "leaderboardGetDataSocket",
       "generalSetChatMobileShow",
     ]),
-    menuDropdownToggle() {
-      this.menuDropdownOpen = !this.menuDropdownOpen;
-    },
     notificationButtonClick() {
       // Placeholder — wire to notifications panel/modal.
       // See DESIGN_SWAP_PROGRESS.md.
-    },
-  },
-  watch: {
-    $route() {
-      this.menuDropdownOpen = false;
     },
   },
   mounted() {
@@ -257,20 +237,6 @@ export default {
 
 .nav-btn i { font-size: 14px; }
 
-.dropdown { position: relative; }
-
-.dropdown-trigger .chevron {
-  font-size: 11px;
-  transition: transform 0.3s ease;
-}
-
-.dropdown.active .dropdown-trigger {
-  color: var(--primary);
-  background: rgba(255, 188, 0, 0.08);
-}
-
-.dropdown.active .chevron { transform: rotate(180deg); }
-
 /* ============ Balance card (center) ============ */
 .balance-card {
   display: flex;
@@ -407,8 +373,10 @@ export default {
 }
 
 @media only screen and (max-width: 1024px) {
-  .leaderboard-btn span { display: none; }
-  .leaderboard-btn { padding: 9px 12px; }
+  /* Tablet: hide the entire main nav (Marketplace, Games, Affiliates)
+     and the Leaderboard button. */
+  .main-nav,
+  .leaderboard-btn { display: none; }
 }
 
 /* ============ Mobile (≤ 768px) — 3-section header ============

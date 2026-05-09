@@ -1,9 +1,11 @@
 <template>
   <div class="create-header">
-    <router-link to="/battles" class="link-back router-link-active">Go Back</router-link>
+    <router-link to="/battles" class="link-back">
+      <i class="fas fa-arrow-left"></i> Go Back
+    </router-link>
     <button v-on:click="battlesCreateButton()" v-bind:disabled="socketSendLoading !== null" class="button-create">
       Create Battle
-      <img src="@/assets/img/coins.webp" alt="icons-image" />
+      <img src="@/assets/img/gem.png" alt="gem" class="gem-icon" />
       <div class="button-value">
         <span>{{ battlesFormatValue(battlesGetCost).split(".")[0] }}</span>.{{
           battlesFormatValue(battlesGetCost).split(".")[1] }}
@@ -115,57 +117,79 @@ export default {
 .battles-create .create-header {
   width: 100%;
   display: flex;
-  justify-self: center;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
 .battles-create a.link-back {
-  height: 44px;
-  display: flex;
+  height: 40px;
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
   padding: 0 16px;
-  border-radius: 5px;
-
-  font-size: 14px;
-  font-weight: 300;
-  color: #ffbc00;
-  background: #060606;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .battles-create a.link-back:hover {
-  color: #fff;
+  color: var(--primary);
+  background: rgba(255, 188, 0, 0.08);
+  border-color: rgba(255, 188, 0, 0.3);
 }
+
+.battles-create a.link-back i { font-size: 11px; }
 
 .battles-create button.button-create {
-  height: 44px;
-  display: flex;
+  height: 40px;
+  display: inline-flex;
   align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-
-  font-size: 14px;
-  font-weight: 300;
-  color: #eee;
-  background: #060606;
+  gap: 8px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #000;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 188, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.battles-create button.button-create:hover {
-  background: #1a1a1a;
-  color: #fff;
+.battles-create button.button-create:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 188, 0, 0.45);
+  filter: brightness(1.05);
 }
 
-.battles-create button.button-create img {
-  width: 21px;
-  margin: 0 10px;
+.battles-create button.button-create:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.battles-create button.button-create .gem-icon {
+  width: 16px;
+  height: 16px;
+  margin: 0;
 }
 
 .battles-create button.button-create .button-value {
   font-size: 12px;
+  font-weight: 700;
 }
 
 .battles-create button.button-create .button-value span {
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 @container main (max-width: 500px) {
@@ -177,10 +201,6 @@ export default {
   .battles-create button.button-create {
     width: 100%;
     justify-content: center;
-  }
-
-  .battles-create button.button-create {
-    margin-top: 8px;
   }
 }
 </style>

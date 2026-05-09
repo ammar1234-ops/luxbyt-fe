@@ -1,6 +1,6 @@
 <template>
-  <div ref="battles-spinner" class="battles-spinner">
-    <div class="spinner-game">
+  <div ref="battles-spinner" class="battles-spinner" v-bind:class="{ 'team-mode': isTeamMode }">
+    <div class="spinner-game" v-bind:class="layoutClass">
       <div v-if="battlesGameData.game.state === 'pending'" class="info-waiting">
         <div class="info-inner">
           Awaiting EOS Block
@@ -10,7 +10,28 @@
         </div>
       </div>
 
+      <!-- Team mode: VS divider between the two rows -->
+      <div v-if="isTeamMode" class="team-vs-divider" aria-hidden="true">
+        <span>VS</span>
+      </div>
+
       <div v-for="(bet, index) in battlesGetBets" v-bind:key="index" class="game-element">
+        <!-- Persistent slot header (overlay): shows player avatar + name in
+             every state. Absolute-positioned so the cell height stays at
+             350px and the reel's spin math is unaffected. -->
+        <div class="slot-header" v-bind:class="{ 'slot-header-empty': !bet }">
+          <div class="slot-avatar">
+            <AvatarImage v-if="bet" v-bind:image="bet.bot ? battlesGetBotAvatar(index) : bet.user.avatar" />
+            <i v-else class="fas fa-user"></i>
+          </div>
+          <div class="slot-meta">
+            <div class="slot-name">{{ bet ? (bet.bot ? 'Bot' : bet.user.username) : 'Empty' }}</div>
+            <div v-if="bet && !bet.bot" class="slot-level">LVL {{ bet.user.level || 0 }}</div>
+            <div v-else-if="bet && bet.bot" class="slot-level">BOT</div>
+            <div v-else class="slot-level">Waiting…</div>
+          </div>
+        </div>
+
         <transition name="fade" mode="out-in">
 
           <div v-if="
@@ -75,7 +96,7 @@
               {{ bet.payout > 0 ? "WINNER" : "LOST" }}
             </div>
             <div class="completed-amount">
-              <img src="@/assets/img/coins.webp" alt="icon" />
+              <img src="@/assets/img/gem.png" alt="icon" />
               <div class="amount-value">
                 <span>{{ battlesFormatValue(bet.payout).split(".")[0] }}</span>.{{
                   battlesFormatValue(bet.payout).split(".")[1] }}
@@ -84,11 +105,11 @@
           </div>
 
         </transition>
-        <IconBattles v-if="index + 1 !== battlesGameData.game.playerCount && (
-          (battlesGameData.game.mode !== 'group' && ((battlesGameData.game.playerCount === 6 && index === 2) || (battlesGameData.game.playerCount === 4 && index === 1)))
-          || (battlesGameData.game.mode === 'standard'))" class="vs-icon" v-bind:class="{
-            'icon-dim': ['pending'].includes(battlesGameData.game.state) ===
-              true
+        <!-- VS icon between players: shown for standard mode (each pair),
+             hidden in team mode (handled by the centered team-vs-divider). -->
+        <IconBattles v-if="!isTeamMode && index + 1 !== battlesGameData.game.playerCount && battlesGameData.game.mode === 'standard'"
+          class="vs-icon" v-bind:class="{
+            'icon-dim': ['pending'].includes(battlesGameData.game.state) === true
           }" />
       </div>
     </div>
@@ -338,6 +359,18 @@ export default {
 
       return boxes;
     },
+    /* Team mode = 2v2 (4 players) or 3v3 (6 players). Mode === 'team' on the
+       game data drives a split top-vs-bottom layout via CSS grid. */
+    isTeamMode() {
+      return (
+        this.battlesGameData.game !== null &&
+        this.battlesGameData.game.mode === "team"
+      );
+    },
+    layoutClass() {
+      if (!this.isTeamMode) return "";
+      return "team-layout team-layout-" + this.battlesGameData.game.playerCount;
+    },
   },
   watch: {
     battlesGameData: {
@@ -422,8 +455,16 @@ export default {
   width: 100%;
   height: 350px;
   position: relative;
-  border-radius: 8px;
-  background: #060606;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Team mode: spinner becomes 2× tall (each row keeps 350px so the reel's
+   spin-position math — calibrated for 350px cells — stays valid). */
+.battles-spinner.team-mode {
+  height: 700px;
 }
 
 .battles-spinner:after,
@@ -441,14 +482,14 @@ export default {
   left: -3px;
   border-top: 8px solid transparent;
   border-bottom: 8px solid transparent;
-  border-left: 10px solid #48cc53;
+  border-left: 11px solid var(--primary);
 }
 
 .battles-spinner:after {
   right: -3px;
   border-top: 8px solid transparent;
   border-bottom: 8px solid transparent;
-  border-right: 10px solid #48cc53;
+  border-right: 11px solid var(--primary);
 }
 
 .battles-spinner .spinner-game,
@@ -483,20 +524,22 @@ export default {
   width: 22px;
   height: 22px;
   margin-bottom: 12px;
-  fill: #eee;
+  fill: var(--primary);
   animation: bet_loading_animation-52cf282e 1.5s linear infinite both;
 }
 
 .battles-spinner .info-waiting .info-block {
-  font-size: 19px;
-  color: #b4ff00;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary);
   text-align: center;
 }
 
 .battles-spinner .info-countdown span,
 .battles-spinner .info-fairness span {
   font-size: 22px;
-  color: #fd3b31;
+  font-weight: 800;
+  color: var(--primary);
 }
 
 .battles-spinner .game-element {
@@ -504,7 +547,168 @@ export default {
   height: 100%;
   position: relative;
   display: flex;
-  border-right: 1px solid #0d0d0d;
+  border-right: 1px solid var(--glass-border);
+}
+
+/* ============ Slot header (persistent overlay) ============
+   Sits at the top of every cell; absolute positioning keeps the cell
+   height at 350px so the reel's translateY math is unaffected. */
+.battles-spinner .slot-header {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  background: rgba(13, 13, 13, 0.85);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.battles-spinner .slot-header-empty {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.battles-spinner .slot-avatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+}
+
+.battles-spinner .slot-avatar i {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.battles-spinner .slot-avatar >>> .avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+.battles-spinner .slot-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.2;
+}
+
+.battles-spinner .slot-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.battles-spinner .slot-header-empty .slot-name {
+  color: var(--text-dim);
+}
+
+.battles-spinner .slot-level {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.battles-spinner .slot-header-empty .slot-level {
+  color: var(--text-dim);
+}
+
+/* ============ Team layout (2v2, 3v3) ============
+   CSS Grid splits players into top-team / bottom-team rows.
+   Each row keeps the original 350px height so the reel-cell math
+   (translateY -7416.5 → item 60 centered in cell) still works. */
+.spinner-game.team-layout {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* 2v2: 2 columns × 2 rows */
+.spinner-game.team-layout-4 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 350px 350px;
+}
+
+/* 3v3: 3 columns × 2 rows */
+.spinner-game.team-layout-6 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 350px 350px;
+}
+
+/* Reset the per-element width/border defaults — grid handles sizing now */
+.spinner-game.team-layout .game-element {
+  width: 100%;
+  height: 350px;
+  border-right: 1px solid var(--glass-border);
+  border-bottom: none;
+}
+
+/* Last column has no right border */
+.spinner-game.team-layout-4 .game-element:nth-child(2n + 2),
+.spinner-game.team-layout-6 .game-element:nth-child(3n + 3) {
+  border-right: none;
+}
+
+/* Top-row cells get a bottom border so the row split reads even without
+   the centered VS badge being prominent */
+.spinner-game.team-layout-4 .game-element:nth-child(-n + 2),
+.spinner-game.team-layout-6 .game-element:nth-child(-n + 3) {
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* In-row VS chevrons hidden in team layout — the centered team-vs-divider
+   replaces them */
+.spinner-game.team-layout .vs-icon {
+  display: none;
+}
+
+/* ============ Centered VS badge between team rows ============ */
+.team-vs-divider {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 8px 24px rgba(255, 188, 0, 0.4),
+              0 0 0 4px var(--bg-card),
+              0 0 0 5px var(--glass-border);
+}
+
+.team-vs-divider span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #000;
 }
 
 .battles-spinner .game-element svg.vs-icon {
@@ -551,12 +755,19 @@ export default {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
+  /* Push state content below the persistent slot header (44px + 8px top margin) */
+  padding-top: 44px;
 }
 
 .battles-game .element-completed {
   background: radial-gradient(50% 50% at 50% 50%,
-      #FD3B310D 0,
+      rgba(255, 71, 87, 0.06) 0,
+      transparent 100%);
+}
+
+.battles-game .element-completed.completed-winner {
+  background: radial-gradient(50% 50% at 50% 50%,
+      rgba(255, 188, 0, 0.1) 0,
       transparent 100%);
 }
 
@@ -570,13 +781,13 @@ export default {
   width: 100%;
   height: 100%;
   border-radius: 30%;
-  border: 2px solid #ea727c;
-  box-shadow: 0px 0px 10px 0px #a10f0a;
+  border: 2px solid var(--accent);
+  box-shadow: 0px 0px 14px rgba(255, 71, 87, 0.4);
 }
 
 .battles-game .element-completed.completed-winner .completed-avatar .avatar-image {
-  border: 2px solid #ffbc00;
-  box-shadow: 0px 0px 10px 0px #ffbc00;
+  border: 2px solid var(--primary);
+  box-shadow: 0px 0px 16px rgba(255, 188, 0, 0.5);
 }
 
 .battles-game .game-element:nth-child(2n-1) .element-completed.completed-winner .completed-avatar .avatar-image {
@@ -606,7 +817,7 @@ export default {
 .battles-game .element-waiting svg {
   width: 20px;
   height: 20px;
-  fill: #eee;
+  fill: var(--text-dim);
   animation: bet_loading_animation-52cf282e 1.5s linear infinite both;
 }
 
@@ -616,21 +827,28 @@ export default {
   text-align: center;
   align-items: center;
   margin-top: 9px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #eee;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
 }
 
 .battles-game .ready-text {
-  color: #90ec6b;
+  color: var(--win);
 }
 
 .battles-game .completed-text {
-  color: #ea727c;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
 }
 
 .battles-game .element-completed.completed-winner .completed-text {
-  color: #00c795;
+  color: var(--primary);
 }
 
 .battles-game .avatar-image {
@@ -642,26 +860,33 @@ export default {
 
 .battles-game .completed-amount {
   margin-top: 8px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
 }
 
 .battles-game .completed-amount img {
-  width: 18px;
-  height: 18px;
-  margin-right: 8px;
+  width: 14px;
+  height: 14px;
+  margin-right: 0;
 }
 
 .battles-game .amount-value {
-  font-size: 12px;
-  font-weight: 600;
-  color: #bbbfd0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-main);
 }
 
-.battles-game .amount-value span {
-  font-size: 15px;
+.battles-game .element-completed.completed-winner .amount-value {
+  color: var(--primary);
+}
 
-  color: #fff;
+/* Decimals match the integer style */
+.battles-game .amount-value span {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
 }
 
 .battles-game .completed-action {
@@ -755,11 +980,11 @@ export default {
   width: 1px;
   height: 100%;
   position: relative;
-  background: #0d0d0d;
+  background: var(--glass-border);
 }
 
 .battles-game.game-created .battles-spinner .element-seperator {
-  background: #0d0d0d;
+  background: var(--glass-border);
 }
 
 .battles-spinner .inner-element:last-child .element-seperator {
@@ -855,6 +1080,49 @@ export default {
     transform: 0.3s;
     z-index: 2;
   }
+}
+
+/* ============ Team layout responsive ============
+   IMPORTANT: cell height is kept at 350px on every viewport because the
+   reel's translateY math (final position -7416.5px) lands item 60 at a
+   fixed pixel offset from the cell top. Shrinking the cell moves the
+   landed item off-center. Only the VS badge + slot header are scaled. */
+@media (max-width: 1024px) {
+  .team-vs-divider {
+    width: 48px;
+    height: 48px;
+  }
+  .team-vs-divider span { font-size: 15px; }
+
+  .battles-spinner .slot-header {
+    height: 32px;
+    padding: 3px 8px 3px 3px;
+  }
+  .battles-spinner .slot-avatar { width: 24px; height: 24px; }
+  .battles-spinner .slot-name { font-size: 11px; }
+  .battles-spinner .slot-level { font-size: 8px; }
+}
+
+@media (max-width: 768px) {
+  .team-vs-divider {
+    width: 42px;
+    height: 42px;
+    box-shadow: 0 4px 14px rgba(255, 188, 0, 0.4),
+                0 0 0 3px var(--bg-card),
+                0 0 0 4px var(--glass-border);
+  }
+  .team-vs-divider span { font-size: 13px; }
+
+  /* On mobile, the slot-meta (name + level) is hidden — avatar only */
+  .battles-spinner .slot-header {
+    width: auto;
+    right: auto;
+    height: 30px;
+    padding: 2px;
+    gap: 0;
+  }
+  .battles-spinner .slot-meta { display: none; }
+  .battles-spinner .slot-avatar { width: 26px; height: 26px; }
 }
 
 @container main (max-width: 450px) {

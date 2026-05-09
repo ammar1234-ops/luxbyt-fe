@@ -346,7 +346,7 @@ export default {
 .fade-leave-to { opacity: 0; }
 
 @container main (max-width: 768px) {
-  .activity-section { border-radius: 18px; margin: 30px auto; }
+  .activity-section { border-radius: 18px; margin: 40px auto; }
   .tab-btn { padding: 14px 18px; font-size: 12px; }
   .tab-content { padding: 10px; }
   .activity-table th { padding: 10px 12px; font-size: 11px; }

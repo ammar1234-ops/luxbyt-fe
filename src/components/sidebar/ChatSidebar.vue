@@ -109,7 +109,7 @@ import RainJoin from "@/components/rain/RainJoin";
 import RainTipDropdown from "@/components/rain/RainTipDropdown";
 
 export default {
-  name: "Chat",
+  name: "ChatSidebar",
   components: {
     ChatRoomDropdown,
     ChatMessageElement,
@@ -559,8 +559,8 @@ aside#chat.chat-hidden-desktop { transform: translateX(-100%); }
 @media only screen and (max-width: 1024px) {
   aside#chat.chat-sidebar {
     /* 70px navbar at top + 64px MobileTabBar at bottom */
-    height: calc(100% - 70px - 64px);
-    top: 70px;
+    height: calc(100% - 60px - 64px);
+    top: 60px;
     left: 0;
   }
 

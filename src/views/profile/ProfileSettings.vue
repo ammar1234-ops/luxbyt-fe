@@ -32,9 +32,9 @@
             background:
               '-webkit-gradient(linear, 0% 0%, 100% 0%, color-stop(' +
               userVolume +
-              ', #00C74D), color-stop(' +
+              ', #ffbc00), color-stop(' +
               userVolume +
-              ', #00000059))',
+              ', #1f1f1f))',
           }" />
       </div>
     </div>
@@ -142,20 +142,23 @@ export default {
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 15px;
-  border-radius: 8px;
-  background:#0D1318;
+  align-items: stretch;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: #141414;
+  border: 1px solid #1f1f1f;
 }
 
 .profile-settings .settings-element {
   width: 100%;
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 5px;
-  /* background: #0d0d0d; */
+  padding: 14px 6px;
   display: flex;
   flex-direction: row;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.profile-settings .settings-element:last-child {
+  border-bottom: none;
 }
 
 /* .profile-settings .settings-element:first-of-type {
@@ -192,10 +195,9 @@ export default {
   padding: 10px 20px;
   border-radius: 8px;
   font-size: 13px;
-
   color: #fff;
-  background: #191e27;
-  border: 1px solid #262c3a;
+  background: #0d0d0d;
+  border: 1px solid #1f1f1f;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -241,10 +243,9 @@ export default {
   padding: 0 148px 0 17px;
   border-radius: 8px;
   font-size: 13px;
-
   color: #fff;
-  background: #19271b;
-  border: 1px solid #262c3a;
+  background: #0d0d0d;
+  border: 1px solid #1f1f1f;
 }
 
 .profile-settings .element-input input[type="text"]::-moz-placeholder {
@@ -313,11 +314,12 @@ export default {
   top: 0;
   left: 0;
   border-radius: 34px;
-  background: #80583c;
+  background: #1f1f1f;
+  transition: background 0.3s ease;
 }
 
 .profile-settings button.button-toggle.button-active:before {
-  background: #00C74D66;
+  background: rgba(255, 188, 0, 0.35);
 }
 
 .profile-settings button.button-toggle:after {
@@ -328,13 +330,13 @@ export default {
   left: 4px;
   top: 4px;
   border-radius: 50%;
-  background: #dbba56;
-  transition: transform 0.3s ease;
+  background: #5a5a5a;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 
 .profile-settings button.button-toggle.button-active:after {
   transform: translateX(26px);
-  background: #00c74d;
+  background: #ffbc00;
 }
 
 .profile-settings .element-input input[type="range"] {
@@ -343,8 +345,8 @@ export default {
   border-radius: 3px;
   -webkit-appearance: none;
   -moz-apperance: none;
-  background: #142019;
-  border: 1px solid #112219;
+  background: #0d0d0d;
+  border: 1px solid #1f1f1f;
 }
 
 .profile-settings .element-input input[type="range"]::-webkit-slider-thumb {
@@ -353,16 +355,18 @@ export default {
   -webkit-appearance: none;
   appearance: none;
   border-radius: 100%;
-  background: #00c74d;
+  background: #ffbc00;
   cursor: pointer;
+  box-shadow: 0 0 8px rgba(255, 188, 0, 0.4);
 }
 
 .profile-settings .element-input input[type="range"]::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 100%;
-  background: #00c74d;
+  background: #ffbc00;
   cursor: pointer;
+  box-shadow: 0 0 8px rgba(255, 188, 0, 0.4);
 }
 
 .profile-settings button.button-discord {
