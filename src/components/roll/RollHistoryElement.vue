@@ -37,97 +37,69 @@ export default {
 
 <style scoped>
 button.roll-history-element {
-  width: 70px;
-  height: 35px;
+  width: 64px;
+  height: 34px;
   position: relative;
   flex-shrink: 0;
-  margin-right: 4px;
-  transition: all 0.2s;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
 }
 
-.roll-history-element:hover {
-  transition-duration: 0.2s;
-  opacity: 0.7;
-  /* transform: translateY(-2px); */
-}
-
-.roll-history-element:active {
-  transition-duration: 0.2s;
-  /* background: #083e57; */
-  /* transform: translateY(2px); */
-}
-
-button.roll-history-element:last-of-type {
-  margin-right: 0;
+button.roll-history-element:hover {
+  transform: translateY(-1px);
 }
 
 button.roll-history-element .element-inner {
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  position: absolute;
+  width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  top: 1px;
-  left: 1px;
-  border-radius: 3px;
-
-  opacity: 0.5;
-  background: linear-gradient(
-      298deg,
-      #FFFFFF00 28.88%,
-      #FFFFFF1A 100%
-    ),
-    #143b83;
-  z-index: 1;
-}
-
-button.roll-history-element.element-high .element-inner {
-  background: linear-gradient(
-      298deg,
-      #FD3B3100 28.88%,
-      #FD3B3133 100%
-    ),
-    #fbe763;
-  opacity: 1;
-  box-shadow: 0 0 10px 1px #0AE04AEE;
-}
-
-button.roll-history-element.element-mid .element-inner {
-  background: linear-gradient(
-      298deg,
-      #FFC70000 28.88%,
-      #FFC70033 100%
-    ),
-    #a12c0e;
-  opacity: 1;
+  border-radius: 8px;
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+  transition: all 0.2s ease;
 }
 
 button.roll-history-element.element-low .element-inner {
-  background: linear-gradient(
-      298deg,
-      #9731FD00 28.88%,
-      #9731FD33 100%
-    ),
-    #6ec21b;
-  opacity: 1;
+  background: rgba(46, 213, 115, 0.12);
+  border-color: rgba(46, 213, 115, 0.35);
+  box-shadow: 0 0 12px rgba(46, 213, 115, 0.2);
+}
+
+button.roll-history-element.element-mid .element-inner {
+  background: rgba(255, 188, 0, 0.12);
+  border-color: rgba(255, 188, 0, 0.4);
+  box-shadow: 0 0 12px rgba(255, 188, 0, 0.25);
+}
+
+button.roll-history-element.element-high .element-inner {
+  background: rgba(255, 71, 87, 0.14);
+  border-color: rgba(255, 71, 87, 0.45);
+  box-shadow: 0 0 14px rgba(255, 71, 87, 0.3);
 }
 
 button.roll-history-element .element-inner span {
-  font-size: 14px;
-  font-weight: 400;
-  color: #17ebbd;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
 }
 
-button.roll-history-element.element-high .element-inner span {
-  color: #d82a21;
-}
+button.roll-history-element.element-low .element-inner span { color: var(--win); }
+button.roll-history-element.element-mid .element-inner span { color: var(--primary); }
+button.roll-history-element.element-high .element-inner span { color: var(--accent); }
 
-button.roll-history-element.element-mid .element-inner span {
-  color: #ebcc5b;
-}
+@media only screen and (max-width: 480px) {
+  button.roll-history-element {
+    width: 56px;
+    height: 30px;
+  }
 
-button.roll-history-element.element-low .element-inner span {
-  color: #0b360d;
+  button.roll-history-element .element-inner span {
+    font-size: 12px;
+  }
 }
 </style>

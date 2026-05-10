@@ -156,7 +156,7 @@ export default {
     justify-content: center;
     align-items: center;
     border-radius: 50%;
-    background: linear-gradient(255deg,#0D1318 0%, #235a64 100%);
+    background: linear-gradient(255deg,#141414 0%, #235a64 100%);
 }
 
 .promo-claim .header-icon img {
@@ -270,7 +270,7 @@ export default {
     font-size: 14px;
   
     color: #ffffff;
-    background: linear-gradient(180deg, #3d9fb1 0%,#0D1318 100%);
+    background: linear-gradient(180deg, #3d9fb1 0%,#141414 100%);
     border-radius: 9.583px;
     border-bottom: 2px solid #3c9eaf;
 

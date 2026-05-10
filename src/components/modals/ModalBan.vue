@@ -171,9 +171,9 @@ export default {
   align-items: center;
   padding: 35px 20px 48px 20px;
   border-radius: 15px;
-  background:#0D1318;
-  border-top: 32px solid#0D1318;
-  border-bottom: 32px solid#0D1318;
+  background:#141414;
+  border-top: 32px solid#141414;
+  border-bottom: 32px solid#141414;
 }
 
 .modal-ban .ban-title {

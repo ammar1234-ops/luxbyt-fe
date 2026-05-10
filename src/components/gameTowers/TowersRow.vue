@@ -182,8 +182,8 @@ export default {
 }
 
 .towers-row button.row-button.button-lose {
-  background: #412220;
-  border: 1px solid #fd3b31;
+  background: rgba(255, 71, 87, 0.16);
+  border: 1px solid #ff4757;
   opacity: 1;
 }
 
@@ -201,7 +201,7 @@ export default {
 .towers-row .won-amount {
   font-size: 12px;
 
-  color: #bbb;
+  color: #9499b3;
 }
 
 .towers-row .won-amount span {

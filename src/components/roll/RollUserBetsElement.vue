@@ -43,56 +43,46 @@ export default {
 
 <style scoped>
 .roll-user-bets-element {
-    width: calc(25% - 7.5px);
+    flex: 1 1 calc(25% - 8px);
+    min-width: 220px;
     height: 125px;
     display: flex;
-    margin-top: 10px;
-    margin-right: 10px;
-    border-radius: 15px;
-    background: radial-gradient(285% 150% at 50% 50%, #001c33 0%, #000e1a 100%);
-    box-shadow: 0px 2px 3px #00000026;
-}
-
-.roll-user-bets-element:nth-child(1),
-.roll-user-bets-element:nth-child(2),
-.roll-user-bets-element:nth-child(3),
-.roll-user-bets-element:nth-child(4) {
-    margin-top: 0;
-}
-
-.roll-user-bets-element:nth-child(4n) {
-    margin-right: 0;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
 }
 
 .roll-user-bets-element .element-info {
-    width: calc(100% - 60px);
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 20px 0 18px 15px;
+    padding: 18px 14px;
 }
 
 .roll-user-bets-element .info-bet,
 .roll-user-bets-element .info-payout {
     display: flex;
     align-items: center;
-    font-size: 12px;
-  
-    color: #5e768e;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: var(--text-dim);
 }
 
 .roll-user-bets-element .bet-box {
-    height: 48px;
+    height: 44px;
     display: flex;
     align-items: center;
-    margin-left: 15px;
-    padding: 0 15px;
-    border-radius: 5px;
+    margin-left: 10px;
+    padding: 0 12px;
+    border-radius: 8px;
     font-size: 12px;
-  
-    color: #7a93ac;
-    background: #0E314B66;
-    border: 1px solid #14446859;
+    color: var(--text-dim);
+    background: var(--bg-dark);
+    border: 1px solid var(--glass-border);
 }
 
 .roll-user-bets-element .bet-box img,
@@ -103,14 +93,14 @@ export default {
 }
 
 .roll-user-bets-element .info-payout img {
-    margin: 0 5px 0 15px;
+    margin: 0 5px 0 10px;
 }
 
 .roll-user-bets-element .box-value,
 .roll-user-bets-element .payout-value {
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .roll-user-bets-element .box-value {
@@ -120,18 +110,17 @@ export default {
 .roll-user-bets-element .box-value span,
 .roll-user-bets-element .payout-value span {
     font-size: 14px;
-  
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .roll-user-bets-element .element-percentage {
-    width: 60px;
-    height: 100%;
+    width: 56px;
+    flex-shrink: 0;
     position: relative;
     display: flex;
     align-items: flex-end;
-    border-radius: 15px;
-    background: #001424;
+    background: var(--bg-dark);
+    border-left: 1px solid var(--glass-border);
     overflow: hidden;
 }
 
@@ -141,65 +130,20 @@ export default {
     left: 50%;
     transform: translate(-50%, -50%);
     font-size: 11px;
-  
-    color: #ffffff;
+    font-weight: 600;
+    color: var(--text-main);
+    z-index: 1;
 }
 
 .roll-user-bets-element .percentage-progress {
     width: 100%;
-    background: #001424;
-}
-
-@media only screen and (max-width: 1800px) {
-
-    .roll-user-bets-element {
-        width: calc(33.33% - 6.66px);
-    }
-
-    .roll-user-bets-element:nth-child(4) {
-        margin-top: 10px;
-    }
-
-    .roll-user-bets-element:nth-child(4n) {
-        margin-right: 10px;
-    }
-
-    .roll-user-bets-element:nth-child(3n) {
-        margin-right: 0;
-    }
-
-}
-
-@media only screen and (max-width: 900px) {
-
-    .roll-user-bets-element {
-        width: calc(50% - 5px);
-    }
-
-    .roll-user-bets-element:nth-child(3) {
-        margin-top: 10px;
-    }
-
-    .roll-user-bets-element:nth-child(3n) {
-        margin-right: 10px;
-    }
-
-    .roll-user-bets-element:nth-child(2n) {
-        margin-right: 0;
-    }
-
+    background: var(--grad-primary);
+    opacity: 0.35;
 }
 
 @media only screen and (max-width: 600px) {
-
     .roll-user-bets-element {
-        width: 100%;
-        margin-right: 0 !important;
+        flex: 1 1 100%;
     }
-
-    .roll-user-bets-element:nth-child(2) {
-        margin-top: 10px;
-    }
-
 }
 </style>

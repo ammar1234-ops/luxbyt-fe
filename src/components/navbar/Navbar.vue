@@ -36,12 +36,12 @@
 
     <!-- RIGHT: leaderboard + notifications + user dropdown -->
     <div class="header-right">
-      <template v-if="authUser.user !== null">
-        <router-link to="/leaderboard" class="leaderboard-btn">
-          <i class="fas fa-crown"></i>
-          <span>Leaderboard</span>
-        </router-link>
+      <router-link to="/leaderboard" class="leaderboard-btn">
+        <i class="fas fa-crown"></i>
+        <span>Leaderboard</span>
+      </router-link>
 
+      <template v-if="authUser.user !== null">
         <button class="notification-btn" v-on:click="notificationButtonClick" aria-label="Notifications">
           <i class="fas fa-bell"></i>
           <span v-if="notificationBadgeCount > 0" class="notification-badge">

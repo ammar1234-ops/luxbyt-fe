@@ -160,15 +160,10 @@ export default {
 }
 
 
-@media only screen and (max-width: 700px) {
-  .battles-game-element {
-    grid-template-columns: 56px auto 223px;
-    grid-template-rows: auto auto;
-    grid-gap: 10px 30px;
-  }
-
+@container main (max-width: 768px) {
   .battles-game-element .element-cases {
-    grid-column: 1/4;
+    height: 90px;
+    padding: 0 8px;
   }
 }
 </style>

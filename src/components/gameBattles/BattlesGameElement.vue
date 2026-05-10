@@ -11,18 +11,21 @@
       <div class="rounds-box">{{ this.game.bets[0].outcomes.length }}/{{ battlesBoxCount }} Rounds</div>
 
       <div class="left-users">
-        <div v-for="(bet, index) in battlesGetBets" v-bind:key="index" class="users-element">
-          <div class="element-info">
-            <AvatarImage v-if="bet !== null" v-bind:image="bet.bot === true ? battlesGetBotAvatar(index) : bet.user.avatar
-              " />
-            <IconSpinner v-else />
+        <div class="users-team">
+          <div v-for="(bet, index) in battlesGetTeam1" v-bind:key="'t1-' + index" class="users-element">
+            <div class="element-info">
+              <AvatarImage v-if="bet !== null" v-bind:image="bet.bot === true ? battlesGetBotAvatar(index) : bet.user.avatar" />
+              <IconSpinner v-else />
+            </div>
           </div>
-          <div v-if="
-            index + 1 !== game.playerCount && (
-              (game.mode !== 'group' && ((game.playerCount===6 && index ===2) || (game.playerCount===4 && index ===1)))
-              || (game.mode === 'standard'))
-          " class="element-separator">
-            <IconVersusGradient />
+        </div>
+        <div v-if="game.mode !== 'group'" class="team-vs-sep"><span class="vs-text">VS</span></div>
+        <div class="users-team">
+          <div v-for="(bet, index) in battlesGetTeam2" v-bind:key="'t2-' + index" class="users-element">
+            <div class="element-info">
+              <AvatarImage v-if="bet !== null" v-bind:image="bet.bot === true ? battlesGetBotAvatar(index + battlesGetHalfCount) : bet.user.avatar" />
+              <IconSpinner v-else />
+            </div>
           </div>
         </div>
       </div>
@@ -108,7 +111,6 @@ import { mapGetters, mapActions } from "vuex";
 import AvatarImage from "@/components/AvatarImage";
 import IconTerminalGradient from "@/components/icons/IconTerminalGradient";
 import IconCursedGradient from "@/components/icons/IconCursedGradient";
-import IconVersusGradient from "@/components/icons/IconVersusGradient";
 import IconGroupGradient from "@/components/icons/IconGroupGradient";
 import IconSpinner from "@/components/icons/IconSpinner";
 import BattlesGameOverViewBoxes from "@/components/gameBattles/BattlesGameOverViewBoxes";
@@ -121,7 +123,6 @@ export default {
     AvatarImage,
     IconTerminalGradient,
     IconCursedGradient,
-    IconVersusGradient,
     IconGroupGradient,
     IconSpinner,
     BattlesGameOverViewBoxes,
@@ -220,6 +221,15 @@ export default {
 
       return bets;
     },
+    battlesGetHalfCount() {
+      return Math.ceil(this.game.playerCount / 2);
+    },
+    battlesGetTeam1() {
+      return this.battlesGetBets.slice(0, this.battlesGetHalfCount);
+    },
+    battlesGetTeam2() {
+      return this.battlesGetBets.slice(this.battlesGetHalfCount);
+    },
     battlesGetTotalPayouts() {
       let payout = 0;
       this.game.bets.forEach(bet => {
@@ -258,7 +268,7 @@ export default {
   height: 120px;
   display: grid;
   align-items: center;
-  grid-template-columns: 320px minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr) minmax(0, 280px);
   border-radius: 12px;
   background: var(--bg-card);
   border: 1px solid var(--glass-border);
@@ -288,10 +298,13 @@ export default {
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   justify-content: center;
   border-right: 1px solid var(--glass-border);
+  overflow: hidden;
+  padding: 8px 12px;
+  min-width: 0;
 }
 
 .battles-game-element .element-left span {
@@ -337,23 +350,43 @@ export default {
 .battles-game-element .left-users {
   width: 100%;
   display: flex;
+  flex-direction: row;
   justify-content: center;
   align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.battles-game-element .users-team {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.battles-game-element .team-vs-sep {
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.battles-game-element .vs-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.5px;
 }
 
 .battles-game-element .users-element {
   display: flex;
   align-items: center;
-  margin-right: 6px;
-}
-
-.battles-game-element .users-element:last-child {
-  margin-right: 0;
+  flex-shrink: 0;
 }
 
 .battles-game-element .element-info {
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -361,6 +394,7 @@ export default {
   overflow: hidden;
   background: var(--bg-dark);
   border: 1px solid var(--glass-border);
+  flex-shrink: 0;
 }
 
 .battles-game-element .element-info .avatar-image {
@@ -369,18 +403,12 @@ export default {
 }
 
 .battles-game-element .element-info svg {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   fill: var(--primary);
   animation: waiting_animation-323519d8 1.5s linear infinite both;
 }
 
-.battles-game-element .element-separator {
-  margin-left: 6px;
-  font-size: 12px;
-  color: var(--text-dim);
-  opacity: 0.6;
-}
 
 .battles-game-element .element-cases {
   width: 100%;
@@ -573,12 +601,31 @@ export default {
 
 @container main (max-width: 1024px) {
   .battles-game-element {
-    grid-template-columns: 280px minmax(0, 1fr) 280px;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr) minmax(0, 220px);
+  }
+}
+
+@container main (max-width: 860px) {
+  .battles-game-element {
+    grid-template-columns: minmax(0, 180px) minmax(0, 1fr) minmax(0, 180px);
+  }
+
+  .battles-game-element .element-info {
+    width: 24px;
+    height: 24px;
+  }
+
+  .battles-game-element .element-info svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .battles-game-element .users-team {
+    gap: 3px;
   }
 }
 
 @container main (max-width: 768px) {
-  /* Compact mobile layout: 3 short rows instead of 100+110+100. */
   .battles-game-element {
     height: auto;
     grid-template-rows: auto auto auto;
@@ -586,39 +633,32 @@ export default {
   }
 
   .battles-game-element .element-left {
-    padding: 10px 12px;
-    flex-direction: row;
-    gap: 10px;
-    justify-content: space-between;
+    padding: 12px;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
     border-bottom: 1px solid var(--glass-border);
     border-right: none;
   }
 
-  .battles-game-element .element-left span {
-    display: inline;
+  .battles-game-element .left-users {
+    flex-direction: column;
+    gap: 4px;
   }
 
-  .battles-game-element .left-users {
-    flex: 1;
-    justify-content: flex-end;
+  .battles-game-element .users-team {
+    justify-content: center;
   }
 
   .battles-game-element .element-info {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 
   .battles-game-element .element-info svg {
     width: 14px;
     height: 14px;
-  }
-
-  .battles-game-element .users-element {
-    margin-right: 4px;
-  }
-
-  .battles-game-element .element-separator {
-    margin-left: 4px;
   }
 
   .battles-game-element .element-right {

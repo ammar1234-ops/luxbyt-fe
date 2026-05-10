@@ -249,7 +249,7 @@ export default {
   align-items: center;
   font-size: 13px;
   font-weight: 500;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roulette-bets .info-left img {
@@ -273,25 +273,25 @@ export default {
 .roulette-bets .amount-number {
   font-size: 11px;
 
-  color: #bbbbbb;
+  color: var(--text-dim);
   transition: color 0.3s ease;
 }
 
 .roulette-bets .amount-number>>>span {
   font-size: 14px;
 
-  color: #ffffff;
+  color: var(--text-main);
   transition: color 0.3s ease;
 }
 
 .roulette-bets .bets-section.section-lose .amount-number,
 .roulette-bets .bets-section.section-lose .amount-number>>>span {
-  color: #fd3b31;
+  color: var(--loss);
 }
 
 .roulette-bets .bets-section.section-won .amount-number,
 .roulette-bets .bets-section.section-won .amount-number>>>span {
-  color: #00c74d;
+  color: var(--win);
 }
 
 .roulette-bets .section-content {

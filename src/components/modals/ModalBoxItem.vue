@@ -47,9 +47,9 @@ export default {
   align-items: center;
   padding: 25px 20px 44px 20px;
   border-radius: 18px;
-  background:#0D1318;
-  border-top: 32px solid#0D1318;
-  border-bottom: 32px solid#0D1318;
+  background:#141414;
+  border-top: 32px solid#141414;
+  border-bottom: 32px solid#141414;
 }
 
 .modal-close {

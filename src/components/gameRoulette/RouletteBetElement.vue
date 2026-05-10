@@ -44,7 +44,7 @@ export default {
   align-items: center;
   padding: 0 8px;
   border-radius: 6px;
-  background: #060606;
+  background: var(--bg-dark);
   margin-bottom: 4px;
 }
 
@@ -71,7 +71,7 @@ export default {
   width: 100%;
   font-size: 13px;
   font-weight: 500;
-  color: #ffffff;
+  color: var(--text-main);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -90,24 +90,24 @@ export default {
 .roulette-bet-element .amount-value {
   font-size: 12px;
 
-  color: #bbbbbb;
+  color: var(--text-dim);
   transition: color 0.3s ease;
 }
 
 .roulette-bet-element .amount-value span {
   font-size: 15px;
 
-  color: #ffffff;
+  color: var(--text-main);
   transition: color 0.3s ease;
 }
 
 .bets-section.section-lose .roulette-bet-element .amount-value,
 .bets-section.section-lose .roulette-bet-element .amount-value span {
-  color: #fd3b31;
+  color: var(--loss);
 }
 
 .bets-section.section-won .roulette-bet-element .amount-value,
 .bets-section.section-won .roulette-bet-element .amount-value span {
-  color: #00c74d;
+  color: var(--win);
 }
 </style>

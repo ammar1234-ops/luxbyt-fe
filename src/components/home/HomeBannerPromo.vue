@@ -136,7 +136,7 @@ export default {
     width: 100%;
     padding: 10px 10px;
     background-color: #ffbc00;
-    color:#0D1318;
+    color:#141414;
     border: none;
     border-radius: 10px;
     font-weight: bold;

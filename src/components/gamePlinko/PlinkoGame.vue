@@ -301,7 +301,7 @@ export default {
   border-radius: 3px;
   font-size: 12px;
   font-weight: 600;
-  color: #e3e6dd;
+  color: #ffffff;
   line-height: 11px;
   background: #060606;
   transition: transform 0.2s ease;
@@ -315,15 +315,15 @@ export default {
 }
 
 .plinko-game .multipliers-element.element-medium {
-  color: #ffc93d;
-  background-color: #FFC93D2E;
-  background: linear-gradient(180deg, #19262b 0%, #B0842B66 100%);
+  color: #ffbc00;
+  background-color: rgba(255, 188, 0, 0.18);
+  background: linear-gradient(180deg, #060606 0%, rgba(255, 188, 0, 0.4) 100%);
 }
 
 .plinko-game .multipliers-element.element-high {
-  color: #fd3b31;
-  background-color: #FD3B312E;
-  background: linear-gradient(180deg, #19262b 0%, #F02C2C33 100%);
+  color: #ff4757;
+  background-color: rgba(255, 71, 87, 0.18);
+  background: linear-gradient(180deg, #060606 0%, rgba(255, 71, 87, 0.2) 100%);
 }
 
 .plinko-game .multipliers-element.multipliers-win {

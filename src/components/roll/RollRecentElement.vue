@@ -25,27 +25,25 @@ export default {
 
 <style scoped>
 button.roll-recent-element {
-    height: 48px;
+    height: 44px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-right: 7px;
-    padding: 0 15px;
-    border-radius: 5px;
+    padding: 0 14px;
+    border-radius: 8px;
     font-size: 12px;
-  
-    color: #7a93ac;
-    background: #0E314B66;
-    border: 1px solid #14446859;
-    transition: transform 0.3s ease;
-}
-
-button.roll-recent-element:last-of-type {
-    margin-right: 0;
+    font-weight: 600;
+    color: var(--text-dim);
+    background: var(--bg-dark);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
 button.roll-recent-element:hover {
-    transform: scale(1.02);
+    transform: translateY(-1px);
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 button.roll-recent-element .element-amount {
@@ -60,56 +58,26 @@ button.roll-recent-element .element-amount img {
 }
 
 button.roll-recent-element .amount-value {
-    margin-right: 5px;
+    margin-right: 6px;
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 button.roll-recent-element .amount-value span {
-    font-size: 14px;
-  
-    color: #ffffff;
+    font-size: 13px;
+    color: var(--text-main);
 }
 
-@media only screen and (max-width: 750px) {
-
+@media only screen and (max-width: 768px) {
     button.roll-recent-element {
-        width: calc(33.33% - 4.66px);
-        margin-top: 7px;
-        margin-right: 7px;
+        flex: 1 1 calc(33.33% - 5px);
     }
-
-    button.roll-recent-element:nth-child(1),
-    button.roll-recent-element:nth-child(2),
-    button.roll-recent-element:nth-child(3) {
-        margin-top: 0;
-    }
-
-    .roll-recent-element:nth-child(3n) {
-        margin-right: 0;
-    }
-
 }
 
-@media only screen and (max-width: 650px) {
-
+@media only screen and (max-width: 480px) {
     button.roll-recent-element {
-        width: calc(50% - 3.5px);
-        margin-right: 7px;
+        flex: 1 1 calc(50% - 4px);
     }
-
-    button.roll-recent-element:nth-child(3) {
-        margin-top: 7px;
-    }
-
-    button.roll-recent-element:nth-child(3n) {
-        margin-right: 7px;
-    }
-
-    button.roll-recent-element:nth-child(2n) {
-        margin-right: 0;
-    }
-
 }
 </style>

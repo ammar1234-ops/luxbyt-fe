@@ -157,7 +157,7 @@ export default {
 .cases-stack .case-box.active {
     scale: 1.2;
     height: 100%;
-    background: linear-gradient(180deg, #1ed46400 20%, #1ed46491 100%);
+    background: linear-gradient(180deg, rgba(255, 188, 0, 0) 20%, rgba(255, 188, 0, 0.18) 100%);
     z-index: 2;
 }
 
@@ -180,11 +180,10 @@ export default {
 
 .element-cases .case-mask-back {
     width: 100%;
-    height: calc(100% - 2px);
     height: 100%;
-    background-color: #373f57a4;
+    background-color: rgba(255, 188, 0, 0.06);
     border-radius: 5px;
-    border: 1px solid #1ed464;
+    border: 1px solid rgba(255, 188, 0, 0.35);
     z-index: 1;
 }
 

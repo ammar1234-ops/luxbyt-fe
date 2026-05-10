@@ -527,8 +527,8 @@ export default {
   border-radius: 5px;
 
   background: linear-gradient(180deg,
-      #08A30999 0%,
-      #9DEC4B99 100%);
+      #2ed57399 0%,
+      #2ed57366 100%);
   backdrop-filter: blur(6px);
 }
 
@@ -552,7 +552,7 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 12px;
-  background: #aef900;
+  background: #ff4757;
 }
 
 .mines-tile .front-mine img {
@@ -574,7 +574,7 @@ export default {
   font-size: 15px;
   font-weight: 300;
   color: #ffffff;
-  background: #313131;
+  background: #1f1f1f;
 }
 
 .mines-tile .inner-back {

@@ -41,16 +41,12 @@ export default {
 
 <style scoped>
 .roll-user-bets {
-    width: 40%;
+    flex: 1 1 40%;
+    min-width: 0;
     min-height: 125px;
     display: flex;
     flex-wrap: wrap;
+    gap: 10px;
     margin-top: 25px;
-}
-
-@media only screen and (max-width: 1250px) {
-    .roll-user-bets {
-        width: 100%;
-    }
 }
 </style>

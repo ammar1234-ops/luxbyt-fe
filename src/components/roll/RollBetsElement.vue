@@ -38,18 +38,25 @@ export default {
 <style scoped>
 .roll-bets-element {
   width: 100%;
-  height: 47px;
+  height: 44px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 5px;
-  padding: 0 10px;
+  padding: 0 12px;
   border-radius: 10px;
-  background: #060606;
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.2s ease;
 }
 
-.roll-bets-element:first-of-type {
-  margin-top: 0;
+.roll-bets-element:hover {
+  border-color: var(--hairline);
+}
+
+.bets-highest .roll-bets-element {
+  height: 47px;
+  background: var(--bg-active);
+  border-color: rgba(255, 188, 0, 0.25);
 }
 
 .roll-bets-element .element-user {
@@ -57,24 +64,32 @@ export default {
   align-items: center;
   font-size: 12px;
   font-weight: 600;
-  color: #dadce4;
+  color: var(--text-dim);
+  min-width: 0;
+}
+
+.roll-bets-element .element-user span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .bets-highest .roll-bets-element .element-user {
   font-size: 14px;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roll-bets-element .user-avatar {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
   margin-right: 8px;
   border-radius: 50%;
-  border: 1px solid #9e9e9e;
+  border: 1px solid var(--hairline);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .roll-bets-element .user-avatar .avatar-image {
@@ -86,8 +101,9 @@ export default {
   display: flex;
   align-items: center;
   font-size: 12px;
-  ;
-  color: #cabfdd;
+  font-weight: 600;
+  color: var(--primary);
+  flex-shrink: 0;
 }
 
 .roll-bets-element .element-info img {
@@ -97,14 +113,23 @@ export default {
 }
 
 .roll-bets-element .amount-value {
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 600;
-  color: #bbbfd0;
+  color: var(--text-dim);
 }
 
 .roll-bets-element .amount-value span {
   font-size: 12px;
-  ;
-  color: #ffffff;
+  color: var(--text-main);
+}
+
+@media only screen and (max-width: 480px) {
+  .roll-bets-element {
+    height: 40px;
+    padding: 0 10px;
+  }
+
+  .roll-bets-element .element-user { font-size: 11px; }
+  .roll-bets-element .user-avatar { width: 20px; height: 20px; }
 }
 </style>

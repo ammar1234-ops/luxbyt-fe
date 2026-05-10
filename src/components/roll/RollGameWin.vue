@@ -136,42 +136,44 @@ export default {
 
 <style scoped>
 .roll-game-win {
-    width: 330px;
+    width: min(330px, calc(100vw - 32px));
     height: 400px;
     display: flex;
     justify-content: space-between;
     flex-direction: column;
     align-items: center;
     padding: 15px 15px 20px 15px;
-    border-radius: 15px;
-    background: #001424;
-    border: 1px solid #3B7EB780;
-    box-shadow: 0px 4px 50px #00000080, inset 0px 0px 25px #00000059;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
 }
 
 .roll-game-win span {
     font-size: 14px;
-  
+    font-weight: 600;
+    color: var(--win);
+    letter-spacing: 0.5px;
 }
 
 .roll-game-win .win-box {
     width: 100%;
     height: 325px;
     padding: 1px;
-    border-radius: 8px;
-    background: #10283a;
-}
-
-.roll-game-win.win-high .win-box {
-    background: linear-gradient(180deg, #DE442280 0%, #DE442240 50%, #de4422 100%);
-}
-
-.roll-game-win.win-mid .win-box {
-    background: linear-gradient(180deg, #FFB70380 0%, #FFB70340 50%, #ffe603 100%);
+    border-radius: 12px;
+    background: var(--hairline);
 }
 
 .roll-game-win.win-low .win-box {
-    background: linear-gradient(180deg, #ffbc0080 0%, #ffbc0040 50%, #ffbc00 100%);
+    background: linear-gradient(180deg, rgba(46, 213, 115, 0.5) 0%, rgba(46, 213, 115, 0.25) 50%, var(--win) 100%);
+}
+
+.roll-game-win.win-mid .win-box {
+    background: linear-gradient(180deg, rgba(255, 188, 0, 0.5) 0%, rgba(255, 188, 0, 0.3) 50%, var(--primary) 100%);
+}
+
+.roll-game-win.win-high .win-box {
+    background: linear-gradient(180deg, rgba(255, 71, 87, 0.5) 0%, rgba(255, 71, 87, 0.3) 50%, var(--accent) 100%);
 }
 
 .roll-game-win .box-inner {
@@ -180,23 +182,29 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 8px;
-    background-color: #062137;
-}
-
-.roll-game-win.win-high .box-inner {
-    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #DE2323BF -30%, #DE4422BF -16%, #A72B236E 30%, #00000000 100%), #062137;
-    box-shadow: inset 0px 0px 75px #92191940;
-}
-
-.roll-game-win.win-mid .box-inner {
-    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #FFB703BF -30%, #FFB703BF -16%, #FFB7036E 30%, #00000000 100%), #062137;
-    box-shadow: inset 0px 0px 75px #FFA80040;
+    border-radius: 12px;
+    background: var(--bg-dark);
 }
 
 .roll-game-win.win-low .box-inner {
-    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #ffbc00BF -30%, #ffbc00BF -16%, #ffbc0042 30%, #00000000 100%), #062137;
-    box-shadow: inset 0px 0px 75px #23C26340;
+    background: radial-gradient(230% 105% at 50% 15%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 65%, transparent 100%),
+                linear-gradient(0deg, rgba(46, 213, 115, 0.35) -30%, rgba(46, 213, 115, 0.15) 30%, transparent 100%),
+                var(--bg-dark);
+    box-shadow: inset 0 0 60px rgba(46, 213, 115, 0.18);
+}
+
+.roll-game-win.win-mid .box-inner {
+    background: radial-gradient(230% 105% at 50% 15%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 65%, transparent 100%),
+                linear-gradient(0deg, rgba(255, 188, 0, 0.45) -30%, rgba(255, 188, 0, 0.18) 30%, transparent 100%),
+                var(--bg-dark);
+    box-shadow: inset 0 0 60px rgba(255, 188, 0, 0.22);
+}
+
+.roll-game-win.win-high .box-inner {
+    background: radial-gradient(230% 105% at 50% 15%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 65%, transparent 100%),
+                linear-gradient(0deg, rgba(255, 71, 87, 0.45) -30%, rgba(255, 71, 87, 0.18) 30%, transparent 100%),
+                var(--bg-dark);
+    box-shadow: inset 0 0 60px rgba(255, 71, 87, 0.22);
 }
 
 .roll-game-win .inner-card {
@@ -204,8 +212,7 @@ export default {
     height: 275px;
     position: relative;
     flex-shrink: 0;
-    margin-right: 4px;
-    filter: drop-shadow(0px 2px 2px #00000026);
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
 }
 
 .roll-game-win .inner-card::before {
@@ -215,20 +222,20 @@ export default {
     position: absolute;
     top: 0;
     left: 0;
-    background-color: #10283a;
+    background: var(--hairline);
     clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 10%, 100% 90%, calc(100% - 18px) 100%, 18px 100%, 0 90%, 0 10%);
 }
 
-.roll-game-win.win-high .inner-card::before {
-    background: linear-gradient(180deg, #DE442280 0%, #DE442240 50%, #de4422 100%);
+.roll-game-win.win-low .inner-card::before {
+    background: linear-gradient(180deg, rgba(46, 213, 115, 0.5) 0%, rgba(46, 213, 115, 0.25) 50%, var(--win) 100%);
 }
 
 .roll-game-win.win-mid .inner-card::before {
-    background: linear-gradient(180deg, #FFB70380 0%, #FFB70340 50%, #ffe603 100%);
+    background: linear-gradient(180deg, rgba(255, 188, 0, 0.5) 0%, rgba(255, 188, 0, 0.3) 50%, var(--primary) 100%);
 }
 
-.roll-game-win.win-low .inner-card::before {
-    background: linear-gradient(180deg, #ffbc0080 0%, #ffbc0040 50%, #ffbc00 100%);
+.roll-game-win.win-high .inner-card::before {
+    background: linear-gradient(180deg, rgba(255, 71, 87, 0.5) 0%, rgba(255, 71, 87, 0.3) 50%, var(--accent) 100%);
 }
 
 .roll-game-win .card-inner {
@@ -241,24 +248,27 @@ export default {
     top: 1px;
     left: 1px;
     padding: 15px;
-    background-color: #062137;
+    background: var(--bg-dark);
     clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 10%, 100% 90%, calc(100% - 18px) 100%, 18px 100%, 0 90%, 0 10%);
     z-index: 1;
 }
 
-.roll-game-win.win-high .card-inner {
-    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #DE2323BF -30%, #DE4422BF -16%, #A72B236E 30%, #00000000 100%), #062137;
-    box-shadow: inset 0px 0px 75px #92191940;
+.roll-game-win.win-low .card-inner {
+    background: radial-gradient(230% 105% at 50% 15%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 65%, transparent 100%),
+                linear-gradient(0deg, rgba(46, 213, 115, 0.35) -30%, rgba(46, 213, 115, 0.15) 30%, transparent 100%),
+                var(--bg-dark);
 }
 
 .roll-game-win.win-mid .card-inner {
-    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #FFB703BF -30%, #FFB703BF -16%, #FFB7036E 30%, #00000000 100%), #062137;
-    box-shadow: inset 0px 0px 75px #FFA80040;
+    background: radial-gradient(230% 105% at 50% 15%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 65%, transparent 100%),
+                linear-gradient(0deg, rgba(255, 188, 0, 0.45) -30%, rgba(255, 188, 0, 0.18) 30%, transparent 100%),
+                var(--bg-dark);
 }
 
-.roll-game-win.win-low .card-inner {
-    background: radial-gradient(230% 105% at 50% 15%, #00000059 0%, #00000075 30%, #0000006B 65%, #00000000 100%), linear-gradient(0deg, #ffbc00BF -30%, #ffbc00BF -16%, #ffbc0042 30%, #00000000 100%), #062137;
-    box-shadow: inset 0px 0px 75px #23C26340;
+.roll-game-win.win-high .card-inner {
+    background: radial-gradient(230% 105% at 50% 15%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 65%, transparent 100%),
+                linear-gradient(0deg, rgba(255, 71, 87, 0.45) -30%, rgba(255, 71, 87, 0.18) 30%, transparent 100%),
+                var(--bg-dark);
 }
 
 .roll-game-win .inner-amount {
@@ -275,20 +285,19 @@ export default {
 .roll-game-win .amount-value {
     font-size: 12px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .roll-game-win .amount-value span {
     font-size: 16px;
-  
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .roll-game-win .inner-multiplier {
     margin-top: 4px;
     font-size: 14px;
-  
-    color: #ffffff;
+    font-weight: 700;
+    color: var(--text-main);
 }
 
 .roll-game-win .inner-win {
@@ -299,10 +308,8 @@ export default {
     justify-content: space-between;
     align-items: center;
     text-align: center;
-
     font-size: 13px;
-  
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .roll-game-win .win-image {

@@ -431,10 +431,9 @@ export default {
   align-items: center;
   top: 1px;
   left: 1px;
-  padding: 15px;
-  border-radius: 15px;
+  padding: 14px;
+  border-radius: 14px;
   background: transparent;
-
   z-index: 1;
 }
 
@@ -444,28 +443,14 @@ export default {
   height: 100%;
   top: 0;
   left: 0;
-  /* object-fit: cover; */
-  border-radius: 15px;
+  border-radius: 14px;
   z-index: 0;
 }
 
-.roll-card.card-high .card-inner .card-inner-icon {
-  width: 100%;
-}
-
-.roll-card.card-high .card-inner {
-  border-radius: 15px;
-  background: transparent;
-}
-
-.roll-card.card-mid .card-inner {
-  border-radius: 15px;
-  background: transparent;
-}
-
-.roll-card.card-low .card-inner {
-  border-radius: 15px;
-  background: transparent;
+.roll-card.card-high .card-inner .card-inner-icon,
+.roll-card.card-mid .card-inner .card-inner-icon,
+.roll-card.card-low .card-inner .card-inner-icon {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
 }
 
 .roll-card .inner-amount {
@@ -485,37 +470,26 @@ export default {
 .roll-card .amount-value {
   font-size: 13px;
   font-weight: 600;
-  color: #bbbfd0;
+  color: var(--text-dim);
 }
 
 .roll-card .amount-value span {
   font-size: 16px;
-
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roll-card .inner-multiplier {
   margin-top: 2px;
   font-size: 13px;
-  color: #ffffff;
+  font-weight: 600;
+  color: var(--text-main);
   position: relative;
   z-index: 1;
 }
 
-/* .roll-card.card-high .card-inner .inner-multiplier {
-  color: #fd3b31;
-  color: #fbc45f;
-}
-
-.roll-card.card-mid .card-inner .inner-multiplier {
-  color: #ffc700;
-  color: #fd3b31;
-}
-
-.roll-card.card-low .card-inner .inner-multiplier {
-  color: #9731fd;
-
-} */
+.roll-card.card-low .inner-multiplier { color: var(--win); }
+.roll-card.card-mid .inner-multiplier { color: var(--primary); }
+.roll-card.card-high .inner-multiplier { color: var(--accent); }
 
 .roll-card .inner-win {
   height: calc(100% - 46px);
@@ -526,13 +500,11 @@ export default {
   align-items: center;
   text-align: center;
   font-size: 11px;
-  color: #767c8b;
+  color: var(--text-dim);
   white-space: nowrap;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-decoration: dotted;
-  display: inline-block;
   position: relative;
   z-index: 1;
 }
@@ -547,6 +519,14 @@ export default {
 }
 
 .roll-card .inner-lose svg {
-  fill: #0a2a45;
+  fill: var(--hairline);
 }
+
+/* NOTE: card width/margin are intentionally NOT responsive.
+   The reel-position math in RollGame.vue (translateX magic numbers) is
+   tuned to a 124px pitch (120px width + 4px margin). Changing either
+   breaks end-of-spin alignment and round-to-round sync. If responsive
+   card sizing is desired, follow the roulette pattern: read
+   window.innerWidth in the watcher and pick viewport-specific item
+   widths and travel distances (see RouletteGame.vue for reference). */
 </style>

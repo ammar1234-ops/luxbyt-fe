@@ -5,7 +5,7 @@
         <AvatarImage v-bind:image="previewImage ? previewImage : authUser.user.avatar" />
         <img v-if="previewImage === null" id="pimage" src="@/assets/img/edit.png" alt="edit" class="edit-image" />
       </div>
-      <input ref="fileInput" v-on:change="itemImageChange" id="image" type="file" accept="image/png, image/webp*"
+      <input ref="fileInput" v-on:change="itemImageChange" id="image" type="file" accept="image/*"
         style="display: none;" />
       <button v-if="previewImage !== null" v-on:click="saveProfileImage" v-bind:disabled="authSendLoginLoading === true"
         class="save-profile-image">
@@ -186,24 +186,51 @@ export default {
       });
     },
     triggerImagePicker() {
-      if (this.profileGetLevel > 0)
-        this.$refs.fileInput.click(); // opens file selector
+      this.$refs.fileInput.click();
     },
     itemImageChange(e) {
-      const image = e.target.files[0];
-      if (!image) return;
-      const maxSizeBytes = 50 * 1024;
-      if (image.size > maxSizeBytes) {
-        this.notificationShow({ type: 'error', message: `Image size exceeds 50KB. Please choose a smaller file.` });
-        e.target.value = ''; // Clear the input
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        this.notificationShow({ type: 'error', message: 'Please choose an image file.' });
+        e.target.value = '';
         return;
       }
+
+      const rawCap = 10 * 1024 * 1024;
+      if (file.size > rawCap) {
+        this.notificationShow({ type: 'error', message: 'Image must be under 10MB.' });
+        e.target.value = '';
+        return;
+      }
+
       const reader = new FileReader();
-      reader.onload = (e) => {
-        this.pimage = e.target.result;
-        this.previewImage = e.target.result; // base64 string
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 256;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          this.pimage = dataUrl;
+          this.previewImage = dataUrl;
+        };
+        img.onerror = () => {
+          this.notificationShow({ type: 'error', message: 'Could not read image.' });
+          e.target.value = '';
+        };
+        img.src = ev.target.result;
       };
-      reader.readAsDataURL(image);
+      reader.readAsDataURL(file);
     },
     saveProfileImage() {
       const image = this.pimage;

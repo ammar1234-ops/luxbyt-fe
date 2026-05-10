@@ -245,8 +245,8 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 50%;
-  background-color: #ebf877;
-  border: 1px solid #b99730;
+  background-color: #ffbc00;
+  border: 1px solid #ff9d00;
 }
 
 .plinko-ball img {
@@ -272,7 +272,7 @@ export default {
     justify-content: center;
     align-items: center;
     border-radius: 50%;
-    background-color: #dbba56;
+    background-color: #ffbc00;
     /* border: 1px solid #b99730; */
   }
 }

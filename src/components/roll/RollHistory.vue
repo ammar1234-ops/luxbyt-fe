@@ -30,20 +30,32 @@
         width: 100%;
         display: flex;
         align-items: center;
-        margin-top: 8px;
+        margin-top: 12px;
+        padding: 10px;
+        border-radius: 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--glass-border);
     }
 
     .roll-history .history-title {
         margin-right: 15px;
         font-size: 12px;
         font-weight: 600;
-        color: #5e768e;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        color: var(--text-dim);
     }
 
     .roll-history .history-list {
         width: 100%;
         display: flex;
-        overflow: hidden;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .roll-history .history-list::-webkit-scrollbar {
+        display: none;
     }
 
     .roll-history .list-enter-active {
@@ -55,16 +67,10 @@
         transform: translateX(-15px);
     }
 
-    @media only screen and (max-width: 750px) {
-
+    @media only screen and (max-width: 768px) {
         .roll-history {
-            flex-direction: column;
+            padding: 8px;
+            border-radius: 10px;
         }
-
-        .roll-history .history-list {
-            width: 100%;
-            margin-top: 12px;
-        }
-
     }
 </style>

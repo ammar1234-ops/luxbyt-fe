@@ -96,7 +96,7 @@ export default {
     position: relative;
     padding: 0 12px 12px 12px;
     border-radius: 18px;
-    background:#0D1318;
+    background:#141414;
     /* border: 1px solid #0a273f; */
 }
 

@@ -157,7 +157,7 @@ export default {
     font-weight: 500;
     color: #eee;
     background:#0d0d0d;
-    box-shadow: 0px 0px 10.6469px 3.19407px#0D1318;
+    box-shadow: 0px 0px 10.6469px 3.19407px#141414;
     /* border-radius: 13px; */
     transition: all 0.3s ease;
     /* font-size: 20.7px; */

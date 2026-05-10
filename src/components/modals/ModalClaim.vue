@@ -163,7 +163,7 @@ export default {
     justify-content: center;
     align-items: center;
     border-radius: 50%;
-    background: linear-gradient(255deg,#0D1318 0%, #235a64 100%);
+    background: linear-gradient(255deg,#141414 0%, #235a64 100%);
 }
 
 .modal-claim .header-icon img {

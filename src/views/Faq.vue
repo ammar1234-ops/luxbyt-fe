@@ -341,7 +341,7 @@ export default {
   margin-top: 12px;
   border-radius: 5px;
   overflow: hidden;
-  background:#0D1318;
+  background: var(--bg-card);
   transition: all 0.3s ease;
 }
 
@@ -394,8 +394,8 @@ export default {
   padding: 16px 0;
   font-size: 14px;
   font-weight: 500;
-  color: #eee;
-  border-top: 1px solid #2c3443;
+  color: var(--text-dim);
+  border-top: 1px solid var(--hairline);
 }
 
 .faq-question .content-inner a {
@@ -427,7 +427,7 @@ export default {
   display: flex;
   font-size: 14px;
   font-weight: 500;
-  color: #eee;
+  color: var(--text-dim);
 }
 
 .faq .header-support a {

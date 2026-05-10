@@ -474,7 +474,7 @@ export default {
   margin-right: 15px;
   border-radius: 13px;
   font-size: 14px;
-  color: #D8DADB;
+  color: #9499b3;
   background-color: #060606;
 }
 
@@ -483,7 +483,7 @@ export default {
 }
 
 .plinko .controls-mode button.button-mode.button-selected {
-  background-color: #050708;
+  background-color: #141414;
 
 }
 
@@ -591,7 +591,7 @@ export default {
   margin-right: 15px;
   border-radius: 13px;
   font-size: 14px;
-  color: #676865;
+  color: #9499b3;
   background-color: #060606;
   cursor: not-allowed;
 }
@@ -605,8 +605,8 @@ export default {
 }
 
 .plinko .controls-risk button.button-risk.button-selected {
-  color: #f7f8f4;
-  background: #050708;
+  color: #ffffff;
+  background: #141414;
 
 
 }
@@ -688,12 +688,12 @@ export default {
 }
 
 .plinko .controls-bet button.button-stop {
-  background:  #9c201ae0;
+  background: rgba(255, 71, 87, 0.88);
   backdrop-filter: blur(19.9923095703125px);
 }
 
 .plinko .controls-bet button.button-create:hover {
-  background-color: #6B482079;
+  background-color: #ff9d00;
 }
 
 .plinko .controls-bet button.button-active {

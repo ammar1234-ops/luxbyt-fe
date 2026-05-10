@@ -344,6 +344,16 @@ export default {
   width: calc(16.666% - 4.5px);
 }
 
+/* Team mode: each team has only half the players, so panels fill their
+   team's row (not the whole game's row). 2v2 -> 50%, 3v3 -> 33.33%. */
+.battles-game.game-4 .team-body .battles-bet-element {
+  width: calc(50% - 4.5px);
+}
+
+.battles-game.game-6 .team-body .battles-bet-element {
+  width: calc(33.33% - 6px);
+}
+
 .battles-bet-element .element-top {
   width: 100%;
   height: 65px;
@@ -385,7 +395,8 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #1f2539;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
   border-radius: 8.9868px;
   position: relative;
 }
@@ -398,17 +409,17 @@ export default {
 }
 
 .battles-bet-element .user-level {
-  /* Frame 1000002830 */
-
   position: absolute;
   width: 28.76px;
   height: 28.76px;
   left: -14px;
   bottom: -14px;
-  background: #8ace00;
+  background: var(--primary);
+  color: #000;
   border-radius: 88.9694px;
   display: flex;
   font-size: 12px;
+  font-weight: 700;
   justify-content: center;
   align-items: center;
 }
@@ -445,7 +456,7 @@ export default {
 }
 
 .battles-bet-element .inner-actions .actions-funding .funding-inner {
-  color: rgb(241, 253, 136);
+  color: var(--primary);
   text-shadow: 0px 3.833px 3.833px #0000003B;
 }
 
@@ -456,9 +467,11 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #1a1a1a;
-  text-shadow: 0px 3.833px 3.833px #0000003B;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #000;
+  font-weight: 700;
   border-radius: 5px;
+  transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 .battles-bet-element button.button-bet svg {
@@ -470,8 +483,12 @@ export default {
   align-self: center;
   position: relative;
   display: flex;
-  color: white;
+  color: #000;
+}
 
+.battles-bet-element button.button-bet:not(:disabled):hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
 }
 
 .battles-bet-element button.button-bet:disabled {
@@ -575,6 +592,34 @@ export default {
     gap: 8px;
     justify-items: center;
 
+  }
+
+  /* Mobile FFA: split player panels into 2 rows so each cell isn't squeezed
+     below avatar width. .content-bets already has flex-wrap: wrap, so
+     widening the panels naturally wraps them into 2 rows. */
+  .battles-game.game-4 .battles-bet-element {
+    width: calc(50% - 4px);
+    margin-bottom: 12px;
+  }
+
+  .battles-game.game-6 .battles-bet-element {
+    width: calc(33.33% - 6px);
+    margin-bottom: 12px;
+  }
+
+  /* Team mode: panels already fit in one row inside their team-body,
+     so no inter-row gap is needed. */
+  .battles-game.game-4 .team-body .battles-bet-element,
+  .battles-game.game-6 .team-body .battles-bet-element {
+    margin-bottom: 0;
+  }
+
+  /* Items inside each panel: single column on mobile (one item per row). */
+  .battles-game.game-4 .battles-bet-element .items-list,
+  .battles-game.game-6 .battles-bet-element .items-list {
+    grid-template-columns: 100%;
+    gap: 8px;
+    justify-items: center;
   }
 
 }

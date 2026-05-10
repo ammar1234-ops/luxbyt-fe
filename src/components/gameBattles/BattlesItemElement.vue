@@ -22,8 +22,6 @@
       </div>
     </div>
   </div>
-
-
 </template>
 
 <script>
@@ -66,7 +64,8 @@ export default {
   justify-content: left;
   padding: 0 7px;
 
-  background: #35343488;
+  background: rgba(13, 13, 13, 0.53);
+  border: 1px solid var(--glass-border);
   box-shadow: 0px 1px 1px 0px #000000a6;
 }
 
@@ -164,7 +163,7 @@ export default {
   text-overflow: ellipsis;
   font-size: 11px;
   font-weight: 500;
-  color: #86BD14;
+  color: var(--text-dim);
 }
 
 .battles-item-element .inner-name {
@@ -174,7 +173,7 @@ export default {
   text-overflow: ellipsis;
   font-size: 14px;
   font-weight: 500;
-  color: #B4FF00;
+  color: var(--text-main);
 }
 
 .battles-item-element .inner-price {

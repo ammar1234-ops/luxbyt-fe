@@ -87,11 +87,13 @@ export default {
 
 <style scoped>
 .roll-bets {
-  width: 40%;
+  flex: 1 1 40%;
+  min-width: 0;
   margin-top: 15px;
-  padding: 18px 15px;
-  border-radius: 15px;
-  background: #0d0d0d;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
 }
 
 .roll-bets .bets-highest {
@@ -99,26 +101,23 @@ export default {
 }
 
 .roll-bets .highest-title {
-  color: #fff;
-  font-family: Poppins;
-  font-size: 15px;
-  font-style: normal;
+  color: var(--text-dim);
+  font-size: 12px;
   font-weight: 600;
-  line-height: normal;
-  letter-spacing: -0.45px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
 }
 
 .roll-bets .highest-content {
   width: 100%;
   height: 47px;
   margin-top: 10px;
-  border-radius: 5px;
-  /* background-color: #13425840; */
+  border-radius: 10px;
 }
 
 .roll-bets .bets-content {
   width: 100%;
-  margin-top: 15px;
+  margin-top: 18px;
 }
 
 .roll-bets .content-header {
@@ -132,29 +131,21 @@ export default {
   display: flex;
   align-items: center;
   font-size: 13px;
-
-  color: #7a93ac;
+  color: var(--text-dim);
 }
 
-.roll-bets .header-player svg {
+.roll-bets .header-player svg,
+.roll-bets .header-player svg path {
   width: 15px;
   height: 13px;
   margin-right: 8px;
-  fill: #7a93ac;
-}
-
-.roll-bets .header-player svg path {
-  fill: #7a93ac;
+  fill: var(--text-dim);
 }
 
 .roll-bets .header-player span {
   margin-left: 6px;
   font-size: 14px;
-  background: #292137;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-fill-color: transparent;
+  color: var(--text-main);
 }
 
 .roll-bets .header-amount {
@@ -171,23 +162,39 @@ export default {
 .roll-bets .amount-value {
   font-size: 10px;
   font-weight: 600;
-  color: #bbbfd0;
+  color: var(--text-dim);
 }
 
 .roll-bets .amount-value span {
   font-size: 14px;
-
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roll-bets .content-list {
   width: 100%;
   margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
 }
 
-@media only screen and (max-width: 1250px) {
+.roll-bets .content-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.roll-bets .content-list::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 3px;
+}
+
+@media only screen and (max-width: 768px) {
   .roll-bets {
-    width: 100%;
+    padding: 14px 12px;
+    border-radius: 12px;
   }
 }
 </style>

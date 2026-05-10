@@ -430,7 +430,7 @@ export default {
   border-width: 0px, 1.06px, 1.06px, 0px;
   border-style: solid;
   border-image-source: linear-gradient(81.03deg,
-      #1c2b31 13.64%,
+      #1f1f1f 13.64%,
       #00000000 13.64%);
 }
 
@@ -561,7 +561,7 @@ export default {
   border-width: 0px, 1.06px, 1.06px, 0px;
   border-style: solid;
   border-image-source: linear-gradient(81.03deg,
-      #1c2b31 13.64%,
+      #1f1f1f 13.64%,
       #00000000 13.64%);
 }
 
@@ -589,9 +589,9 @@ export default {
   color: #fff;
   background: #060606;
   border-image-source: linear-gradient(81.03deg,
-      #1c2b31 13.64%,
+      #1f1f1f 13.64%,
       #00000000 13.64%);
-  box-shadow: 0 2px 0 0 #1d222a;
+  box-shadow: 0 2px 0 0 #1f1f1f;
 }
 
 .mines .content-actions button:last-of-type {
@@ -643,8 +643,8 @@ export default {
 }
 
 .mines .controls-bet button.button-cashout {
-  background: linear-gradient(180deg, #f8fb3b 0%, #956723 100%);
-  box-shadow: 0px 0px 10.6469px 3.19407px #F8FB3BAB;
+  background: linear-gradient(180deg, #ffbc00 0%, #ff9d00 100%);
+  box-shadow: 0px 0px 10.6469px 3.19407px rgba(255, 188, 0, 0.67);
 }
 
 .mines .controls-bet button.button-create:not([disabled]):hover {
@@ -652,7 +652,7 @@ export default {
 }
 
 .mines .controls-bet button.button-cashout:not([disabled]):hover {
-  background: #e4be4c;
+  background: #ff9d00;
 }
 
 .mines .controls-bet button.button-cashout img {
@@ -688,7 +688,7 @@ export default {
 .mines .info-text {
   font-size: 13px;
   font-weight: 300;
-  color: #596076;
+  color: #9499b3;
 }
 
 .mines .info-value {
@@ -698,15 +698,15 @@ export default {
 }
 
 .mines .controls-risk.risk-low .info-value {
-  color: #00c74d;
+  color: #2ed573;
 }
 
 .mines .controls-risk.risk-medium .info-value {
-  color: #f4d03f;
+  color: #ff9d00;
 }
 
 .mines .controls-risk.risk-high .info-value {
-  color: #fd3b31;
+  color: #ff4757;
 }
 
 .mines .risk-bar {
@@ -725,15 +725,15 @@ export default {
 }
 
 .mines .controls-risk.risk-low .bar-progress {
-  background: #00c74d;
+  background: #2ed573;
 }
 
 .mines .controls-risk.risk-medium .bar-progress {
-  background: #f4d03f;
+  background: #ff9d00;
 }
 
 .mines .controls-risk.risk-high .bar-progress {
-  background: #fd3b31;
+  background: #ff4757;
 }
 
 .mines .actions-info {

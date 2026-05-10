@@ -200,10 +200,10 @@ export default {
   justify-content: center;
   padding: 70px 0 35px 0;
   border-radius: 18px;
-  background:#0D1318;
+  background:#141414;
 
-  border-top: 32px solid#0D1318;
-  border-bottom: 32px solid#0D1318;
+  border-top: 32px solid#141414;
+  border-bottom: 32px solid#141414;
 }
 
 .modal-chat-user .user-close {

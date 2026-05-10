@@ -405,7 +405,7 @@ export default {
   text-underline-position: from-font;
   text-decoration-skip-ink: none;
 
-  color: #ebfff3;
+  color: #ffffff;
 }
 
 .towers .input-content {
@@ -458,7 +458,7 @@ export default {
   /* margin: 0 15px; */
   font-size: 14px;
   font-weight: 300;
-  color: #e6e1f0;
+  color: #ffffff;
   background: #0d0d0d;
 
   /* padding: 9.9px 13.21px 10.33px 12.78px; */
@@ -493,14 +493,14 @@ export default {
   
   font-size: 14px;
   font-weight: 300;
-  color: #858282;
+  color: #9499b3;
   width: Fixed (91px) px;
   height: 37px;
   gap: 0px;
   border-radius: 13px;
   opacity: 1;
 
-  background:#0D1318;
+  background:#141414;
 }
 
 .towers .controls-risk button:last-of-type {
@@ -508,7 +508,7 @@ export default {
 }
 
 .towers .controls-risk button.button-active {
-  color:#f0f4f5;
+  color: #141414;
   background: #ffbc00;
 }
 
@@ -546,8 +546,8 @@ export default {
 }
 
 .towers .controls-bet button.button-cashout {
-  background: linear-gradient(180deg, #f8fb3b 0%, #956723 100%);
-  box-shadow: 0px 0px 10.6469px 3.19407px #F8FB3BAB;
+  background: linear-gradient(180deg, #ffbc00 0%, #ff9d00 100%);
+  box-shadow: 0px 0px 10.6469px 3.19407px rgba(255, 188, 0, 0.67);
 }
 
 .towers .controls-bet button.button-create:not([disabled]):hover {
@@ -555,7 +555,7 @@ export default {
 }
 
 .towers .controls-bet button.button-cashout:not([disabled]):hover {
-  background: #e4be4c;
+  background: #ff9d00;
 }
 
 .towers .controls-bet button.button-cashout img {
@@ -615,7 +615,7 @@ export default {
 .towers .actions-info button.button-sound svg {
   width: 16px;
   margin-right: 8px;
-  fill: #767c8b;
+  fill: #9499b3;
   transition: fill 0.3s ease;
 }
 

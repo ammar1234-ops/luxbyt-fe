@@ -198,7 +198,7 @@ export default {
   position: absolute;
   top: 0;
   left: 0;
-  background: linear-gradient(90deg, #102a24 10%, #100d1400 100%);
+  background: linear-gradient(90deg, var(--bg-card) 10%, transparent 100%);
   z-index: 1;
 }
 
@@ -209,8 +209,7 @@ export default {
   position: absolute;
   top: 0;
   right: 0;
-  background: linear-gradient(270deg, #0c211d 10%, #100d1400 100%),
-    linear-gradient(230deg, #0a1d1a 0%, #100d1400 60%);
+  background: linear-gradient(270deg, var(--bg-card) 10%, transparent 100%);
   z-index: 1;
 }
 
@@ -224,7 +223,7 @@ export default {
 
   left: 0;
   border-radius: 8px;
-  background: #100D149C;
+  background: rgba(13, 13, 13, 0.62);   /* var(--bg-card) at ~62% opacity */
   z-index: 5;
 }
 
@@ -241,7 +240,7 @@ export default {
 .roulette-game .info-text {
   font-size: 13px;
   font-weight: 500;
-  color: #767c8b;
+  color: var(--text-dim);
 }
 
 .roulette-game .info-fairness {
@@ -251,7 +250,7 @@ export default {
   align-items: center;
   font-size: 13px;
   font-weight: 500;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roulette-game .info-countdown {
@@ -261,13 +260,13 @@ export default {
   align-items: center;
   font-size: 13px;
   font-weight: 500;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roulette-game .info-fairness span {
   margin-top: 3px;
   font-size: 22px;
-  color: #d4af3c;
+  color: var(--primary);
 }
 
 .roulette-game .countdown-text {
@@ -280,7 +279,7 @@ export default {
   width: 13px;
   text-align: center;
   font-size: 22px;
-  color: #d4af3c;
+  color: var(--primary);
 }
 
 .roulette-game .countdown-text span:nth-child(3) {

@@ -140,7 +140,7 @@ export default {
 .roulette-header .top-history span {
   font-size: 13px;
 
-  color: #ddd;
+  color: var(--text-dim);
 }
 
 .roulette-header .stats-content,
@@ -160,7 +160,7 @@ export default {
   margin-right: 10px;
   font-size: 14px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roulette-header .roulette-dot {

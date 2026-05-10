@@ -122,7 +122,7 @@ export default {
   justify-content: center;
   padding: 60px 0 10px 0;
   border-radius: 8px;
-  background:#0D1318;
+  background:#141414;
 }
 
 .modal-fair-info .info-title {
@@ -172,7 +172,7 @@ export default {
 .modal-fair-info .info-content {
   width: 100%;
   padding: 15px 12px;
-  background:#0D1318;
+  background:#141414;
 }
 
 .modal-fair-info .content-element,

@@ -200,7 +200,7 @@ export default {
   text-align: center;
   font-size: 11px;
   font-weight: 500;
-  color: #eee;
+  color: var(--text-main);
 }
 
 .roulette-controls .controls-amount {
@@ -208,7 +208,7 @@ export default {
   position: relative;
   margin-top: 16px;
   border-radius: 8px;
-  background: #0d0d0d;
+  background: var(--bg-card);
 }
 
 .roulette-controls .controls-amount img {
@@ -225,7 +225,7 @@ export default {
   padding: 0 160px 0 49px;
   font-size: 15px;
 
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roulette-controls .amount-buttons {
@@ -246,12 +246,12 @@ export default {
   /* margin: 0 15px; */
   font-size: 14px;
   font-weight: 300;
-  background: #060606;
-  color: #ffffff;
+  background: var(--bg-dark);
+  color: var(--text-main);
 }
 
 .roulette-controls button.button-amount:hover {
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roulette-controls .controls-bet {
@@ -323,13 +323,13 @@ export default {
 .roulette-controls button.button-bet .button-info {
   font-size: 14px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roulette-controls button.button-bet .button-multiplier {
   font-size: 14px;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-main);
   background: rgba(0, 0, 0, 0.25);
   padding: 3px 10px;
   border-radius: 6px;

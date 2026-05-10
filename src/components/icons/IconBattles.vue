@@ -58,5 +58,4 @@
             </linearGradient>
         </defs>
     </svg>
-
 </template>

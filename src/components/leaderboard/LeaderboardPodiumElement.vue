@@ -1,456 +1,299 @@
 <template>
-  <div class="leaderboard-podium-element">
-    <div class="element-inner">
-      <div class="inner-badge">
-        <img class="rank-2" src="~@/assets/img/leaderboard/rank-2.webp" />
-        <img class="rank-1" src="~@/assets/img/leaderboard/rank-1.webp" />
-        <img class="rank-3" src="~@/assets/img/leaderboard/rank-3.webp" />
-      </div>
-      <div class="user-avatar">
-        <AvatarImage v-bind:image="winner !== null && winner.user !== undefined && winner.user !== null
-          ? winner.user.avatar
-          : ''
-          " />
-      </div>
-      <div class="element-username">{{ leaderboardGetUsername }}</div>
-      <div class="badge">
-        <div class="inner-wagered">
-          Wagered
-          <div class="inner-wrapper">
-            <img src="@/assets/img/coins.webp" alt="coins-image" />
-            <div class="wagered-value">
-              <span v-if="winner !== null">{{
-                leaderboardFormatValue(winner.points).split(".")[0]
-              }}</span>
-              <span v-else>0</span>
-            </div>
-          </div>
-        </div>
-        <div class="inner-prize">
-          Prize
-          <div class="inner-wrapper">
-            <img src="@/assets/img/coins.webp" alt="coins-image" />
-            <div class="prize-value" v-if="winner !== null">
-              <span>{{
-                leaderboardFormatValue(winner.prize).split(".")[0]
-              }}</span>.{{ leaderboardFormatValue(winner.prize).split(".")[1] }}
-            </div>
-            <div class="prize-value" v-else><span>0</span>.00</div>
-          </div>
-        </div>
+  <div class="podium-card" :class="`card-${positionNum}`">
+
+    <!-- Big rank number (top-right) -->
+    <div class="card-rank">{{ positionNum }}</div>
+
+    <!-- Avatar -->
+    <div class="card-avatar">
+      <AvatarImage v-if="winner && winner.user" :image="winner.user.avatar" />
+      <img v-else class="empty-avatar" src="@/assets/img/profile-icon.png" alt="" />
+    </div>
+
+    <!-- Username -->
+    <div class="card-name">{{ leaderboardGetUsername }}</div>
+
+    <!-- Wagered -->
+    <div class="card-label">WAGERED</div>
+    <div class="card-amount">
+      {{ winner ? leaderboardFormatValue(winner.points) : '0.00' }}
+      <img src="@/assets/img/gem.png" class="card-gem" alt="" />
+    </div>
+
+    <!-- Prize box -->
+    <div class="card-prize">
+      <div class="prize-label">PRIZE</div>
+      <div class="prize-amount">
+        {{ winner ? leaderboardFormatValue(winner.prize) : '0.00' }}
+        <img src="@/assets/img/gem.png" class="card-gem" alt="" />
       </div>
     </div>
+
   </div>
 </template>
 
 <script>
-import AvatarImage from "@/components/AvatarImage";
+import AvatarImage from '@/components/AvatarImage';
 
 export default {
-  name: "LeaderboardPodiumElement",
-  components: {
-    AvatarImage,
-  },
-  props: ["position", "winner"],
+  name: 'LeaderboardPodiumElement',
+  components: { AvatarImage },
+  props: ['position', 'winner'],
   methods: {
     leaderboardFormatValue(value) {
       return parseFloat(Math.floor(value / 10) / 100)
         .toFixed(2)
         .toString()
-        .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     },
   },
   computed: {
+    positionNum() {
+      return parseInt(this.position.replace('#', ''));
+    },
     leaderboardGetUsername() {
-      let username = "Empty";
-
-      if (
-        this.winner !== null &&
-        this.winner.user !== undefined &&
-        this.winner.user !== null
-      ) {
-        username = this.winner.user.username;
-      } else if (this.winner !== null && this.winner.user === null) {
-        username = "Anonymous";
-      }
-
-      return username;
+      if (this.winner && this.winner.user) return this.winner.user.username;
+      if (this.winner && this.winner.user === null) return 'Anonymous';
+      return 'Empty';
     },
   },
 };
 </script>
 
 <style scoped>
-.leaderboard-podium-element {
-  width: 200px;
-  height: 234px;
-  margin-right: 100px;
-  border-radius: 8px;
-}
-
-.leaderboard-podium-element:first-child {
-  transform: rotate(-2deg);
-  border: 1px solid#93A4C3;
-  background: radial-gradient(71.04% 33.46% at 50% 99.83%,
-      #8B8B8B40 0%,
-      #8B8B8B00 100%),
-    linear-gradient(0deg, #31293f 0%, #1d1826 100%);
-  box-shadow: 0px 8px 0px -4px #93a4c3,
-    0px 16px 101.3px 0px #8B8B8B24;
-
-  width: 271;
-  height: 358;
-  top: 38px;
-  left: 28px;
-  border-top-left-radius: 141.81px;
-  border-top-right-radius: 141.81px;
-  border-bottom-right-radius: 8.27px;
-  border-bottom-left-radius: 8.27px;
-  background: #255259;
-}
-
-.leaderboard-podium-element:nth-child(2) {
-  border: 1px solid #edcb4c;
-  background: radial-gradient(71.04% 33.46% at 50% 99.83%,
-      #8B8B8B40 0%,
-      #8B8B8B00 100%),
-    linear-gradient(0deg, #31293f 0%, #1d1826 100%);
-  box-shadow: 0px 10px 0px -4px #edcb4c,
-    0px 0px 45px 0px #DEC30008 inset,
-    0px 0px 195.7px 0px #E5C90017;
-
-  width: 271;
-  height: 358;
-  top: 38px;
-  left: 28px;
-  border-top-left-radius: 141.81px;
-  border-top-right-radius: 141.81px;
-  border-bottom-right-radius: 8.27px;
-  border-bottom-left-radius: 8.27px;
-  background: #255259;
-}
-
-.leaderboard-podium-element:nth-child(3) {
-  transform: rotate(2deg);
-  border: 1px solid #be6f34;
-  background: radial-gradient(71.04% 33.46% at 50% 99.83%,
-      #8B8B8B40 0%,
-      #8B8B8B00 100%),
-    linear-gradient(0deg, #31293f 0%, #1d1826 100%);
-  box-shadow: 0px 8px 0px -4px #be6f34,
-    0px 16px 101.3px 0px #C48C2917;
-
-  width: 271;
-  height: 358;
-  top: 38px;
-  left: 28px;
-  border-top-left-radius: 141.81px;
-  border-top-right-radius: 141.81px;
-  border-bottom-right-radius: 8.27px;
-  border-bottom-left-radius: 8.27px;
-  background: #255259;
-}
-
-.leaderboard-podium-element:nth-child(3) {
-  margin-right: 0;
-}
-
-.leaderboard-podium-element:first-child,
-.leaderboard-podium-element:nth-child(3) {
-  margin-top: 40px;
-}
-
-.leaderboard-podium-element .element-inner,
-.leaderboard-podium-element .element-loading {
-  width: 100%;
-  height: 100%;
+/* ── Card shell ──────────────────────────────────────────────── */
+.podium-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
-  padding: 25px 10px 10px 10px;
+  gap: 10px;
+  padding: 32px 22px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+  min-height: 320px;
 }
 
-.leaderboard-podium-element .element-loading {
-  border-radius: 8px;
-  overflow: hidden;
+/* 1st place — gold, taller, with glow */
+.card-1 {
+  border: 1px solid rgba(255, 188, 0, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(255, 188, 0, 0.15),
+    0 0 30px rgba(255, 188, 0, 0.18);
+  min-height: 360px;
+  margin-top: -20px;
 }
 
-.leaderboard-podium-element .element-loading:after {
-  width: 100%;
-  height: 100%;
+/* 2nd place — silver tone */
+.card-2 {
+  border: 1px solid rgba(180, 180, 180, 0.18);
+}
+
+/* 3rd place — bronze tone */
+.card-3 {
+  border: 1px solid rgba(200, 120, 50, 0.3);
+}
+
+/* ── Big rank number (top-right) ─────────────────────────────── */
+.card-rank {
   position: absolute;
-  content: "";
-  top: 0;
-  left: 0;
-  animation: loading_animation-7458ab88 1s ease infinite;
-  background: linear-gradient(90deg,
-      hsla(0, 0%, 100%, 0) 0,
-      hsla(0, 0%, 100%, 0.1) 50%,
-      hsla(0, 0%, 100%, 0));
+  top: 14px;
+  right: 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2px;
 }
 
-.leaderboard-podium-element .inner-badge {
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-top: 6px;
-  top: -60px;
-  left: -40px;
-
-  border-radius: 0 0 5px 5px;
+.card-1 .card-rank {
+  color: var(--primary);
+  text-shadow: 0 0 24px rgba(255, 188, 0, 0.5);
 }
 
-.leaderboard-podium-element:first-child .inner-badge {
-  top: -50px;
-  left: -30px;
+.card-2 .card-rank {
+  color: #c0c0c0;
+  text-shadow: 0 0 18px rgba(192, 192, 192, 0.3);
 }
 
-.leaderboard-podium-element .inner-badge img.rank-1 {
-  width: 77px;
-  height: 74px;
+.card-3 .card-rank {
+  color: #cd7f32;
+  text-shadow: 0 0 18px rgba(205, 127, 50, 0.3);
 }
 
-.leaderboard-podium-element .inner-badge img.rank-2 {
-  width: 62px;
-  height: 61px;
-}
-
-.leaderboard-podium-element .inner-badge img.rank-3 {
-  width: 49px;
-  height: 59px;
-}
-
-.leaderboard-podium-element:first-child .inner-badge img.rank-1,
-.leaderboard-podium-element:first-child .inner-badge img.rank-3 {
-  display: none;
-}
-
-.leaderboard-podium-element:nth-child(2) .inner-badge img.rank-2,
-.leaderboard-podium-element:nth-child(2) .inner-badge img.rank-3 {
-  display: none;
-}
-
-.leaderboard-podium-element:nth-child(3) .inner-badge {
-  top: -40px;
-  left: -20px;
-}
-
-.leaderboard-podium-element:nth-child(3) .inner-badge img.rank-1,
-.leaderboard-podium-element:nth-child(3) .inner-badge img.rank-2 {
-  display: none;
-}
-
-.leaderboard-podium-element .inner-badge svg {
-  fill: #fff;
-}
-
-.leaderboard-podium-element .avatar-image {
-  width: 80px;
-  height: 80px;
+/* ── Avatar ──────────────────────────────────────────────────── */
+.card-avatar {
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  background-color: #1a1522;
+  overflow: hidden;
+  margin-top: 8px;
 }
 
-.avatar-image img {
+.empty-avatar {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  opacity: 0.6;
 }
 
-.element-username {
-  color: #fff;
-  text-align: center;
-  font-family: Poppins;
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
+.card-1 .card-avatar {
+  width: 84px;
+  height: 84px;
+  animation: podium-bounce 5s ease-in-out infinite alternate;
 }
 
-.leaderboard-podium-element .inner-username {
-  max-width: 120px;
-  margin-top: 12px;
+@keyframes podium-bounce {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* ── Username ────────────────────────────────────────────────── */
+.card-name {
+  font-family: 'Montserrat', sans-serif;
   font-size: 15px;
-  font-weight: 600;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-weight: 800;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
 }
 
-.leaderboard-podium-element .badge {
-  width: 130%;
-  height: 60px;
+.card-1 .card-name { color: var(--primary); }
+.card-2 .card-name { color: #c0c0c0; }
+.card-3 .card-name { color: #cd7f32; }
+
+/* ── Wagered label + amount ──────────────────────────────────── */
+.card-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 8px;
+}
+
+.card-amount {
   display: flex;
-  flex-direction: row;
-  gap: 22%;
-  justify-content: center;
-  margin-top: 12px;
-  padding-top: 5px;
-  border-radius: 5px;
-  background: #26373e;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.3px;
 }
 
-.leaderboard-podium-element .inner-prize,
-.leaderboard-podium-element .inner-wagered {
+.card-1 .card-amount {
+  font-size: 22px;
+  color: var(--primary);
+}
+
+.card-gem {
+  width: 14px;
+  height: 14px;
+  filter: drop-shadow(0 0 4px rgba(255,188,0,0.5));
+}
+
+.card-1 .card-amount .card-gem { width: 16px; height: 16px; }
+
+/* ── Prize box ───────────────────────────────────────────────── */
+.card-prize {
+  width: 100%;
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
   display: flex;
   flex-direction: column;
-  gap: 5px;
   align-items: center;
-  margin-top: 0px;
-  color: #fff;
-  font-family: Poppins;
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: normal;
-  width: 30%;
+  gap: 4px;
 }
 
-/* .leaderboard-podium-element .inner-prize {
-  width: 130%;
-  height: 60px;
-  justify-content: center;
-  margin-top: 12px;
-  border-radius: 5px;
-  background: #26373e;
-} */
-.leaderboard-podium-element .inner-wrapper {
+.card-1 .card-prize {
+  border: 1px solid rgba(255, 188, 0, 0.4);
+}
+
+.card-3 .card-prize {
+  border: 1px solid rgba(200, 120, 50, 0.25);
+}
+
+.prize-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.45);
+}
+
+.prize-amount {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  width: 100%;
-  min-width: 45px;
-  height: 100%;
-  border-radius: 5px;
-  background: #255259;
-  justify-content: center;
-  margin-bottom: 5px;
-}
-
-.leaderboard-podium-element .inner-prize .inner-wrapper img,
-.leaderboard-podium-element .inner-wagered .inner-wrapper img {
-  width: 15px;
-  height: 15px;
-  margin-left: 5px;
-  margin-right: 3px;
-  margin-bottom: 3px;
-}
-
-/* .leaderboard-podium-element .inner-prize img {
-  width: 15px;
-  margin-left: 5px;
-  margin-right: 3px;
-  margin-bottom: 0px;
-} */
-
-.leaderboard-podium-element .prize-value,
-.leaderboard-podium-element .wagered-value {
-  color: #fff;
-  font-family: Poppins;
-  font-size: 11.5px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-}
-
-.leaderboard-podium-element .prize-value {
-  font-size: 12px;
-}
-
-.leaderboard-podium-element .prize-value span,
-.leaderboard-podium-element .wagered-value span {
-  font-size: 12px;
-
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
   color: #fff;
 }
 
-.leaderboard-podium-element .prize-value span {
-  color: #fff;
+.card-1 .prize-amount {
+  color: var(--primary);
+  font-size: 24px;
+  text-shadow: 0 0 18px rgba(255,188,0,0.3);
 }
 
-@keyframes loading_animation-7458ab88 {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  50% {
-    transform: translateX(100%);
-  }
-
-  to {
-    transform: translateX(100%);
-  }
+.card-3 .prize-amount {
+  color: #cd7f32;
 }
 
-/* 
-@container main (max-width: 800px) {
-  .leaderboard-podium-element {
-    margin-right: 30px;
+/* ── Responsive ──────────────────────────────────────────────── */
+@container main (max-width: 700px) {
+  .podium-card {
+    min-height: 240px;
+    padding: 22px 10px 12px;
+    gap: 6px;
   }
-} */
-
-@container main (max-width: 768px) {
-  .leaderboard-podium-element .badge {
-    max-width: 290px;
+  .card-1 {
+    min-height: 260px;
+    margin-top: -10px;
   }
-
-  .leaderboard-podium-element {
-    width: 50%;
-    height: 170px;
-    margin-top: 0px;
-    margin-right: auto;
-    margin-left: auto;
+  .card-rank {
+    font-size: 32px;
+    top: 8px;
+    right: 12px;
+    letter-spacing: -1px;
   }
-
-  .leaderboard-podium-element:first-child {
-    grid-column: 1/1;
-    grid-row: 2/2;
-    width: 80%;
-    margin-right: 0px;
-    margin-top: 10px;
+  .card-avatar {
+    width: 48px;
+    height: 48px;
+    margin-top: 4px;
   }
-
-  .leaderboard-podium-element:nth-child(2) {
-    grid-column: 1/3;
-    max-width: 300px;
-    grid-row: 1/1;
-  }
-
-  .leaderboard-podium-element:nth-child(3) {
-    grid-column: 2/2;
-    grid-row: 2/2;
-    width: 80%;
-    margin-left: 0px;
-    margin-top: 10px;
-  }
-
-  .leaderboard-podium-element .avatar-image {
-    width: 40px;
-    height: 40px;
-  }
-
-  .leaderboard-podium-element .element-inner {
-    padding: 15px 10px 10px 10px;
-  }
+  .card-1 .card-avatar { width: 56px; height: 56px; }
+  .card-name { font-size: 12px; }
+  .card-label { font-size: 8px; letter-spacing: 1.2px; margin-top: 4px; }
+  .card-amount { font-size: 13px; }
+  .card-1 .card-amount { font-size: 15px; }
+  .card-gem { width: 11px; height: 11px; }
+  .card-1 .card-amount .card-gem { width: 12px; height: 12px; }
+  .card-prize { padding: 8px 6px; }
+  .prize-label { font-size: 8px; letter-spacing: 1.2px; }
+  .prize-amount { font-size: 14px; gap: 4px; }
+  .card-1 .prize-amount { font-size: 16px; }
 }
 
-@container main (max-width: 425px) {
-
-  .leaderboard-podium-element .inner-prize,
-  .leaderboard-podium-element .inner-wagered {
-    font-size: 11px;
+@container main (max-width: 480px) {
+  .podium-card {
+    min-height: 200px;
+    padding: 18px 6px 10px;
   }
-
-  .leaderboard-podium-element .inner-prize .inner-wrapper img,
-  .leaderboard-podium-element .inner-wagered .inner-wrapper img {
-    width: 10px;
-    height: 10px;
-    margin-left: 5px;
-    margin-right: 3px;
-    margin-bottom: 3px;
-  }
+  .card-1 { min-height: 220px; margin-top: -6px; }
+  .card-rank { font-size: 24px; top: 6px; right: 8px; }
+  .card-avatar { width: 40px; height: 40px; }
+  .card-1 .card-avatar { width: 46px; height: 46px; }
+  .card-name { font-size: 11px; }
+  .card-amount { font-size: 11px; }
+  .card-1 .card-amount { font-size: 13px; }
+  .prize-amount { font-size: 12px; }
+  .card-1 .prize-amount { font-size: 14px; }
 }
 </style>

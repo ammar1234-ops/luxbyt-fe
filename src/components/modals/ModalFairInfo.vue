@@ -57,7 +57,7 @@ export default {
   justify-content: center;
   padding: 60px 0 10px 0;
   border-radius: 8px;
-  background:#0D1318;
+  background:#141414;
 }
 
 .modal-fair-info .info-title {

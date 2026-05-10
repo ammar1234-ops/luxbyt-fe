@@ -7,14 +7,10 @@
       </div>
     </div>
     <div class="game-spinner">
-      <div class="spinner-selector">
-        <!-- <img src="@/assets/img/roll/indicator.webp" /> -->
-      </div>
-      <div class="spinner-inner">
-        <div class="inner-reel" v-bind:style="rollReelStyle">
-          <RollCard v-for="(multiplier, index) in rollGetMultipliers" v-bind:key="index"
-            v-bind:multiplier="multiplier" />
-        </div>
+      <div class="spinner-selector"></div>
+      <div class="inner-reel" v-bind:style="rollReelStyle">
+        <RollCard v-for="(multiplier, index) in rollGetMultipliers" v-bind:key="index"
+          v-bind:multiplier="multiplier" />
       </div>
     </div>
     <!-- <div class="game-win">
@@ -44,6 +40,7 @@ export default {
   data() {
     return {
       rollTimerRepeater: null,
+      rollEndTimeout: null,
       rollTimer: 0,
       rollText: "LOADING...",
       rollReelStyle: { transform: "translateX(0px)", transition: "none" },
@@ -144,10 +141,12 @@ export default {
         if (data.state === "created") {
           this.rollWin = false;
 
-          const offset =
-            Math.abs(parseInt(this.rollHistory[0]._id.substr(0, 8), 16)) % 9;
+          // Start of new round: rest with the previous outcome's card CENTER
+          // (row 0, col 9 = index 9) at the spinner center. Math:
+          //   reelCenter (3718) - cardIdx (9) * pitch (124) - cardHalfWidth (60) = 2542
+          // Matches the snap-back resting point so end → start sync is exact.
           this.rollReelStyle = {
-            transform: "translateX(" + (2594.1 - offset * 13.9) + "px)",
+            transform: "translateX(2542px)",
             transition: "none",
           };
 
@@ -160,6 +159,7 @@ export default {
             timeEnding - (new Date().getTime() + this.generalTimeDiff);
           timeLeft = timeLeft > 0 ? timeLeft : 0;
 
+          // Animated spin lands with _id-derived offset jitter for visual flair.
           this.rollReelStyle = {
             transform: "translateX(" + (-2365.9 - offset * 13.9) + "px)",
             transition:
@@ -170,6 +170,19 @@ export default {
           setTimeout(() => {
             this.rollWin = true;
           }, timeLeft);
+
+          // Snap-back: 500ms after the spin lands, slide so the outcome
+          // card's CENTER (row 2, col 9 = index 49) is at the spinner center.
+          // Math: reelCenter (3718) - 49 * 124 - 60 = -2418
+          // Diff vs. start (2542 - (-2418) = 4960 = 40 * 124) — exactly the
+          // 40-card rewind from row 2 col 9 → row 0 col 9. End and start now
+          // both anchor on the card center.
+          this.rollEndTimeout = setTimeout(() => {
+            this.rollReelStyle = {
+              transform: "translateX(-2418px)",
+              transition: "transform 0.2s linear",
+            };
+          }, timeLeft + 500);
         } else {
           this.rollTimer = 0;
           this.rollText = "ROLLING...";
@@ -180,6 +193,7 @@ export default {
   },
   beforeDestroy() {
     cancelAnimationFrame(this.rollTimerRepeater);
+    clearTimeout(this.rollEndTimeout);
   },
 };
 </script>
@@ -191,131 +205,120 @@ export default {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
 }
 
 .roll-game .game-timer {
-  width: 70%;
-  margin-left: auto;
-  margin-right: auto;
-  /* height: 36px; */
+  width: min(70%, 560px);
+  margin: 0 auto;
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 5px;
+  padding: 4px;
 }
 
 .roll-game .timer-text {
   text-align: center;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  color: #fff;
-  /* transform: translate(-50%, -50%); */
+  letter-spacing: 0.5px;
+  color: var(--text-main);
+  margin-bottom: 8px;
 }
 
 .roll-game .timer-progress {
   width: 100%;
-  background: linear-gradient(145deg, #279f55, #279f55);
-  border-radius: 5px;
-  overflow-x: hidden;
+  height: 6px;
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  overflow: hidden;
 }
 
 .roll-game .timer-progress-inner {
-  height: 5px;
-  border-radius: 5px;
-  background: linear-gradient(255deg, #1ee42f 0%, #d8b039 50%, #ff0000 100%);
+  height: 100%;
+  border-radius: 999px;
+  background: var(--grad-primary);
+  box-shadow: 0 0 12px rgba(255, 188, 0, 0.45);
+  transition: width 0.2s linear;
 }
 
 .roll-game .game-spinner {
   width: 100%;
-  height: 230px;
   height: 240px;
   position: relative;
-  margin-top: 20px;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.roll-game .game-spinner::before,
+.roll-game .game-spinner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 160px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roll-game .game-spinner::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-card) 0%, var(--bg-card) 40%, rgba(26, 31, 41, 0.7) 70%, rgba(26, 31, 41, 0) 100%);
+}
+
+.roll-game .game-spinner::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-card) 0%, var(--bg-card) 40%, rgba(26, 31, 41, 0.7) 70%, rgba(26, 31, 41, 0) 100%);
 }
 
 .roll-game .spinner-selector {
-  width: 3px;
+  width: 2px;
   height: 80%;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  /* background-color: #ffffff; */
-  z-index: 1;
+  background: var(--primary);
+  box-shadow: 0 0 12px rgba(255, 188, 0, 0.6);
+  z-index: 2;
 }
-
-/* .roll-game .spinner-selector img {
-  position: relative;
-  width: 150px;
-  transform: translate(-50.3%, 130%);
-} */
 
 .roll-game .spinner-selector::before {
   content: "";
   width: 0;
   height: 0;
   position: absolute;
-  top: 0;
+  top: -2px;
   left: -6px;
-  border-left: 7.5px solid transparent;
-  border-right: 7.5px solid transparent;
-  border-top: 14px solid #dbba56;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 12px solid var(--primary);
+  filter: drop-shadow(0 0 6px rgba(255, 188, 0, 0.6));
 }
 
-/* .roll-game .spinner-selector::after {
+.roll-game .spinner-selector::after {
   content: "";
   width: 0;
   height: 0;
   position: absolute;
-  bottom: 0;
+  bottom: -2px;
   left: -6px;
-  border-left: 7.5px solid transparent;
-  border-right: 7.5px solid transparent;
-  border-bottom: 14px solid #dbba56;
-  background-image: url("~@/assets/img/roll/indicator.webp");
-} */
-
-.roll-game .spinner-inner {
-  height: 100%;
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  top: 50%;
-  left: -25px;
-  right: -25px;
-  margin-top: 40px;
-  transform: translate(0, -50%);
-  padding: 15px 0;
-  overflow-x: hidden;
-}
-
-.roll-game .spinner-inner::before {
-  content: "";
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  height: 100%;
-  width: 200px;
-  background: linear-gradient(to right, #060606 0%, #060606 50%, #060606E6 70%, #060606B3 85%, #06060666 95%, #06060600 100%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.roll-game .spinner-inner::after {
-  content: "";
-  position: absolute;
-  right: 0px;
-  top: 0px;
-  height: 100%;
-  width: 200px;
-  background: linear-gradient(to left, #060606 0%, #060606 50%, #060606E6 70%, #060606B3 85%, #06060666 95%, #06060600 100%);
-  pointer-events: none;
-  z-index: 1;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 12px solid var(--primary);
+  filter: drop-shadow(0 0 6px rgba(255, 188, 0, 0.6));
 }
 
 .roll-game .inner-reel {
-  height: 100%;
   display: flex;
+  flex-shrink: 0;
 }
 
 .roll-game .game-win {
@@ -337,9 +340,43 @@ export default {
   opacity: 0;
 }
 
-@media only screen and (max-width: 750px) {
+@media only screen and (max-width: 768px) {
+  .roll-game {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
   .roll-game .game-timer {
     width: 100%;
+  }
+
+  .roll-game .game-spinner {
+    height: 190px;
+    margin-top: 16px;
+  }
+
+  .roll-game .game-spinner::before,
+  .roll-game .game-spinner::after {
+    width: 90px;
+  }
+
+  .roll-game .spinner-selector {
+    height: 95%;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .roll-game .game-spinner {
+    height: 160px;
+  }
+
+  .roll-game .game-spinner::before,
+  .roll-game .game-spinner::after {
+    width: 60px;
+  }
+
+  .roll-game .spinner-selector {
+    height: 100%;
   }
 }
 </style>

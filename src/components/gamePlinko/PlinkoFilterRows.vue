@@ -85,7 +85,7 @@ export default {
 }
 
 .plinko-filter-rows button.button-toggle svg {
-  fill: #626c7e;
+  fill: #9499b3;
   transition: all 0.3s ease;
 }
 

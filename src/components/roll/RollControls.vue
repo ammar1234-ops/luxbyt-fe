@@ -279,55 +279,56 @@ export default {
 <style scoped>
 .roll-controls {
   width: 100%;
-  padding: 15px 20px;
-  border-radius: 15px;
-  background: #0d0d0d;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
 }
 
-.roll-controls .controls-bet-amount-title {
-  color: #fff;
-  font-family: Poppins;
-  font-size: 15px;
-  font-style: normal;
-  font-weight: 300;
-  line-height: normal;
-  letter-spacing: -0.45px;
-  margin-bottom: 5px;
+.roll-controls .controls-bet-amount-title,
+.roll-controls .controls-multiplier {
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .roll-controls .controls-multiplier {
-  color: #fff;
-  font-family: Poppins;
-  font-size: 15px;
-  font-style: normal;
-  font-weight: 300;
-  line-height: normal;
-  letter-spacing: -0.45px;
-  margin-bottom: 5px;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .roll-controls .controls-amount {
   width: 100%;
-  height: 45px;
+  height: 46px;
   position: relative;
-  padding: 1px;
   border-radius: 10px;
   overflow: hidden;
-  background: #060606;
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.2s ease;
+}
+
+.roll-controls .controls-amount:focus-within {
+  border-color: var(--primary);
 }
 
 .roll-controls .controls-amount input {
   width: 100%;
   height: 100%;
   padding: 0 280px 0 35px;
-  font-size: 12px;
-  font-weight: 300;
-  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+  background: transparent;
+  border: none;
+  outline: none;
 }
 
 .roll-controls .controls-amount input::placeholder {
-  color: #5c6567;
+  color: var(--text-dim);
+  opacity: 0.6;
 }
 
 .roll-controls .controls-amount img {
@@ -346,247 +347,279 @@ export default {
   transform: translate(0, -50%);
   display: flex;
   align-items: center;
+  gap: 5px;
 }
 
 .roll-controls .multiplier-buttons {
   position: absolute;
   top: 50%;
-  right: 0px;
+  right: 5px;
   transform: translate(0, -50%);
   display: flex;
   align-items: center;
+  gap: 5px;
 }
 
-.roll-controls .amount-buttons button {
-  min-width: 45px;
-  height: 35px;
-  margin-right: 5px;
-  background: #060606;
-
-  border-radius: 7px;
-  transition: all 0.2s;
-}
-
+.roll-controls .amount-buttons button,
 .roll-controls .multiplier-buttons button {
-  min-width: 37px;
-  height: 37px;
-  margin-right: 5px;
-  background: #0d0d0d;
-  border-radius: 7px;
-  transition: all 0.2s;
+  min-width: 44px;
+  height: 34px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
-.roll-controls .multiplier-buttons button img {
-  width: 15px;
-}
-
-.amount-buttons button:hover {
-  transition-duration: 0.1s;
-  opacity: 0.8;
-}
-
-.multiplier-buttons button:hover {
-  transition-duration: 0.1s;
-  opacity: 0.8;
+.roll-controls .amount-buttons button:hover,
+.roll-controls .multiplier-buttons button:hover {
+  background: var(--bg-active);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .roll-controls .amount-buttons button.button-max {
-  transition: all 0.2s;
+  background: var(--grad-primary);
+  border-color: transparent;
+  color: #1a1208;
 }
 
-.button-max:hover {
-  transition-duration: 0.1s;
-  opacity: 0.8;
+.roll-controls .amount-buttons button.button-max:hover {
+  filter: brightness(1.1);
+  color: #1a1208;
 }
 
-.roll-controls .amount-buttons button:last-of-type {
-  margin-right: 0;
+.roll-controls .multiplier-buttons button img {
+  width: 12px;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
 }
 
 .roll-controls .amount-buttons button .button-inner {
-  width: 100%;
-  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0 9px;
+  padding: 0 4px;
   font-size: 12px;
-  font-weight: 400;
-  color: #fff;
-  background: #0d0d0d;
-
-  border-radius: 3px;
-}
-
-.roll-controls .amount-buttons button.button-max .button-inner {
-  font-weight: 400;
-  color: #fff;
+  font-weight: 600;
 }
 
 .roll-controls .controls-bet {
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: stretch;
+  gap: 12px;
 }
 
 .roll-controls .bet-multiplier {
-  width: 400px;
-  height: 48px;
+  flex: 1 1 50%;
+  height: 56px;
   position: relative;
-  margin-right: 25px;
-  padding: 1px;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  background: #060606;
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.2s ease;
+}
+
+.roll-controls .bet-multiplier:focus-within {
+  border-color: var(--primary);
 }
 
 .roll-controls .bet-multiplier input {
   width: 100%;
   height: 100%;
-  padding: 0 80px 0 10px;
-  font-size: 12px;
-  font-weight: 300;
-  color: #ffffff;
+  padding: 0 110px 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+  background: transparent;
+  border: none;
+  outline: none;
 }
 
 .roll-controls .bet-multiplier input::placeholder {
-  color: #767c8b;
+  color: var(--text-dim);
+  opacity: 0.6;
 }
 
 .roll-controls button.button-bet {
-  width: 60%;
-  height: 60px;
-
+  flex: 1 1 50%;
+  height: 56px;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #ffbc00;
-  border-radius: 20px;
-
-  font-size: 20.83px;
-  font-weight: 400;
-  color: #ffffff;
-  transition: all 0.3s ease;
+  background: var(--grad-primary);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #1a1208;
+  cursor: pointer;
+  transition: all 0.25s ease;
   gap: 10px;
+  box-shadow: 0 6px 18px rgba(255, 188, 0, 0.25);
+}
+
+.roll-controls button.button-bet:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(255, 188, 0, 0.4);
+  filter: brightness(1.05);
+}
+
+.roll-controls button.button-bet svg {
+  width: 28px;
+  height: 28px;
 }
 
 .roll-controls button.button-bet .button-inner {
-  /* width: 100%;
-  height: 100%; */
   display: flex;
   justify-content: center;
   align-items: center;
-
-  font-size: 20.83px;
-  font-weight: 400;
-  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1208;
 }
 
 .roll-controls .controls-recent {
   width: 100%;
   display: flex;
   margin-top: 20px;
+  gap: 16px;
 }
 
 .roll-controls .recent-title {
   height: 48px;
   display: flex;
   align-items: center;
-  margin-right: 20px;
   font-size: 12px;
-  font-weight: 300;
-  color: #5e768e;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
 }
 
 .roll-controls .recent-list {
-  width: calc(100% - 98px);
+  flex: 1;
   display: flex;
   flex-wrap: wrap;
+  gap: 7px;
 }
 
-@container main (max-width: 950px) {
-  .roll-controls .controls-amount {
-    width: 100%;
+@media only screen and (max-width: 950px) {
+  .roll-controls .controls-amount input {
+    padding-right: 250px;
   }
 }
 
-@container main (max-width: 550px) {
+@media only screen and (max-width: 768px) {
   .roll-controls {
-    padding: 20px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .roll-controls .controls-bet-amount-title,
+  .roll-controls .controls-multiplier {
+    font-size: 12px;
+  }
+
+  .roll-controls .controls-multiplier {
+    margin-top: 16px;
+  }
+
+  .roll-controls .controls-amount {
+    height: 52px;
   }
 
   .roll-controls .amount-buttons button.button-add {
     display: none;
   }
 
-  .roll-controls .controls-bet {
-    flex-wrap: wrap;
-    margin-top: 15px;
+  .roll-controls .amount-buttons button {
+    min-width: 42px;
+    height: 38px;
+    font-size: 12px;
+    border-radius: 8px;
   }
 
+  .roll-controls .controls-amount input {
+    padding: 0 220px 0 32px;
+    font-size: 13px;
+  }
+
+  .roll-controls .controls-bet {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  /* Reset flex shorthand: desktop's `flex: 1 1 50%` makes flex-basis act
+     on the VERTICAL axis once flex-direction flips to column, which fights
+     the explicit `height` below. `flex: 0 0 auto` lets `height` win. */
   .roll-controls .bet-multiplier {
+    flex: 0 0 auto;
     width: 100%;
+    height: 56px;
     margin-bottom: 15px;
-    margin-right: 0;
+  }
+
+  .roll-controls .bet-multiplier input {
+    font-size: 14px;
   }
 
   .roll-controls button.button-bet {
+    flex: 0 0 auto;
     width: 100%;
-    margin-right: 0px;
+    height: 60px;
+    font-size: 17px;
+    border-radius: 14px;
+  }
+
+  .roll-controls button.button-bet svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .roll-controls button.button-bet .button-inner {
+    font-size: 17px;
+  }
+
+  .roll-controls .multiplier-buttons button {
+    min-width: 40px;
+    height: 40px;
   }
 
   .roll-controls .controls-recent {
     flex-direction: column;
-  }
-
-  .roll-controls .recent-list {
-    width: 100%;
+    gap: 8px;
   }
 }
 
-@container main (max-width: 550px) {
-  .roll-controls {
-    padding: 13px 10px;
-    border-radius: 12px;
-  }
-
-  .roll-controls .controls-bet-amount-title {
-    font-size: 13px;
-  }
-
-  .roll-controls .controls-multiplier {
-    font-size: 13px;
-    margin-top: 10px;
-  }
-
-  .roll-controls .controls-amount {
-    height: 40px;
+@media only screen and (max-width: 380px) {
+  .roll-controls .amount-buttons button:not(.button-max) {
+    min-width: 36px;
+    font-size: 11px;
   }
 
   .roll-controls .controls-amount input {
-    padding: 0 250px 0 30px;
-  }
-
-  .roll-controls .amount-buttons button {
-    min-width: 45px;
-    height: 30px;
-    margin-right: 5px;
-  }
-
-  .roll-controls .multiplier-buttons button {
-    min-width: 37px;
-    height: 32px;
+    padding-right: 180px;
   }
 
   .roll-controls .bet-multiplier {
-    height: 40px;
+    margin-bottom: 10px;
   }
 
-  .roll-controls .controls-bet {
-    margin-top: 5px;
+  .roll-controls button.button-bet {
+    flex: 0 0 auto;
+    height: 48px;
+    font-size: 16px;
   }
 }
 </style>

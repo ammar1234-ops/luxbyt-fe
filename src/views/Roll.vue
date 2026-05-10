@@ -50,89 +50,71 @@ export default {
 <style scoped>
 .roll {
   width: 100%;
-  /* min-height: calc(100vh - 312px); */
   display: flex;
   justify-content: center;
   padding: 45px 0;
   overflow: hidden;
+  color: var(--text-main);
 }
 
 .roll .roll-container {
   width: 100%;
+  max-width: 1400px;
   position: relative;
+  padding: 0 16px;
 }
 
 .roll .roll-container .roll-background {
   position: absolute;
-  width: 100%;
-  max-width: 1310px;
-  height: 713px;
-
+  inset: 0;
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(255, 188, 0, 0.08), transparent 70%),
+    radial-gradient(40% 30% at 100% 100%, rgba(255, 71, 87, 0.06), transparent 70%);
+  pointer-events: none;
   z-index: -1;
 }
 
 .roll .roll-bet-inner {
   display: flex;
   flex-direction: row;
-  width: 80%;
-  gap: 10px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 70px;
+  width: 100%;
+  gap: 16px;
+  margin: 32px auto 0;
 }
 
 .roll-bet-left {
-  width: 60%;
+  flex: 1 1 60%;
+  min-width: 0;
   margin-top: 15px;
-}
-
-
-@container main (max-width: 1265px) {
-  .roll .roll-container .roll-background {
-    /* width: calc(100% - 20px); */
-    height: 723px;
-  }
 }
 
 @container main (max-width: 950px) {
   .roll {
-    width: 100%;
     min-height: calc(100vh - 112px);
-    display: flex;
-    justify-content: center;
-    padding: 15px 0 25px;
+    padding: 20px 0 28px;
   }
 }
 
 @container main (max-width: 850px) {
   .roll .roll-container {
-    width: 100%;
-    margin-left: 0;
-    padding: 0 10px;
+    padding: 0 12px;
   }
 
   .roll .roll-bet-inner {
-    width: 100%;
     flex-direction: column;
-    gap: 0px;
+    gap: 12px;
+    margin-top: 18px;
   }
 
   .roll-bet-left {
     width: 100%;
-  }
-
-  .roll .roll-container .roll-background {
-    width: calc(100% - 20px);
+    flex-basis: auto;
   }
 }
 
 @container main (max-width: 768px) {
   .roll {
-    width: 100%;
-    min-height: calc(100vh - 112px);
-    display: flex;
-    justify-content: center;
-    padding: 10px 0 25px;
+    padding: 12px 0 24px;
   }
 }
 </style>

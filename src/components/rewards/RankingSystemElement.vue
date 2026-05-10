@@ -305,7 +305,7 @@ export default {
     align-items: center;
     font-size: 14px;
     font-weight: 600;
-    color:#0D1318;
+    color:#141414;
     background: #1D659F14,
         linear-gradient(223deg, #051D3059 0%, #1F63991A 50%, #051D3059 100%);
     clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 25%, 100% 75%, calc(100% - 6px) 100%, 6px 100%, 0 75%, 0 25%);

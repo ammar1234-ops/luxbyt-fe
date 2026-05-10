@@ -124,13 +124,13 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 12px;
-  background: #503f0c;
-  border: 2px solid #d4af3c;
+  background: rgba(255, 188, 0, 0.08);
+  border: 2px solid #ffbc00;
 }
 
 .mines-game .inner-multiplier {
   font-size: 28px;
-  color: #00c74d;
+  color: #2ed573;
 }
 
 .mines-game .inner-won {
@@ -151,12 +151,12 @@ export default {
 .mines-game .won-value {
   margin-left: 8px;
   font-size: 12px;
-  color: #00c74d;
+  color: #2ed573;
 }
 
 .mines-game .won-value span {
   font-size: 15px;
-  color: #00c74d;
+  color: #2ed573;
 }
 
 .mines-game .game-inner {
@@ -258,14 +258,14 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 12px;
-  background: #503f0c;
-  border: 2px solid #d4af3c;
+  background: rgba(255, 188, 0, 0.08);
+  border: 2px solid #ffbc00;
 }
 
 .mines-game .inner-multiplier {
   font-size: 38px;
 
-  color: #ebc042;
+  color: #ffbc00;
 }
 
 .mines-game .inner-won {
@@ -281,12 +281,12 @@ export default {
   margin-left: 8px;
   font-size: 12px;
 
-  color: #ebc042;
+  color: #ffbc00;
 }
 
 .mines-game .won-value span {
   font-size: 15px;
 
-  color: #ebc042;
+  color: #ffbc00;
 }
 </style>

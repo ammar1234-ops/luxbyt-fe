@@ -38,7 +38,7 @@ export default {
     width: 100%;
     padding: 30px;
     border-radius: 15px;
-    background:#0D1318;
+    background:#141414;
     /* position: relative;
         overflow: hidden; */
 
