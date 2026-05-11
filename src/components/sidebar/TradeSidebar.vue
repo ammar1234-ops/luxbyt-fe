@@ -1,11 +1,10 @@
 <template>
-  <div class="trades-shell">
+  <div v-if="isAuthenticated" class="trades-shell">
     <aside
       id="trades"
       class="trades-sidebar"
       v-bind:class="{ 'trades-hidden': !show }"
     >
-      <!-- Header (title + close + tabs) -->
       <div class="trades-header">
         <div class="trades-header-top">
           <h3>
@@ -21,71 +20,104 @@
             class="trade-tab-btn"
             v-bind:class="{ active: tab === 'deposits' }"
             v-on:click="tab = 'deposits'"
-          >DEPOSITS</button>
+          >
+            DEPOSITS
+            <span v-if="deposits.length > 0" class="tab-count">{{ deposits.length }}</span>
+          </button>
           <button
             class="trade-tab-btn"
             v-bind:class="{ active: tab === 'withdrawals' }"
             v-on:click="tab = 'withdrawals'"
-          >WITHDRAWALS</button>
+          >
+            WITHDRAWALS
+            <span v-if="withdrawals.length > 0" class="tab-count">{{ withdrawals.length }}</span>
+          </button>
         </div>
       </div>
 
       <!-- DEPOSITS TAB -->
       <div v-if="tab === 'deposits'" class="trades-content">
-        <div v-for="(card, i) in deposits" v-bind:key="`d-${i}`" class="trade-card">
+        <div v-if="deposits.length === 0" class="trades-empty">
+          <i class="fas fa-inbox"></i>
+          <div>No active deposits</div>
+          <div class="trades-empty-hint">Open the cashier to start a Steam deposit.</div>
+        </div>
+        <div v-for="trx in deposits" v-bind:key="trx._id" class="trade-card">
           <div class="trade-card-header">
-            <div class="trade-card-name">{{ card.name }}</div>
-            <div
-              class="trade-card-timer"
-              v-bind:class="{ expired: depositTimers[i].expired }"
-            >{{ depositTimers[i].label }}</div>
+            <div class="trade-card-name">{{ skinName(trx) }}</div>
+            <!-- Deposits have no Skinify-imposed expiry — the URL stays valid
+                 until the user pays or abandons it. Show elapsed time instead. -->
+            <div class="trade-card-meta-pill">Started {{ elapsedLabel(trx.createdAt) }}</div>
           </div>
           <div class="trade-card-body">
             <div class="trade-card-img-wrapper">
-              <img v-bind:src="card.img" v-bind:alt="card.name" class="trade-card-img" />
+              <img v-if="imageFor(trx)" :src="imageFor(trx)" :alt="skinName(trx)" class="trade-card-img" />
+              <span v-else class="trade-card-img-placeholder">{{ initialFor(trx) }}</span>
             </div>
             <div class="trade-card-info">
-              <div class="trade-card-meta">Buyer: <span>{{ card.counterparty }}</span></div>
-              <div class="trade-card-price">
+              <div class="trade-card-meta">Via: <span>Skinify</span></div>
+              <div class="trade-card-price" v-if="Number(trx.amount) > 0">
                 <img v-bind:src="gemIcon" alt="Gem" class="gem-icon-xs" />
-                <span>{{ card.price }}</span>
+                <span>{{ coinsLabel(trx) }}</span>
               </div>
             </div>
           </div>
-          <div class="trade-card-instruction">{{ card.instruction }}</div>
-          <button class="trade-action-btn btn-deposit">SEND OFFER</button>
+          <div class="trade-card-instruction">Open the Skinify page and send your skins to complete this deposit.</div>
+          <button
+            class="trade-action-btn btn-deposit"
+            :disabled="!trx.data || !trx.data.providerUrl"
+            v-on:click="openProviderUrl(trx)"
+          >
+            OPEN OFFER PAGE
+          </button>
         </div>
       </div>
 
       <!-- WITHDRAWALS TAB -->
       <div v-else class="trades-content">
-        <div v-for="(card, i) in withdrawals" v-bind:key="`w-${i}`" class="trade-card">
+        <div v-if="withdrawals.length === 0" class="trades-empty">
+          <i class="fas fa-inbox"></i>
+          <div>No active withdrawals</div>
+          <div class="trades-empty-hint">Buy a skin from the marketplace to start one.</div>
+        </div>
+        <div v-for="trx in withdrawals" v-bind:key="trx._id" class="trade-card">
           <div class="trade-card-header">
-            <div class="trade-card-name">{{ card.name }}</div>
+            <div class="trade-card-name">{{ skinName(trx) }}</div>
+            <!-- Countdown only for the two states where a real deadline exists:
+                 reserved → reservedUntil; waiting_accept → updatedAt + 5min.
+                 Otherwise show a status pill (no fake timer). -->
             <div
+              v-if="withdrawDeadline(trx) !== null"
               class="trade-card-timer"
-              v-bind:class="{ expired: withdrawalTimers[i].expired }"
-            >{{ withdrawalTimers[i].label }}</div>
+              v-bind:class="{ expired: withdrawTimer(trx).expired }"
+            >{{ withdrawTimer(trx).label }}</div>
+            <div v-else class="trade-card-meta-pill">{{ withdrawStatusPill(trx) }}</div>
           </div>
           <div class="trade-card-body">
             <div class="trade-card-img-wrapper">
-              <img v-bind:src="card.img" v-bind:alt="card.name" class="trade-card-img" />
+              <img v-if="imageFor(trx)" :src="imageFor(trx)" :alt="skinName(trx)" class="trade-card-img" />
+              <span v-else class="trade-card-img-placeholder">{{ initialFor(trx) }}</span>
             </div>
             <div class="trade-card-info">
-              <div class="trade-card-meta">Seller: <span>{{ card.counterparty }}</span></div>
+              <div class="trade-card-meta">Status: <span>{{ withdrawStatusLabel(trx) }}</span></div>
               <div class="trade-card-price">
                 <img v-bind:src="gemIcon" alt="Gem" class="gem-icon-xs" />
-                <span>{{ card.price }}</span>
+                <span>{{ coinsLabel(trx) }}</span>
               </div>
             </div>
           </div>
-          <div class="trade-card-instruction">{{ card.instruction }}</div>
-          <button class="trade-action-btn btn-withdraw" disabled>AWAITING OFFER</button>
+          <div class="trade-card-instruction">{{ withdrawInstruction(trx) }}</div>
+          <button
+            class="trade-action-btn btn-withdraw"
+            :disabled="!canAcceptWithdraw(trx)"
+            v-on:click="openTradeOffer(trx)"
+          >
+            {{ withdrawButtonLabel(trx) }}
+          </button>
         </div>
       </div>
     </aside>
 
-    <!-- Floating reopen button (matches new design's open-trades-btn) -->
     <button
       v-show="!show"
       class="open-trades-btn"
@@ -93,102 +125,170 @@
       aria-label="Open trades"
     >
       <img src="@/assets/img/trade.png" alt="Trades" class="open-trades-icon" />
+      <span v-if="totalActive > 0" class="open-trades-badge">{{ totalActive }}</span>
     </button>
   </div>
 </template>
 
 <script>
-const skin = (file) => require(`@/assets/img/skins/${file}`);
+import { mapGetters, mapActions } from 'vuex';
+
+// Skinify gives the user 5 minutes to accept a trade offer after the bot
+// has sent it (purchase_status = waiting_accept). Matches the doc:
+// "5. timeout — waiting time for accepting trade has ended (5 minutes)"
+const WAITING_ACCEPT_TTL_MS = 5 * 60 * 1000;
+
+const STEAM_APP_ID = { csgo: 730, cs2: 730, dota2: 570, rust: 252490, tf2: 440 };
 
 export default {
-  name: "TradeSidebar",
+  name: 'TradeSidebar',
   props: {
-    show: { type: Boolean, default: true },
+    show: { type: Boolean, default: true }
   },
   data() {
     return {
-      tab: "deposits",
-      gemIcon: require("@/assets/img/gem.png"),
-
-      // ---- HARDCODED MOCK DATA (see DESIGN_SWAP_PROGRESS.md item #11) ----
-      deposits: [
-        {
-          name: "AWP | Dragon Lore",
-          img: skin("awp-dragon-lore.png"),
-          counterparty: "SkinKing",
-          price: "52,450.00",
-          seconds: 240,
-          instruction: "You have 4 minutes to send the trade offer to the buyer.",
-        },
-        {
-          name: "AWP | Gungnir",
-          img: skin("awp-gungnir.png"),
-          counterparty: "TraderPro",
-          price: "42,120.00",
-          seconds: 540,
-          instruction: "You have 9 minutes to send the trade offer to the buyer.",
-        },
-      ],
-      withdrawals: [
-        {
-          name: "★ M9 Bayonet | Tiger Tooth",
-          img: skin("m9-tiger-tooth.png"),
-          counterparty: "LuckyTrade",
-          price: "4,200.00",
-          seconds: 300,
-          instruction: "Seller has 5 minutes to send the offer. Be ready to accept.",
-        },
-      ],
-
-      depositTimers: [],
-      withdrawalTimers: [],
+      tab: 'deposits',
+      gemIcon: require('@/assets/img/gem.png'),
+      now: Date.now(),
       tickInterval: null,
+      fetched: false
     };
   },
-  methods: {
-    formatTime(s) {
-      const mins = Math.floor(s / 60);
-      const secs = s % 60;
-      return `${mins}:${secs.toString().padStart(2, "0")}`;
+  computed: {
+    ...mapGetters(['authUser', 'socketCashier', 'cashierActiveTradesData']),
+    isAuthenticated() {
+      return !!(this.authUser && this.authUser.user);
     },
-    initTimers() {
-      this.depositTimers = this.deposits.map((d) => ({
-        remaining: d.seconds,
-        label: this.formatTime(d.seconds),
-        expired: false,
-      }));
-      this.withdrawalTimers = this.withdrawals.map((w) => ({
-        remaining: w.seconds,
-        label: this.formatTime(w.seconds),
-        expired: false,
-      }));
+    deposits() {
+      return this.cashierActiveTradesData.items.filter((t) => t.type === 'deposit');
     },
-    tick() {
-      this.depositTimers = this.depositTimers.map((t) => {
-        if (t.expired) return t;
-        const r = t.remaining - 1;
-        return r <= 0
-          ? { remaining: 0, label: "EXPIRED", expired: true }
-          : { remaining: r, label: this.formatTime(r), expired: false };
-      });
-      this.withdrawalTimers = this.withdrawalTimers.map((t) => {
-        if (t.expired) return t;
-        const r = t.remaining - 1;
-        return r <= 0
-          ? { remaining: 0, label: "EXPIRED", expired: true }
-          : { remaining: r, label: this.formatTime(r), expired: false };
-      });
+    withdrawals() {
+      return this.cashierActiveTradesData.items.filter((t) => t.type === 'withdraw');
     },
+    totalActive() {
+      return this.cashierActiveTradesData.items.length;
+    }
   },
-  created() {
-    this.initTimers();
+  watch: {
+    isAuthenticated: {
+      immediate: true,
+      handler(val) {
+        if (val) { this.tryFetch(); }
+      }
+    },
+    socketCashier(val) {
+      if (val !== null && this.isAuthenticated) { this.tryFetch(); }
+    }
   },
   mounted() {
-    this.tickInterval = setInterval(this.tick, 1000);
+    this.tickInterval = setInterval(() => { this.now = Date.now(); }, 1000);
   },
   beforeDestroy() {
-    if (this.tickInterval) clearInterval(this.tickInterval);
+    if (this.tickInterval !== null) { clearInterval(this.tickInterval); }
   },
+  methods: {
+    ...mapActions(['cashierGetActiveSteamTradesSocket']),
+    tryFetch() {
+      if (this.fetched) { return; }
+      if (this.socketCashier === null) { return; }
+      this.cashierGetActiveSteamTradesSocket();
+      this.fetched = true;
+    },
+    skinName(trx) {
+      return (trx.data && trx.data.skinName) || (trx.type === 'deposit' ? 'Steam Deposit' : 'Skin Withdraw');
+    },
+    initialFor(trx) {
+      return (this.skinName(trx) || '?').replace(/^★\s*/, '').charAt(0).toUpperCase();
+    },
+    // The BE stores the Steam classid in data.skinImage (see steam controller).
+    // We use the same CDN URL the marketplace uses.
+    imageFor(trx) {
+      const classid = trx.data && trx.data.skinImage;
+      if (!classid) { return null; }
+      const game = (trx.data && trx.data.game) || 'csgo';
+      const appId = STEAM_APP_ID[game] || 730;
+      return `https://steamcommunity-a.akamaihd.net/economy/image/class/${appId}/${classid}/96fx96f`;
+    },
+    coinsLabel(trx) {
+      const coins = Number(trx.amount || 0) / 1000;
+      return coins.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    },
+    elapsedLabel(createdAt) {
+      const elapsedMs = this.now - new Date(createdAt).getTime();
+      const secs = Math.max(0, Math.floor(elapsedMs / 1000));
+      if (secs < 60) { return `${secs}s ago`; }
+      const mins = Math.floor(secs / 60);
+      if (mins < 60) { return `${mins}m ago`; }
+      const hours = Math.floor(mins / 60);
+      return `${hours}h ago`;
+    },
+    // Returns the deadline timestamp (ms) for a withdrawal, or null if no
+    // user-actionable deadline applies in the current state.
+    withdrawDeadline(trx) {
+      const reservedUntil = trx.data && trx.data.reservedUntil;
+      if (reservedUntil !== undefined && reservedUntil !== null && Number(reservedUntil) > 0) {
+        return Number(reservedUntil) * 1000;
+      }
+      // The 5-min accept window starts when Skinify flips status to waiting_accept;
+      // the BE bumps updatedAt at that point.
+      const purchaseStatus = trx.data && trx.data.purchaseStatus;
+      if (purchaseStatus === 'waiting_accept') {
+        return new Date(trx.updatedAt).getTime() + WAITING_ACCEPT_TTL_MS;
+      }
+      return null;
+    },
+    withdrawTimer(trx) {
+      const deadline = this.withdrawDeadline(trx);
+      if (deadline === null) { return { label: '', expired: false }; }
+      const remainingMs = deadline - this.now;
+      if (remainingMs <= 0) { return { label: 'EXPIRED', expired: true }; }
+      const totalSec = Math.floor(remainingMs / 1000);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return { label: `${mins}:${secs.toString().padStart(2, '0')}`, expired: false };
+    },
+    withdrawStatusPill(trx) {
+      const status = trx.data && trx.data.purchaseStatus;
+      // Friendly labels for the no-deadline states.
+      if (status === 'processing' || trx.state === 'pending') { return 'Preparing trade'; }
+      return this.withdrawStatusLabel(trx) || 'In progress';
+    },
+    withdrawStatusLabel(trx) {
+      const status = (trx.data && trx.data.purchaseStatus) || trx.state || '';
+      return status.replace(/_/g, ' ');
+    },
+    withdrawInstruction(trx) {
+      const tradeOfferId = trx.data && trx.data.tradeOfferId;
+      const purchaseStatus = trx.data && trx.data.purchaseStatus;
+      if (purchaseStatus === 'waiting_accept' && tradeOfferId) {
+        return 'Open Steam and accept the trade offer within 5 minutes.';
+      }
+      if (trx.state === 'reserved') {
+        return 'Item is on trade hold. It will be sent automatically once the hold expires.';
+      }
+      return 'Skinify is preparing your skin. The trade offer will appear here when ready.';
+    },
+    canAcceptWithdraw(trx) {
+      const purchaseStatus = trx.data && trx.data.purchaseStatus;
+      const tradeOfferId = trx.data && trx.data.tradeOfferId;
+      if (purchaseStatus !== 'waiting_accept' || !tradeOfferId) { return false; }
+      return !this.withdrawTimer(trx).expired;
+    },
+    withdrawButtonLabel(trx) {
+      if (this.withdrawTimer(trx).expired) { return 'EXPIRED'; }
+      if (this.canAcceptWithdraw(trx)) { return 'ACCEPT IN STEAM'; }
+      return 'AWAITING OFFER';
+    },
+    openProviderUrl(trx) {
+      if (!trx.data || !trx.data.providerUrl) { return; }
+      window.open(trx.data.providerUrl, '_blank', 'noopener');
+    },
+    openTradeOffer(trx) {
+      const tradeOfferId = trx.data && trx.data.tradeOfferId;
+      if (!tradeOfferId) { return; }
+      window.open(`https://steamcommunity.com/tradeoffer/${tradeOfferId}/`, '_blank', 'noopener');
+    }
+  }
 };
 </script>
 
@@ -270,6 +370,7 @@ aside#trades.trades-hidden { transform: translateX(100%); }
   background: var(--bg-dark);
   padding: 4px;
   border-radius: 10px;
+  gap: 5px;
   border: 1px solid var(--glass-border);
 }
 
@@ -286,14 +387,34 @@ aside#trades.trades-hidden { transform: translateX(100%); }
   border-radius: 8px;
   transition: all 0.3s ease;
   font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
-.trade-tab-btn:hover {
-  color: var(--text-main);
-}
+.trade-tab-btn:hover { color: var(--text-main); }
 
 .trade-tab-btn.active {
   background: var(--primary);
+  color: #000;
+}
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.trade-tab-btn.active .tab-count {
+  background: rgba(0, 0, 0, 0.2);
   color: #000;
 }
 
@@ -315,6 +436,26 @@ aside#trades.trades-hidden { transform: translateX(100%); }
   background: rgba(255, 188, 0, 0.25);
   border-radius: 4px;
 }
+
+.trades-empty {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.trades-empty i {
+  font-size: 28px;
+  color: var(--text-dim);
+  opacity: 0.4;
+  margin-bottom: 4px;
+}
+
+.trades-empty-hint { font-size: 11px; opacity: 0.7; }
 
 /* ============ Trade card ============ */
 .trade-card {
@@ -369,6 +510,20 @@ aside#trades.trades-hidden { transform: translateX(100%); }
   border-color: var(--accent);
 }
 
+.trade-card-meta-pill {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-dim);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 1px solid var(--glass-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: capitalize;
+}
+
 .trade-card-body {
   display: flex;
   gap: 12px;
@@ -389,10 +544,16 @@ aside#trades.trades-hidden { transform: translateX(100%); }
 
 .trade-card-img {
   width: 100%;
-  height: auto;
-  max-height: 100%;
+  height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.1));
+}
+
+.trade-card-img-placeholder {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+  opacity: 0.8;
 }
 
 .trade-card-info {
@@ -406,6 +567,7 @@ aside#trades.trades-hidden { transform: translateX(100%); }
 .trade-card-meta {
   font-size: 11px;
   color: var(--text-dim);
+  text-transform: capitalize;
 }
 
 .trade-card-meta span {
@@ -422,10 +584,7 @@ aside#trades.trades-hidden { transform: translateX(100%); }
   color: var(--text-main);
 }
 
-.gem-icon-xs {
-  width: 14px;
-  height: 14px;
-}
+.gem-icon-xs { width: 14px; height: 14px; }
 
 .trade-card-instruction {
   font-size: 11px;
@@ -455,10 +614,12 @@ aside#trades.trades-hidden { transform: translateX(100%); }
   color: #000;
 }
 
-.btn-deposit:hover {
+.btn-deposit:hover:not(:disabled) {
   filter: brightness(1.08);
   transform: scale(1.02);
 }
+
+.btn-deposit:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .btn-withdraw {
   background: var(--win);
@@ -476,7 +637,7 @@ aside#trades.trades-hidden { transform: translateX(100%); }
   background: rgba(46, 213, 115, 0.4);
 }
 
-/* ============ Floating reopen button — uses trade.png as-is (no button chrome) ============ */
+/* ============ Floating reopen button ============ */
 .open-trades-btn {
   position: fixed;
   right: 16px;
@@ -501,22 +662,34 @@ aside#trades.trades-hidden { transform: translateX(100%); }
   display: block;
 }
 
+.open-trades-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
 .open-trades-btn:hover { transform: scale(1.05); }
 .open-trades-btn:active { transform: scale(0.95); }
 
-/* ============ Responsive ============ */
 @media only screen and (max-width: 1024px) {
   aside#trades.trades-sidebar {
-    /* On mobile the sidebar takes the full width as a sheet; the show prop
-       still controls the slide-in transform via .trades-hidden.
-       70px navbar at top + 64px MobileTabBar at bottom. */
     width: 100%;
     height: calc(100% - 60px - 64px);
     top: 60px;
   }
 
-  /* On mobile the floating trade button is hidden — the MobileTabBar
-     provides the "open trades" action via its rightmost tab. */
   .open-trades-btn { display: none !important; }
 }
 </style>

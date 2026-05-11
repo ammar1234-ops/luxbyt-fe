@@ -11,9 +11,9 @@
       " class="app-page" v-bind:class="{
         'page-nochat': generalChatDesktopShow !== true,
         'page-full': generalChatDesktopShow !== true,
-        'page-notrades': !tradesShow,
+        'page-notrades': !tradesShow || !isAuthenticated,
         'mobile-chat-open': generalChatMobileShow,
-        'mobile-trades-open': tradesShow,
+        'mobile-trades-open': tradesShow && isAuthenticated,
       }" key="page">
         <!-- <div
         v-else-if="
@@ -100,6 +100,9 @@ export default {
     ]),
     appGetRouteName() {
       return this.$route.name;
+    },
+    isAuthenticated() {
+      return !!(this.authUser && this.authUser.user);
     },
     appHasBackground() {
       let background = true;

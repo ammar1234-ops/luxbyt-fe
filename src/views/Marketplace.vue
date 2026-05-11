@@ -8,7 +8,7 @@
       <div class="header-right">
         <div class="header-chip">
           <span class="chip-label">Balance</span>
-          <span class="chip-value"><span class="coin-dot">¢</span>{{ (userBalance / 1000).toFixed(2) }}</span>
+          <span class="chip-value"><img :src="gemIcon" alt="Gem" class="gem-icon" />{{ (userBalance / 1000).toFixed(2) }}</span>
         </div>
         <div v-if="marketplaceSteamData.total > 0" class="header-chip header-chip-muted">
           <span class="chip-label">Items</span>
@@ -123,7 +123,7 @@
         </div>
 
         <div class="card-price">
-          <span class="card-price-coin">¢</span>
+          <img :src="gemIcon" alt="Gem" class="gem-icon-sm" />
           <span class="card-price-value">{{ priceCoinsFormatted(skin.price) }}</span>
         </div>
       </div>
@@ -174,44 +174,6 @@
       </div>
     </div>
 
-    <div v-if="confirmSkin !== null" class="confirm-overlay" v-on:click.self="closeConfirm">
-      <div class="confirm-modal">
-        <div class="confirm-title">Confirm Withdraw</div>
-        <div class="confirm-body">
-          You will receive <strong>{{ confirmSkin.name }}</strong> for
-          <strong>${{ Number(confirmSkin.price).toFixed(2) }}</strong>
-          ({{ priceCoinsFormatted(confirmSkin.price) }} coins).
-          The skin will be sent to your Steam Trade URL.
-        </div>
-
-        <div v-if="!hasTradeUrl" class="confirm-trade-url">
-          <label class="confirm-label">Steam Trade URL</label>
-          <input
-            v-model="tradeUrlInput"
-            type="text"
-            class="confirm-input"
-            placeholder="https://steamcommunity.com/tradeoffer/new/?partner=..."
-          />
-          <div class="confirm-hint">Find it on Steam → Inventory → Trade Offers → Who can send me Trade Offers.</div>
-        </div>
-
-        <div v-if="userBalance < priceInCoins(confirmSkin.price)" class="confirm-balance-warning">
-          Insufficient balance — you need {{ ((priceInCoins(confirmSkin.price) - userBalance) / 1000).toFixed(2) }} more coins.
-        </div>
-
-        <div class="confirm-actions">
-          <button type="button" class="confirm-cancel" v-on:click="closeConfirm">Cancel</button>
-          <button
-            type="button"
-            class="confirm-buy"
-            :disabled="!canConfirm"
-            v-on:click="executeBuy"
-          >
-            {{ confirmButtonLabel }}
-          </button>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -225,11 +187,9 @@ export default {
   },
   data() {
     return {
-      tradeUrlInput: '',
       searchInput: '',
       sortInput: 'price_asc',
-      confirmSkin: null,
-      processingConfirm: false,
+      gemIcon: require('@/assets/img/gem.png'),
       games: [
         { value: 'csgo', label: 'CS2' },
         { value: 'dota2', label: 'Dota 2' },
@@ -263,9 +223,6 @@ export default {
     userBalance() {
       return this.authUser && this.authUser.user ? Number(this.authUser.user.balance || 0) : 0;
     },
-    coinRate() {
-      return Number(process.env.VUE_APP_COIN_RATE) || 1000;
-    },
     recentHistory() {
       const list = (this.cashierSteamData && this.cashierSteamData.history) || [];
       return list.slice(0, 8);
@@ -274,19 +231,6 @@ export default {
       // Mirrors the backend STEAM_PROVIDER env. Exposed via Vue env if set; otherwise
       // best-effort default of 'skinify' since that's the original integration.
       return (process.env.VUE_APP_STEAM_PROVIDER || 'skinify').toLowerCase();
-    },
-    canConfirm() {
-      if (this.confirmSkin === null) { return false; }
-      if (this.processingConfirm) { return false; }
-      if (this.socketSendLoading === 'SteamWithdraw') { return false; }
-      if (this.userBalance < this.priceInCoins(this.confirmSkin.price)) { return false; }
-      return true;
-    },
-    confirmButtonLabel() {
-      if (this.processingConfirm) { return 'Processing…'; }
-      if (this.socketSendLoading === 'SteamWithdraw') { return 'Processing…'; }
-      if (this.confirmSkin && this.userBalance < this.priceInCoins(this.confirmSkin.price)) { return 'Insufficient balance'; }
-      return 'Confirm Withdraw';
     }
   },
   created() {
@@ -300,10 +244,10 @@ export default {
   methods: {
     ...mapActions([
       'cashierGetSteamMarketplaceSocket',
-      'cashierSendSteamWithdrawBuySocket',
-      'cashierSendSteamUpdateTradeUrlSocket',
       'cashierGetSteamHistorySocket',
       'marketplaceSetFilter',
+      'modalsSetData',
+      'modalsSetShow',
       'notificationShow'
     ]),
     skinImage(skin) {
@@ -419,67 +363,11 @@ export default {
         this.notificationShow({ type: 'error', message: 'A withdrawal is already being processed — wait for it to finish.' });
         return;
       }
-      // Always open the modal — it handles missing trade URL and insufficient balance inline.
-      this.confirmSkin = skin;
-    },
-    confirmBuy(skin) {
-      this.onCardClick(skin);
-    },
-    closeConfirm() {
-      this.confirmSkin = null;
-      this.tradeUrlInput = '';
-    },
-    async executeBuy() {
-      if (this.confirmSkin === null) { return; }
-      if (this.userBalance < this.priceInCoins(this.confirmSkin.price)) { return; }
-      if (this.processingConfirm) { return; }
-
-      // One-click chain: save Trade URL first if missing, then immediately fire the buy
-      // on the same socket. We bypass the standalone Vuex actions because each one
-      // sets/checks `socketSendLoading` and would block the second call.
-      this.processingConfirm = true;
-      try {
-        if (!this.hasTradeUrl) {
-          const tradeUrl = (this.tradeUrlInput || '').trim();
-          if (tradeUrl.length === 0) {
-            this.notificationShow({ type: 'error', message: 'Enter your Steam Trade URL first.' });
-            return;
-          }
-          const saved = await this.saveTradeUrlInline(tradeUrl);
-          if (!saved) { return; }
-        }
-
-        // Grouped market_pricelist entries don't carry an id; fall back to name+game,
-        // which the provider's market_buy accepts equally well.
-        const skin = this.confirmSkin;
-        const payload = { skinName: skin.name, game: this.marketplaceSteamData.game };
-        if (skin.id) { payload.skinId = String(skin.id); }
-        this.cashierSendSteamWithdrawBuySocket(payload);
-
-        this.confirmSkin = null;
-        this.tradeUrlInput = '';
-      } finally {
-        this.processingConfirm = false;
-      }
-    },
-    saveTradeUrlInline(tradeUrl) {
-      return new Promise((resolve) => {
-        const socket = this.$store.getters.socketCashier;
-        if (socket === null) {
-          this.notificationShow({ type: 'error', message: 'Not connected. Reload and try again.' });
-          resolve(false);
-          return;
-        }
-        socket.emit('sendSteamUpdateTradeUrl', { tradeUrl }, (res) => {
-          if (res && res.success === true) {
-            if (res.user) { this.$store.commit('auth_update_user', res.user); }
-            resolve(true);
-          } else {
-            this.notificationShow(res && res.error ? res.error : { type: 'error', message: 'Failed to save Trade URL.' });
-            resolve(false);
-          }
-        });
+      this.modalsSetData({
+        skin: { id: skin.id, name: skin.name, price: skin.price, classid: skin.classid },
+        game: this.marketplaceSteamData.game
       });
+      this.modalsSetShow('SkinWithdraw');
     },
     historyName(trx) {
       if (trx && trx.data && trx.data.skinName) { return trx.data.skinName; }
@@ -506,7 +394,7 @@ export default {
   width: 100%;
   padding: 32px 32px 80px 32px;
   box-sizing: border-box;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 /* ============ Header ============ */
@@ -525,14 +413,14 @@ export default {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: #ffbc00;
+  color: var(--primary);
   text-transform: uppercase;
 }
 
 .marketplace-title {
   font-size: 30px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-main);
   margin: 0;
   letter-spacing: -0.5px;
 }
@@ -544,50 +432,40 @@ export default {
   flex-direction: column;
   gap: 2px;
   padding: 8px 16px;
-  background: linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
+  background: linear-gradient(180deg, var(--bg-modal) 0%, var(--bg-card) 100%);
   border: 1px solid rgba(255, 188, 0, 0.25);
   border-radius: 8px;
   min-width: 110px;
 }
 
-.header-chip-muted { border-color: rgba(255, 255, 255, 0.06); }
+.header-chip-muted { border-color: var(--glass-border); }
 
 .chip-label {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #9499b3;
+  color: var(--text-dim);
 }
 
 .chip-value {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: 16px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-main);
 }
 
-.coin-dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffd34d 0%, #ffbc00 100%);
-  color: #000000;
-  font-size: 10px;
-  font-weight: 800;
-}
+.gem-icon { width: 14px; height: 14px; }
+.gem-icon-sm { width: 13px; height: 13px; }
 
 /* ============ Controls ============ */
 .marketplace-controls {
   margin-bottom: 18px;
   padding: 14px;
-  background: linear-gradient(180deg, #0d0d0d 0%, #060606 100%);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+  border: 1px solid var(--glass-border);
   border-radius: 10px;
 }
 
@@ -602,7 +480,7 @@ export default {
   display: flex;
   gap: 4px;
   padding: 3px;
-  background: #060606;
+  background: var(--bg-dark);
   border-radius: 8px;
 }
 
@@ -610,7 +488,7 @@ export default {
   padding: 8px 16px;
   border-radius: 6px;
   background: transparent;
-  color: #9499b3;
+  color: var(--text-dim);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.3px;
@@ -619,10 +497,10 @@ export default {
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.game-tab:hover { color: #fff; }
+.game-tab:hover { color: var(--text-main); }
 
 .game-tab.active {
-  background: linear-gradient(180deg, #ffbc00 0%, #ff9d00 100%);
+  background: var(--grad-primary);
   color: #000000;
   box-shadow: 0 2px 8px rgba(255, 188, 0, 0.3);
 }
@@ -646,7 +524,8 @@ export default {
   top: 50%;
   left: 12px;
   transform: translateY(-50%);
-  color: #6e7280;
+  color: var(--text-dim);
+  opacity: 0.7;
   pointer-events: none;
 }
 
@@ -654,9 +533,9 @@ export default {
   width: 100%;
   height: 38px;
   padding: 0 12px 0 34px;
-  background: #060606;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--bg-dark);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
   border-radius: 6px;
   font-size: 13px;
   outline: none;
@@ -664,15 +543,15 @@ export default {
   transition: border-color 0.15s ease;
 }
 
-.search-input::placeholder { color: #6e7280; }
+.search-input::placeholder { color: var(--text-dim); opacity: 0.7; }
 .search-input:focus { border-color: rgba(255, 188, 0, 0.4); }
 
 .sort-select {
   height: 38px;
   padding: 0 32px 0 12px;
-  background-color: #060606;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
   border-radius: 6px;
   font-size: 13px;
   cursor: pointer;
@@ -681,7 +560,7 @@ export default {
 .apply-button {
   height: 38px;
   padding: 0 20px;
-  background: linear-gradient(180deg, #ffbc00 0%, #ff9d00 100%);
+  background: var(--grad-primary);
   color: #000000;
   border: none;
   border-radius: 6px;
@@ -702,7 +581,7 @@ export default {
   gap: 6px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-top: 1px solid var(--glass-border);
 }
 
 .category-pill {
@@ -713,23 +592,23 @@ export default {
   padding: 0 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.02);
-  color: #9499b3;
+  color: var(--text-dim);
   font-size: 12px;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .category-pill:hover {
   background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  color: var(--text-main);
 }
 
 .category-pill.active {
-  background: rgba(255, 188, 0, 0.12);
+  background: var(--bg-active);
   border-color: rgba(255, 188, 0, 0.5);
-  color: #ffd34d;
+  color: var(--primary);
 }
 
 .pill-count {
@@ -737,13 +616,13 @@ export default {
   padding: 1px 7px;
   border-radius: 10px;
   font-size: 10px;
-  color: #9499b3;
+  color: var(--text-dim);
   font-weight: 700;
 }
 
 .category-pill.active .pill-count {
   background: rgba(255, 188, 0, 0.18);
-  color: #ffd34d;
+  color: var(--primary);
 }
 
 /* ============ Empty / loading ============ */
@@ -754,7 +633,7 @@ export default {
   gap: 14px;
   padding: 60px 20px;
   text-align: center;
-  color: #9499b3;
+  color: var(--text-dim);
   font-size: 14px;
 }
 
@@ -764,14 +643,14 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 188, 0, 0.08);
+  background: var(--bg-active);
   border-radius: 50%;
-  color: #ffbc00;
+  color: var(--primary);
 }
 
 .empty-text { line-height: 1.5; }
-.empty-text em { color: #ffbc00; font-style: normal; font-weight: 600; }
-.empty-hint { display: block; margin-top: 4px; font-size: 12px; color: #6e7280; }
+.empty-text em { color: var(--primary); font-style: normal; font-weight: 600; }
+.empty-hint { display: block; margin-top: 4px; font-size: 12px; color: var(--text-dim); opacity: 0.7; }
 
 /* ============ Grid ============ */
 .marketplace-grid {
@@ -785,11 +664,12 @@ export default {
   display: flex;
   flex-direction: column;
   padding: 12px 12px 14px 12px;
-  background: linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
+  background: linear-gradient(180deg, var(--bg-modal) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--glass-border);
   border-radius: 8px;
   cursor: pointer;
   overflow: hidden;
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .marketplace-card::before {
@@ -797,29 +677,28 @@ export default {
   position: absolute;
   inset: 0 0 auto 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #6e7280, transparent);
+  background: linear-gradient(90deg, transparent, var(--text-dim), transparent);
   opacity: 0.5;
   transition: opacity 0.18s ease, background 0.18s ease;
 }
 
 .marketplace-card.card-affordable::before {
-  background: linear-gradient(90deg, transparent, #ffbc00, transparent);
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
   opacity: 1;
 }
 
 .marketplace-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 188, 0, 0.3);
+  border-color: rgba(255, 188, 0, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 188, 0, 0.1);
 }
 
 .marketplace-card:hover::before {
   opacity: 1;
-  background: linear-gradient(90deg, transparent, #ffd34d, transparent);
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
 }
 
 .card-meta {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   font-size: 10px;
   font-weight: 700;
@@ -829,15 +708,17 @@ export default {
 }
 
 .card-condition {
-  color: #ffbc00;
+  color: var(--primary);
   text-transform: uppercase;
 }
 
 .card-provider {
+  margin-left: auto;
   text-transform: uppercase;
   font-size: 9px;
   letter-spacing: 0.6px;
-  color: #6e7280;
+  color: var(--text-dim);
+  opacity: 0.7;
 }
 
 .card-provider.provider-skinsback { color: #4ea6ff; }
@@ -865,14 +746,14 @@ export default {
   max-height: 95%;
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
-  transition: transform 0.2s ease;
+  transition: transform 0.3s ease;
 }
 
-.marketplace-card:hover .card-thumb img { transform: scale(1.05); }
+.marketplace-card:hover .card-thumb img { transform: scale(1.1) rotate(5deg); }
 
-.card-thumb-placeholder { background: #060606; }
+.card-thumb-placeholder { background: var(--bg-dark); }
 .card-thumb-placeholder span {
-  color: #1a1a1a;
+  color: var(--hairline);
   font-size: 32px;
   font-weight: 800;
 }
@@ -883,7 +764,7 @@ export default {
 }
 
 .card-weapon {
-  color: #fff;
+  color: var(--text-main);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
@@ -894,7 +775,7 @@ export default {
 }
 
 .card-variant {
-  color: #9499b3;
+  color: var(--text-dim);
   font-size: 11px;
   line-height: 1.2;
   margin-top: 2px;
@@ -906,23 +787,10 @@ export default {
 .card-price {
   display: flex;
   align-items: center;
-  gap: 5px;
-  color: #ffd34d;
+  gap: 6px;
+  color: var(--primary);
   font-size: 14px;
   font-weight: 700;
-}
-
-.card-price-coin {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffd34d 0%, #ffbc00 100%);
-  color: #000000;
-  font-size: 10px;
-  font-weight: 800;
 }
 
 /* ============ Skeleton ============ */
@@ -964,9 +832,9 @@ export default {
   gap: 6px;
   height: 38px;
   padding: 0 16px;
-  background: linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
-  color: #9499b3;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, var(--bg-modal) 0%, var(--bg-card) 100%);
+  color: var(--text-dim);
+  border: 1px solid var(--glass-border);
   border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
@@ -976,7 +844,7 @@ export default {
 
 .page-button:hover:not(:disabled) {
   border-color: rgba(255, 188, 0, 0.4);
-  color: #fff;
+  color: var(--text-main);
 }
 
 .page-button:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -987,15 +855,15 @@ export default {
   gap: 6px;
   padding: 0 14px;
   height: 38px;
-  background: #060606;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
   border-radius: 6px;
   font-size: 13px;
 }
 
-.page-current { color: #ffd34d; font-weight: 700; }
-.page-divider { color: #6e7280; }
-.page-total { color: #9499b3; }
+.page-current { color: var(--primary); font-weight: 700; }
+.page-divider { color: var(--text-dim); opacity: 0.7; }
+.page-total { color: var(--text-dim); }
 
 /* ============ History ============ */
 .marketplace-history {
@@ -1006,7 +874,7 @@ export default {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #fff;
+  color: var(--text-main);
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 12px;
@@ -1016,7 +884,7 @@ export default {
 .section-bar {
   width: 4px;
   height: 18px;
-  background: linear-gradient(180deg, #ffd34d 0%, #ffbc00 100%);
+  background: var(--grad-primary);
   border-radius: 2px;
 }
 
@@ -1027,15 +895,15 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 12px 14px;
-  background: linear-gradient(180deg, #0d0d0d 0%, #060606 100%);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+  border: 1px solid var(--glass-border);
   border-radius: 6px;
 }
 
 .history-info { display: flex; flex-direction: column; gap: 3px; }
 
-.history-name { color: #fff; font-size: 13px; font-weight: 500; }
-.history-meta { color: #9499b3; font-size: 11px; text-transform: capitalize; }
+.history-name { color: var(--text-main); font-size: 13px; font-weight: 500; }
+.history-meta { color: var(--text-dim); font-size: 11px; text-transform: capitalize; }
 
 .history-status {
   display: inline-flex;
@@ -1057,154 +925,19 @@ export default {
 }
 
 .status-completed,
-.status-accepted { color: #2ed573; }
+.status-accepted { color: var(--win); }
 
 .status-canceled,
 .status-error_invalid_token,
 .status-error_user_not_tradable,
 .status-error_create_failed,
 .status-rollback_user,
-.status-rollback_provider { color: #ff4757; }
+.status-rollback_provider { color: var(--accent); }
 
 .status-pending,
 .status-processing,
 .status-waiting_accept,
-.status-creating_trade { color: #ffbc00; }
-
-/* ============ Confirm modal ============ */
-.confirm-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(8, 11, 16, 0.75);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  animation: fadeIn 0.15s ease;
-}
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-.confirm-modal {
-  width: 420px;
-  max-width: 92vw;
-  background: linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  animation: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.confirm-title {
-  color: #fff;
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 14px;
-  letter-spacing: 0.2px;
-}
-
-.confirm-body {
-  color: #9499b3;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 18px;
-}
-
-.confirm-body strong { color: #fff; font-weight: 600; }
-
-.confirm-trade-url {
-  margin-bottom: 16px;
-  padding: 14px;
-  background: rgba(255, 188, 0, 0.06);
-  border: 1px solid rgba(255, 188, 0, 0.3);
-  border-radius: 8px;
-}
-
-.confirm-label {
-  display: block;
-  color: #ffd34d;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.confirm-input {
-  width: 100%;
-  height: 38px;
-  padding: 0 12px;
-  background: #060606;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
-  font-size: 12px;
-  margin-bottom: 8px;
-  box-sizing: border-box;
-  outline: none;
-  transition: border-color 0.15s ease;
-}
-
-.confirm-input:focus { border-color: rgba(255, 188, 0, 0.5); }
-
-.confirm-hint { color: #9499b3; font-size: 11px; line-height: 1.5; }
-
-.confirm-balance-warning {
-  margin-bottom: 16px;
-  padding: 12px 14px;
-  background: rgba(255, 71, 87, 0.1);
-  border: 1px solid rgba(255, 71, 87, 0.3);
-  border-radius: 6px;
-  color: #ff4757;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.confirm-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-}
-
-.confirm-cancel {
-  height: 40px;
-  padding: 0 18px;
-  background: transparent;
-  color: #9499b3;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.confirm-cancel:hover { color: #fff; border-color: rgba(255, 255, 255, 0.15); }
-
-.confirm-buy {
-  height: 40px;
-  padding: 0 22px;
-  background: linear-gradient(180deg, #ffbc00 0%, #ff9d00 100%);
-  color: #000000;
-  border: none;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.15s ease;
-}
-
-.confirm-buy:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(255, 188, 0, 0.4); }
-.confirm-buy:active:not(:disabled) { transform: translateY(1px); }
-.confirm-buy:disabled { opacity: 0.5; cursor: not-allowed; }
+.status-creating_trade { color: var(--primary); }
 
 /* ============ Responsive ============ */
 @media (max-width: 768px) {

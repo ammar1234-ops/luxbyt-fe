@@ -46,6 +46,16 @@ const state = {
         maxPrice: null,
         loading: false,
         browseSupported: true
+    },
+    featuredSkinsData: {
+        items: [],
+        loading: false,
+        loadedAt: null
+    },
+    cashierActiveTradesData: {
+        items: [],
+        loading: false,
+        loadedAt: null
     }
 }
 
@@ -58,7 +68,9 @@ const getters = {
     cashierLimitedData: state => state.cashierLimitedData,
     cashierCryptoData: state => state.cashierCryptoData,
     cashierSteamData: state => state.cashierSteamData,
-    marketplaceSteamData: state => state.marketplaceSteamData
+    marketplaceSteamData: state => state.marketplaceSteamData,
+    featuredSkinsData: state => state.featuredSkinsData,
+    cashierActiveTradesData: state => state.cashierActiveTradesData
 }
 
 const mutations = {
@@ -178,6 +190,31 @@ const mutations = {
     },
     marketplace_set_loading(state, status) {
         state.marketplaceSteamData.loading = status;
+    },
+    featured_skins_set_items(state, items) {
+        state.featuredSkinsData.items = items;
+        state.featuredSkinsData.loadedAt = Date.now();
+    },
+    featured_skins_set_loading(state, status) {
+        state.featuredSkinsData.loading = status;
+    },
+    cashier_active_trades_set_items(state, items) {
+        state.cashierActiveTradesData.items = items;
+        state.cashierActiveTradesData.loadedAt = Date.now();
+    },
+    cashier_active_trades_set_loading(state, status) {
+        state.cashierActiveTradesData.loading = status;
+    },
+    cashier_active_trades_upsert(state, transaction) {
+        const list = state.cashierActiveTradesData.items;
+        const idx = list.findIndex((t) => t._id === transaction._id);
+        if(idx === -1) { list.unshift(transaction); }
+        else { list.splice(idx, 1, transaction); }
+    },
+    cashier_active_trades_remove(state, transactionId) {
+        const list = state.cashierActiveTradesData.items;
+        const idx = list.findIndex((t) => t._id === transactionId);
+        if(idx !== -1) { list.splice(idx, 1); }
     }
 }
 
@@ -506,9 +543,31 @@ const actions = {
             commit('cashier_set_steam_loading', false);
         });
     },
+    cashierGetActiveSteamTradesSocket({ getters, commit }) {
+        if(getters.socketCashier === null || getters.cashierActiveTradesData.loading === true) { return; }
+        commit('cashier_active_trades_set_loading', true);
+
+        getters.socketCashier.emit('getActiveSteamTrades', {}, (res) => {
+            if(res && res.success === true) {
+                commit('cashier_active_trades_set_items', Array.isArray(res.transactions) ? res.transactions : []);
+            }
+            // Passive load — silent on failure; sidebar falls back to empty state.
+            commit('cashier_active_trades_set_loading', false);
+        });
+    },
     cashierSocketSteamTransaction({ commit }, data) {
         if(data && data.transaction) {
             commit('cashier_update_steam_history', data.transaction);
+
+            // Keep the TradeSidebar's active list in sync without a refetch.
+            // The active-state rules here must match the BE filter in
+            // cashierGetActiveSteamTradesSocket — if they drift, the sidebar
+            // will go stale until the next page-level refresh.
+            const trx = data.transaction;
+            const isActive = (trx.type === 'deposit' && trx.state === 'created')
+                || (trx.type === 'withdraw' && ['pending', 'reserved'].includes(trx.state));
+            if(isActive) { commit('cashier_active_trades_upsert', trx); }
+            else { commit('cashier_active_trades_remove', trx._id); }
         }
     },
     marketplaceSetFilter({ commit }, payload) {
@@ -537,6 +596,19 @@ const actions = {
                 dispatch('notificationShow', res.error);
             }
             commit('marketplace_set_loading', false);
+        });
+    },
+    cashierGetFeaturedSkinsSocket({ getters, commit }) {
+        if(getters.socketCashier === null || getters.featuredSkinsData.loading === true) { return; }
+        commit('featured_skins_set_loading', true);
+
+        getters.socketCashier.emit('getFeaturedSkins', {}, (res) => {
+            if(res && res.success === true) {
+                commit('featured_skins_set_items', Array.isArray(res.items) ? res.items : []);
+            }
+            // On failure we leave items as-is; the component will fall back to its
+            // hard-coded list silently. No notification — this is a passive load.
+            commit('featured_skins_set_loading', false);
         });
     },
     cashierSendCreditDepositSocket({ getters, commit, dispatch }, data) {

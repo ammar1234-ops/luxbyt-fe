@@ -98,17 +98,17 @@ export default {
   },
   data() {
     const beUrl = process.env.VUE_APP_BACKEND_URL || "";
-    const avatar = (n) => `${beUrl}/public/img/avatar/${n}.webp`;
+    const avatar = (n) => `${beUrl}/public/img/avatar/default_avatar.webp`;
     const skin = (file) => require(`@/assets/img/skins/${file}`);
 
     return {
       betsTab: "trades",
       recentTrades: [
-        { user: "SkinKing",     avatar: avatar(3),  item: "AWP | Dragon Lore",      condition: "Factory New",    itemImg: skin("awp-dragon-lore.png"),      time: "Just now",  action: "BOUGHT" },
-        { user: "TraderPro",    avatar: avatar(11), item: "AWP | Gungnir",          condition: "Minimal Wear",   itemImg: skin("awp-gungnir.png"),          time: "1 min ago", action: "SOLD"   },
-        { user: "LuckyTrade",   avatar: avatar(17), item: "Pandora's Box",          condition: "Factory New",    itemImg: skin("sport-pandoras-box.png"),   time: "2 min ago", action: "BOUGHT" },
-        { user: "M9Expert",     avatar: avatar(8),  item: "M9 Bayonet | Tiger",     condition: "Factory New",    itemImg: skin("m9-tiger-tooth.png"),       time: "3 min ago", action: "SOLD"   },
-        { user: "GloveLover",   avatar: avatar(22), item: "Sport | Superconductor", condition: "Battle-Scarred", itemImg: skin("sport-superconductor.png"), time: "5 min ago", action: "BOUGHT" },
+        { user: "SkinKing",     avatar: avatar,  item: "AWP | Dragon Lore",      condition: "Factory New",    itemImg: skin("awp-dragon-lore.png"),      time: "Just now",  action: "BOUGHT" },
+        { user: "TraderPro",    avatar: avatar, item: "AWP | Gungnir",          condition: "Minimal Wear",   itemImg: skin("awp-gungnir.png"),          time: "1 min ago", action: "SOLD"   },
+        { user: "LuckyTrade",   avatar: avatar, item: "Pandora's Box",          condition: "Factory New",    itemImg: skin("sport-pandoras-box.png"),   time: "2 min ago", action: "BOUGHT" },
+        { user: "M9Expert",     avatar: avatar,  item: "M9 Bayonet | Tiger",     condition: "Factory New",    itemImg: skin("m9-tiger-tooth.png"),       time: "3 min ago", action: "SOLD"   },
+        { user: "GloveLover",   avatar: avatar, item: "Sport | Superconductor", condition: "Battle-Scarred", itemImg: skin("sport-superconductor.png"), time: "5 min ago", action: "BOUGHT" },
       ],
     };
   },

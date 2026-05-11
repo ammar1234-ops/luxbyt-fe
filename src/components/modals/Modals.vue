@@ -58,6 +58,7 @@ import ModalFairInfo from '@/components/modals/ModalFairInfo';
 import ModalCreateMinesBattle from '@/components/modals/ModalCreateMinesBattle';
 import ModalCaseItem from './ModalCaseItem.vue';
 import ModalBoxItem from './ModalBoxItem.vue';
+import ModalSkinWithdraw from '@/components/modals/ModalSkinWithdraw';
 
 export default {
     components: {
@@ -99,7 +100,8 @@ export default {
         ModalFairInfo,
         ModalCreateMinesBattle,
         ModalCaseItem,
-        ModalBoxItem
+        ModalBoxItem,
+        ModalSkinWithdraw
     },
     methods: {
         ...mapActions([

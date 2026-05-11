@@ -9,17 +9,22 @@
         <i class="fas fa-chevron-left"></i>
       </button>
       <div class="skins-grid" ref="skinsGrid" v-on:scroll="onSkinsScroll">
-        <div v-for="skin in featuredSkins" :key="skin.id" class="skin-card">
+        <div
+          v-for="skin in displaySkins"
+          :key="skin.key"
+          class="skin-card"
+          :class="{ 'skin-card-unavailable': skin.isFallback }"
+          v-on:click="onCardClick(skin)"
+        >
           <span class="skin-condition">{{ skin.condition }}</span>
-          <div class="skin-img-wrapper"><img :src="skin.img" :alt="skin.name" /></div>
+          <div class="skin-img-wrapper"><img :src="skin.img" :alt="skin.displayName" /></div>
           <div class="skin-info">
-            <span class="skin-name" v-html="skin.name"></span>
+            <span class="skin-name" v-html="skin.displayName"></span>
             <div class="skin-price-row">
-              <div class="skin-price">
-                <img :src="gemIcon" alt="Gem" class="gem-icon-xs" />
-                <span>{{ skin.price }}</span>
+              <div class="skin-price" :class="{ 'skin-price-muted': skin.isFallback }">
+                <img v-if="!skin.isFallback" :src="gemIcon" alt="Gem" class="gem-icon-xs" />
+                <span>{{ skin.priceLabel }}</span>
               </div>
-              <div class="skin-discount">{{ skin.discount }}</div>
             </div>
           </div>
         </div>
@@ -32,38 +37,118 @@
 </template>
 
 <script>
-const skin = (name) => require(`@/assets/img/skins/${name}`);
+import { mapGetters, mapActions } from 'vuex';
+
+// Hard-coded fallback. Shown silently when the backend returns no items
+// (e.g. provider down, cache cold, or curated names temporarily out of stock).
+// Each entry's `name` matches the curated market_hash_name in
+// luxbyt-be/config/featured-skins.js — the BE response is mapped back onto
+// these display assets by name.
+const skinAsset = (file) => require(`@/assets/img/skins/${file}`);
+
+const FALLBACK_SKINS = [
+  { name: 'AWP | Dragon Lore (Factory New)',                condition: 'FACTORY NEW',    displayName: 'AWP<br>Dragon Lore',                img: skinAsset('awp-dragon-lore.png'),       price: 52450.00 },
+  { name: 'AWP | Gungnir (Minimal Wear)',                   condition: 'MINIMAL WEAR',   displayName: 'AWP<br>Gungnir',                    img: skinAsset('awp-gungnir.png'),           price: 42120.00 },
+  { name: '★ Sport Gloves | Pandora\'s Box (Factory New)',  condition: 'FACTORY NEW',    displayName: '★ Sport Gloves<br>Pandora\'s Box',  img: skinAsset('sport-pandoras-box.png'),    price: 12800.00 },
+  { name: '★ Butterfly Knife | Tiger Tooth (Factory New)',  condition: 'FACTORY NEW',    displayName: '★ Butterfly Knife<br>Tiger Tooth',  img: skinAsset('butterfly-tiger-tooth.png'), price: 8400.00  },
+  { name: '★ M9 Bayonet | Tiger Tooth (Factory New)',       condition: 'FACTORY NEW',    displayName: '★ M9 Bayonet<br>Tiger Tooth',       img: skinAsset('m9-tiger-tooth.png'),        price: 4200.00  },
+  { name: 'AK-47 | Gold Arabesque (Field-Tested)',          condition: 'FIELD-TESTED',   displayName: 'AK-47<br>Gold Arabesque',           img: skinAsset('ak-gold-arabesque.png'),     price: 3100.00  },
+  { name: 'AK-47 | Wild Lotus (Well-Worn)',                 condition: 'WELL-WORN',      displayName: 'AK-47<br>Wild Lotus',               img: skinAsset('ak-wild-lotus.png'),         price: 2400.00  },
+  { name: 'AK-47 | Fuel Injector (Battle-Scarred)',         condition: 'BATTLE-SCARRED', displayName: 'AK-47<br>Fuel Injector',            img: skinAsset('ak-fuel-injector.png'),      price: 450.00   },
+  { name: '★ Sport Gloves | Superconductor (Field-Tested)', condition: 'FIELD-TESTED',   displayName: '★ Sport Gloves<br>Superconductor',  img: skinAsset('sport-superconductor.png'),  price: 1550.00  },
+  { name: 'AK-47 | Frontside Misty (Field-Tested)',         condition: 'FIELD-TESTED',   displayName: 'AK-47<br>Frontside Misty',          img: skinAsset('ak-frontside-misty.png'),    price: 45.00    }
+];
+
+// Market hash name → display-side metadata (image + 2-line title). The BE returns
+// the canonical name; we use it to look up the matching asset from the fallback
+// list so we don't have to ship a second metadata table.
+const ASSET_BY_NAME = FALLBACK_SKINS.reduce((acc, s) => {
+  acc[s.name] = { img: s.img, displayName: s.displayName, condition: s.condition };
+  return acc;
+}, {});
+
+const formatPrice = (value) => Number(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default {
-  name: "FeaturedSkins",
+  name: 'FeaturedSkins',
   data() {
     return {
       skinsScrolled: false,
-      gemIcon: require("@/assets/img/gem.png"),
-      featuredSkins: [
-        { id: 1,  condition: "FACTORY NEW",   name: "AWP<br>Dragon Lore",                img: skin("awp-dragon-lore.png"),       price: "52,450.00", discount: "-15%" },
-        { id: 2,  condition: "MINIMAL WEAR",  name: "AWP<br>Gungnir",                    img: skin("awp-gungnir.png"),           price: "42,120.00", discount: "-12%" },
-        { id: 3,  condition: "FACTORY NEW",   name: "★ Sport Gloves<br>Pandora's Box",   img: skin("sport-pandoras-box.png"),    price: "12,800.00", discount: "-10%" },
-        { id: 4,  condition: "FACTORY NEW",   name: "★ Butterfly Knife<br>Tiger Tooth",  img: skin("butterfly-tiger-tooth.png"), price: "8,400.00",  discount: "-8%"  },
-        { id: 5,  condition: "FACTORY NEW",   name: "★ M9 Bayonet<br>Tiger Tooth",       img: skin("m9-tiger-tooth.png"),        price: "4,200.00",  discount: "-5%"  },
-        { id: 6,  condition: "FIELD-TESTED",  name: "AK-47<br>Gold Arabesque",           img: skin("ak-gold-arabesque.png"),     price: "3,100.00",  discount: "-4%"  },
-        { id: 7,  condition: "WELL-WORN",     name: "AK-47<br>Wild Lotus",               img: skin("ak-wild-lotus.png"),         price: "2,400.00",  discount: "-3%"  },
-        { id: 8,  condition: "BATTLE-SCARRED",name: "AK-47<br>Fuel Injector",            img: skin("ak-fuel-injector.png"),      price: "450.00",    discount: "-2%"  },
-        { id: 9,  condition: "FIELD-TESTED",  name: "★ Sport Gloves<br>Superconductor",  img: skin("sport-superconductor.png"),  price: "1,550.00",  discount: "-1%"  },
-        { id: 10, condition: "FIELD-TESTED",  name: "AK-47<br>Frontside Misty",          img: skin("ak-frontside-misty.png"),    price: "45.00",     discount: "-0.5%"},
-      ],
+      gemIcon: require('@/assets/img/gem.png')
     };
   },
+  computed: {
+    ...mapGetters(['featuredSkinsData']),
+    // Live items from the BE if available; otherwise the hard-coded fallback.
+    // Both paths are normalized into a single shape the template can render.
+    displaySkins() {
+      const live = (this.featuredSkinsData && this.featuredSkinsData.items) || [];
+      if (live.length > 0) {
+        return live.map((item) => {
+          const asset = ASSET_BY_NAME[item.name] || {};
+          return {
+            key: `live-${item.id || item.name}`,
+            // raw fields the modal needs
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            classid: item.classid,
+            game: item.game,
+            // display fields
+            condition: asset.condition || '',
+            displayName: asset.displayName || item.name,
+            img: asset.img,
+            priceLabel: formatPrice(Number(item.price) * 1000),
+            isFallback: false
+          };
+        });
+      }
+      return FALLBACK_SKINS.map((s, idx) => ({
+        key: `fb-${idx}`,
+        name: s.name,
+        price: null,
+        classid: null,
+        game: 'csgo',
+        condition: s.condition,
+        displayName: s.displayName,
+        img: s.img,
+        priceLabel: 'Price unavailable',
+        isFallback: true
+      }));
+    }
+  },
+  created() {
+    this.cashierGetFeaturedSkinsSocket();
+  },
   methods: {
+    ...mapActions([
+      'cashierGetFeaturedSkinsSocket',
+      'modalsSetData',
+      'modalsSetShow'
+    ]),
     scrollSkins(dir) {
       const el = this.$refs.skinsGrid;
-      if (el) el.scrollBy({ left: 300 * dir, behavior: "smooth" });
+      if (el) { el.scrollBy({ left: 300 * dir, behavior: 'smooth' }); }
     },
     onSkinsScroll() {
       const el = this.$refs.skinsGrid;
       this.skinsScrolled = el ? el.scrollLeft > 0 : false;
     },
-  },
+    onCardClick(skin) {
+      // Fallback items have no live price and aren't purchasable.
+      if (skin.isFallback) { return; }
+      this.modalsSetData({
+        skin: {
+          id: skin.id,
+          name: skin.name,
+          price: skin.price,
+          classid: skin.classid
+        },
+        game: skin.game || 'csgo'
+      });
+      this.modalsSetShow('SkinWithdraw');
+    }
+  }
 };
 </script>
 
@@ -151,6 +236,21 @@ export default {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 188, 0, 0.1);
 }
 
+.skin-card-unavailable { cursor: default; }
+.skin-card-unavailable:hover {
+  border-color: var(--glass-border);
+  box-shadow: none;
+}
+.skin-card-unavailable:hover::before { opacity: 0; }
+.skin-card-unavailable:hover .skin-img-wrapper img { transform: none; }
+
+.skin-price-muted {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  font-style: italic;
+}
+
 .skin-condition {
   position: absolute;
   top: 10px;
@@ -201,16 +301,6 @@ export default {
 }
 
 .gem-icon-xs { width: 14px; height: 14px; }
-
-.skin-discount {
-  background: rgba(255, 188, 0, 0.1);
-  color: var(--primary);
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  border: 1px solid rgba(255, 188, 0, 0.15);
-}
 
 .skins-control {
   position: absolute;
