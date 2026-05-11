@@ -261,12 +261,36 @@ export default {
 }
 
 @media (max-width: 480px) {
-    .cases-reel .element-info span { font-size: 11px; }
+    .cases-reel .element-info span { font-size: 10px; }
+    .cases-reel .info-amount img { width: 10px; height: 10px; }
+    .cases-reel .amount-value { font-size: 10px; }
 
     .cases-spinner.spinner-2 .element-info span,
     .cases-spinner.spinner-3 .element-info span,
     .cases-spinner.spinner-4 .element-info span {
-        max-width: 70px;
+        max-width: 56px;
+    }
+
+    /* Visually shrink the reel artwork via transform — does NOT change
+       layout box height, so the spin-position math (125px per item) still
+       lands on the correct item. We override the active/bg-active scales
+       proportionally since CSS transforms replace, not compose. */
+    .cases-spinner.spinner-2 .reel-element img,
+    .cases-spinner.spinner-3 .reel-element img,
+    .cases-spinner.spinner-4 .reel-element img {
+        transform: scale(0.55);
+    }
+
+    .cases-spinner.spinner-2 .reel-element.element-active img,
+    .cases-spinner.spinner-3 .reel-element.element-active img,
+    .cases-spinner.spinner-4 .reel-element.element-active img {
+        transform: scale(0.63);   /* 0.55 * 1.15 */
+    }
+
+    .cases-spinner.spinner-2 .reel-element.bg-active > img,
+    .cases-spinner.spinner-3 .reel-element.bg-active > img,
+    .cases-spinner.spinner-4 .reel-element.bg-active > img {
+        transform: scale(0.69) !important;   /* 0.55 * 1.25 */
     }
 }
 </style>

@@ -7,7 +7,7 @@
     <!-- Avatar -->
     <div class="card-avatar">
       <AvatarImage v-if="winner && winner.user" :image="winner.user.avatar" />
-      <img v-else class="empty-avatar" src="@/assets/img/profile-icon.png" alt="" />
+      <img v-else class="empty-avatar" src="@/assets/img/avatar/default.webp" alt="" />
     </div>
 
     <!-- Username -->

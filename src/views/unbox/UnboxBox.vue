@@ -142,31 +142,31 @@ export default {
 .items-content {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 12px;
 }
 
-/* Desktop narrow + tablet — 5 per row */
+/* Desktop narrow + tablet — 6 per row */
 @media (max-width: 1200px) {
     .items-content {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 }
 
-/* Tablet narrow / mobile wide — 3 per row */
+/* Tablet narrow / mobile wide — 4 per row */
 @media (max-width: 768px) {
     .items-content {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 10px;
     }
 
     .cases-box .box-items { margin-top: 20px; }
 }
 
-/* Mobile */
+/* Mobile — 3 per row */
 @media (max-width: 480px) {
     .items-content {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
     }
 }
