@@ -375,34 +375,26 @@ export default {
 
 .blackjack-seat-element .element-user button.button-join {
   position: relative;
-  background: #ffbc00;
   width: 100%;
   height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 50%;
-  color: #767c8b;
+  background: var(--bg-card);
+  border: 2px solid var(--card-accent, var(--primary));
+  color: var(--text-main);
   text-align: center;
-  text-shadow: 0px 7px 10px #00000026;
-  font-family: Poppins;
-  font-size: 14px;
-  font-style: normal;
+  font-family: "Poppins", "Inter", sans-serif;
+  font-size: 13px;
   font-weight: 600;
-  line-height: normal;
-  letter-spacing: -0.48px;
+  letter-spacing: -0.3px;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.blackjack-seat-element .element-user button.button-join::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  bottom: 4px;
-  left: 4px;
-  background: #1a1a1a;
-  z-index: 1;
-  border-radius: 50%;
+.blackjack-seat-element .element-user button.button-join:hover {
+  background: var(--card-accent, var(--primary));
+  color: #0a0a0a;
 }
 
 .blackjack-seat-element .user-info {
@@ -413,22 +405,9 @@ export default {
   align-items: center;
   position: relative;
   border-radius: 50%;
-  /* background-color: #0d1019; */
-  border: 4px solid transparent;
-  background: #ffbc00;
+  border: 2px solid var(--card-accent, var(--primary));
+  background: var(--bg-card);
   z-index: 0;
-}
-
-.blackjack-seat-element .user-info::after {
-  padding: 4px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  border-radius: 50%;
-  /* background-color: #0d1019; */
-
-  z-index: 1;
 }
 
 .blackjack-seat-element .user-info span {
@@ -541,10 +520,11 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-image: url("~@/assets/img/blackjack/blackjack-bet.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--bg-active);
+  border: 1px solid var(--glass-border);
   position: absolute;
 }
 
@@ -645,114 +625,184 @@ export default {
   font-size: 8px;
 }
 
-@container main (max-width: 670px) {
-  .blackjack-seat-element {
-    width: 11.7%;
-    height: 14.3%;
-    position: absolute;
-    scale: 1.2;
-
-  }
-
-  .blackjack-seat-element:nth-child(1) {
-    top: 48%;
-    left: -12%;
-
-    transform: translate(-40%, 0);
-  }
-
-  .blackjack-seat-element:nth-child(2) {
-    top: 92%;
-    left: 5%;
-  }
-
-  .blackjack-seat-element:nth-child(3) {
-    top: 100%;
-    left: 50%;
-    transform: translate(-50%, 50%);
-  }
-
-  .blackjack-seat-element:nth-child(4) {
-    top: 92%;
-    right: 5%;
-  }
-
+@container main (max-width: 768px) {
+  .blackjack-seat-element,
+  .blackjack-seat-element:nth-child(1),
+  .blackjack-seat-element:nth-child(2),
+  .blackjack-seat-element:nth-child(3),
+  .blackjack-seat-element:nth-child(4),
   .blackjack-seat-element:nth-child(5) {
-    top: 48%;
-    right: -12%;
-    transform: translate(40%, 0);
+    width: 100%;
+    height: auto;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    scale: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+  }
+
+  .blackjack-seat-element .element-user {
+    width: 56px;
+    height: auto;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .blackjack-seat-element .element-user button.button-join {
+    width: 48px;
+    height: 48px;
+    font-size: 11px;
+  }
+
+  .blackjack-seat-element .user-info {
+    width: 48px;
+    height: 48px;
   }
 
   .blackjack-seat-element .user-info span {
-    font-size: 28px;
-    bottom: -47px;
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    margin: 0;
+    font-size: 10px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .blackjack-seat-element .element-game {
-    scale: 1.2;
-  }
-
-  .blackjack-seat-element:nth-child(1) .element-game {
-    top: 80%;
-    left: 90%;
-    transform: rotate(80deg);
-  }
-
-  .blackjack-seat-element:nth-child(2) .element-game {
-    top: 50%;
-    right: 0%;
-    transform: rotate(35deg);
-  }
-
-  .blackjack-seat-element:nth-child(3) .element-game {
-    top: 15%;
-    left: 30%;
-  }
-
-  .blackjack-seat-element:nth-child(4) .element-game {
-    top: 50%;
-    left: 0%;
-    transform: rotate(-35deg);
-  }
-
+  .blackjack-seat-element .element-game,
+  .blackjack-seat-element:nth-child(1) .element-game,
+  .blackjack-seat-element:nth-child(2) .element-game,
+  .blackjack-seat-element:nth-child(3) .element-game,
+  .blackjack-seat-element:nth-child(4) .element-game,
   .blackjack-seat-element:nth-child(5) .element-game {
-    top: 80%;
-    right: -30%;
-    transform: rotate(-80deg);
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 80px;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    scale: 1;
   }
 
-  .blackjack-seat-element:nth-child(1) .game-actions {
-    top: 8%;
-    left: 85%;
-    transform: rotate(90deg);
+  .blackjack-seat-element .game-stack {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transform: none;
   }
 
-  .blackjack-seat-element:nth-child(2) .game-actions {
-    top: -70%;
-    left: 55%;
-    transform: rotate(35deg);
+  .blackjack-seat-element .stack-split {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
   }
 
-  .blackjack-seat-element:nth-child(3) .game-actions {
-    top: -95%;
-    left: 5%;
+  .blackjack-seat-element .split-left {
+    left: 0;
   }
 
-  .blackjack-seat-element:nth-child(4) .game-actions {
-    top: -70%;
-    right: 55%;
-    transform: rotate(-35deg);
+  .blackjack-seat-element .split-right {
+    right: auto;
+    left: 70px;
   }
 
+  .blackjack-seat-element .game-actions,
+  .blackjack-seat-element:nth-child(1) .game-actions,
+  .blackjack-seat-element:nth-child(2) .game-actions,
+  .blackjack-seat-element:nth-child(3) .game-actions,
+  .blackjack-seat-element:nth-child(4) .game-actions,
   .blackjack-seat-element:nth-child(5) .game-actions {
-    top: 8%;
-    right: 85%;
-    transform: rotate(-90deg);
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    flex-shrink: 0;
+    gap: 6px;
+    padding: 4px 8px;
   }
 
-  .blackjack-seat-element .game-actions button.button-main .chip-amount,
+  .blackjack-seat-element .game-actions button.button-main {
+    width: 40px;
+    height: 40px;
+  }
+
+  .blackjack-seat-element .game-actions button.button-side {
+    width: 14px;
+    height: 30px;
+  }
+
+  .blackjack-seat-element .game-actions button.button-main .button-chip {
+    width: 34px;
+    height: 34px;
+    top: 3px;
+    left: 3px;
+  }
+
+  .blackjack-seat-element .game-actions button.button-side .button-chip {
+    width: 20px;
+    height: 20px;
+    top: 5px;
+  }
+
+  .blackjack-seat-element .game-actions button.button-side:first-of-type .button-chip {
+    left: -8px;
+  }
+
+  .blackjack-seat-element .game-actions button.button-side:last-of-type .button-chip {
+    right: -8px;
+  }
+
+  .blackjack-seat-element .game-actions button.button-main .chip-amount {
+    font-size: 10px;
+  }
+
   .blackjack-seat-element .game-actions button.button-side .chip-amount {
-    font-size: 18px;
+    font-size: 7px;
+  }
+}
+
+@container main (max-width: 420px) {
+  .blackjack-seat-element,
+  .blackjack-seat-element:nth-child(1),
+  .blackjack-seat-element:nth-child(2),
+  .blackjack-seat-element:nth-child(3),
+  .blackjack-seat-element:nth-child(4),
+  .blackjack-seat-element:nth-child(5) {
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .blackjack-seat-element .element-game,
+  .blackjack-seat-element:nth-child(1) .element-game,
+  .blackjack-seat-element:nth-child(2) .element-game,
+  .blackjack-seat-element:nth-child(3) .element-game,
+  .blackjack-seat-element:nth-child(4) .element-game,
+  .blackjack-seat-element:nth-child(5) .element-game {
+    order: 3;
+    flex-basis: 100%;
+    height: 75px;
   }
 }
 </style>

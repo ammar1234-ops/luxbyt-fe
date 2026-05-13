@@ -284,10 +284,107 @@ export default {
   fill: #353f47;
 }
 
-@container main (max-width: 670px) {
+@container main (max-width: 768px) {
   .blackjack-controls-action {
-    scale: 2.5;
-    margin-top: 800px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin-top: 0;
+    padding: 22px 14px calc(14px + env(safe-area-inset-bottom));
+    z-index: 100;
+    background: var(--bg-modal);
+    border-top: 1px solid var(--hairline);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4);
+    font-size: 16px;
+    text-shadow: none;
+    color: var(--text-main);
+  }
+
+  .blackjack-controls-action::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--hairline);
+  }
+
+  .slide-up-enter-active,
+  .slide-up-leave-active {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .slide-up-enter-from,
+  .slide-up-leave-to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  .blackjack-controls-action .action-timer {
+    font-size: 13px;
+    text-shadow: none;
+  }
+
+  .blackjack-controls-action .action-timer span {
+    width: auto;
+    min-width: 48px;
+    color: var(--loss);
+    text-shadow: none;
+  }
+
+  .blackjack-controls-action .action-container {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+    padding: 8px;
+    box-shadow: none;
+    border: 1px solid var(--hairline);
+  }
+
+  .blackjack-controls-action .container-insurance,
+  .blackjack-controls-action .container-normal {
+    width: 100%;
+    height: auto;
+    gap: 6px;
+  }
+
+  .blackjack-controls-action .container-insurance button {
+    width: calc(50% - 3px);
+    height: 44px;
+  }
+
+  .blackjack-controls-action .container-normal button {
+    width: calc(25% - 5px);
+    height: 44px;
+  }
+
+  .blackjack-controls-action .container-insurance button .button-inner,
+  .blackjack-controls-action .container-normal button .button-inner {
+    padding: 0 6px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .blackjack-controls-action .container-insurance button .button-inner svg {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+  }
+
+  .blackjack-controls-action .container-normal button .button-inner img {
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
   }
 }
 </style>
