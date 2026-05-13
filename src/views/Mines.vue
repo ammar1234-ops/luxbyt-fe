@@ -77,8 +77,8 @@ export default {
 
   .mines .mines-container {
     flex-direction: column;
-
     height: auto;
+    gap: 12px;
   }
 }
 

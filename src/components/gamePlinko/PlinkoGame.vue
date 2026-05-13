@@ -142,11 +142,13 @@ export default {
         ? container.clientWidth
         : window.innerWidth;
       this.containerWidth = containerWidth;
-      if (containerWidth <= 790) {
-        this.plinkoWith = containerWidth - 210;
-      } else {
-        this.plinkoWith = 580;
-      }
+      // The inner-multipliers row (template line 22) renders at
+      // `9 * plinkoFilterRows + plinkoWith` pixels — i.e. wider than the
+      // pyramid itself. Subtract that 9 * rows extension plus a 40px
+      // breathing margin so the multipliers row never overflows. Cap at
+      // the 580px design width so wide desktops don't render oversized.
+      const rows = this.plinkoFilterRows || 8;
+      this.plinkoWith = Math.min(containerWidth - 9 * rows - 40, 580);
     },
     plinkoHandleMultiplier(game) {
       setTimeout(() => {
@@ -221,6 +223,11 @@ export default {
         }
       },
       deep: true,
+    },
+    plinkoFilterRows() {
+      // Pyramid sizing depends on row count (see plinkoSetWith), so recompute
+      // whenever the user changes the row dropdown.
+      this.plinkoSetWith();
     },
   },
   mounted() {
@@ -340,7 +347,7 @@ export default {
   .plinko-game {
     width: 100%;
     max-width: 600px;
-    padding-top: 50px;
+    padding-top: 0px;
     padding-left: 0px;
   }
 

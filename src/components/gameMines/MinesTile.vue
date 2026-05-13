@@ -611,4 +611,53 @@ export default {
 .mines-tile .inner-back button.button-reveal.button-active:hover img {
   opacity: 0.1;
 }
+
+/* ---------- Mobile icon scaling ----------
+ * On phones the 5x5 grid shrinks tile width to ~45-60px. The desktop
+ * `width: 80px` coin and the intrinsic 58x54 bomb SVG overflow that, so
+ * scale both to a percentage of the tile and cap at a sensible max. */
+@container main (max-width: 768px) {
+  .mines-tile .front-coin img {
+    width: 65%;
+    max-width: 56px;
+    height: auto;
+  }
+
+  .mines-tile .front-mine svg {
+    width: 65%;
+    max-width: 48px;
+    height: auto;
+  }
+
+  .mines-tile .coin-multiplier {
+    width: 50px;
+    height: 22px;
+  }
+
+  .mines-tile .multiplier-amount {
+    font-size: 12px;
+  }
+
+  .mines-tile .multiplier-amount span {
+    font-size: 14px;
+  }
+
+  .mines-tile .mine-text {
+    width: 54px;
+    height: 22px;
+    font-size: 12px;
+  }
+}
+
+@container main (max-width: 425px) {
+  .mines-tile .front-coin img {
+    width: 60%;
+    max-width: 40px;
+  }
+
+  .mines-tile .front-mine svg {
+    width: 60%;
+    max-width: 36px;
+  }
+}
 </style>

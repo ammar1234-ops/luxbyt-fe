@@ -129,19 +129,20 @@ export default {
 }
 
 .towers-row button.row-button {
+  /* Width is percentage-based so tiles always leave room for the row's
+     `justify-content: space-between` to draw a visible gap. The previous
+     `width: 141.12px` override (Figma copy-paste) was fixed in pixels —
+     on viewports narrower than 540px the three tiles overflowed and the
+     default flex-shrink: 1 squished them flat against each other with no
+     remaining space for space-between to distribute. */
   width: calc(33.33% - 12px);
-  height: 43px;
+  height: 43.2px;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 5px;
   background: #060606;
-
+  border-radius: 12px;
   box-shadow: 0px 3.84px 3.84px 0px #00000040;
-  width: 141.12px;
-  height: 43.2px;
-
-  border-radius: 20.83px;
 }
 
 .towers-row.row-medium button.row-button {
@@ -158,13 +159,8 @@ export default {
 }
 
 .towers-row.row-revealed button.row-button {
-  background: #ffbc004d;
-  height: 43.2px;
-  left: 310.37px;
-  gap: 0px;
-  border-radius: 20.83px;
-
-  border: 0.96px solid #ffbc00;
+  background: rgba(255, 188, 0, 0.3);
+  border: 1px solid var(--primary);
   opacity: 1;
 }
 
@@ -239,8 +235,29 @@ export default {
     margin-right: 7px;
   }
 
+  /* Desktop sets `width: 38px; margin-bottom: 18px` on the bomb and
+     `width: 78px; margin-top: 5px` on the explosion, both of which were
+     tuned for the 43px desktop row. At 37px tall on mobile those margins
+     push the icon above the row and the explosion overflows the button. */
+  .towers-row button.row-button .button-lose img {
+    width: 22px;
+    margin-bottom: 0;
+  }
+
+  .towers-row button.row-button .button-lose-explode img {
+    width: 44px;
+    margin-top: 0;
+  }
+
+  .towers-row .won-amount {
+    font-size: 10px;
+  }
+
+  .towers-row .won-amount span {
+    font-size: 12px;
+  }
+
   .towers-row.row-revealed button.row-button {
-    border-radius: 10px;
     height: 37px;
   }
 }

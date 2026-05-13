@@ -7,13 +7,13 @@
         minesGame.payout > 0
       " class="game-result">
         <div class="result-inner">
-          <div class="inner-multiplier">
-            x{{ parseFloat(minesGetWinMultiplier).toFixed(2) }}
+          <div class="result-label">You Won</div>
+          <div class="result-multiplier">
+            ×{{ parseFloat(minesGetWinMultiplier).toFixed(2) }}
           </div>
-          <div class="inner-won">
-            YOU WON
-            <img src="@/assets/img/coins.webp" alt="icon" />
-            <div class="won-value">
+          <div class="result-amount">
+            <img src="@/assets/img/coins.webp" alt="coin" />
+            <div class="amount-value">
               <span>{{
                 minesFormatValue(minesGetPayoutAmount).split(".")[0]
               }}</span>.{{ minesFormatValue(minesGetPayoutAmount).split(".")[1] }}
@@ -98,65 +98,79 @@ export default {
 
 .mines-game .game-result {
   position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 1;
+  z-index: 5;
+  pointer-events: none;
 }
 
 .mines-game .game-result .slide-fade-enter-active {
-  transition: all 0.3s;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mines-game .game-result .slide-fade-enter {
-  transform: translateY(20px);
+  transform: scale(0.85);
   opacity: 0;
 }
 
 .mines-game .result-inner {
-  width: 230px;
-  height: 140px;
+  min-width: 220px;
+  padding: 20px 32px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  border-radius: 12px;
-  background: rgba(255, 188, 0, 0.08);
-  border: 2px solid #ffbc00;
+  gap: 6px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--win);
+  box-shadow:
+    0 0 0 1px rgba(46, 213, 115, 0.15),
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(46, 213, 115, 0.25);
 }
 
-.mines-game .inner-multiplier {
-  font-size: 28px;
-  color: #2ed573;
+.mines-game .result-label {
+  font-family: "Inter", "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
 }
 
-.mines-game .inner-won {
+.mines-game .result-multiplier {
+  font-family: "Poppins", "Inter", sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  color: var(--win);
+  text-shadow: 0 0 18px rgba(46, 213, 115, 0.45);
+}
+
+.mines-game .result-amount {
   display: flex;
   align-items: center;
-  margin-top: 8px;
-  font-size: 12px;
-
-  color: #fff;
+  gap: 8px;
+  margin-top: 4px;
 }
 
-.mines-game .inner-won img {
-  width: 20px;
-  height: 20px;
-  margin-left: 10px;
+.mines-game .result-amount img {
+  width: 18px;
+  height: 18px;
 }
 
-.mines-game .won-value {
-  margin-left: 8px;
-  font-size: 12px;
-  color: #2ed573;
+.mines-game .result-amount .amount-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
 }
 
-.mines-game .won-value span {
-  font-size: 15px;
-  color: #2ed573;
+.mines-game .result-amount .amount-value span {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
 }
 
 .mines-game .game-inner {
@@ -168,10 +182,7 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 18px;
-
-  background: #0d0d0d;
-
-  mix-blend-mode: lighten;
+  background: var(--bg-card);
 }
 
 .mines-game .inner-tiles {
@@ -230,63 +241,4 @@ export default {
   }
 }
 
-.mines-game .game-result {
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1;
-}
-
-.mines-game .game-result .slide-fade-enter-active {
-  transition: all 0.3s;
-}
-
-.mines-game .game-result .slide-fade-enter {
-  transform: translateY(20px);
-  opacity: 0;
-}
-
-.mines-game .result-inner {
-  width: 230px;
-  height: 140px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  border-radius: 12px;
-  background: rgba(255, 188, 0, 0.08);
-  border: 2px solid #ffbc00;
-}
-
-.mines-game .inner-multiplier {
-  font-size: 38px;
-
-  color: #ffbc00;
-}
-
-.mines-game .inner-won {
-  display: flex;
-  align-items: center;
-  margin-top: 8px;
-  font-size: 12px;
-
-  color: #fff;
-}
-
-.mines-game .won-value {
-  margin-left: 8px;
-  font-size: 12px;
-
-  color: #ffbc00;
-}
-
-.mines-game .won-value span {
-  font-size: 15px;
-
-  color: #ffbc00;
-}
 </style>

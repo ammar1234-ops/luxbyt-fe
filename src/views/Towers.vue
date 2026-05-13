@@ -49,8 +49,6 @@ export default {
 .towers .towers-container {
   width: 100%;
   display: flex;
-  /* background-image: url("~@/assets/img/towers/towers-background.webp");
-  background-size: cover; */
   flex-direction: row-reverse;
   justify-content: center;
   align-items: center;
@@ -61,18 +59,14 @@ export default {
 
 @container main (max-width: 1024px) {
   .towers {
-    height: 930px;
+    height: auto;
   }
 
   .towers .towers-container {
     flex-direction: column-reverse;
     justify-content: flex-end;
-  }
-
-  .towers .container-actions {
-    width: 100%;
     height: auto;
-    margin-top: 15px;
+    gap: 16px;
   }
 }
 
@@ -83,24 +77,15 @@ export default {
 }
 
 @container main (max-width: 530px) {
-  .towers {
-    height: 780px;
-  }
-
   .towers .towers-container {
     padding-top: 20px;
-    gap: 15px;
+    gap: 12px;
   }
 }
 
 @container main (max-width: 425px) {
-  .towers {
-    height: 780px;
-  }
-
   .towers .towers-container {
-    padding-top: 0px;
-    gap: 0px;
+    padding-top: 0;
   }
 }
 </style>

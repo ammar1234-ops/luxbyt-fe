@@ -24,11 +24,11 @@ export default {
   methods: {
     ...mapActions(["plinkoRemoveGame"]),
     plinkoSetWith() {
-      if (this.containerWidth <= 790) {
-        this.plinkoWith = this.containerWidth - 210;
-      } else {
-        this.plinkoWith = 580;
-      }
+      // Mirror PlinkoGame.vue — the ball's coordinate math must match the
+      // pyramid's rendered width, and the rendered width has to leave room
+      // for the wider multipliers row (plinkoWith + 9 * rows).
+      const rows = this.plinkoFilterRows || 8;
+      this.plinkoWith = Math.min(this.containerWidth - 9 * rows - 40, 580);
     },
     plinkoNextStep() {
       const target = this.plinkoGetTarget() + 1;
@@ -238,22 +238,20 @@ export default {
 }
 
 .plinko-ball {
-  /* width: 28px;
-  height: 28px; */
+  /* Sized in pixels so the ball fits between the 9px pegs whose spacing
+     is computed in PlinkoBall.vue (plinkoWith / (rows + 1) per gap).
+     Without explicit dimensions the element collapses to the 1px border,
+     which renders as a single dot regardless of viewport. */
+  width: 16px;
+  height: 16px;
   position: absolute;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 50%;
-  background-color: #ffbc00;
-  border: 1px solid #ff9d00;
-}
-
-.plinko-ball img {
-  /* width: 16px;
-  height: 16px; */
-  mix-blend-mode: luminosity;
-  opacity: 0.85;
+  background: var(--primary);
+  border: 1px solid var(--secondary);
+  box-shadow: 0 0 8px rgba(255, 188, 0, 0.45);
 }
 
 @container main (max-width: 1330px) {
@@ -263,17 +261,25 @@ export default {
   }
 }
 
+@container main (max-width: 900px) {
+  .plinko-ball {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 @container main (max-width: 650px) {
   .plinko-ball {
-    /* width: 28px;
-  height: 28px; */
-    position: absolute;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background-color: #ffbc00;
-    /* border: 1px solid #b99730; */
+    width: 12px;
+    height: 12px;
+    box-shadow: 0 0 6px rgba(255, 188, 0, 0.45);
+  }
+}
+
+@container main (max-width: 425px) {
+  .plinko-ball {
+    width: 10px;
+    height: 10px;
   }
 }
 </style>
