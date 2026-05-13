@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "vue-cli-service serve --port 8080",
-    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build && javascript-obfuscator dist-web --output dist-web-js",
+    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build && javascript-obfuscator dist-web/js --output dist-web/js",
     "test": "vue-cli-service build"
   },
   "dependencies": {
