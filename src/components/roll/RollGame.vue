@@ -10,7 +10,8 @@
       <div class="spinner-selector"></div>
       <div class="inner-reel" v-bind:style="rollReelStyle">
         <RollCard v-for="(multiplier, index) in rollGetMultipliers" v-bind:key="index"
-          v-bind:multiplier="multiplier" />
+          v-bind:multiplier="multiplier"
+          v-bind:is-landed="index === landedIndex" />
       </div>
     </div>
     <!-- <div class="game-win">
@@ -41,10 +42,12 @@ export default {
     return {
       rollTimerRepeater: null,
       rollEndTimeout: null,
+      rollLandedTimeout: null,
       rollTimer: 0,
       rollText: "LOADING...",
       rollReelStyle: { transform: "translateX(0px)", transition: "none" },
       rollWin: false,
+      landedIndex: null,
     };
   },
   methods: {
@@ -140,6 +143,8 @@ export default {
       handler(data, oldData) {
         if (data.state === "created") {
           this.rollWin = false;
+          this.landedIndex = null;
+          clearTimeout(this.rollLandedTimeout);
 
           // Start of new round: rest with the previous outcome's card CENTER
           // (row 0, col 9 = index 9) at the spinner center. Math:
@@ -169,6 +174,16 @@ export default {
           };
           setTimeout(() => {
             this.rollWin = true;
+            // Index 49 (row 2 col 9) is the outcome card now centered on the
+            // selector. Hold is-landed for 900ms — long enough for the pop
+            // (500ms, ends before snap-back) AND the glow/ring (900ms, which
+            // trail through the snap-back slide and fade out shortly after
+            // the reel resettles).
+            this.landedIndex = 49;
+            clearTimeout(this.rollLandedTimeout);
+            this.rollLandedTimeout = setTimeout(() => {
+              this.landedIndex = null;
+            }, 900);
           }, timeLeft);
 
           // Snap-back: 500ms after the spin lands, slide so the outcome
@@ -194,6 +209,7 @@ export default {
   beforeDestroy() {
     cancelAnimationFrame(this.rollTimerRepeater);
     clearTimeout(this.rollEndTimeout);
+    clearTimeout(this.rollLandedTimeout);
   },
 };
 </script>

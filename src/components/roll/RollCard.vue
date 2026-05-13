@@ -1,53 +1,19 @@
 <template>
-  <div class="roll-card" v-bind:class="{
-    'card-high': multiplier >= rollGetMinBetMultiplier && multiplier >= 20,
-    'card-mid':
-      multiplier >= rollGetMinBetMultiplier &&
-      multiplier < 20 &&
-      multiplier >= 5,
-    'card-low':
-      multiplier >= rollGetMinBetMultiplier &&
-      multiplier < 5 &&
-      multiplier >= 2,
-  }">
-    <div class="card-inner">
-      <img class="card-inner-icon" :src="getImageSrc" alt="Dynamic Image" />
-      <!-- <div v-if="multiplier >= rollGetMinBetMultiplier" class="inner-win"> -->
-      <div class="inner-win">
-        <div v-bind:style="{
-          // 'background-image': 'url(' + rollGetItem.image + ')',
-          // 'background-repeat': 'no-repeat',
-          // 'background-position': 'center',
-          // 'background-size': '80px auto'
-        }" class="win-image"></div>
-        <!-- {{ rollGetItem.name }} -->
-      </div>
-      <!-- <div v-else class="inner-lose">
-                <svg width="104" height="104" viewBox="0 0 104 104" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M52 0C23.3285 0 0 23.3285 0 52C0 80.6715 23.3285 104 52 104C80.6715 104 104 80.6715 104 52C104 23.3285 80.6715 0 52 0ZM26 39C26 35.4185 28.9185 32.5 32.5 32.5C36.0815 32.5 39 35.4185 39 39C39 42.5815 36.0815 45.5 32.5 45.5C28.9185 45.5 26 42.5815 26 39ZM74.9775 79.118C74.3405 79.755 73.5085 80.067 72.6765 80.067C71.8445 80.067 71.0125 79.7485 70.3755 79.118C60.5475 69.29 43.4265 69.29 33.605 79.118C32.3375 80.3855 30.277 80.3855 29.0095 79.118C27.742 77.8505 27.742 75.79 29.0095 74.5225C35.1585 68.3865 43.316 65 52 65C60.684 65 68.8415 68.3865 74.9775 74.5225C76.245 75.79 76.245 77.8505 74.9775 79.118ZM71.5 45.5C67.9185 45.5 65 42.5815 65 39C65 35.4185 67.9185 32.5 71.5 32.5C75.0815 32.5 78 35.4185 78 39C78 42.5815 75.0815 45.5 71.5 45.5Z" />
-                </svg>
-            </div> -->
-      <div class="inner-amount">
-        <img src="@/assets/img/coins.webp" alt="icon" />
+  <div
+    class="roll-card"
+    v-bind:class="[tierClass, { 'is-win': isWin, 'is-landed': isLanded }]"
+  >
+    <div class="card-content">
+      <div class="card-amount" v-if="rollGetPotential > 0">
+        <img src="@/assets/img/coins.webp" alt="coins" />
         <div class="amount-value">
           <span>{{ rollFormatValue(rollGetPotential).split(".")[0] }}</span>.{{
-            rollFormatValue(rollGetPotential).split(".")[1] }}
+            rollFormatValue(rollGetPotential).split(".")[1]
+          }}
         </div>
       </div>
-      <div class="inner-multiplier" v-bind:class="{
-        'card-high':
-          multiplier >= rollGetMinBetMultiplier && multiplier >= 20,
-        'card-mid':
-          multiplier >= rollGetMinBetMultiplier &&
-          multiplier < 20 &&
-          multiplier >= 5,
-        'card-low':
-          multiplier >= rollGetMinBetMultiplier &&
-          multiplier < 5 &&
-          multiplier >= 2,
-      }">
-        x{{ parseFloat(multiplier).toFixed(2) }}
+      <div class="card-multiplier">
+        <span class="multi-x">×</span>{{ parseFloat(multiplier).toFixed(2) }}
       </div>
     </div>
   </div>
@@ -58,272 +24,9 @@ import { mapGetters } from "vuex";
 
 export default {
   name: "RollCard",
-  props: ["multiplier"],
-  data() {
-    return {
-      rollItems: {
-        1: [
-          {
-            name: "Snow Leopard Fedora",
-            image:
-              "https://tr.rbxcdn.com/9e94543b15cd954eb0d917795754e1fd/420/420/Hat/Png",
-          },
-          {
-            name: "Outrageous Builders Club Hard Hat",
-            image:
-              "https://tr.rbxcdn.com/b6bda745d351b5a54e6f756011a213c4/420/420/Hat/Png",
-          },
-          {
-            name: "Broken Tee Vee",
-            image:
-              "https://tr.rbxcdn.com/05af837ce90ff79bc54624e00ec2a246/420/420/Hat/Png",
-          },
-          {
-            name: "Happy Time Magic Flower Bowler",
-            image:
-              "https://tr.rbxcdn.com/0bf4ffa21de7df581b47763f489e289f/420/420/Hat/Png",
-          },
-          {
-            name: "Valentine`s Day 2012 Cap",
-            image:
-              "https://tr.rbxcdn.com/90b2a00ea7e876a77d33f56536edc824/420/420/Hat/Png",
-          },
-          {
-            name: "Purple Steampunk Robin Hood",
-            image:
-              "https://tr.rbxcdn.com/7888e6c24b2d22e62a0bf5ac63a70699/420/420/Hat/Png",
-          },
-          {
-            name: "BreezeKreig Adventurer",
-            image:
-              "https://tr.rbxcdn.com/8fb3ea6745a47e0a380067c131fa0d00/420/420/Hat/Png",
-          },
-          {
-            name: "Scare Mayor Top Hat",
-            image:
-              "https://tr.rbxcdn.com/0d53dad0629c58b66e9179d2da3e9256/420/420/Hat/Png",
-          },
-          {
-            name: "Cool Snowman Head",
-            image:
-              "https://tr.rbxcdn.com/f3b4af97e3911db2dfe28421c3595766/420/420/Hat/Png",
-          },
-          {
-            name: "Bluesteel Viking Helm of Infinite Pillage",
-            image:
-              "https://tr.rbxcdn.com/ff2133ea838bac343ddfa5862496c444/420/420/Hat/Png",
-          },
-        ],
-        2: [
-          {
-            name: "Rubber Duckie",
-            image:
-              "https://tr.rbxcdn.com/113fa7eb924049ff5f88d02fce1d4f8a/420/420/Hat/Png",
-          },
-          {
-            name: "Black Iron Commando",
-            image:
-              "https://tr.rbxcdn.com/4b6fc07650d13e9efee5c49804142254/420/420/Hat/Png",
-          },
-          {
-            name: "Silverthorn Antlers",
-            image:
-              "https://tr.rbxcdn.com/8441eb33c48eda88de3de42285660847/420/420/Hat/Png",
-          },
-          {
-            name: "Skull and Crossbones Fedora",
-            image:
-              "https://tr.rbxcdn.com/e681aded6c842f62d1419dafcb29fda2/420/420/Hat/Png",
-          },
-          {
-            name: "I Heart Mom Sign",
-            image:
-              "https://tr.rbxcdn.com/bf93f9cccd93c463e2eb61a6d3a699bb/420/420/Hat/Png",
-          },
-          {
-            name: "Brighteyes` Halloween Leftovers",
-            image:
-              "https://tr.rbxcdn.com/7b6154a8a009a34f3cc46e36d5294f61/420/420/Hat/Png",
-          },
-          {
-            name: "Blue Top Hat with White Band",
-            image:
-              "https://tr.rbxcdn.com/de1729e6d30713d92988650ad66b3039/420/420/Hat/Png",
-          },
-          {
-            name: "2010 New Year`s Top Hat",
-            image:
-              "https://tr.rbxcdn.com/7524ef6c7b9072119c71d7749d6cdf63/420/420/Hat/Png",
-          },
-          {
-            name: "Rainbow Hatbot",
-            image:
-              "https://tr.rbxcdn.com/55b0f2cea4e25d2b7d633fc6d5e2125e/420/420/Hat/Png",
-          },
-          {
-            name: "Steampunk Sweetheart Top Hat",
-            image:
-              "https://tr.rbxcdn.com/898b6660946bddd67e4d8f2c4d659188/420/420/Hat/Png",
-          },
-        ],
-        3: [
-          {
-            name: "Virtual Commando",
-            image:
-              "https://tr.rbxcdn.com/fbc8970009609b5768576135f2b859bf/420/420/Hat/Png",
-          },
-          {
-            name: "Bucket",
-            image:
-              "https://tr.rbxcdn.com/df0c5908713fa2274945d50cb2f9fefd/420/420/Hat/Png",
-          },
-          {
-            name: "Viridian Hood",
-            image:
-              "https://tr.rbxcdn.com/353dceed9989f3eab007d5c0991e192e/420/420/Hat/Png",
-          },
-          {
-            name: "Green Banded Top Hat",
-            image:
-              "https://tr.rbxcdn.com/f92fc4fa0961cf363b61e8ebe2ecddce/420/420/Hat/Png",
-          },
-          {
-            name: "Sinister Q.",
-            image:
-              "https://tr.rbxcdn.com/8a08e0211e1ec05ba8b642cf10d935f7/420/420/Hat/Png",
-          },
-          {
-            name: "Perfectly Legitimate Business Hat",
-            image:
-              "https://tr.rbxcdn.com/e4d7679a2b1b98e013f40c21120a61b4/420/420/Hat/Png",
-          },
-          {
-            name: "Laser Blue Riding Hood",
-            image:
-              "https://tr.rbxcdn.com/5633742fae106826f706860dfda8c81d/420/420/Hat/Png",
-          },
-          {
-            name: "Tasteless Top Hat",
-            image:
-              "https://tr.rbxcdn.com/fbec099ac30f171629dfbf6a2afb1be6/420/420/Hat/Png",
-          },
-          {
-            name: "Bubble Trouble",
-            image:
-              "https://tr.rbxcdn.com/4ebed570d8a8c4c78cae980cac07b252/420/420/Face/Png",
-          },
-          {
-            name: "Masked Hood of the Lightning Striker",
-            image:
-              "https://tr.rbxcdn.com/6b519d9663a77b03a7d84005cc08dd74/420/420/Hat/Png",
-          },
-        ],
-        4: [
-          {
-            name: "Viridian Domino Crown",
-            image:
-              "https://tr.rbxcdn.com/63d317cdd54d45d48790fd144449d904/420/420/Hat/Png",
-          },
-          {
-            name: "Blizzaria: The Frozen",
-            image:
-              "https://tr.rbxcdn.com/8764abd4f744e3b120b94d612527ba31/420/420/Hat/Png",
-          },
-          {
-            name: "Dark Conjurer",
-            image:
-              "https://tr.rbxcdn.com/860a6ec8608adb7afabc8761c8a6a2d3/420/420/Hat/Png",
-          },
-          {
-            name: "Dominus Formidulosus",
-            image:
-              "https://tr.rbxcdn.com/e290a5aea0c26e51d67291bb8d631482/420/420/Hat/Png",
-          },
-          {
-            name: "JJ5x5`s White Top Hat",
-            image:
-              "https://tr.rbxcdn.com/da1dfb4a13ccd754e92b6a85fe092180/420/420/Hat/Png",
-          },
-          {
-            name: "The Agonizingly Ugly Bucket of Doom",
-            image:
-              "https://tr.rbxcdn.com/bd61dd4010911e300822b273328c9f8f/420/420/Hat/Png",
-          },
-          {
-            name: "Silver King of the Night",
-            image:
-              "https://tr.rbxcdn.com/44c810d67479b34e7a5740dd4b7e432f/420/420/Hat/Png",
-          },
-          {
-            name: "Al Capwn",
-            image:
-              "https://tr.rbxcdn.com/0c880734978be582f56a4dfe51c83275/420/420/Hat/Png",
-          },
-          {
-            name: "Valkyrie Helm",
-            image:
-              "https://tr.rbxcdn.com/fd070f5e848041d725135a3a46eb3c3c/420/420/Hat/Png",
-          },
-          {
-            name: "The Classic ROBLOX Fedora",
-            image:
-              "https://tr.rbxcdn.com/c1b55f2c2d4b72bdf428caf2165ed351/420/420/Hat/Png",
-          },
-        ],
-        5: [
-          {
-            name: "Sparkle Time Fedora",
-            image:
-              "https://tr.rbxcdn.com/d0e9bb77748368e93c0076284b52f3d5/420/420/Hat/Png",
-          },
-          {
-            name: "Dominus Vespertilio",
-            image:
-              "https://tr.rbxcdn.com/c4181c9c5cd7a380efe445cf11aa4f57/420/420/Hat/Png",
-          },
-          {
-            name: "White Sparkle Time Fedora",
-            image:
-              "https://tr.rbxcdn.com/17bffc4f71b817c5b624d1a4e9c2b153/420/420/Hat/Png",
-          },
-          {
-            name: "Red Domino Crown",
-            image:
-              "https://tr.rbxcdn.com/c927546d657cb9e4615ae82b305209b0/420/420/Hat/Png",
-          },
-          {
-            name: "Lord of the Tixeration",
-            image:
-              "https://tr.rbxcdn.com/a874417143da06e4ab46e76e24749033/420/420/Hat/Png",
-          },
-          {
-            name: "Dominus Messor",
-            image:
-              "https://tr.rbxcdn.com/7494aeb448e9d1d22112aa4b1f1b9dfd/420/420/Hat/Png",
-          },
-          {
-            name: "Teal Sparkle Time Fedora",
-            image:
-              "https://tr.rbxcdn.com/255dbb30a3810e863f1964c89175fd33/420/420/Hat/Png",
-          },
-          {
-            name: "Dominus Aureus",
-            image:
-              "https://tr.rbxcdn.com/4862212c0743129f5979d19dd229721f/420/420/Hat/Png",
-          },
-          {
-            name: "Domino Crown",
-            image:
-              "https://tr.rbxcdn.com/9265fc31ee48ff2f82ab9844f7db897a/420/420/Hat/Png",
-          },
-          {
-            name: "Dominus Frigidus",
-            image:
-              "https://tr.rbxcdn.com/d441ecc55b0ac0b606d6f8ae70945f73/420/420/Hat/Png",
-          },
-        ],
-      },
-    };
+  props: {
+    multiplier: { type: [Number, String], required: true },
+    isLanded: { type: Boolean, default: false },
   },
   methods: {
     rollFormatValue(value) {
@@ -334,25 +37,6 @@ export default {
   },
   computed: {
     ...mapGetters(["authUser", "rollGame", "rollBets"]),
-    rollGetItem() {
-      let item = this.rollItems[5][9];
-
-      if (this.multiplier <= 2.5) {
-        item = this.rollItems[1][Math.round((this.multiplier - 1) / (1.5 / 9))];
-      } else if (this.multiplier <= 5) {
-        item =
-          this.rollItems[2][Math.round((this.multiplier - 2.5) / (2.5 / 9))];
-      } else if (this.multiplier <= 50) {
-        item = this.rollItems[3][Math.round((this.multiplier - 5) / (45 / 9))];
-      } else if (this.multiplier <= 100) {
-        item = this.rollItems[4][Math.round((this.multiplier - 50) / (50 / 9))];
-      } else if (this.multiplier <= 1000) {
-        item =
-          this.rollItems[5][Math.round((this.multiplier - 100) / (900 / 9))];
-      }
-
-      return item;
-    },
     rollGetPotential() {
       let potential = 0;
 
@@ -383,27 +67,18 @@ export default {
       }
       return multiplier / 100;
     },
-    getImageSrc() {
-      if (
-        this.multiplier >= this.rollGetMinBetMultiplier &&
-        this.multiplier >= 20
-      ) {
-        return require("@/assets/img/roll/4.png");
-      } else if (
-        this.multiplier >= this.rollGetMinBetMultiplier &&
-        this.multiplier < 20 &&
-        this.multiplier >= 5
-      ) {
-        return require("@/assets/img/roll/3.png");
-      } else if (
-        this.multiplier >= this.rollGetMinBetMultiplier &&
-        this.multiplier < 5 &&
-        this.multiplier >= 2
-      ) {
-        return require("@/assets/img/roll/2.png");
-      } else {
-        return require("@/assets/img/roll/1.png");
-      }
+    tierClass() {
+      const m = parseFloat(this.multiplier);
+      if (m >= 20) return "tier-high";
+      if (m >= 5) return "tier-mid";
+      if (m >= 2) return "tier-low";
+      return "tier-base";
+    },
+    isWin() {
+      return (
+        this.rollGetMinBetMultiplier > 0 &&
+        this.multiplier >= this.rollGetMinBetMultiplier
+      );
     },
   },
 };
@@ -411,122 +86,159 @@ export default {
 
 <style scoped>
 .roll-card {
+  --tier-color: var(--text-dim);
+  --tier-rgb: 148, 153, 179;
   width: 120px;
   height: 150px;
   position: relative;
   flex-shrink: 0;
   margin-right: 4px;
-}
-
-.roll-card:last-of-type {
-  margin-right: 0;
-}
-
-.roll-card .card-inner {
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  top: 1px;
-  left: 1px;
-  padding: 14px;
   border-radius: 14px;
-  background: transparent;
-  z-index: 1;
+  background: var(--bg-dark);
+  border: 1px solid var(--hairline);
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.roll-card .card-inner .card-inner-icon {
-  position: absolute;
+.roll-card:last-of-type { margin-right: 0; }
+
+.roll-card.tier-low  { --tier-color: var(--win);     --tier-rgb:  46, 213, 115; }
+.roll-card.tier-mid  { --tier-color: var(--primary); --tier-rgb: 255, 188,   0; }
+.roll-card.tier-high { --tier-color: var(--accent);  --tier-rgb: 255,  71,  87; }
+
+.roll-card.is-win {
+  border-color: rgba(var(--tier-rgb), 0.45);
+  background:
+    linear-gradient(180deg,
+      rgba(var(--tier-rgb), 0.07) 0%,
+      rgba(var(--tier-rgb), 0.02) 60%,
+      transparent 100%),
+    var(--bg-dark);
+}
+
+.roll-card .card-content {
   width: 100%;
   height: 100%;
-  top: 0;
-  left: 0;
-  border-radius: 14px;
-  z-index: 0;
-}
-
-.roll-card.card-high .card-inner .card-inner-icon,
-.roll-card.card-mid .card-inner .card-inner-icon,
-.roll-card.card-low .card-inner .card-inner-icon {
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
-}
-
-.roll-card .inner-amount {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  gap: 6px;
+  padding: 12px 10px;
   position: relative;
   z-index: 1;
 }
 
-.roll-card .inner-amount img {
-  width: 13px;
-  height: 13px;
-  margin-right: 5px;
-  margin-bottom: 2px;
+.roll-card .card-amount {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+}
+
+.roll-card .card-amount img {
+  width: 11px;
+  height: 11px;
 }
 
 .roll-card .amount-value {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--text-dim);
+  letter-spacing: 0.2px;
 }
 
 .roll-card .amount-value span {
-  font-size: 16px;
+  font-size: 12px;
   color: var(--text-main);
 }
 
-.roll-card .inner-multiplier {
-  margin-top: 2px;
-  font-size: 13px;
+.roll-card .card-multiplier {
+  font-family: "Poppins", "Inter", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--tier-color);
+  text-shadow: 0 0 0 transparent;
+  transition: text-shadow 0.2s ease;
+}
+
+.roll-card.is-win .card-multiplier {
+  text-shadow: 0 0 14px rgba(var(--tier-rgb), 0.45);
+}
+
+.roll-card .card-multiplier .multi-x {
+  font-size: 14px;
   font-weight: 600;
-  color: var(--text-main);
-  position: relative;
-  z-index: 1;
+  opacity: 0.65;
+  margin-right: 2px;
 }
 
-.roll-card.card-low .inner-multiplier { color: var(--win); }
-.roll-card.card-mid .inner-multiplier { color: var(--primary); }
-.roll-card.card-high .inner-multiplier { color: var(--accent); }
-
-.roll-card .inner-win {
-  height: calc(100% - 46px);
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  text-align: center;
-  font-size: 11px;
-  color: var(--text-dim);
-  white-space: nowrap;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  position: relative;
-  z-index: 1;
+/* ---------- Landed celebration ----------
+ * Two-phase timing relative to RollGame.vue's snap-back at timeLeft + 500ms:
+ *   - Pop ends at 500ms with scale: 1, so the card has settled before the
+ *     200ms snap-back slide starts.
+ *   - Glow + ring run 900ms, trailing through the snap-back slide and
+ *     fading out shortly after the card has resettled at its new resting
+ *     position. The trailing light reads as "this is where it landed"
+ *     rather than a hard cut at the slide.
+ * RollGame.vue holds is-landed for the full 900ms.
+ */
+.roll-card.is-landed {
+  z-index: 4;
+  animation: card-land-pop 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.roll-card .win-image {
-  width: 100%;
-  height: 80px;
+.roll-card.is-landed::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at center,
+      rgba(var(--tier-rgb), 0.55) 0%,
+      rgba(var(--tier-rgb), 0.18) 35%,
+      transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+  animation: card-land-glow 900ms ease-out forwards;
 }
 
-.roll-card .inner-lose {
-  margin-top: 14px;
+.roll-card.is-landed::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(var(--tier-rgb), 0.85);
+  box-shadow:
+    0 0 0 1px rgba(var(--tier-rgb), 0.25),
+    0 0 24px rgba(var(--tier-rgb), 0.55);
+  pointer-events: none;
+  animation: card-land-ring 900ms ease-out forwards;
 }
 
-.roll-card .inner-lose svg {
-  fill: var(--hairline);
+@keyframes card-land-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.085); }
+  100% { transform: scale(1); }
+}
+
+@keyframes card-land-glow {
+  0%   { opacity: 0; transform: scale(0.8); }
+  30%  { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+@keyframes card-land-ring {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* NOTE: card width/margin are intentionally NOT responsive.
    The reel-position math in RollGame.vue (translateX magic numbers) is
    tuned to a 124px pitch (120px width + 4px margin). Changing either
-   breaks end-of-spin alignment and round-to-round sync. If responsive
-   card sizing is desired, follow the roulette pattern: read
-   window.innerWidth in the watcher and pick viewport-specific item
-   widths and travel distances (see RouletteGame.vue for reference). */
+   breaks end-of-spin alignment and round-to-round sync. */
 </style>
