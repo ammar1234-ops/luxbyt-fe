@@ -1,25 +1,10 @@
 <template>
-  <div class="crash-game">
+  <div class="crash-game" v-bind:class="{
+    'state-rolling': crashGame !== null && crashGame.state === 'rolling' && crashMultiplier > 150000,
+    'state-ended': crashGame !== null && crashGame.state === 'completed'
+  }">
     <div class="game-graph" ref="crashGraph">
       <canvas id="canvas-graph"></canvas>
-    </div>
-    <div class="game-info">
-      <div class="info-network">
-        <div class="network-point"></div>
-        <span>NETWORK STATUS</span>
-      </div>
-      <!-- <div class="info-profit">
-        <transition name="fade">
-          <div v-if="crashProfitInfo === true" class="profit-amount">
-            <img src="@/assets/img/coins.webp" alt="icon" />
-            250,000
-          </div>
-        </transition>
-        <button v-on:click="crashSetProfitInfo(!crashProfitInfo)">
-          <IconInfo />
-          MAX PROFIT
-        </button>
-      </div> -->
     </div>
     <div v-if="crashGame !== null" class="game-inner">
       <div v-if="crashGame.state === 'completed'" class="inner-completed">
@@ -54,7 +39,6 @@
         </transition>
       </div>
       <div v-else class="inner-waiting">
-        <div class="waiting-status">Preparing Round</div>
         <div class="waiting-timer">{{ crashText }}</div>
       </div>
     </div>
@@ -161,7 +145,7 @@ export default {
           this.crashMultiplier = 1.0001;
           this.crashStartMutiplier();
         } else if (data.state === "completed") {
-          CrashGraph.Engine.multi = 1.0001;
+          CrashGraph.Engine.multi = data.outcome / 100;
           CrashGraph.Engine.gameState = "ENDED";
 
           cancelAnimationFrame(this.crashRunRepeater);
@@ -213,306 +197,228 @@ export default {
 <style scoped>
 .crash-game {
   width: 100%;
-  height: 563px;
+  height: 600px;
   position: relative;
-  border-top-left-radius: 5px;
-  background: #000000A6;
-  box-shadow: inset 0px 0px 35px #000000A6;
+  border-radius: 14px;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
   container-type: inline-size;
   container-name: crash-game-container;
+}
+
+.crash-game::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: var(--hairline);
+  z-index: -2;
+}
+
+.crash-game::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-card);
+  border-radius: 13px;
+  z-index: -1;
+}
+
+.crash-game.state-rolling::before {
+  background: conic-gradient(transparent, rgba(255, 188, 0, 0.85), transparent 30%);
+  animation: crash-rotate-border 4s linear infinite;
+}
+
+.crash-game.state-ended::before {
+  background: var(--loss);
+  animation: none;
+}
+
+@keyframes crash-rotate-border {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .crash-game .game-graph {
   width: 100%;
   height: 100%;
   position: absolute;
-  top: 20px;
-  bottom: 5px;
-  left: 5px;
-  right: 5px;
-}
-
-
-.graph-crash {
-  height: 460px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .crash-game .game-info {
-  width: 100%;
   position: absolute;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  top: 15px;
-  left: 0;
-  padding: 0 20px;
+  gap: 8px;
+  top: 18px;
+  right: 24px;
+  z-index: 2;
 }
 
 .crash-game .info-network {
   display: flex;
   align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
 }
 
 .crash-game .info-network span {
-  font-size: 14px;
-
-  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-dim);
 }
 
 .crash-game .network-point {
-  width: 10px;
-  height: 10px;
-  margin-right: 10px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #d9d9d9;
-}
-
-.crash-game .info-profit {
-  display: flex;
-  align-items: center;
-}
-
-.crash-game .info-profit button {
-  display: flex;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 500;
-  color: #ffffffc7;
-}
-
-.crash-game .info-profit button svg {
-  margin-right: 8px;
-  width: 18px;
-  height: 18px;
-  fill: #ffffff99;
-  margin-bottom: 2px;
-}
-
-.crash-game .profit-amount {
-  display: flex;
-  align-items: center;
-  margin-right: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.crash-game .profit-amount.fade-enter-active,
-.crash-game .profit-amount.fade-leave-active {
-  transition: opacity 0.5s;
-}
-
-.crash-game .profit-amount.fade-enter-from,
-.crash-game .profit-amount.fade-leave-to {
-  opacity: 0;
-}
-
-.crash-game .profit-amount img {
-  width: 20px;
-  height: 20px;
-  margin-right: 6px;
+  background: var(--win);
+  box-shadow: 0 0 8px var(--win);
 }
 
 .crash-game .game-inner {
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-image: url("~@/assets/img/crash/crash-back.gif");
-  border-top-left-radius: 5px;
-  background-repeat: no-repeat;
-  background-size: cover;
-  overflow: hidden;
-  z-index: -1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .crash-game .inner-completed,
-.crash-game .inner-rolling,
+.crash-game .inner-rolling {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .crash-game .inner-waiting {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.crash-game .inner-rolling {
-  position: relative;
+  gap: 8px;
 }
 
 .crash-game .completed-multiplier,
 .crash-game .rolling-multiplier {
-  color: #ffbc00;
-  text-shadow: 0px 7px 15px #00000026;
-  font-size: 75px;
-  font-style: normal;
-  font-weight: 600;
+  color: var(--primary);
+  text-shadow: 0px 0px 30px rgba(255, 188, 0, 0.4);
+  font-size: 60px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+
+.crash-game .completed-multiplier {
+  color: var(--loss);
+  text-shadow: 0px 0px 30px rgba(255, 71, 87, 0.5);
 }
 
 .crash-game .completed-over,
 .crash-game .rolling-payout {
-  color: #ddd;
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.crash-game .completed-over {
+  color: var(--loss);
+  opacity: 0.85;
 }
 
 .crash-game .rolling-amount {
-  position: absolute;
   display: flex;
   align-items: center;
-  bottom: -6px;
-  left: 50%;
-  transform: translate(-50%, 100%);
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(46, 213, 115, 0.1);
+  border: 1px solid rgba(46, 213, 115, 0.25);
 }
 
 .crash-game .rolling-amount img {
-  width: 26px;
-  height: 26px;
-  margin-right: 10px;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
 }
 
 .crash-game .amount-value {
-  font-size: 16px;
-  font-weight: 600;
-  color: #bbbfd0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
 }
 
 .crash-game .amount-value span {
-  font-size: 24px;
-
-  color: #ffffff;
-}
-
-.crash-game .inner-waiting img {
-  margin-top: 25px;
-}
-
-.crash-game .waiting-status {
-  color: #ffbc00;
-  text-shadow: 0px 7px 15px #00000026;
-  font-size: 53px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--win);
 }
 
 .crash-game .waiting-timer {
-  font-size: 18px;
-
-  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--primary);
+  text-align: center;
 }
 
 @container main (max-width: 768px) {
   .crash-game {
-    /* height: 250px; */
-    border-radius: 10px;
+    height: 320px;
+    border-radius: 12px;
   }
 
-  .crash-game .game-graph {
-    top: 13px;
-    bottom: 3px;
-    left: 3px;
-    right: 3px;
-  }
-
-  .graph-crash {
-    height: 250px;
-  }
-
-  .crash-game .game-info {
-    top: 10px;
-    padding: 0 20px;
-  }
-
-  .crash-game .network-point {
-    width: 8px;
-    height: 8px;
-    margin-right: 10px;
-  }
-
-  .crash-game .info-profit button {
-    font-size: 11px;
-  }
-
-  .crash-game .info-profit button svg {
-    margin-right: 8px;
-    width: 13px;
-    height: 13px;
-    margin-bottom: 2px;
-  }
-
-  .crash-game .profit-amount {
-    margin-right: 10px;
-    font-size: 12px;
-  }
-
-  .crash-game .profit-amount img {
-    width: 14px;
-    height: 14px;
-    margin-right: 6px;
-  }
-
-  .crash-game .game-inner {
-    border-radius: 10px;
+  .crash-game .inner-completed,
+  .crash-game .inner-rolling {
+    top: 16px;
+    left: 18px;
   }
 
   .crash-game .completed-multiplier,
   .crash-game .rolling-multiplier {
-    font-size: 50px;
+    font-size: 42px;
   }
 
   .crash-game .completed-over,
   .crash-game .rolling-payout {
-    font-size: 16px;
+    font-size: 11px;
+    margin-top: 4px;
   }
 
   .crash-game .rolling-amount img {
-    width: 20px;
-    height: 20px;
-    margin-right: 10px;
-  }
-
-  .crash-game .amount-value {
-    font-size: 14px;
-    font-weight: 600;
-    color: #bbbfd0;
+    width: 14px;
+    height: 14px;
   }
 
   .crash-game .amount-value span {
-    font-size: 18px;
-  
-    color: #ffffff;
+    font-size: 13px;
   }
-
-  .crash-game .inner-waiting img {
-    margin-top: 25px;
-  }
-
 
   .crash-game .waiting-timer {
-    font-size: 14px;
-  }
-}
-
-@container main (max-width: 640px) {
-  .crash-game {
-    width: 100%;
-    height: 363px;
-  }
-
-}
-
-@container main (max-width: 550px) {
-  .crash-game .info-network span {
-    display: none;
-  }
-}
-
-@container crash-game-container (max-width: 500px) {
-  .crash-game .waiting-status {
-    font-size: 40px;
+    font-size: 22px;
   }
 }
 </style>

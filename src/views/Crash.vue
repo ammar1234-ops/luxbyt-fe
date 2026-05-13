@@ -12,8 +12,8 @@
         </div>
         <div v-else class="container-data" key="data">
           <div class="data-left">
-            <CrashGame />
             <CrashHistory />
+            <CrashGame />
           </div>
 
           <CrashControls />
@@ -63,14 +63,12 @@ export default {
 
 <style scoped>
 .crash {
-  /* width: 1300px; */
   width: 100%;
-  /* min-height: calc(100vh - 312px); */
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 70px 10px;
+  padding: 40px 16px;
 }
 
 .crash .title {
@@ -109,20 +107,26 @@ export default {
   /* padding: 15px; */
 }
 
+.crash .container-loading {
+  width: 100%;
+  gap: 16px;
+}
+
 .crash .loading-element {
-  height: 510px;
+  height: 600px;
   position: relative;
-  border-radius: 15px;
-  background: #060606;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
   overflow: hidden;
 }
 
 .crash .loading-element:nth-child(1) {
-  width: calc(100% - 290px);
+  flex: 1;
 }
 
 .crash .loading-element:nth-child(2) {
-  width: 275px;
+  width: 320px;
 }
 
 .crash .loading-element::after {
@@ -133,13 +137,13 @@ export default {
   top: 0;
   left: 0;
   animation-name: loading_animation;
-  animation-duration: 1s;
+  animation-duration: 1.2s;
   animation-timing-function: ease;
   animation-iteration-count: infinite;
   background: linear-gradient(to right,
-      #16121e00 0%,
-      #FFFFFF1A 50%,
-      #16121e00 100%);
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.04) 50%,
+      rgba(255, 255, 255, 0) 100%);
 }
 
 .crash .container-loading.fade-leave-active {
@@ -151,10 +155,11 @@ export default {
 }
 
 .crash .container-data {
+  width: 100%;
   display: flex;
   justify-content: space-between;
-
-  /* padding: 15px; */
+  gap: 16px;
+  margin-top: 40px;
 }
 
 .crash .container-data.fade-enter-active {
@@ -166,7 +171,11 @@ export default {
 }
 
 .crash .data-left {
-  width: calc(100% - 340px);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 @keyframes loading_animation {
@@ -190,21 +199,27 @@ export default {
 }
 
 @container main (max-width: 768px) {
-
+  .crash {
+    padding: 0 10px;
+  }
 
   .crash .container-loading,
   .crash .container-data {
     flex-direction: column;
-    /* padding: 10px; */
+    gap: 12px;
+    margin-top: 0px;
   }
 
   .crash .loading-element {
     width: 100% !important;
   }
 
+  .crash .loading-element:nth-child(1) {
+    height: 400px;
+  }
+
   .crash .loading-element:nth-child(2) {
-    height: 200px;
-    margin-top: 15px;
+    height: 240px;
   }
 
   .crash .data-left {

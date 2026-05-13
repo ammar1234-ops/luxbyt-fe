@@ -58,11 +58,11 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 10px;
-  padding: 10px 9px;
-  align-items: center;
-  border-radius: 10px;
-  background: #0d0d0d;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
 }
 
 .crash-bet-element:first-of-type {
@@ -72,25 +72,32 @@ export default {
 .crash-bet-element .element-user {
   display: flex;
   align-items: center;
-  color: #fff;
-  font-family: Poppins;
-  font-size: 13px;
-  font-style: normal;
+  min-width: 0;
+  color: var(--text-main);
+  font-family: "Inter", "Poppins", sans-serif;
+  font-size: 12px;
   font-weight: 500;
-  line-height: normal;
-  letter-spacing: -0.26px;
+  letter-spacing: -0.1px;
+}
+
+.crash-bet-element .element-user span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 110px;
 }
 
 .crash-bet-element .user-avatar {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
   margin-right: 8px;
   border-radius: 50%;
-  border: 1px solid #9e9e9e;
+  border: 1px solid var(--hairline);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .crash-bet-element .user-avatar .avatar-image {
@@ -101,13 +108,14 @@ export default {
 .crash-bet-element .element-info {
   display: flex;
   align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .crash-bet-element .info-multiplier {
-  margin-right: 8px;
   font-size: 12px;
-
-  color: #dbba56;
+  font-weight: 600;
+  color: var(--win);
 }
 
 .crash-bet-element .info-amount {
@@ -116,21 +124,20 @@ export default {
 }
 
 .crash-bet-element .info-amount img {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
   margin-right: 4px;
-  margin-bottom: 2px;
 }
 
 .crash-bet-element .amount-value {
-  font-size: 8px;
-  font-weight: 600;
-  color: #bbbfd0;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
 }
 
 .crash-bet-element .amount-value span {
   font-size: 12px;
-
-  color: #ffffff;
+  font-weight: 600;
+  color: var(--text-main);
 }
 </style>

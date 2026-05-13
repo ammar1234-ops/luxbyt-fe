@@ -28,38 +28,49 @@ export default {
 <style scoped>
 .crash-history {
   width: 100%;
-  height: 42px;
+  height: 44px;
   position: relative;
-  margin-top: 5px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
   overflow: hidden;
+}
+
+.crash-history::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(13, 13, 13, 0), var(--bg-card));
 }
 
 .crash-history .history-list {
   display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  overflow: hidden;
 }
 
 .crash-history .list-enter-active {
-  transition: all 0.5s;
+  transition: all 0.4s;
 }
 
 .crash-history .list-enter {
   opacity: 0;
-  transform: translateX(-15px);
-}
-
-@media only screen and (max-width: 1140px) {
-  .crash-history {
-    margin-top: 10px;
-  }
+  transform: translateX(-10px);
 }
 
 @media only screen and (max-width: 640px) {
   .crash-history {
-    height: 30px;
-    margin-top: 10px;
-  }
-  .crash-history::after {
-    width: 100px;
+    height: 38px;
+    padding: 0 10px;
   }
 }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <div class="crash-controls">
-    <div class="title">Welcome!</div>
+    <div class="title">Place Your Bet</div>
     <!-- <div class="controls-mode">
       <button
         v-on:click="crashSetMode('manual')"
@@ -507,385 +507,240 @@ export default {
 
 <style scoped>
 .crash-controls {
-  width: 335px;
-  /* height: 510px; */
-  padding: 15px 10px;
-  border-bottom-right-radius: 5px;
-  border-top-right-radius: 5px;
-  background: #0d0d0d;
-}
-
-.crash-controls .controls-mode {
-  width: 100%;
+  width: 320px;
+  padding: 20px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.crash-controls .controls-mode button {
-  width: calc(50% - 7px);
-  height: 45px;
-  position: relative;
-  filter: drop-shadow(0px 1px 3px #1a1a1a);
-  transition: all 0.3s ease;
-}
-
-.controls-mode button:hover {
-  transition-duration: 0.1s;
-  opacity: 0.8;
-}
-
-.crash-controls .controls-mode button::before {
-  content: "";
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: #060606;
-  clip-path: polygon(9px 0,
-      calc(100% - 9px) 0,
-      100% 25%,
-      100% 75%,
-      calc(100% - 9px) 100%,
-      9px 100%,
-      0 75%,
-      0 25%);
-}
-
-.crash-controls .controls-mode button::after {
-  content: "";
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  background-color: #1a1a1a;
-  clip-path: polygon(9px 0,
-      calc(100% - 9px) 0,
-      100% 25%,
-      100% 75%,
-      calc(100% - 9px) 100%,
-      9px 100%,
-      0 75%,
-      0 25%);
-}
-
-.crash-controls .controls-mode button .button-inner {
-  display: flex;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background-color: #060606;
-  clip-path: polygon(9px 0,
-      calc(100% - 9px) 0,
-      100% 25%,
-      100% 75%,
-      calc(100% - 9px) 100%,
-      9px 100%,
-      0 75%,
-      0 25%);
-  z-index: 1;
-
-  width: 168px;
-  height: 63.47px;
-  display: flex;
-  align-items: center;
-  border-radius: 20px;
-  padding: 0 16px;
-  font-size: 14px;
-  color: #fff;
-  background-image: linear-gradient(to bottom, #060606);
-  text-align: center;
-  box-shadow: 0 0 10px 3px #ffbc0033;
-  transition: all 0.3s ease;
-}
-
-.crash-controls .controls-mode button.button-active .button-inner {
-  background: #060606;
-}
-
-.crash-controls .controls-mode button .button-inner span {
-  font-size: 14px;
-
-  color: #cabfdd;
-}
-
-.crash-controls .controls-mode button.button-active .button-inner span {
-  background: #ffbc00;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-fill-color: transparent;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
 }
 
 .title {
-  /* Welcome! */
-  justify-self: center;
-  width: 127px;
-  height: 37px;
-  left: calc(50% - 127px / 2 - 0.38px);
-  top: 11.72px;
-
-  font-family: "Poppins";
-  font-style: normal;
+  font-family: "Poppins", "Inter", sans-serif;
   font-weight: 600;
-  font-size: 24.4879px;
-  line-height: 37px;
-  /* identical to box height */
-  text-transform: capitalize;
-
-  background: #ffbc00;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-fill-color: transparent;
+  font-size: 16px;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  letter-spacing: -0.2px;
 }
 
-.crash-controls .controls-amount-title {
-  color: #ffffff;
-  font-family: Poppins;
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 300;
-  line-height: normal;
-  letter-spacing: -0.45px;
+.crash-controls .controls-amount-title,
+.crash-controls .controls-cashout-title {
+  color: var(--text-dim);
+  font-family: "Inter", "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .crash-controls .controls-cashout-title {
-  margin-top: 15px;
-  color: #ffffff;
-  font-family: Poppins;
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 300;
-  line-height: normal;
-  letter-spacing: -0.45px;
+  margin-top: 14px;
 }
 
 .crash-controls .controls-amount,
 .crash-controls .controls-cashout {
   width: 100%;
-  height: 43px;
+  height: 44px;
   position: relative;
-  margin-top: 5px;
-  /* background-color: #181420; */
-  border-radius: 5px;
-  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg-dark);
+  border: 1px solid var(--hairline);
+  transition: border-color 0.15s ease;
+}
+
+.crash-controls .controls-amount:focus-within,
+.crash-controls .controls-cashout:focus-within {
+  border-color: rgba(255, 188, 0, 0.4);
 }
 
 .crash-controls .controls-amount input,
 .crash-controls .controls-cashout input {
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  padding: 0 90px 0 15px;
-  font-size: 15px;
+  width: 100%;
+  height: 100%;
+  padding: 0 110px 0 36px;
+  font-size: 14px;
   font-weight: 600;
-  color: #ffffff;
-  background-color: #060606;
-  border-radius: 5px;
+  color: var(--text-main);
+  background: transparent;
+  border: none;
+  outline: none;
+  border-radius: 10px;
 }
 
-.crash-controls .controls-amount input {
-  padding: 0 110px 0 33px;
+.crash-controls .controls-cashout input {
+  padding: 0 90px 0 14px;
 }
 
 .crash-controls .controls-amount input::placeholder,
 .crash-controls .controls-cashout input::placeholder {
-  color: #535d5f;
+  color: #4a4d5e;
+  font-weight: 500;
 }
 
-.crash-controls .amount-buttons,
-.crash-controls .cashout-buttons {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  top: 50%;
-  right: 5px;
-  transform: translate(0, -50%);
+.crash-controls .controls-amount input:disabled,
+.crash-controls .controls-cashout input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.crash-controls .amount-buttons button,
-.crash-controls .cashout-buttons button {
-  width: 47px;
-  height: 33px;
-  border-radius: 3px;
-  background: #1a1a1a;
-
-  background-blend-mode: plus-lighter, normal;
-  transition: all 0.2s;
-}
-
-.crash-controls .cashout-buttons button img {
-  width: 18px;
-  height: 18px;
-  margin-top: 4px;
-}
-
-.crash-controls .cashout-buttons button:first-of-type img {
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
-}
-
-.crash-controls .amount-buttons button:first-of-type,
-.crash-controls .cashout-buttons button:first-of-type {
-  margin-right: 5px;
-}
-
-.crash-controls .amount-buttons button .button-inner,
-.crash-controls .cashout-buttons button .button-inner {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: #fff;
-  border-radius: 3px;
-  /* background: linear-gradient(
-      302deg,
-      #FFFFFF00 50.11%,
-      #FFFFFF00 100%
-    ),
-    #2b2339; */
-  /* background-blend-mode: plus-lighter, normal; */
-}
-
-.crash-controls .amount-buttons button.button-max .button-inner {
-  font-size: 10px;
-}
-
-.crash-controls .controls-amount img {
+.crash-controls .controls-amount > img {
   width: 16px;
   height: 16px;
   position: absolute;
   top: 50%;
-  left: 10px;
-  transform: translate(0, -50%);
+  left: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.crash-controls .cashout-buttons {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+}
+
+.crash-controls .cashout-buttons button {
+  width: 44px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.crash-controls .cashout-buttons button:hover:not(:disabled) {
+  background: rgba(255, 188, 0, 0.12);
+  color: var(--primary);
+}
+
+.crash-controls .cashout-buttons button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.crash-controls .cashout-buttons button img {
+  width: 14px;
+  height: 14px;
+}
+
+.crash-controls .cashout-buttons button .button-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .crash-controls .controls-manual {
   display: flex;
   flex-direction: column;
   width: 100%;
-  margin-top: 20px;
-  justify-content: center;
-  align-items: center;
+  margin-top: 18px;
 }
 
-.crash-controls .controls-manual button.button-cashout,
-.crash-controls .controls-manual button.button-bet {
-  min-width: 180px;
-  width: calc(100% - 10px);
-  height: 60px;
+.crash-controls .controls-manual button.button-bet,
+.crash-controls .controls-manual button.button-cashout {
+  width: 100%;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffbc00;
-  border-radius: 19.8742px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #0a0a0a;
+  background: var(--primary);
+  transition: background 0.15s ease, transform 0.1s ease;
 }
 
-.crash-controls .controls-manual button.button-bet:hover {
-  background: #ffbc00;
+.crash-controls .controls-manual button.button-bet:hover:not(:disabled),
+.crash-controls .controls-manual button.button-cashout:hover:not(:disabled) {
+  background: var(--secondary);
 }
 
-.crash-controls .controls-manual button.button-bet svg {
-  position: relative;
-  display: flex;
+.crash-controls .controls-manual button.button-bet:active:not(:disabled),
+.crash-controls .controls-manual button.button-cashout:active:not(:disabled) {
+  transform: scale(0.99);
 }
 
-.crash-controls .controls-manual button.button-bet div {
-  margin-left: 10px;
-  align-self: center;
-  position: relative;
-  display: flex;
-  color: white;
-  font-size: x-large;
-  margin-right: 10px;
-}
-
-.crash-controls .controls-manual button.button-bet:disabled {
+.crash-controls .controls-manual button.button-bet:disabled,
+.crash-controls .controls-manual button.button-cashout:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
-.crash-controls .controls-manual button.button-cashout .button-inner {
-  width: 290px;
-
-  height: 68.14px;
-  color: white;
-  font-size: x-large;
-  box-shadow: 0px 0px 10.6469px 3.19407px #ffbc0033;
-  text-shadow: 0px 3.833px 3.833px #0000003B;
-  backdrop-filter: blur(9.93711px);
-  /* Note: backdrop-filter has minimal browser support */
-  border-radius: 19.8742px;
-  align-content: center;
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-  /* background: linear-gradient(
-    180deg,
-    #3BFBF1D9 0%,
-    #235495D9 100%
-  );
-   */
-  background: linear-gradient(180deg, #f8fb3b 0%, #956723 100%);
-  box-shadow: 0px 0px 10.6469px 3.19407px #F8FB3BAB;
-  width: 100%;
-  height: 100%;
+.crash-controls .controls-manual button.button-bet svg {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
 }
 
-.crash-controls .controls-manual button.button-cashout .button-inner:hover {
-  /* background: #dbba56; */
-  background: #e4be4c;
+.crash-controls .controls-manual button.button-bet .button-inner,
+.crash-controls .controls-manual button.button-cashout .button-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0a0a0a;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  backdrop-filter: none;
+  letter-spacing: 0.3px;
+}
+
+.crash-controls .controls-manual button.button-cashout .button-inner {
+  width: auto;
+  height: auto;
 }
 
 .crash-controls .manual-bets {
   width: 100%;
   margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
 }
 
 .crash-controls .bets-header {
-  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .crash-controls .header-player {
   display: flex;
   align-items: center;
-  font-size: 10px;
-
-  color: #f7f8f8;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim);
 }
 
 .crash-controls .header-player svg {
-  width: 19px;
-  height: 17px;
-  margin-right: 8px;
-  fill: #f7f8f8;
+  width: 14px;
+  height: 14px;
 }
 
 .crash-controls .header-player svg path {
-  fill: #f7f8f8;
+  fill: var(--text-dim);
 }
 
 .crash-controls .header-player span {
-  margin-left: 5px;
-  color: #f7f8f8;
-  margin-top: 2px;
+  color: var(--text-main);
+  font-weight: 600;
 }
 
 .crash-controls .header-amount {
@@ -894,42 +749,35 @@ export default {
 }
 
 .crash-controls .header-amount img {
-  width: 15px;
-  height: 15px;
-  margin-right: 6px;
-  margin-bottom: 2px;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
 }
 
 .crash-controls .amount-value {
-  font-size: 8px;
-  font-weight: 600;
-  color: #bbbfd0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
 }
 
 .crash-controls .amount-value span {
-  font-size: 12px;
-
-  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
 .crash-controls .bets-content {
   width: 100%;
-  position: relative;
-  margin-top: 0px;
 }
 
 .crash-controls .content-list {
   width: 100%;
-  height: 100%;
+  max-height: 240px;
   overflow-x: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
   scroll-behavior: smooth;
-}
-
-.crash-controls .content-list::-webkit-scrollbar-track {
-  background-color: transparent;
 }
 
 .crash-controls .content-list::-webkit-scrollbar {
@@ -939,19 +787,18 @@ export default {
 
 .crash-controls .controls-auto {
   width: 100%;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .crash-controls .auto-adjust,
 .crash-controls .auto-stop {
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  gap: 8px;
 }
 
 .crash-controls .auto-stop {
-  margin-top: 20px;
+  margin-top: 12px;
 }
 
 .crash-controls .adjust-win,
@@ -959,14 +806,16 @@ export default {
 .crash-controls .stop-profit,
 .crash-controls .stop-lose,
 .crash-controls .auto-count {
-  width: calc(50% - 3px);
-  height: 51px;
+  flex: 1;
+  height: 44px;
   position: relative;
+  border-radius: 10px;
+  background: var(--bg-dark);
+  border: 1px solid var(--hairline);
 }
 
 .crash-controls .auto-count {
-  width: 100%;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 
 .crash-controls .adjust-win input,
@@ -974,20 +823,20 @@ export default {
 .crash-controls .stop-profit input,
 .crash-controls .stop-lose input,
 .crash-controls .auto-count input {
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  padding: 0 0 0 15px;
-  font-size: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 0 14px;
+  font-size: 13px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-main);
+  background: transparent;
+  border: none;
+  outline: none;
 }
 
 .crash-controls .stop-profit input,
 .crash-controls .stop-lose input {
-  padding: 0 0 0 26px;
+  padding: 0 14px 0 30px;
 }
 
 .crash-controls .adjust-win input::placeholder,
@@ -996,24 +845,38 @@ export default {
 .crash-controls .stop-lose input::placeholder,
 .crash-controls .auto-count input::placeholder {
   font-size: 11px;
-  color: #5e768e;
+  color: #4a4d5e;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
 }
 
 .crash-controls .stop-profit img,
 .crash-controls .stop-lose img {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   position: absolute;
   top: 50%;
-  left: 10px;
-  transform: translate(0, -50%);
+  left: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .crash-controls .controls-auto button.button-auto,
 .crash-controls .controls-auto button.button-stop {
   width: 100%;
-  height: 50px;
-  margin-top: 26px;
+  height: 48px;
+  margin-top: 16px;
+  border-radius: 10px;
+  background: var(--primary);
+  transition: background 0.15s ease;
+}
+
+.crash-controls .controls-auto button.button-auto:hover {
+  background: var(--secondary);
+}
+
+.crash-controls .controls-auto button.button-stop {
+  background: var(--loss);
 }
 
 .crash-controls .controls-auto button.button-auto .button-inner,
@@ -1023,82 +886,22 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 14px;
-
-  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #0a0a0a;
 }
 
 .crash-controls .controls-auto button.button-stop .button-inner {
-  background: linear-gradient(255deg, #fca311 0%, #ffb703 100%);
+  background: transparent;
+  color: #ffffff;
 }
 
 @container main (max-width: 768px) {
-  .title {
-    display: none;
-  }
-
   .crash-controls {
     width: 100%;
-    height: auto;
-    margin-top: 15px;
-    border-radius: 10px;
-    padding: 12px 10px;
-  }
-
-  .crash-controls .controls-amount-title {
-    font-size: 13px;
-  }
-
-  .crash-controls .controls-cashout-title {
-    font-size: 13px;
-  }
-
-  .crash-controls .controls-amount,
-  .crash-controls .controls-cashout {
-    height: 38px;
-    margin-top: 2px;
-  }
-
-  .crash-controls .controls-amount input,
-  .crash-controls .controls-cashout input {
-    width: calc(100% - 2px);
-    height: calc(100% - 2px);
-    padding: 0 90px 0 15px;
-    font-size: 11px;
-  }
-
-  .crash-controls .controls-amount input {
-    padding: 0 110px 0 33px;
-  }
-
-  .crash-controls .amount-buttons button,
-  .crash-controls .cashout-buttons button {
-    width: 42px;
-    height: 32px;
-  }
-
-  .crash-controls .cashout-buttons button img {
-    width: 14px;
-    height: 14px;
-  }
-
-  .crash-controls .cashout-buttons button:first-of-type img {
-    width: 14px;
-    height: 14px;
-  }
-
-  .crash-controls .controls-manual button.button-cashout .button-inner {
-    font-size: 12px;
-  }
-
-  .crash-controls .controls-manual button.button-bet .button-inner {
-    font-size: 12px;
-  }
-}
-
-@container main (max-width: 768px) {
-  .crash-controls .controls-manual button.button-bet {
-    min-width: 100%;
+    padding: 16px;
   }
 }
 </style>

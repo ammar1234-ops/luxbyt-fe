@@ -44,16 +44,16 @@ function style(theme, width) {
   }
   var fillStyle = combineTheme({
     white: "black",
-    black: "#b0b3c1",
+    black: "#7a7f99",
   });
   return {
     fontSizeNum: fontSizeNum,
     fontSizePx: fontSizePx,
     axis: {
       lineWidth: 1,
-      font: "10px Verdana",
+      font: "11px 'Inter', 'Poppins', sans-serif",
       textAlign: "center",
-      strokeStyle: "white",
+      strokeStyle: "rgba(255, 255, 255, 0.04)",
       fillStyle: fillStyle,
     },
     data: combineState({
@@ -98,11 +98,6 @@ let Engine = {
   visualMode: "chart",
 };
 
-var XTICK_LABEL_OFFSET = 20;
-var XTICK_MARK_LENGTH = -4;
-var YTICK_LABEL_OFFSET = 11;
-var YTICK_MARK_LENGTH = -4;
-
 function getEmHeight(font) {
   var sp = document.createElement("span");
   sp.style.font = font;
@@ -136,9 +131,6 @@ function Graph() {
   this.ctx = null;
   this.animRequest = null;
   this.renderBound = this.render.bind(this);
-
-  this.imageObj = new Image();
-  this.imageObj.src = require("@/assets/img/crash/rocket.webp");
 }
 
 Graph.prototype.startRendering = function (canvasNode, config) {
@@ -198,14 +190,13 @@ Graph.prototype.configPlotSettings = function (config, forceUpdate) {
     getEmHeight(this.style.axis.font) *
       (config.controlsSize === "small" ? 1.75 : 4) +
     25;
-  this.xStart = 35;
-  this.yStart = 50;
-  this.plotWidth = this.canvasWidth - this.xStart - 30;
-    this.plotHeight = this.canvasHeight - this.yStart - 20;
-  this.XDA = 800;
-
-  this.YDA = this.canvasWidth >= 768 ? 725 : 500;
-  // this.YDA =400;
+  var isMobile = this.canvasWidth < 768;
+  this.xStart = isMobile ? 30 : 60;
+  this.yStart = isMobile ? 50 : 80;
+  this.plotWidth = this.canvasWidth - this.xStart - (isMobile ? 60 : 100);
+  this.plotHeight = this.canvasHeight - this.yStart - (isMobile ? 50 : 80);
+  this.XDA = 5000;
+  this.YDA = 200;
 };
 
 Graph.prototype.calculatePlotValues = function () {
@@ -230,13 +221,10 @@ Graph.prototype.trY = function (p) {
 };
 
 Graph.prototype.render = function () {
-  const smoothWidth = this.canvasWidth >= 400 ? 400 : this.canvasWidth;
-  const smoothHeight = this.canvasHeight >= 768 ? 768 : this.canvasHeight;
-
   this.calculatePlotValues();
   this.clean();
   this.ctx.save();
-  this.ctx.translate(this.xStart, smoothHeight - this.yStart);
+  this.ctx.translate(this.xStart, this.canvasHeight - this.yStart);
   this.drawAxes();
   this.drawGraph();
   this.ctx.restore();
@@ -250,48 +238,73 @@ Graph.prototype.clean = function () {
 };
 
 Graph.prototype.drawGraph = function () {
-  var style = this.style.graph;
   var ctx = this.ctx;
 
-  if (Engine.gameState == "IN_PROGRESS") {
-    Object.assign(ctx, style.progress);
-  } else {
-    Object.assign(ctx, style.ended);
+  var isEnded = Engine.gameState === "ENDED";
+  var lineColor = isEnded ? "#ff4757" : "#ffbc00";
+  var glowColor = isEnded ? "rgba(255, 71, 87, 0.55)" : "rgba(255, 188, 0, 0.45)";
+  var fillTop = isEnded ? "rgba(255, 71, 87, 0.32)" : "rgba(255, 188, 0, 0.28)";
+  var fillBottom = isEnded ? "rgba(255, 71, 87, 0)" : "rgba(255, 188, 0, 0)";
+
+  var step = Math.max(0.5, 2 / this.XScale);
+
+  var points = [];
+  var t;
+  for (t = this.XBEG; t < this.growth; t += step) {
+    points.push([this.trX(t), this.trY(100 * Math.pow(Math.E, 0.00006 * t))]);
   }
+  points.push([
+    this.trX(this.growth),
+    this.trY(100 * Math.pow(Math.E, 0.00006 * this.growth)),
+  ]);
+  var lastX = points[points.length - 1][0];
+  var lastY = points[points.length - 1][1];
 
-  // var step = Math.floor(38 / this.XScale); 
-  var step = Math.floor(35 / this.XScale); 
-  
-  
-
-  ctx.lineWidth = 3;
-  var grad = ctx.createLinearGradient(25, 25, 125, 5);
-  grad.addColorStop(0, "#ffbc00");
-  grad.addColorStop(1, "#74A338");
-
-  ctx.strokeStyle = grad;
+  ctx.save();
+  var fillGrad = ctx.createLinearGradient(0, this.trY(this.YPayoutEnd), 0, 0);
+  fillGrad.addColorStop(0, fillTop);
+  fillGrad.addColorStop(1, fillBottom);
+  ctx.fillStyle = fillGrad;
   ctx.beginPath();
-  for (var t = this.XBEG; t < this.growth; t += step) {
-    var x = this.trX(t);
-    var y = this.trY(100 * calcGamePayout(t));
-    ctx.lineTo(x, y);
+  ctx.moveTo(points[0][0], 0);
+  for (var i = 0; i < points.length; i++) {
+    ctx.lineTo(points[i][0], points[i][1]);
+  }
+  ctx.lineTo(lastX, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.lineWidth = 3;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.shadowColor = glowColor;
+  ctx.shadowBlur = 14;
+  ctx.strokeStyle = lineColor;
+  ctx.beginPath();
+  ctx.moveTo(points[0][0], points[0][1]);
+  for (var j = 1; j < points.length; j++) {
+    ctx.lineTo(points[j][0], points[j][1]);
   }
   ctx.stroke();
-  const _x0 = this.trX(t - step * 3);
-  const _y0 = this.trY(100 * calcGamePayout(t - step * 3));
-
-  var angle = Math.atan2(_y0 - y, _x0 - x);
-  ctx.save();
-  ctx.translate(x, y);
-    ctx.rotate(angle + 0.5 * Math.PI);
-  const width = this.canvasWidth >= 450 ? 180 : 130;
-  const height = this.canvasWidth >= 450 ? 180 : 130;
-  const posX = this.canvasWidth >= 450 ? 90 : 65;
-  const posY = this.canvasWidth >= 450 ? 160 : 95;
-  if (Engine.gameState === "IN_PROGRESS") {
-    ctx.drawImage(this.imageObj, 0 - posX, 0 - posY, width, height);
-  }
   ctx.restore();
+
+  if (Engine.gameState === "IN_PROGRESS" || isEnded) {
+    ctx.save();
+    ctx.shadowColor = glowColor;
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = lineColor;
+    ctx.beginPath();
+    ctx.arc(lastX, lastY, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(lastX, lastY, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
 };
 
 Graph.prototype.drawAxes = function () {
@@ -299,37 +312,45 @@ Graph.prototype.drawAxes = function () {
   Object.assign(ctx, this.style.axis);
 
   var payoutSeparation = tickSeparation(this.yMinTickSeparation / this.YScale);
-  var timeSeparation = tickSeparation(this.xMinTickSeparation / this.XScale);
+  var timeSeparation = Math.max(1000, tickSeparation(this.xMinTickSeparation / this.XScale));
 
   var x, y, payout, time;
-  ctx.beginPath();
 
+  ctx.save();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
   payout = this.YPayoutBeg + payoutSeparation;
   for (; payout < this.YPayoutEnd; payout += payoutSeparation) {
     y = this.trY(payout);
     ctx.moveTo(0, y);
-    ctx.lineTo(XTICK_MARK_LENGTH, y);
+    ctx.lineTo(this.plotWidth, y);
   }
-
   time = timeSeparation;
   for (; time < this.YBEG; time += timeSeparation) {
     x = this.trX(time);
     ctx.moveTo(x, 0);
-    ctx.lineTo(x, -YTICK_MARK_LENGTH);
+    ctx.lineTo(x, -this.plotHeight);
   }
-
   ctx.stroke();
+  ctx.restore();
 
+  ctx.fillStyle = "#5e6478";
+  ctx.font = "11px 'Inter', 'Poppins', sans-serif";
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "left";
   payout = this.YPayoutBeg + payoutSeparation;
   for (; payout < this.YPayoutEnd; payout += payoutSeparation) {
     y = this.trY(payout);
-    ctx.fillText(payout / 100 + "x", -XTICK_LABEL_OFFSET, y);
+    ctx.fillText(payout / 100 + "x", this.plotWidth + 14, y);
   }
 
-  time = 0;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  time = timeSeparation;
   for (; time < this.YBEG; time += timeSeparation) {
     x = this.trX(time);
-    ctx.fillText(time / 1000 + "s", x, YTICK_LABEL_OFFSET);
+    ctx.fillText(time / 1000 + "s", x, 14);
   }
 };
 
@@ -346,26 +367,8 @@ Graph.prototype.drawGameData = function () {
   }
 };
 
-function calcGamePayout(m) {
-  return Math.floor(100 * Math.pow(Math.E, 0.00006 * m)) / 100;
-}
-
 function calcGrowthFromMulti(multi) {
   return Math.log(multi) / Math.log(Math.E) / 0.00006;
-}
-
-function formatDecimals(n, decimals) {
-  if (typeof decimals === "undefined") {
-    if (n % 100 === 0) {
-      decimals = 0;
-    } else {
-      decimals = 2;
-    }
-  }
-  return n
-    .toFixed(decimals)
-    .toString()
-    .replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1,");
 }
 
 module.exports = {

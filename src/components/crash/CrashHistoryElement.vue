@@ -32,88 +32,57 @@ export default {
 
 <style scoped>
 button.crash-history-element {
-  width: 70px;
-  height: 42px;
-  position: relative;
+  height: 28px;
+  padding: 0 12px;
   flex-shrink: 0;
-  margin-right: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.15s ease, background 0.15s ease;
 }
 
-button.crash-history-element:last-of-type {
-  margin-right: 0;
+button.crash-history-element:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 button.crash-history-element .element-inner {
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  position: absolute;
   display: flex;
-  justify-content: center;
   align-items: center;
-  top: 1px;
-  left: 1px;
-  border-radius: 5px;
-  /* border-top: 1px solid var(--linear-2-paints, #b6b6b6);
-  border-right: 0.5px solid var(--linear-2-paints, #b6b6b6);
-  border-bottom: 0.5px solid var(--linear-2-paints, #b6b6b6);
-  border-left: 1px solid var(--linear-2-paints, #b6b6b6); */
-  opacity: 0.5;
-  background: linear-gradient(to top,
-      #9731FD00 28.88%,
-      #000000A9 100%),
-    #91a59833;
-  z-index: 1;
-}
-
-button.crash-history-element.element-high .element-inner {
-  border-radius: 5px;
-  /* border-top: 1px solid var(--linear-2-paints, #fd3b31);
-  border-right: 0.5px solid var(--linear-2-paints, #fd3b31);
-  border-bottom: 0.5px solid var(--linear-2-paints, #fd3b31);
-  border-left: 1px solid var(--linear-2-paints, #fd3b31); */
-  background: linear-gradient(to top,
-      #FD3B3100 28.88%,
-      #FD3B3133 100%),
-    #383e31;
-  opacity: 1;
-}
-
-button.crash-history-element.element-mid .element-inner {
-  border-radius: 5px;
-  /* border-top: 1px solid var(--linear-2-paints, #31fd42);
-  border-right: 0.5px solid var(--linear-2-paints, #31fd42);
-  border-bottom: 0.5px solid var(--linear-2-paints, #31fd42);
-  border-left: 1px solid var(--linear-2-paints, #31fd42); */
-  background: linear-gradient(to top,
-      #9731FD00 28.88%,
-      #000000A9 100%),
-    #13ac4633;
-  opacity: 1;
+  justify-content: center;
 }
 
 button.crash-history-element .element-inner span {
-  font-size: 16px;
-
-  color: #869da5;
-}
-
-button.crash-history-element.element-high .element-inner span {
-  color: #e6bc4e;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--loss);
+  letter-spacing: -0.2px;
 }
 
 button.crash-history-element.element-mid .element-inner span {
-  color: #33c16c;
+  color: var(--win);
+}
+
+button.crash-history-element.element-high {
+  background: rgba(255, 188, 0, 0.08);
+  border-color: rgba(255, 188, 0, 0.25);
+}
+
+button.crash-history-element.element-high .element-inner span {
+  color: var(--primary);
 }
 
 @media only screen and (max-width: 640px) {
   button.crash-history-element {
-    width: 60px;
-    height: 29px;
-    margin-right: 3px;
+    height: 24px;
+    padding: 0 10px;
   }
 
   button.crash-history-element .element-inner span {
-    font-size: 12px;
+    font-size: 11px;
   }
 }
 </style>
