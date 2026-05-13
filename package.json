@@ -27,6 +27,7 @@
     "@vue/cli-plugin-router": "~4.5.3",
     "@vue/cli-plugin-vuex": "~4.5.3",
     "@vue/cli-service": "~4.5.3",
+    "javascript-obfuscator": "^4.1.0",
     "vue-template-compiler": "^2.6.11"
   },
   "browserslist": [
