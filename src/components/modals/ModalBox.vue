@@ -12,7 +12,7 @@
         </button>
         <div class="box-header">
             <div class="header-info">
-                <img v-bind:src="unboxImagePath + '/public/img/' + modalsData.box.slug + '.webp'" />
+                <img v-bind:src="modalsData.box.image" />
                 <div class="info-text">
                     <div class="text-name">{{ modalsData.box.name }}</div>
                     <div class="text-amount">
@@ -46,9 +46,7 @@ export default {
         UnboxItemElement
     },
     data() {
-        return {
-            unboxImagePath: process.env.VUE_APP_BACKEND_URL
-        }
+        return {}
     },
     methods: {
         ...mapActions([

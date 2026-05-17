@@ -4,7 +4,7 @@
         <transition-group class="cases-stack" name="list" tag="div">
             <button class="case-box" v-for="(box, index) in battlesGetBoxes" v-bind:key="box.pos" v-on:click="
                 battlesBoxButton(box.box)" v-bind:class="{ 'active': index + 1 === battlesGetRound }">
-                <img v-bind:src="unboxImagePath + '/public/img/' + box.box.slug + '.webp'" />
+                <img v-bind:src="box.box.image" />
             </button>
         </transition-group>
 
@@ -30,9 +30,7 @@ export default {
     },
     props: ['game', 'boxes'],
     data() {
-        return {
-            unboxImagePath: process.env.VUE_APP_BACKEND_URL,
-        }
+        return {}
     },
     methods: {
         ...mapActions([

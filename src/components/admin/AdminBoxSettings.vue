@@ -12,7 +12,7 @@
         <div class="settings-element element-number">
             <div class="element-name">SET Image</div>
             <div class="element-input">
-                <img class="item-img" v-bind:src="unboxImagePath + '/public/img/' + slug + '.webp'" />
+                <img class="item-img" v-bind:src="image || modalsData.item.image" />
                 <input v-on:change="itemImageChange" id="image" type="file" accept="image/*" />
                 <button v-on:click="adminBoxImageButton()" v-bind:disabled="socketSendLoading !== null">
                     <div class="button-inner">UPDATE</div>
@@ -103,14 +103,13 @@ export default {
     },
     data() {
         return {
-            unboxImagePath: process.env.VUE_APP_BACKEND_URL,
             amount: null,
             categories: null,
             items: null,
             name: null,
             state: null,
             type: null,
-            slug: null,
+            image: null,
             itemList: null,
             selectedItemList: null
         }
@@ -282,7 +281,6 @@ export default {
                 } else {
                     this.type = this.modalsData.item.type;
                 }
-                this.slug = this.modalsData.item.slug;
                 this.amount = (Math.floor(this.modalsData.item.amount / 10) / 100).toFixed(2);
                 this.itemList = this.modalsData.itemList;
             },

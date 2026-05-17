@@ -8,7 +8,7 @@
     </div>
     <div class="element-image" v-on:click="
       battlesBoxButton(box)">
-      <img v-bind:src="unboxImagePath + '/public/img/' + box.slug + '.webp'" />
+      <img v-bind:src="box.image" />
     </div>
 
     <div class="select-amount">
@@ -51,9 +51,7 @@ export default {
   name: "BattlesBoxElement",
   props: ["box"],
   data() {
-    return {
-      unboxImagePath: process.env.VUE_APP_BACKEND_URL,
-    };
+    return {};
   },
   methods: {
     ...mapActions([
