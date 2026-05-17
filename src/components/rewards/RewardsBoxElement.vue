@@ -3,7 +3,7 @@
         v-on:click="setFreeCase">
 
         <div class="element-image">
-            <img v-bind:src="unboxImagePath + '/public/img/' + box.slug + '.webp'" />
+            <img v-bind:src="box.image" />
             <!-- <img src="@/assets/img/billionaire.webp" alt="case" /> -->
         </div>
 
@@ -42,7 +42,6 @@ export default {
     ],
     data() {
         return {
-            unboxImagePath: process.env.VUE_APP_BACKEND_URL,
             modalCountdownText: null,
             modalCountdownRepeater: null
         }

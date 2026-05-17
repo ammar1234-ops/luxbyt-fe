@@ -3,7 +3,7 @@
         <div class="element-section section-name">
             <div class="section-title">NAME</div>
             <div class="section-content">
-                <img v-bind:src="unboxImagePath + '/public/img/' + box.slug + '.webp'" />
+                <img v-bind:src="box.image" />
                 {{ box.name }}
             </div>
         </div>
@@ -44,9 +44,7 @@ import { mapGetters, mapActions } from 'vuex';
 export default {
     name: 'AdminBoxesElement',
     data() {
-        return {
-            unboxImagePath: process.env.VUE_APP_BACKEND_URL
-        }
+        return {}
     },
     props: ['box', 'extraItem'],
     methods: {

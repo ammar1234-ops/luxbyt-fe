@@ -40,9 +40,7 @@ export default {
         'rankingInfo',
     ],
     data() {
-        return {
-            unboxImagePath: process.env.VUE_APP_BACKEND_URL
-        }
+        return {}
     },
     methods: {
 

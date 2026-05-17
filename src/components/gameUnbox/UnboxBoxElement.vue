@@ -4,7 +4,7 @@
         v-bind:to="'/cases/' + box._id">
         <div class="ellipse"></div>
         <div class="element-image">
-            <img v-bind:src="unboxImagePath + '/public/img/' + box.slug + '.webp'" />
+            <img v-bind:src="box.image" />
         </div>
         <img class='logo-img' v-bind:src="logoSrc" />
 
@@ -28,9 +28,7 @@ export default {
         'box'
     ],
     data() {
-        return {
-            unboxImagePath: process.env.VUE_APP_BACKEND_URL
-        }
+        return {}
     },
     computed: {
         logoSrc() {

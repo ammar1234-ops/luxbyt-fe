@@ -13,20 +13,18 @@ export default {
   data() {
     return {
       avatarImage: null,
-      serverUrl: process.env.VUE_APP_BACKEND_URL,
     };
   },
   methods: {
     avatarImageError() {
-      this.avatarImage = this.serverUrl + this.image;
+      this.avatarImage = require(`@/assets/img/avatar/default.webp`);
     },
     resolveAvatarImage(image) {
-      const botImage = "hidden.svg";
       if (image === "system") {
         return require(`@/assets/img/avatar/system.webp`);
       }
       return !image
-        ? require(`@/assets/img/avatar/${botImage}`)
+        ? require(`@/assets/img/avatar/default.webp`)
         : image;
     },
   },

@@ -15,7 +15,7 @@
                     v-on:click="battlesBoxButton(box.box)" class="button-box" v-bind:class="{
                         'button-active': index === 0 && ['created', 'countdown', 'pending'].includes(game.state) === true || box.pos === battlesGetRound - 1
                     }">
-                    <img v-bind:src="unboxImagePath + '/public/img/' + box.box.slug + '.webp'" />
+                    <img v-bind:src="box.box.image" />
                 </button>
 
             </transition-group>
@@ -34,9 +34,7 @@ export default {
     },
     props: ['game'],
     data() {
-        return {
-            unboxImagePath: process.env.VUE_APP_BACKEND_URL
-        }
+        return {}
     },
     methods: {
         ...mapActions([

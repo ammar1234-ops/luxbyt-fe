@@ -4,7 +4,7 @@
             <i class="fas fa-arrow-left"></i> Go Back
         </router-link>
         <div v-if="unboxBoxData.box !== null" class="header-info">
-            <img v-bind:src="unboxImagePath + '/public/img/' + unboxBoxData.box.slug + '.webp'" />
+            <img v-bind:src="unboxBoxData.box.image" />
             <span>{{ unboxBoxData.box.name }}</span>
         </div>
         <router-link to="/fair/cases" class="link-fair">
@@ -20,9 +20,7 @@ import { mapGetters, mapActions } from 'vuex';
 export default {
     name: 'UnboxHeaderBox',
     data() {
-        return {
-            unboxImagePath: process.env.VUE_APP_BACKEND_URL
-        }
+        return {}
     },
     methods: {
         ...mapActions([
