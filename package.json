@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "vue-cli-service serve --port 8080",
-    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build && javascript-obfuscator dist-web/js --output dist-web/js",
+    "build": "vue-cli-service build && javascript-obfuscator dist-web/js --output dist-web/js",
     "test": "vue-cli-service build"
   },
   "dependencies": {
@@ -23,11 +23,10 @@
     "vuex": "^3.4.0"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "~4.5.3",
-    "@vue/cli-plugin-router": "~4.5.3",
-    "@vue/cli-plugin-vuex": "~4.5.3",
-    "@vue/cli-service": "~4.5.3",
-    "cross-env": "^7.0.3",
+    "@vue/cli-plugin-babel": "~5.0.8",
+    "@vue/cli-plugin-router": "~5.0.8",
+    "@vue/cli-plugin-vuex": "~5.0.8",
+    "@vue/cli-service": "~5.0.8",
     "javascript-obfuscator": "^4.1.0",
     "vue-template-compiler": "^2.6.11"
   },

@@ -286,56 +286,45 @@ export default {
 
 @container main (max-width: 768px) {
   .blackjack-controls-action {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
     width: 100%;
-    margin-top: 0;
-    padding: 22px 14px calc(14px + env(safe-area-inset-bottom));
-    z-index: 100;
-    background: var(--bg-modal);
-    border-top: 1px solid var(--hairline);
-    border-radius: 16px 16px 0 0;
-    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4);
-    font-size: 16px;
+    margin: 0;
+    padding: 12px 16px 14px;
+    border-radius: 0 0 18px 18px;
+    background: rgba(6, 6, 6, 0.94);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      0 18px 40px -10px rgba(0, 0, 0, 0.7),
+      0 0 36px var(--card-accent-soft);
+    z-index: 1;
     text-shadow: none;
-    color: var(--text-main);
-  }
-
-  .blackjack-controls-action::before {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40px;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--hairline);
-  }
-
-  .slide-up-enter-active,
-  .slide-up-leave-active {
-    transition: transform 0.3s ease, opacity 0.3s ease;
-  }
-
-  .slide-up-enter-from,
-  .slide-up-leave-to {
-    transform: translateY(100%);
-    opacity: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
   }
 
   .blackjack-controls-action .action-timer {
-    font-size: 13px;
+    margin-top: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: var(--text-dim);
     text-shadow: none;
   }
 
   .blackjack-controls-action .action-timer span {
     width: auto;
     min-width: 48px;
-    color: var(--loss);
-    text-shadow: none;
+    margin-left: 6px;
+    justify-content: flex-start;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 8px var(--card-accent-glow);
   }
 
   .blackjack-controls-action .action-container {
@@ -345,10 +334,11 @@ export default {
     transform: none;
     width: 100%;
     height: auto;
-    margin-top: 10px;
-    padding: 8px;
+    margin-top: 8px;
+    padding: 0;
+    background: transparent;
     box-shadow: none;
-    border: 1px solid var(--hairline);
+    border: none;
   }
 
   .blackjack-controls-action .container-insurance,
@@ -360,31 +350,46 @@ export default {
 
   .blackjack-controls-action .container-insurance button {
     width: calc(50% - 3px);
-    height: 44px;
+    height: 42px;
   }
 
   .blackjack-controls-action .container-normal button {
     width: calc(25% - 5px);
-    height: 44px;
+    height: 42px;
   }
 
   .blackjack-controls-action .container-insurance button .button-inner,
   .blackjack-controls-action .container-normal button .button-inner {
     padding: 0 6px;
-    font-size: 12px;
-    letter-spacing: 0;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    background: rgba(13, 13, 13, 0.9);
+    color: var(--text-main);
+    border: 1px solid var(--hairline);
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .blackjack-controls-action .container-normal button:not(:disabled):hover .button-inner {
+    background: var(--bg-active);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .blackjack-controls-action .container-normal button:disabled .button-inner {
+    color: var(--text-dim);
+    opacity: 0.5;
   }
 
   .blackjack-controls-action .container-insurance button .button-inner svg {
-    width: 16px;
-    height: 16px;
-    margin-right: 6px;
+    width: 14px;
+    height: 14px;
+    margin-right: 5px;
   }
 
   .blackjack-controls-action .container-normal button .button-inner img {
     width: 12px;
     height: 12px;
-    margin-right: 6px;
+    margin-right: 5px;
   }
 }
 </style>

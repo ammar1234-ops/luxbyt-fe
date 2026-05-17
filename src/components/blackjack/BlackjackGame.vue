@@ -5,9 +5,9 @@
     </div>
     <div class="game-inner">
       <div v-if="table.game.state === 'created'" class="inner-created">
-        WAITING FOR PLAYERS TO JOIN...
+        Waiting..
       </div>
-      <transition name="slide-up">
+      <transition name="slide-down">
         <BlackjackControlsBet v-if="
           authUser.user !== null &&
           table.players.some(
@@ -16,7 +16,7 @@
           table.game.state === 'countdown'
         " v-bind:table="table" v-bind:blackjackChip="blackjackChip" />
       </transition>
-      <transition name="slide-up">
+      <transition name="slide-down">
         <BlackjackControlsAction v-if="
           authUser.user !== null &&
           table.game.state === 'running' &&
@@ -29,12 +29,14 @@
         " v-bind:table="table" />
       </transition>
     </div>
-    <div v-if="['running', 'completed'].includes(table.game.state) === true" class="game-dealer">
+    <div class="game-dealer">
       <transition-group name="dealer" tag="div" class="dealer-cards">
-        <BlackjackCard v-for="(card, index) of table.game.dealerCards" v-bind:key="index + card.suit + card.rank"
+        <BlackjackCard v-for="(card, index) of (table.game.dealerCards || [])" v-bind:key="index + card.suit + card.rank"
           v-bind:card="card" />
       </transition-group>
-      <BlackjackValue v-bind:value="blackjackGetCardValue(table.game.dealerCards)" state="" v-bind:class="{
+      <BlackjackValue
+        v-if="['running', 'completed'].includes(table.game.state) === true && (table.game.dealerCards || []).length > 0"
+        v-bind:value="blackjackGetCardValue(table.game.dealerCards)" state="" v-bind:class="{
         'value-blackjack':
           table.game.dealerCards.length === 2 &&
           blackjackGetCardValue(table.game.dealerCards) === 21,
@@ -305,12 +307,39 @@ export default {
 
 @container main (max-width: 768px) {
   .blackjack-game {
+    flex: 1;
     width: 100%;
-    margin-top: 0;
-    padding-bottom: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    margin: 0;
+    padding: 10px 10px 14px;
+    display: grid;
+    grid-template-columns: 104px 1fr 104px;
+    grid-template-rows: 130px minmax(130px, 1fr) minmax(130px, 1fr) auto;
+    grid-template-areas:
+      "dealer dealer dealer"
+      "s1     felt    s5"
+      "s2     felt    s4"
+      "s3     s3      s3";
+    gap: 10px 8px;
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse 78% 55% at 50% 38%, var(--card-accent-soft) 0%, transparent 65%),
+      radial-gradient(ellipse 120% 70% at 50% 100%, rgba(0, 0, 0, 0.4), transparent 60%),
+      var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.45);
+  }
+
+  .blackjack-game .slide-down-enter-active,
+  .blackjack-game .slide-down-leave-active {
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.28s ease;
+  }
+
+  .blackjack-game .slide-down-enter-from,
+  .blackjack-game .slide-down-leave-to {
+    transform: translateY(-110%);
+    opacity: 0;
   }
 
   .blackjack-game .game-table {
@@ -318,23 +347,47 @@ export default {
   }
 
   .blackjack-game .game-dealer {
+    grid-area: dealer;
     position: relative;
     transform: none;
     top: auto;
     left: auto;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
+    justify-content: center;
     gap: 12px;
-    min-height: 110px;
-    padding: 14px 60px 14px 14px;
-    border-radius: 12px;
-    background: var(--bg-card);
-    border: 1px solid var(--hairline);
+    height: 100%;
+    padding: 14px 60px 12px 16px;
+    border-radius: 14px;
+    background:
+      radial-gradient(ellipse 70% 100% at 50% 50%, var(--card-accent-soft), transparent 65%),
+      var(--bg-dark);
+    border: 1px solid var(--card-accent);
+    box-shadow:
+      0 0 24px var(--card-accent-glow),
+      inset 0 0 30px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+  }
+
+  .blackjack-game .game-dealer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, var(--card-accent-glow) 50%, transparent 70%);
+    opacity: 0.18;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: dealer-shimmer 6s linear infinite;
+  }
+
+  @keyframes dealer-shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
   }
 
   .blackjack-game .game-dealer .blackjack-value {
     position: absolute !important;
-    top: 14px !important;
+    top: 12px !important;
     right: 14px !important;
     left: auto !important;
     bottom: auto !important;
@@ -343,13 +396,15 @@ export default {
 
   .blackjack-game .game-dealer::before {
     content: "DEALER";
+    position: absolute;
+    top: 12px;
+    left: 14px;
     font-family: "Inter", "Poppins", sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
     color: var(--text-dim);
     text-transform: uppercase;
-    align-self: flex-start;
   }
 
   .blackjack-game .dealer-cards {
@@ -360,28 +415,40 @@ export default {
   }
 
   .blackjack-game .game-inner {
-    position: static;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .blackjack-game .game-inner > * {
+    pointer-events: auto;
     width: 100%;
   }
 
   .blackjack-game .inner-created {
-    margin-top: 0;
-    width: 100%;
-    padding: 18px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    text-align: center;
     font-size: 14px;
-    border-radius: 12px;
-    background: var(--bg-card);
-    border: 1px solid var(--hairline);
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    pointer-events: none;
   }
 
   .blackjack-game .game-seats {
-    position: static;
-    width: 100%;
-    flex-direction: column;
-    gap: 10px;
-    left: auto;
-    top: auto;
-    bottom: auto;
+    display: contents;
   }
 }
 </style>

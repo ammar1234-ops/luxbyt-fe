@@ -182,4 +182,67 @@ export default {
     transform: rotateY(0deg);
   }
 }
+
+/* ===== Mobile: shrink cards (scaled ~80% of desktop) ===== */
+@media (max-width: 768px) {
+  .blackjack-card {
+    width: 36px;
+    height: 54px;
+  }
+
+  .left-cards .blackjack-card,
+  .right-cards .blackjack-card {
+    width: 42px;
+    height: 60px;
+  }
+
+  .blackjack-card:nth-child(2) {
+    bottom: 12px;
+    left: 16px;
+  }
+  .game-dealer .blackjack-card:nth-child(2) {
+    top: 12px;
+  }
+
+  .blackjack-card:nth-child(3) {
+    bottom: 24px;
+    left: 32px;
+  }
+  .game-dealer .blackjack-card:nth-child(3) {
+    top: 24px;
+  }
+
+  .blackjack-card:nth-child(4) {
+    bottom: 36px;
+    left: 48px;
+  }
+  .game-dealer .blackjack-card:nth-child(4) {
+    top: 36px;
+  }
+
+  .blackjack-card:nth-child(5) {
+    bottom: 48px;
+    left: 64px;
+  }
+  .game-dealer .blackjack-card:nth-child(5) {
+    top: 48px;
+  }
+
+  .blackjack-card:nth-child(6) {
+    bottom: 60px;
+    left: 80px;
+  }
+  .game-dealer .blackjack-card:nth-child(6) {
+    top: 60px;
+  }
+
+  .blackjack-card .inner-front {
+    padding: 3px;
+    border-radius: 4px;
+  }
+
+  .blackjack-card .inner-back {
+    border-radius: 4px;
+  }
+}
 </style>
