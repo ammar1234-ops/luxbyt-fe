@@ -1,36 +1,42 @@
 <template>
-  <div class="blackjack-game">
+  <div class="blackjack-game" v-bind:class="`variant-${table.table % 3}`">
     <div class="game-table">
-      <img src="@/assets/img/blackjack/table.webp" />
+      <div class="table-felt"></div>
     </div>
     <div class="game-inner">
       <div v-if="table.game.state === 'created'" class="inner-created">
-        WAITING FOR PLAYERS TO JOIN...
+        Waiting..
       </div>
-      <BlackjackControlsBet v-if="
-        authUser.user !== null &&
-        table.players.some(
-          (element) => element.user._id === authUser.user._id
-        ) === true &&
-        table.game.state === 'countdown'
-      " v-bind:table="table" v-bind:blackjackChip="blackjackChip" />
-      <BlackjackControlsAction v-else-if="
-        authUser.user !== null &&
-        table.game.state === 'running' &&
-        table.playersPos !== null &&
-        (table.playersPos === 'all' ||
-          authUser.user._id ===
-          blackjackGetPlayer(table.playersPos).user._id) &&
-        new Date().getTime() + generalTimeDiff <=
-        new Date(table.game.updatedAt).getTime() + 1000 * 10
-      " v-bind:table="table" />
+      <transition name="slide-down">
+        <BlackjackControlsBet v-if="
+          authUser.user !== null &&
+          table.players.some(
+            (element) => element.user._id === authUser.user._id
+          ) === true &&
+          table.game.state === 'countdown'
+        " v-bind:table="table" v-bind:blackjackChip="blackjackChip" />
+      </transition>
+      <transition name="slide-down">
+        <BlackjackControlsAction v-if="
+          authUser.user !== null &&
+          table.game.state === 'running' &&
+          table.playersPos !== null &&
+          (table.playersPos === 'all' ||
+            authUser.user._id ===
+            blackjackGetPlayer(table.playersPos).user._id) &&
+          new Date().getTime() + generalTimeDiff <=
+          new Date(table.game.updatedAt).getTime() + 1000 * 10
+        " v-bind:table="table" />
+      </transition>
     </div>
-    <div v-if="['running', 'completed'].includes(table.game.state) === true" class="game-dealer">
+    <div class="game-dealer">
       <transition-group name="dealer" tag="div" class="dealer-cards">
-        <BlackjackCard v-for="(card, index) of table.game.dealerCards" v-bind:key="index + card.suit + card.rank"
+        <BlackjackCard v-for="(card, index) of (table.game.dealerCards || [])" v-bind:key="index + card.suit + card.rank"
           v-bind:card="card" />
       </transition-group>
-      <BlackjackValue v-bind:value="blackjackGetCardValue(table.game.dealerCards)" state="" v-bind:class="{
+      <BlackjackValue
+        v-if="['running', 'completed'].includes(table.game.state) === true && (table.game.dealerCards || []).length > 0"
+        v-bind:value="blackjackGetCardValue(table.game.dealerCards)" state="" v-bind:class="{
         'value-blackjack':
           table.game.dealerCards.length === 2 &&
           blackjackGetCardValue(table.game.dealerCards) === 21,
@@ -204,10 +210,26 @@ export default {
 
 <style scoped>
 .blackjack-game {
+  --card-accent: var(--primary);
+  --card-accent-soft: rgba(255, 188, 0, 0.06);
+  --card-accent-glow: rgba(255, 188, 0, 0.4);
+
   width: 1250px;
   position: relative;
   margin-top: 10px;
   padding-bottom: 55px;
+}
+
+.blackjack-game.variant-1 {
+  --card-accent: var(--win);
+  --card-accent-soft: rgba(46, 213, 115, 0.06);
+  --card-accent-glow: rgba(46, 213, 115, 0.4);
+}
+
+.blackjack-game.variant-2 {
+  --card-accent: var(--loss);
+  --card-accent-soft: rgba(255, 71, 87, 0.06);
+  --card-accent-glow: rgba(255, 71, 87, 0.4);
 }
 
 .blackjack-game .game-table {
@@ -217,9 +239,15 @@ export default {
   align-items: center;
 }
 
-.blackjack-game .game-table img {
+.blackjack-game .table-felt {
   width: 100%;
-  border-radius: 100px;
+  aspect-ratio: 947 / 340;
+  border-radius: 50% / 32%;
+  background:
+    radial-gradient(ellipse at center, var(--card-accent-soft) 0%, transparent 70%),
+    var(--bg-card);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
 }
 
 .blackjack-game .game-inner {
@@ -232,18 +260,14 @@ export default {
 }
 
 .blackjack-game .inner-created {
-  /* width: 400px; */
   margin-top: 210px;
-  color: #fff;
-
-  font-family: Poppins;
+  color: var(--text-main);
+  font-family: "Poppins", "Inter", sans-serif;
   font-weight: 600;
-  font-size: 30px;
-  font-style: normal;
-  text-shadow: 0px 2px 2px #000000AB;
-  line-height: normal;
-  letter-spacing: -0.9px;
+  font-size: 24px;
+  letter-spacing: -0.4px;
   text-align: center;
+  text-shadow: 0 0 24px var(--card-accent-glow);
 }
 
 .blackjack-game .game-dealer {
@@ -275,81 +299,156 @@ export default {
   bottom: calc((100% * 340) / 947);
 }
 
-@container main (max-width: 1230px) {
+@container main (max-width: 1280px) {
   .blackjack-game {
-    scale: 0.8;
-    transform-origin: top;
-    margin-bottom: -200px;
+    width: 100%;
   }
 }
 
-@container main (max-width: 1000px) {
+@container main (max-width: 768px) {
   .blackjack-game {
-    scale: 0.7;
-    margin-bottom: -300px;
+    flex: 1;
+    width: 100%;
+    margin: 0;
+    padding: 10px 10px 14px;
+    display: grid;
+    grid-template-columns: 104px 1fr 104px;
+    grid-template-rows: 130px minmax(130px, 1fr) minmax(130px, 1fr) auto;
+    grid-template-areas:
+      "dealer dealer dealer"
+      "s1     felt    s5"
+      "s2     felt    s4"
+      "s3     s3      s3";
+    gap: 10px 8px;
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse 78% 55% at 50% 38%, var(--card-accent-soft) 0%, transparent 65%),
+      radial-gradient(ellipse 120% 70% at 50% 100%, rgba(0, 0, 0, 0.4), transparent 60%),
+      var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.45);
   }
-}
 
-@container main (max-width: 880px) {
-  .blackjack-game {
-    scale: 0.6;
-    /* margin-bottom: -220px; */
-    margin-top: 20px;
-    margin-bottom: -400px;
+  .blackjack-game .slide-down-enter-active,
+  .blackjack-game .slide-down-leave-active {
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.28s ease;
   }
-}
 
-@container main (max-width: 752px) {
-  .blackjack-game {
-    scale: 0.53;
-    margin-bottom: -500px;
-    /* margin-bottom: -280px; */
+  .blackjack-game .slide-down-enter-from,
+  .blackjack-game .slide-down-leave-to {
+    transform: translateY(-110%);
+    opacity: 0;
   }
-}
 
-@container main (max-width: 670px) {
-  .blackjack-game {
-    scale: 0.47;
-    margin-bottom: -350px;
+  .blackjack-game .game-table {
+    display: none;
   }
 
   .blackjack-game .game-dealer {
-    scale: 1.4;
+    grid-area: dealer;
+    position: relative;
+    transform: none;
+    top: auto;
+    left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+    padding: 14px 60px 12px 16px;
+    border-radius: 14px;
+    background:
+      radial-gradient(ellipse 70% 100% at 50% 50%, var(--card-accent-soft), transparent 65%),
+      var(--bg-dark);
+    border: 1px solid var(--card-accent);
+    box-shadow:
+      0 0 24px var(--card-accent-glow),
+      inset 0 0 30px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
   }
-}
 
-@container main (max-width: 670px) {
-  .blackjack-game {
-    scale: 0.4;
+  .blackjack-game .game-dealer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, var(--card-accent-glow) 50%, transparent 70%);
+    opacity: 0.18;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: dealer-shimmer 6s linear infinite;
+  }
+
+  @keyframes dealer-shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .blackjack-game .game-dealer .blackjack-value {
+    position: absolute !important;
+    top: 12px !important;
+    right: 14px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+
+  .blackjack-game .game-dealer::before {
+    content: "DEALER";
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    font-family: "Inter", "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .blackjack-game .dealer-cards {
+    position: relative;
+    width: 160px;
+    height: 90px;
+    flex-shrink: 0;
+  }
+
+  .blackjack-game .game-inner {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .blackjack-game .game-inner > * {
+    pointer-events: auto;
+    width: 100%;
   }
 
   .blackjack-game .inner-created {
-    margin-top: 900px;
-    color: #fff;
-
-    font-family: Poppins;
-    font-weight: 600;
-    font-size: 60px;
-    font-style: normal;
-    text-shadow: 0px 2px 2px #000000AB;
-    line-height: normal;
-    letter-spacing: -0.9px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    box-shadow: none;
     text-align: center;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    pointer-events: none;
   }
 
-
-}
-
-@container main (max-width: 506px) {
-  .blackjack-game {
-    scale: 0.32;
-    margin-bottom: -500px;
-  }
-}
-
-@container main (max-width: 400px) {
-  .blackjack-game {
-    scale: 0.28;
+  .blackjack-game .game-seats {
+    display: contents;
   }
 }
 </style>

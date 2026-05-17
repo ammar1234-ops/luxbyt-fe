@@ -72,7 +72,9 @@ const actions = {
         } catch(err) {
             if(err.response !== undefined && err.response !== null) {
                 if(err.response.status === 401) { dispatch('authLogoutUser'); }
-                dispatch('notificationShow', err.response.data.error);
+                if(err.response.data !== undefined && err.response.data !== null) {
+                    dispatch('notificationShow', err.response.data.error);
+                }
             }
         }
 

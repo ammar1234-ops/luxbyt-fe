@@ -152,12 +152,6 @@ export default {
   z-index: 1;
 }
 
-@container main (max-width: 540px) {
-  .blackjack-controls-bet {
-    scale: 1.3;
-    margin-top: 130px;
-  }
-}
 
 .blackjack-controls-bet .bet-timer {
   display: flex;
@@ -299,10 +293,110 @@ export default {
   color: #ffffff;
 }
 
-@container main (max-width: 670px) {
+@container main (max-width: 768px) {
   .blackjack-controls-bet {
-    scale: 2.5;
-    margin-top: 800px;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px 14px;
+    border-radius: 0 0 18px 18px;
+    background: rgba(6, 6, 6, 0.94);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      0 18px 40px -10px rgba(0, 0, 0, 0.7),
+      0 0 36px var(--card-accent-soft);
+    z-index: 1;
+    text-shadow: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    gap: 6px;
+  }
+
+  .blackjack-controls-bet .bet-timer {
+    margin-top: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: var(--text-dim);
+    text-shadow: none;
+  }
+
+  .blackjack-controls-bet .bet-timer span {
+    width: auto;
+    min-width: 48px;
+    margin-left: 6px;
+    justify-content: flex-start;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 8px var(--card-accent-glow);
+  }
+
+  .blackjack-controls-bet .bet-container {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding: 0;
+    margin-top: 6px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    backdrop-filter: none;
+    gap: 6px;
+  }
+
+  .blackjack-controls-bet .container-amount {
+    height: auto;
+    padding: 6px 4px;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 10px;
+  }
+
+  .blackjack-controls-bet .container-amount button {
+    width: 44px;
+    height: 44px;
+    margin-right: 0;
+    font-size: 11px;
+    flex-shrink: 1;
+    min-width: 0;
+    opacity: 0.45;
+    transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+  }
+
+  .blackjack-controls-bet .container-amount button:hover {
+    opacity: 0.8;
+  }
+
+  .blackjack-controls-bet .container-amount button.button-active {
+    opacity: 1;
+    transform: translateY(-2px);
+    filter: drop-shadow(0 4px 10px var(--card-accent-glow));
+  }
+
+  .blackjack-controls-bet .container-buttons {
+    gap: 6px;
+  }
+
+  .blackjack-controls-bet .container-buttons button {
+    width: calc(33.33% - 4px);
+    height: 34px;
+  }
+
+  .blackjack-controls-bet .container-buttons button.button-clear .button-inner,
+  .blackjack-controls-bet .container-buttons button.button-redo .button-inner,
+  .blackjack-controls-bet .container-buttons button.button-max .button-inner {
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    box-shadow: none;
+    color: #0a0a0a;
+    border-radius: 8px;
   }
 }
 </style>
