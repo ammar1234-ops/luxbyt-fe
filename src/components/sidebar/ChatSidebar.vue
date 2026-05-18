@@ -45,7 +45,7 @@
         </div>
         <div v-else class="messages-list" key="list">
           <ChatMessageElement
-            v-for="message in chatMessages.data"
+            v-for="message in chatVisibleMessages"
             v-bind:key="message._id"
             v-bind:rainEnabled="isRainEnabled"
             v-bind:message="message"
@@ -254,6 +254,12 @@ export default {
     ]),
     isRainEnabled() {
       return this.generalSettings?.general?.rain?.enabled ?? false;
+    },
+    chatVisibleMessages() {
+      if (this.chatMessages.data === null) return [];
+      return this.chatMessages.data.filter(
+        (m) => m.type !== "system" && m.type !== "rainTip" && m.type !== "rainCompleted"
+      );
     },
   },
   watch: {

@@ -20,9 +20,6 @@ export default {
       this.avatarImage = require(`@/assets/img/avatar/default.webp`);
     },
     resolveAvatarImage(image) {
-      if (image === "system") {
-        return require(`@/assets/img/avatar/system.webp`);
-      }
       return !image
         ? require(`@/assets/img/avatar/default.webp`)
         : image;

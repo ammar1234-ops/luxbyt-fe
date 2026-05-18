@@ -11,7 +11,7 @@
         </div>
       </div>
       <div v-else class="messages-list" key="list">
-        <ChatMessageElement v-for="message in chatMessages.data" v-bind:key="message._id" v-bind:message="message" />
+        <ChatMessageElement v-for="message in chatVisibleMessages" v-bind:key="message._id" v-bind:message="message" />
       </div>
     </transition>
   </div>
@@ -63,6 +63,12 @@ export default {
       "chatScroll",
       "chatMessages",
     ]),
+    chatVisibleMessages() {
+      if (this.chatMessages.data === null) return [];
+      return this.chatMessages.data.filter(
+        (m) => m.type !== "system" && m.type !== "rainTip" && m.type !== "rainCompleted"
+      );
+    },
   },
   watch: {
     "chatMessages.data": {

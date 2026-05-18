@@ -123,20 +123,20 @@ export default {
 }
 
 .affiliate-users .list-header {
-
     width: 100%;
     display: grid;
-    grid-template-columns: 250px 250px calc(25% - 125px) calc(25% - 125px) calc(25% - 125px) calc(25% - 125px);
+    grid-template-columns: 250px 200px 1fr 1fr 1fr 1fr;
     align-items: center;
-    padding: 0 10px;
-    padding-left: 30px;
-    font-size: 16px;
-    color: #eee;
-    height: 50px;
-    background: #151B21;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-
+    padding: 0 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #888;
+    height: 46px;
+    background: #0d0d0d;
+    border: 1px solid #1f1f1f;
+    border-radius: 10px;
 }
 
 .affiliate-users .header-username {
@@ -155,10 +155,8 @@ export default {
 
 .affiliate-users .list-content {
     width: 100%;
-    margin-top: 10px;
-    padding: 10px 0;
-    border-top: 1px solid #081f18;
-    border-bottom: 1px solid #081f18;
+    margin-top: 8px;
+    padding: 4px 0;
 }
 
 .affiliate-users .content-loading {
@@ -212,14 +210,21 @@ export default {
 }
 
 .affiliate-users .list-pagination button {
-    width: 52px;
-    height: 37px;
+    width: 40px;
+    height: 36px;
     position: relative;
     padding: 1px;
     z-index: 1;
-    border-radius: 25px;
-    background: #49865b;
-    box-shadow: 0 2px 0 0 #172b29;
+    border-radius: 8px;
+    background: #141414;
+    border: 1px solid #1f1f1f;
+    color: #ffbc00;
+    transition: all 0.2s ease;
+}
+
+.affiliate-users .list-pagination button:not(:disabled):hover {
+    border-color: rgba(255, 188, 0, 0.5);
+    background: rgba(255, 188, 0, 0.06);
 }
 
 .affiliate-users .list-pagination button:disabled {
@@ -277,23 +282,13 @@ export default {
 
 @container main (max-width: 1024px) {
     .affiliate-users .list-header {
-        grid-template-columns: 200px 200px calc(25% - 100px) calc(25% - 100px) calc(25% - 100px) calc(25% - 100px);
+        grid-template-columns: 200px 160px 1fr 1fr 1fr 1fr;
     }
 
     .affiliate-users .users-list {
         width: 100%;
         padding-right: 0;
     }
-
-    /* 
-    .affiliate-users .list-header {
-        display: none;
-    } */
-
-    /* .affiliate-users .users-filters {
-        width: 100%;
-    } */
-
 }
 
 @container main (max-width: 768px) {
@@ -302,35 +297,13 @@ export default {
         align-items: start;
     }
 
+    /* Hide the desktop header — each card carries its own field labels */
     .affiliate-users .list-header {
-        height: 80px;
-        grid-template-columns: 1fr 1fr 1fr 1fr;
-        grid-template-rows: 1fr 1fr;
+        display: none;
     }
 
-
-
-    .affiliate-users .list-header .header-username {
-        grid-column: span 2;
-        grid-row: 1/1;
-    }
-
-    .affiliate-users .list-header .header-date {
-        grid-column: span 2;
-        grid-row: 1/1;
-    }
-
-    .affiliate-users .list-header .header-balance {
-        grid-column: span 1;
-        grid-row: 2/2;
-    }
-
-    .affiliate-users .users-filters {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        height: auto;
-        gap: 8px;
+    .affiliate-users .list-content {
+        margin-top: 0;
     }
 }
 </style>
