@@ -33,6 +33,7 @@
     <button
       v-if="!isGameActive"
       v-on:click="towersBetButton()"
+      v-click-sound
       v-bind:disabled="socketSendLoading !== null"
       class="button-primary"
     >
@@ -44,6 +45,7 @@
     <button
       v-else
       v-on:click="towersCashoutButton()"
+      v-click-sound
       v-bind:disabled="socketSendLoading !== null"
       class="button-cashout"
     >

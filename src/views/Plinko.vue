@@ -62,12 +62,14 @@
         <button
           v-if="plinkoMode !== 'auto' || plinkoAutoActive === false"
           v-on:click="plinkoCreateButton"
+          v-click-sound
           v-bind:disabled="socketSendLoading !== null"
           class="button-primary"
         >{{ plinkoMode === "auto" ? "Start Autobet" : "Place Bet" }}</button>
         <button
           v-else
           v-on:click="plinkoStopAuto"
+          v-click-sound
           class="button-danger"
         >Stop Autobet</button>
 

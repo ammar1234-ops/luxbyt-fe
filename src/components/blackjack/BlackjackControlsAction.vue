@@ -6,7 +6,7 @@
     </div>
     <div class="action-container">
       <div v-if="table.playersPos === 'all'" class="container-insurance">
-        <button v-on:click="$parent.blackjackInsuranceButton(true)">
+        <button v-on:click="$parent.blackjackInsuranceButton(true)" v-click-sound>
           <div class="button-inner">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="22" viewBox="0 0 18 22" fill="none">
               <path
@@ -16,7 +16,7 @@
             INSURANCE
           </div>
         </button>
-        <button v-on:click="$parent.blackjackInsuranceButton(false)">
+        <button v-on:click="$parent.blackjackInsuranceButton(false)" v-click-sound>
           <div class="button-inner">
             <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
               <path
@@ -28,19 +28,19 @@
         </button>
       </div>
       <div v-else class="container-normal">
-        <button v-on:click="$parent.blackjackHitButton()">
+        <button v-on:click="$parent.blackjackHitButton()" v-click-sound>
           <div class="button-inner">
             <img src="@/assets/img/blackjack/hit.png" alt="blackjack" />
             HIT
           </div>
         </button>
-        <button v-on:click="$parent.blackjackStandButton()">
+        <button v-on:click="$parent.blackjackStandButton()" v-click-sound>
           <div class="button-inner">
             <img src="@/assets/img/blackjack/stand.png" alt="blackjack" />
             STAND
           </div>
         </button>
-        <button v-on:click="$parent.blackjackSplitButton()" v-bind:disabled="blackjackGetPlayer(table.playersPos).bet.actions.includes(
+        <button v-on:click="$parent.blackjackSplitButton()" v-click-sound v-bind:disabled="blackjackGetPlayer(table.playersPos).bet.actions.includes(
           'split'
         ) === true ||
           blackjackGetPlayer(table.playersPos).bet.cards.length !== 2 ||
@@ -52,7 +52,7 @@
             SPLIT
           </div>
         </button>
-        <button v-on:click="$parent.blackjackDoubleButton()" v-bind:disabled="blackjackGetPlayer(table.playersPos).bet.actions.includes(
+        <button v-on:click="$parent.blackjackDoubleButton()" v-click-sound v-bind:disabled="blackjackGetPlayer(table.playersPos).bet.actions.includes(
           'split'
         ) === true ||
           blackjackGetPlayer(table.playersPos).bet.cards.length !== 2 ||

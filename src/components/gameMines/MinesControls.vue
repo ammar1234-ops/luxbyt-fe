@@ -40,6 +40,7 @@
     <button
       v-if="!isGameActive"
       v-on:click="minesBetButton()"
+      v-click-sound
       v-bind:disabled="socketSendLoading !== null"
       class="button-primary"
     >
@@ -51,6 +52,7 @@
     <button
       v-else
       v-on:click="minesCashoutButton()"
+      v-click-sound
       v-bind:disabled="socketSendLoading !== null"
       class="button-cashout"
     >

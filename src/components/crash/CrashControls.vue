@@ -57,12 +57,12 @@
             element.user._id === authUser.user._id &&
             element.multiplier === undefined
         ) === true
-      " v-on:click="crashBetCashout" class="button-cashout" v-bind:disabled="crashGame.state !== 'rolling'">
+      " v-on:click="crashBetCashout" v-click-sound class="button-cashout" v-bind:disabled="crashGame.state !== 'rolling'">
         <div class="button-inner">
           {{ crashGame.state !== "rolling" ? "Starting..." : "Cashout" }}
         </div>
       </button>
-      <button v-else v-on:click="crashBetButton" class="button-bet">
+      <button v-else v-on:click="crashBetButton" v-click-sound class="button-bet">
         <div class="button-inner">
           <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path

@@ -21,11 +21,11 @@
         </div>
         <div v-else class="amount-value"><span>0</span>.00</div>
       </div>
-      <button v-if="authUser.user !== null" v-on:click="rewardsClaimButton()" class="button-claim"
+      <button v-if="authUser.user !== null" v-on:click="rewardsClaimButton()" v-click-sound class="button-claim"
         v-bind:disabled="socketSendLoading !== null">
         CLAIM
       </button>
-      <button v-else v-on:click="modalsSetShow('Login')" class="button-claim"
+      <button v-else v-on:click="modalsSetShow('Login')" v-click-sound class="button-claim"
         v-bind:disabled="socketSendLoading !== null">
         LOG IN
       </button>

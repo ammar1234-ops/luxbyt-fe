@@ -76,6 +76,20 @@ export default {
     };
   },
   methods: {
+    roulettePlayWheel() {
+      if (this.soundRoulette !== 1 || this.soundVolume <= 0) return;
+      try {
+        this.soundWheel.volume = this.soundVolume;
+        this.soundWheel.currentTime = 0;
+        this.soundWheel.play().catch(() => { /* autoplay blocked, ignore */ });
+      } catch (err) { /* ignore */ }
+    },
+    rouletteStopWheel() {
+      try {
+        this.soundWheel.pause();
+        this.soundWheel.currentTime = 0;
+      } catch (err) { /* ignore */ }
+    },
     rouletteStartCountdown() {
       const timeEnding =
         new Date(this.rouletteData.game.createdAt).getTime() + 1000 * 13;
@@ -103,8 +117,8 @@ export default {
   computed: {
     ...mapGetters([
       "soundVolume",
-      "soundRouletteStart",
-      "soundRouletteEnd",
+      "soundRoulette",
+      "soundWheel",
       "generalTimeDiff",
       "rouletteData",
       "testData",
@@ -155,7 +169,7 @@ export default {
               timeLeft / 1000 +
               "s cubic-bezier(0.05, 0.85, 0.25, 1)",
           };
-          // this.soundPlay(this.soundVolume, this.soundRouletteStart);
+          this.roulettePlayWheel();
 
           let transDiff1 = window.innerWidth > 640 ? 3800 : 1975;
           this.rouletteEndTimeout = setTimeout(() => {
@@ -164,7 +178,7 @@ export default {
                 "translate(" + (-transDiff1 - itemWidth * index) + "px, -50%)",
               transition: "transform 0.2s linear",
             };
-            // this.soundPlay(this.soundVolume, this.soundRouletteEnd);
+            this.rouletteStopWheel();
           }, timeLeft + 500);
         }
       },
@@ -174,6 +188,7 @@ export default {
   beforeDestroy() {
     clearTimeout(this.rouletteEndTimeout);
     cancelAnimationFrame(this.rouletteCountdownRepeater);
+    this.rouletteStopWheel();
   },
 };
 </script>

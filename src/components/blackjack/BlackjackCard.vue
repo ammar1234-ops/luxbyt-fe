@@ -26,10 +26,13 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex";
+
 export default {
   name: "BlackjackCard",
   props: ["card"],
   computed: {
+    ...mapGetters(["soundBlackjack", "soundVolume", "soundCard"]),
     suitSymbol() {
       const map = {
         heart: "♥",
@@ -39,6 +42,14 @@ export default {
       };
       return map[this.card.suit] || "";
     },
+  },
+  mounted() {
+    if (this.soundBlackjack !== 1 || this.soundVolume <= 0) return;
+    try {
+      const audio = this.soundCard.cloneNode();
+      audio.volume = this.soundVolume;
+      audio.play().catch(() => { /* autoplay blocked, ignore */ });
+    } catch (err) { /* ignore */ }
   },
 };
 </script>

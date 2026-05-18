@@ -17,9 +17,15 @@
           v-on:click="onCardClick(skin)"
         >
           <span class="skin-condition">{{ skin.condition }}</span>
-          <div class="skin-img-wrapper"><img :src="skin.img" :alt="skin.displayName" loading="lazy" /></div>
+          <div class="skin-img-wrapper">
+            <img v-if="skin.img" :src="skin.img" :alt="skin.weapon" loading="lazy" />
+            <span v-else class="skin-img-placeholder">{{ skin.weapon && skin.weapon.substring(0, 1) }}</span>
+          </div>
           <div class="skin-info">
-            <span class="skin-name" v-html="skin.displayName"></span>
+            <div class="skin-name">
+              <div class="skin-weapon">{{ skin.weapon }}</div>
+              <div v-if="skin.variant" class="skin-variant">{{ skin.variant }}</div>
+            </div>
             <div class="skin-price-row">
               <div class="skin-price" :class="{ 'skin-price-muted': skin.isFallback }">
                 <img v-if="!skin.isFallback" :src="gemIcon" alt="Gem" class="gem-icon-xs" />
@@ -39,33 +45,51 @@
 <script>
 import { mapGetters, mapActions } from 'vuex';
 
-// Hard-coded fallback. Shown silently when the backend returns no items
-// (e.g. provider down, cache cold, or curated names temporarily out of stock).
-// Each entry's `name` matches the curated market_hash_name in
-// luxbyt-be/config/featured-skins.js — the BE response is mapped back onto
-// these display assets by name.
+// Hard-coded fallback rendered when the BE returns no items (provider down /
+// cache cold). These ship with bundled images so they work without any network
+// lookup — live items use the Steam CDN via classid instead.
 const skinAsset = (file) => require(`@/assets/img/skins/${file}`);
 
 const FALLBACK_SKINS = [
-  { name: 'AWP | Dragon Lore (Factory New)',                condition: 'FACTORY NEW',    displayName: 'AWP<br>Dragon Lore',                img: skinAsset('awp-dragon-lore.png'),       price: 52450.00 },
-  { name: 'AWP | Gungnir (Minimal Wear)',                   condition: 'MINIMAL WEAR',   displayName: 'AWP<br>Gungnir',                    img: skinAsset('awp-gungnir.png'),           price: 42120.00 },
-  { name: '★ Sport Gloves | Pandora\'s Box (Factory New)',  condition: 'FACTORY NEW',    displayName: '★ Sport Gloves<br>Pandora\'s Box',  img: skinAsset('sport-pandoras-box.png'),    price: 12800.00 },
-  { name: '★ Butterfly Knife | Tiger Tooth (Factory New)',  condition: 'FACTORY NEW',    displayName: '★ Butterfly Knife<br>Tiger Tooth',  img: skinAsset('butterfly-tiger-tooth.png'), price: 8400.00  },
-  { name: '★ M9 Bayonet | Tiger Tooth (Factory New)',       condition: 'FACTORY NEW',    displayName: '★ M9 Bayonet<br>Tiger Tooth',       img: skinAsset('m9-tiger-tooth.png'),        price: 4200.00  },
-  { name: 'AK-47 | Gold Arabesque (Field-Tested)',          condition: 'FIELD-TESTED',   displayName: 'AK-47<br>Gold Arabesque',           img: skinAsset('ak-gold-arabesque.png'),     price: 3100.00  },
-  { name: 'AK-47 | Wild Lotus (Well-Worn)',                 condition: 'WELL-WORN',      displayName: 'AK-47<br>Wild Lotus',               img: skinAsset('ak-wild-lotus.png'),         price: 2400.00  },
-  { name: 'AK-47 | Fuel Injector (Battle-Scarred)',         condition: 'BATTLE-SCARRED', displayName: 'AK-47<br>Fuel Injector',            img: skinAsset('ak-fuel-injector.png'),      price: 450.00   },
-  { name: '★ Sport Gloves | Superconductor (Field-Tested)', condition: 'FIELD-TESTED',   displayName: '★ Sport Gloves<br>Superconductor',  img: skinAsset('sport-superconductor.png'),  price: 1550.00  },
-  { name: 'AK-47 | Frontside Misty (Field-Tested)',         condition: 'FIELD-TESTED',   displayName: 'AK-47<br>Frontside Misty',          img: skinAsset('ak-frontside-misty.png'),    price: 45.00    }
+  { name: 'AK-47 | Frontside Misty (Field-Tested)',         img: skinAsset('ak-frontside-misty.png')    },
+  { name: 'AK-47 | Fuel Injector (Battle-Scarred)',         img: skinAsset('ak-fuel-injector.png')      },
+  { name: '★ Sport Gloves | Superconductor (Field-Tested)', img: skinAsset('sport-superconductor.png')  },
+  { name: 'AK-47 | Wild Lotus (Well-Worn)',                 img: skinAsset('ak-wild-lotus.png')         },
+  { name: 'AK-47 | Gold Arabesque (Field-Tested)',          img: skinAsset('ak-gold-arabesque.png')     }
 ];
 
-// Market hash name → display-side metadata (image + 2-line title). The BE returns
-// the canonical name; we use it to look up the matching asset from the fallback
-// list so we don't have to ship a second metadata table.
-const ASSET_BY_NAME = FALLBACK_SKINS.reduce((acc, s) => {
-  acc[s.name] = { img: s.img, displayName: s.displayName, condition: s.condition };
-  return acc;
-}, {});
+const CONDITION_LABELS = {
+  'Factory New':    'FACTORY NEW',
+  'Minimal Wear':   'MINIMAL WEAR',
+  'Field-Tested':   'FIELD-TESTED',
+  'Well-Worn':      'WELL-WORN',
+  'Battle-Scarred': 'BATTLE-SCARRED'
+};
+
+// Steam community CDN serves class images keyed by (appId, classid). Mirrors the
+// helper used in Marketplace.vue.
+const STEAM_APP_IDS = { csgo: 730, cs2: 730, dota2: 570, rust: 252490, tf2: 440 };
+const steamImage = (game, classid) => {
+  if (!classid) { return null; }
+  const appId = STEAM_APP_IDS[(game || 'csgo').toLowerCase()] || 730;
+  return `https://steamcommunity-a.akamaihd.net/economy/image/class/${appId}/${classid}/256fx256f`;
+};
+
+// Split a Steam market_hash_name into (weapon, variant, condition).
+//   "AK-47 | Wild Lotus (Field-Tested)" → weapon="AK-47", variant="Wild Lotus", condition="FIELD-TESTED"
+const parseSkinName = (name) => {
+  const raw = name || '';
+  let working = raw;
+  let condition = '';
+  const condMatch = raw.match(/\(([^)]+)\)\s*$/);
+  if (condMatch && CONDITION_LABELS[condMatch[1]]) {
+    condition = CONDITION_LABELS[condMatch[1]];
+    working = raw.slice(0, condMatch.index).trim();
+  }
+  const sepIdx = working.indexOf(' | ');
+  if (sepIdx === -1) { return { weapon: working, variant: '', condition }; }
+  return { weapon: working.slice(0, sepIdx).trim(), variant: working.slice(sepIdx + 3).trim(), condition };
+};
 
 const formatPrice = (value) => Number(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -85,36 +109,39 @@ export default {
       const live = (this.featuredSkinsData && this.featuredSkinsData.items) || [];
       if (live.length > 0) {
         return live.map((item) => {
-          const asset = ASSET_BY_NAME[item.name] || {};
+          const parsed = parseSkinName(item.name);
           return {
             key: `live-${item.id || item.name}`,
-            // raw fields the modal needs
             id: item.id,
             name: item.name,
             price: item.price,
             classid: item.classid,
             game: item.game,
-            // display fields
-            condition: asset.condition || '',
-            displayName: asset.displayName || item.name,
-            img: asset.img,
-            priceLabel: formatPrice(Number(item.price) * 1000),
+            weapon: parsed.weapon,
+            variant: parsed.variant,
+            condition: parsed.condition,
+            img: steamImage(item.game, item.classid),
+            priceLabel: formatPrice(item.price),
             isFallback: false
           };
         });
       }
-      return FALLBACK_SKINS.map((s, idx) => ({
-        key: `fb-${idx}`,
-        name: s.name,
-        price: null,
-        classid: null,
-        game: 'csgo',
-        condition: s.condition,
-        displayName: s.displayName,
-        img: s.img,
-        priceLabel: 'Price unavailable',
-        isFallback: true
-      }));
+      return FALLBACK_SKINS.map((s, idx) => {
+        const parsed = parseSkinName(s.name);
+        return {
+          key: `fb-${idx}`,
+          name: s.name,
+          price: null,
+          classid: null,
+          game: 'csgo',
+          weapon: parsed.weapon,
+          variant: parsed.variant,
+          condition: parsed.condition,
+          img: s.img,
+          priceLabel: 'Price unavailable',
+          isFallback: true
+        };
+      });
     }
   },
   created() {
@@ -284,6 +311,21 @@ export default {
   font-size: 13px;
   font-weight: 700;
   line-height: 1.25;
+}
+
+.skin-weapon, .skin-variant {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skin-variant { color: var(--text-dim); font-weight: 600; }
+
+.skin-img-placeholder {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--text-dim);
+  opacity: 0.4;
 }
 
 .skin-price-row {

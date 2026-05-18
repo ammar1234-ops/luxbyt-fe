@@ -61,6 +61,20 @@ export default {
 
       return val === 0;
     },
+    rollPlayWheel() {
+      if (this.soundRoll !== 1 || this.soundVolume <= 0) return;
+      try {
+        this.soundWheel.volume = this.soundVolume;
+        this.soundWheel.currentTime = 0;
+        this.soundWheel.play().catch(() => { /* autoplay blocked, ignore */ });
+      } catch (err) { /* ignore */ }
+    },
+    rollStopWheel() {
+      try {
+        this.soundWheel.pause();
+        this.soundWheel.currentTime = 0;
+      } catch (err) { /* ignore */ }
+    },
     rollStartTimer() {
       const timeEnding =
         new Date(this.rollGame.createdAt).getTime() + 1000 * 13;
@@ -84,6 +98,9 @@ export default {
       "rollGame",
       "rollBets",
       "rollHistory",
+      "soundRoll",
+      "soundVolume",
+      "soundWheel",
     ]),
     rollGetMultipliers() {
       let multipliers = [];
@@ -172,6 +189,7 @@ export default {
               timeLeft / 1000 +
               "s cubic-bezier(0.05, 0.85, 0.25, 1)",
           };
+          this.rollPlayWheel();
           setTimeout(() => {
             this.rollWin = true;
             // Index 49 (row 2 col 9) is the outcome card now centered on the
@@ -197,6 +215,7 @@ export default {
               transform: "translateX(-2418px)",
               transition: "transform 0.2s linear",
             };
+            this.rollStopWheel();
           }, timeLeft + 500);
         } else {
           this.rollTimer = 0;
@@ -210,6 +229,7 @@ export default {
     cancelAnimationFrame(this.rollTimerRepeater);
     clearTimeout(this.rollEndTimeout);
     clearTimeout(this.rollLandedTimeout);
+    this.rollStopWheel();
   },
 };
 </script>

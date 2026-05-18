@@ -13,7 +13,7 @@
                 <div class="input-content">
                     <!-- <img src="@/assets/img/icons/coin.svg" alt="coin" /> -->
                     <input v-model="rewardsCode" type="text" placeholder="Enter a code..." />
-                    <button v-on:click="rewardsClaimButton()" class="button-claim">
+                    <button v-on:click="rewardsClaimButton()" v-click-sound class="button-claim">
                         <div class="button-inner">CLAIM</div>
                     </button>
                 </div>

@@ -35,6 +35,7 @@
 
     <button
       v-on:click="rollBetButton"
+      v-click-sound
       v-bind:disabled="socketSendLoading !== null"
       class="button-primary"
     >

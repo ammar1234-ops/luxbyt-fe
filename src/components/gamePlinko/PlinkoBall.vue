@@ -19,7 +19,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters(["plinkoFilterRows"]),
+    ...mapGetters(["plinkoFilterRows", "soundPlinko", "soundVolume", "soundPeg"]),
   },
   methods: {
     ...mapActions(["plinkoRemoveGame"]),
@@ -30,7 +30,17 @@ export default {
       const rows = this.plinkoFilterRows || 8;
       this.plinkoWith = Math.min(this.containerWidth - 9 * rows - 40, 580);
     },
+    plinkoPlayPeg() {
+      if (this.soundPlinko !== 1 || this.soundVolume <= 0) return;
+      try {
+        const audio = this.soundPeg.cloneNode();
+        audio.volume = this.soundVolume;
+        audio.play().catch(() => { /* autoplay blocked, ignore */ });
+      } catch (err) { /* ignore */ }
+    },
     plinkoNextStep() {
+      this.plinkoPlayPeg();
+
       const target = this.plinkoGetTarget() + 1;
       let next = Math.random() < 0.5 ? 0 : 1;
 

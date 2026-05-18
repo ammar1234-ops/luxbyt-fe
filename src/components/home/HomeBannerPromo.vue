@@ -8,7 +8,7 @@
         <div class="claim-input">
 
             <input class="input-element" v-model="modalPromoCode" type="text" placeholder="luxbyt..." />
-            <button v-on:click="modalPromoButton()" class="button-claim">
+            <button v-on:click="modalPromoButton()" v-click-sound class="button-claim">
                 <div class="button-inner">CLAIM</div>
             </button>
 

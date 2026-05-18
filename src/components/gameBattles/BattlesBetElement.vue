@@ -38,7 +38,7 @@
             authUser.user._id === battlesGameData.game.bets[0].user._id
             ? battlesBotButton()
             : battlesJoinButton()
-          " class="button-bet" v-bind:disabled="socketSendLoading !== null">
+          " v-click-sound class="button-bet" v-bind:disabled="socketSendLoading !== null">
           <transition name="fade" mode="out-in">
             <ButtonLoading v-if="
               socketSendLoading === 'BattlesJoin' ||

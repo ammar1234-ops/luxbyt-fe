@@ -3,7 +3,7 @@
     <router-link to="/battles" class="link-back">
       <i class="fas fa-arrow-left"></i> Go Back
     </router-link>
-    <button v-on:click="battlesCreateButton()" v-bind:disabled="socketSendLoading !== null" class="button-create">
+    <button v-on:click="battlesCreateButton()" v-click-sound v-bind:disabled="socketSendLoading !== null" class="button-create">
       Create Battle
       <img src="@/assets/img/gem.png" alt="gem" class="gem-icon" />
       <div class="button-value">

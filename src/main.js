@@ -5,11 +5,13 @@ import axios from 'axios';
 import App from './App.vue';
 import router from './router';
 import store from './store';
+import clickSound from '@/directives/click-sound';
 
 import '@/assets/css/tokens.css';
 import '@/assets/css/global.css';
 
 Vue.use(VueMeta);
+Vue.directive('click-sound', clickSound);
 
 Vue.config.productionTip = false;
 

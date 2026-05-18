@@ -41,6 +41,7 @@
         <button
           v-on:click="rouletteBetButton('red')"
           class="button-bet"
+          v-click-sound
           v-bind:disabled="socketSendLoading !== null"
         >
           <div class="button-info">Place Bet</div>
@@ -51,6 +52,7 @@
         <button
           v-on:click="rouletteBetButton('black')"
           class="button-bet"
+          v-click-sound
           v-bind:disabled="socketSendLoading !== null"
         >
           <div class="button-info">Place Bet</div>
@@ -61,6 +63,7 @@
         <button
           v-on:click="rouletteBetButton('green')"
           class="button-bet"
+          v-click-sound
           v-bind:disabled="socketSendLoading !== null"
         >
           <div class="button-info">Place Bet</div>
@@ -71,6 +74,7 @@
         <button
           v-on:click="rouletteBetButton('bait')"
           class="button-bet"
+          v-click-sound
           v-bind:disabled="socketSendLoading !== null"
         >
           <div class="button-info">Place Bet</div>
