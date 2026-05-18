@@ -1,16 +1,14 @@
 <template>
     <div class="modals">
-        <transition name="fade">
+        <transition name="overlay">
             <div class="modals-overlay" v-show="modalsShow !== null"></div>
         </transition>
-        <transition name="slide-fade" mode="out-in">
+        <transition name="panel" mode="out-in">
             <div class="modals-holder" v-if="modalsShow !== null" v-on:click="modalsCloseButton">
                 <div class="holder-body">
-
                     <div class="body-modal">
                         <component v-bind:is="'Modal' + modalsShow" />
                     </div>
-
                 </div>
             </div>
         </transition>
@@ -130,19 +128,24 @@ export default {
     position: fixed;
     top: 0;
     left: 0;
-    background-color: #1c202980;
+    background: var(--overlay-bg);
+    backdrop-filter: blur(var(--overlay-blur));
+    -webkit-backdrop-filter: blur(var(--overlay-blur));
     user-select: none;
     z-index: 101;
 }
 
-.modals .modals-overlay.fade-enter-active,
-.modals .modals-overlay.fade-leave-active {
-    transition: opacity .3s ease;
+.modals .modals-overlay.overlay-enter-active,
+.modals .modals-overlay.overlay-leave-active {
+    transition: opacity var(--dur-mid) var(--ease-out),
+                backdrop-filter var(--dur-mid) var(--ease-out);
 }
 
-.modals .modals-overlay.fade-enter,
-.modals .modals-overlay.fade-leave-to {
+.modals .modals-overlay.overlay-enter,
+.modals .modals-overlay.overlay-leave-to {
     opacity: 0;
+    backdrop-filter: blur(0);
+    -webkit-backdrop-filter: blur(0);
 }
 
 .modals .modals-holder {
@@ -151,13 +154,16 @@ export default {
     position: fixed;
     top: 0;
     left: 0;
-    padding: 100px 10px;
+    padding: 24px 12px;
     overflow-x: hidden;
-    overflow-y: scroll;
+    overflow-y: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
     scroll-behavior: smooth;
     z-index: 102;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .modals .modals-holder::-webkit-scrollbar-track {
@@ -169,28 +175,41 @@ export default {
     height: 0;
 }
 
-.modals .modals-holder.slide-fade-enter-active,
-.modals .modals-holder.slide-fade-leave-active {
-    transition: all .3s ease;
+.modals .modals-holder.panel-enter-active,
+.modals .modals-holder.panel-leave-active {
+    transition: opacity var(--dur-mid) var(--ease-out);
 }
 
-.modals .modals-holder.slide-fade-enter,
-.modals .modals-holder.slide-fade-leave-to {
-    transform: translate(0, 50px);
+.modals .modals-holder.panel-enter-active .body-modal,
+.modals .modals-holder.panel-leave-active .body-modal {
+    transition: transform var(--dur-mid) var(--ease-out),
+                opacity var(--dur-mid) var(--ease-out);
+}
+
+.modals .modals-holder.panel-enter,
+.modals .modals-holder.panel-leave-to {
+    opacity: 0;
+}
+
+.modals .modals-holder.panel-enter .body-modal,
+.modals .modals-holder.panel-leave-to .body-modal {
+    transform: translateY(12px) scale(0.96);
     opacity: 0;
 }
 
 .modals .holder-body {
     width: 100%;
-    max-height: 80vh;
+    margin: auto 0;
     display: flex;
     justify-content: center;
 }
 
 .modals .body-modal {
     position: relative;
-    border-radius: 15px;
-    box-shadow: 0px 4px 15px #00000040;
+    border-radius: var(--radius-modal);
+    box-shadow: var(--shadow-modal);
+    transform-origin: center;
+    will-change: transform, opacity;
 }
 
 .modals .body-modal button.button-close {
@@ -202,7 +221,7 @@ export default {
     align-items: center;
     top: 15px;
     right: 20px;
-    filter: drop-shadow(0px 4px 10px #0000001A);
+    filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.1));
     z-index: 1;
 }
 
@@ -217,20 +236,20 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #1c2029;
+    background: var(--bg-modal);
 }
 
 .modals .body-modal.modal-square button.button-close .button-inner {
-    background: #0c3351;
+    background: var(--bg-modal-deep);
 }
 
 .modals .body-modal button.button-close .button-inner svg {
-    fill: #ddd;
-    transition: fill 0.3s ease;
+    fill: var(--text-mid);
+    transition: fill var(--dur-mid) var(--ease-out);
 }
 
 .modals .body-modal button.button-close:hover .button-inner svg {
-    fill: #ffffff;
+    fill: var(--text-main);
 }
 
 @media only screen and (max-width: 650px) {
@@ -241,6 +260,8 @@ export default {
         justify-content: center;
     }
 
-
+    .modals .modals-holder {
+        padding: 16px 8px;
+    }
 }
 </style>

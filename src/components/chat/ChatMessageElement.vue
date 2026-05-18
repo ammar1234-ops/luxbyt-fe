@@ -323,7 +323,7 @@ export default {
   width: 35px;
   height: 35px;
   margin-right: 4px;
-  border-radius: 13px;
+  border-radius: 50%;
 }
 
 .chat-message-element .system-avatar {
@@ -605,24 +605,20 @@ export default {
   border: none;
   padding: 0;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 50%;
   overflow: hidden;
 }
 
-/* Override the global AvatarImage circle (amber border) so chat thumbnails
-   are rounded squares with a hairline glass border, matching the new design.
-   `>>>` is required because Vue 2 scoped CSS doesn't otherwise reach into
-   the AvatarImage child component. */
 .chat-message-element .msg-avatar-btn >>> .avatar-image {
   width: 32px;
   height: 32px;
-  border-radius: 6px !important;
+  border-radius: 50% !important;
   border: 1px solid var(--glass-border) !important;
   background: var(--bg-dark);
 }
 
 .chat-message-element .msg-avatar-btn >>> .avatar-image img {
-  border-radius: 5px;
+  border-radius: 50%;
 }
 
 .chat-message-element .msg-content {

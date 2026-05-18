@@ -1,21 +1,33 @@
 <template>
     <div class="modal-proceed">
-        <button v-on:click="modalBackButton()" class="button-back">
-            <div class="button-inner">BACK</div>
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
         </button>
-        <div class="proceed-title">
-            <span class="gradient-green">{{ modalsData.provider.toUpperCase() }}</span>
+
+        <button class="button-back" v-on:click="modalBackButton()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back
+        </button>
+
+        <div class="proceed-head">
+            <div class="head-eyebrow">External</div>
+            <div class="head-title">{{ modalsData.provider.toUpperCase() }}</div>
         </div>
-        <div class="proceed-info">You will be directed to a third party provider that processes {{ ['skinify', 'skinsback'].includes(modalsData.provider) ? 'steam item' : 'credit card' }} payments for casino. All the information you enter on
-            their site is protected and encrypted.</div>
+
+        <p class="proceed-info">
+            You will be directed to a third party provider that processes {{ ['skinify', 'skinsback'].includes(modalsData.provider) ? 'Steam item' : 'credit card' }} payments. All information you enter on their site is protected and encrypted.
+        </p>
+
         <button v-on:click="modalProceedButton()" class="button-proceed" v-bind:disabled="socketSendLoading !== null">
-            <div class="button-inner">
-                <transition name="fade" mode="out-in">
-                    <ButtonLoading v-if="socketSendLoading === 'SteamDeposit' || socketSendLoading === 'CreditDeposit'"
-                        key="loading" />
-                    <div v-else class="inner-content" key="content">PROCEED</div>
-                </transition>
-            </div>
+            <transition name="fade" mode="out-in">
+                <ButtonLoading v-if="socketSendLoading === 'SteamDeposit' || socketSendLoading === 'CreditDeposit'" key="loading" />
+                <span v-else key="content">Proceed</span>
+            </transition>
         </button>
     </div>
 </template>
@@ -25,7 +37,7 @@ import { mapGetters, mapActions } from 'vuex';
 import ButtonLoading from '@/components/ButtonLoading';
 
 export default {
-    name: 'ModalTip',
+    name: 'ModalProceed',
     components: {
         ButtonLoading
     },
@@ -61,103 +73,129 @@ export default {
 
 <style scoped>
 .modal-proceed {
-    width: 600px;
+    width: 460px;
+    max-width: calc(100vw - 24px);
     position: relative;
+    padding: 56px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 35px 30px 48px 30px;
-    border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% -30%, #ffbc0033 0%, #00000000 100%),
-        linear-gradient(255deg, #07263d 0%, #07243a 100%);
+    gap: 18px;
 }
 
-.modal-proceed button.button-back {
-    height: 33px;
+.modal-close {
     position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    top: 15px;
-    left: 20px;
-    filter: drop-shadow(0px 4px 10px #0000001A);
-    z-index: 1;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-proceed button.button-back .button-inner {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.button-back {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    height: 32px;
     padding: 0 12px;
-    font-size: 14px;
-  
-    color: #75adc2;
-    background-color: #1a4f63;
-    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 25%, 100% 75%, calc(100% - 6px) 100%, 6px 100%, 0 75%, 0 25%);
-    transition: color 0.3s ease;
-}
-
-.modal-proceed button.button-back:hover .button-inner {
-    color: #ffffff;
-}
-
-.modal-proceed .proceed-title {
-    text-align: center;
-    font-size: 32px;
-  
-}
-
-.modal-proceed .proceed-info {
-    margin-top: 12px;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 600;
-    color: #bbbfd0;
-}
-
-.modal-proceed button.button-proceed {
-    width: 240px;
-    height: 48px;
-    margin-top: 35px;
-    filter: drop-shadow(0px 1px 3px #00000059),
-        drop-shadow(0px 4px 25px #01E6A926);
-}
-
-.modal-proceed button.button-proceed .button-inner {
-    width: 100%;
-    height: 100%;
     display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+}
+
+.button-back:hover {
+    color: var(--text-main);
+}
+
+.proceed-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+.proceed-info {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.55;
+}
+
+.button-proceed {
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary-sm);
+    transition: all var(--dur-fast) var(--ease-out);
+    display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: center;
-    background: #ffbc00;
-    clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 25%, 100% 75%, calc(100% - 7px) 100%, 7px 100%, 0 75%, 0 25%);
 }
 
-.modal-proceed button.button-proceed .button-loading.fade-enter-active {
-    transition: opacity 0.5s;
+.button-proceed:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
 }
 
-.modal-proceed button.button-proceed .button-loading.fade-enter-from {
-    opacity: 0;
+.button-proceed:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-.modal-proceed button.button-proceed .inner-content {
-    display: flex;
-    align-items: center;
-
-    font-size: 16px;
-  
-    color: #ffffff;
-}
-
-@media only screen and (max-width: 620px) {
-
+@media only screen and (max-width: 500px) {
     .modal-proceed {
-        width: calc(100vw - 20px);
-        padding: 35px 10px 48px 10px;
+        padding: 56px 18px 20px 18px;
     }
 
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

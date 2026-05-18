@@ -1,69 +1,42 @@
 <template>
-  <div class="modal-fair">
-    <div class="fair-header">
-      <div class="header-icon">
-        <img src="@/assets/img/fair.png" alt="fair" />
-      </div>
-      <span class="gradient-green">PROVABLY FAIR</span>
+    <div class="modal-fair">
+        <button class="modal-close" v-on:click="closeFair()" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="fair-head">
+            <div class="head-icon">
+                <img src="@/assets/img/fair.png" alt="fair" />
+            </div>
+            <div class="head-text">
+                <div class="head-eyebrow">Trust</div>
+                <div class="head-title">Provably Fair</div>
+            </div>
+        </div>
+
+        <p class="fair-info">
+            Game results are pre-generated and we can prove it. Before each round we publish the hash of the
+            server seed alongside the public seed. After the round, we reveal the server seed — compare it to
+            the hash to verify fairness.
+        </p>
+
+        <div class="fair-nav">
+            <button v-for="g in games" v-bind:key="g" v-on:click="modalSetGame(g)"
+                v-bind:class="{ 'is-active': modalGame === g }">
+                {{ g.toUpperCase() }}
+            </button>
+        </div>
+
+        <div class="fair-content">
+            <component v-bind:is="'Fair' + modalGame" />
+        </div>
     </div>
-    <div class="fair-info">
-      The game results have been generated before you even place your bet, and
-      most importantly, we can prove it. Before each game, we actually give you
-      the game result in a hashed format. Before you start the game, we give you
-      the hash of the server seed and the public seed which the round result is
-      based on. After the game is finished, we publish the server seed, which
-      you can then compare to the hash to make sure that they match. With this
-      system we can prove that the results were fair and pre-generated.
-    </div>
-    <div class="fair-nav">
-      <button v-on:click="modalSetGame('Blackjack')" v-bind:class="{ 'button-active': modalGame === 'Blackjack' }">
-        <div class="button-inner">
-          <span>BLACKJACK</span>
-        </div>
-      </button>
-      <button v-on:click="modalSetGame('Roll')" v-bind:class="{ 'button-active': modalGame === 'Roll' }">
-        <div class="button-inner">
-          <span>ROLL</span>
-        </div>
-      </button>
-      <button v-on:click="modalSetGame('Crash')" v-bind:class="{ 'button-active': modalGame === 'Crash' }">
-        <div class="button-inner">
-          <span>CRASH</span>
-        </div>
-      </button>
-      <button v-on:click="modalSetGame('Duels')" v-bind:class="{ 'button-active': modalGame === 'Duels' }">
-        <div class="button-inner">
-          <span>DICE DUELS</span>
-        </div>
-      </button>
-      <button v-on:click="modalSetGame('Mines')" v-bind:class="{ 'button-active': modalGame === 'Mines' }">
-        <div class="button-inner">
-          <span>MINES</span>
-        </div>
-      </button>
-      <button v-on:click="modalSetGame('Towers')" v-bind:class="{ 'button-active': modalGame === 'Towers' }">
-        <div class="button-inner">
-          <span>TOWERS</span>
-        </div>
-      </button>
-      <button v-on:click="modalSetGame('Battles')" v-bind:class="{ 'button-active': modalGame === 'Battles' }">
-        <div class="button-inner">
-          <span>BATTLES</span>
-        </div>
-      </button>
-      <button v-on:click="modalSetGame('Unbox')" v-bind:class="{ 'button-active': modalGame === 'Unbox' }">
-        <div class="button-inner">
-          <span>UNBOX</span>
-        </div>
-      </button>
-    </div>
-    <div class="fair-content">
-      <component v-bind:is="'Fair' + modalGame" />
-    </div>
-  </div>
 </template>
 
 <script>
+import { mapActions } from "vuex";
 import FairBlackjack from "@/components/fair/FairBlackjack";
 import FairRoll from "@/components/fair/FairRoll";
 import FairCrash from "@/components/fair/FairCrash";
@@ -74,215 +47,170 @@ import FairUnbox from "@/components/fair/FairUnbox";
 import FairBattles from "@/components/fair/FairBattles";
 
 export default {
-  name: "ModalFair",
-  components: {
-    FairBlackjack,
-    FairRoll,
-    FairCrash,
-    FairDuels,
-    FairMines,
-    FairTowers,
-    FairUnbox,
-    FairBattles,
-  },
-  data() {
-    return {
-      modalGame: "Blackjack",
-    };
-  },
-  methods: {
-    modalSetGame(game) {
-      this.modalGame = game;
+    name: "ModalFair",
+    components: {
+        FairBlackjack,
+        FairRoll,
+        FairCrash,
+        FairDuels,
+        FairMines,
+        FairTowers,
+        FairUnbox,
+        FairBattles,
     },
-  },
+    data() {
+        return {
+            modalGame: "Blackjack",
+            games: ["Blackjack", "Roll", "Crash", "Duels", "Mines", "Towers", "Battles", "Unbox"],
+        };
+    },
+    methods: {
+        ...mapActions(["modalsSetShow"]),
+        modalSetGame(game) {
+            this.modalGame = game;
+        },
+        closeFair() {
+            this.modalsSetShow(null);
+        },
+    },
 };
 </script>
 
 <style scoped>
 .modal-fair {
-  width: 860px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 35px 30px 30px 30px;
-  border-radius: 15px;
-  background: radial-gradient(100% 100% at 50% 0%,
-      #ffbc0033 0%,
-      #07263D00 80%),
-    linear-gradient(256deg, #07263d 0%, #07243a 100%);
+    width: 720px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.modal-fair .fair-header {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+    z-index: 2;
 }
 
-.modal-fair .header-icon {
-  width: 80px;
-  height: 80px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 50%;
-  background: #ffbc0033;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-fair .header-icon img {
-  width: 48px;
-  height: 48px;
+.fair-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 48px;
 }
 
-.modal-fair .fair-header span {
-  margin-top: 20px;
-  text-align: center;
-  font-size: 32px;
-
+.head-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: var(--grad-primary);
+    box-shadow: var(--shadow-primary);
 }
 
-.modal-fair .fair-info {
-  width: 100%;
-  margin-top: 12px;
-  padding-bottom: 30px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #bbbfd0;
-  border-bottom: 1px solid #FFFFFF0D;
+.head-icon img {
+    width: 26px;
+    height: 26px;
 }
 
-.modal-fair .fair-nav {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 30px;
-  padding: 4px;
-  background: #0d0d0d;
-  clip-path: polygon(11px 0,
-      calc(100% - 11px) 0,
-      100% 14px,
-      100% calc(100% - 14px),
-      calc(100% - 11px) 100%,
-      11px 100%,
-      0 calc(100% - 14px),
-      0 14px);
+.head-text {
+    flex: 1;
 }
 
-.modal-fair .fair-nav button {
-  height: 48px;
-  position: relative;
-  margin-right: 4px;
-  padding: 1px;
-  z-index: 1;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-fair .fair-nav button:last-of-type {
-  margin-right: 0;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+    margin-top: 2px;
 }
 
-.modal-fair .fair-nav button.button-active {
-  filter: drop-shadow(0px 4px 25px #01E6A926);
+.fair-info {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.55;
 }
 
-.modal-fair .fair-nav button.button-active:before {
-  content: "";
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: #1a1a1a;
-  clip-path: polygon(9px 0,
-      calc(100% - 9px) 0,
-      100% 25%,
-      100% 75%,
-      calc(100% - 9px) 100%,
-      9px 100%,
-      0 75%,
-      0 25%);
-  z-index: -1;
+.fair-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
 }
 
-.modal-fair .fair-nav button.button-active:after {
-  content: "";
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  background-color: #1a1a1a;
-  clip-path: polygon(9px 0,
-      calc(100% - 9px) 0,
-      100% 25%,
-      100% 75%,
-      calc(100% - 9px) 100%,
-      9px 100%,
-      0 75%,
-      0 25%);
-  z-index: -1;
+.fair-nav button {
+    flex: 1;
+    min-width: 80px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-fair .fair-nav button .button-inner {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 16px;
-  clip-path: polygon(9px 0,
-      calc(100% - 9px) 0,
-      100% 25%,
-      100% 75%,
-      calc(100% - 9px) 100%,
-      9px 100%,
-      0 75%,
-      0 25%);
+.fair-nav button:hover {
+    color: var(--text-main);
 }
 
-.modal-fair .fair-nav button.button-active .button-inner {
-  background: radial-gradient(50% 50% at 50% 50%,
-      #ffbc0033 0%,
-      #00000000 100%),
-    #ffbc000D;
+.fair-nav button.is-active {
+    background: var(--primary-wash);
+    color: var(--primary);
 }
 
-.modal-fair .fair-nav button .button-inner span {
-  font-size: 14px;
-
-  color: #bbbfd0;
+.fair-content {
+    width: 100%;
 }
 
-.modal-fair .fair-nav button.button-active .button-inner span {
-  background: #ffbc00;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-fill-color: transparent;
-}
+@media only screen and (max-width: 600px) {
+    .modal-fair {
+        padding: 22px 18px 20px 18px;
+    }
 
-.modal-fair .fair-content {
-  width: 100%;
-  margin-top: 30px;
-}
-
-@media only screen and (max-width: 955px) {
-  .modal-fair {
-    width: calc(100vw - 20px);
-    padding: 85px 10px 48px 10px;
-  }
-}
-
-@media only screen and (max-width: 825px) {
-  .modal-fair .fair-nav button {
-    width: calc(25% - 3px);
-  }
-
-  .modal-fair .fair-nav button:nth-child(4n) {
-    margin-right: 0;
-  }
-
-  .modal-fair .fair-nav button .button-inner {
-    padding: 0;
-  }
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

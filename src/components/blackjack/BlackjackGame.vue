@@ -1,5 +1,5 @@
 <template>
-  <div class="blackjack-game" v-bind:class="`variant-${table.table % 3}`">
+  <div class="blackjack-game" v-bind:class="`variant-${table.table % 4}`">
     <div class="game-table">
       <div class="table-felt"></div>
     </div>
@@ -228,110 +228,269 @@ export default {
 </script>
 
 <style scoped>
+/* =====================================================================
+ * Base — variant accent colors (apply on both desktop and mobile).
+ * Desktop layout is wrapped in @container main (min-width: 769px) below.
+ * Mobile redesign lives in @container main (max-width: 768px) further down.
+ * ===================================================================== */
 .blackjack-game {
-  --card-accent: var(--primary);
-  --card-accent-soft: rgba(255, 188, 0, 0.06);
-  --card-accent-glow: rgba(255, 188, 0, 0.4);
-
-  width: 1250px;
-  position: relative;
-  margin-top: 10px;
-  padding-bottom: 55px;
+  /* variant-0 = spade (grey) — matches lobby suit order */
+  --card-accent: #c8ccd6;
+  --card-accent-soft: rgba(200, 204, 214, 0.06);
+  --card-accent-glow: rgba(200, 204, 214, 0.4);
 }
 
 .blackjack-game.variant-1 {
-  --card-accent: var(--win);
-  --card-accent-soft: rgba(46, 213, 115, 0.06);
-  --card-accent-glow: rgba(46, 213, 115, 0.4);
+  /* diamond — yellow */
+  --card-accent: #ff9d00;
+  --card-accent-soft: rgba(255, 157, 0, 0.06);
+  --card-accent-glow: rgba(255, 157, 0, 0.4);
 }
 
 .blackjack-game.variant-2 {
-  --card-accent: var(--loss);
-  --card-accent-soft: rgba(255, 71, 87, 0.06);
-  --card-accent-glow: rgba(255, 71, 87, 0.4);
+  /* heart — blue (was red) */
+  --card-accent: #3ab1ff;
+  --card-accent-soft: rgba(58, 177, 255, 0.06);
+  --card-accent-glow: rgba(58, 177, 255, 0.4);
 }
 
-.blackjack-game .game-table {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.blackjack-game.variant-3 {
+  /* club — green */
+  --card-accent: #22e06a;
+  --card-accent-soft: rgba(34, 224, 106, 0.06);
+  --card-accent-glow: rgba(34, 224, 106, 0.4);
 }
 
-.blackjack-game .table-felt {
-  width: 100%;
-  aspect-ratio: 947 / 340;
-  border-radius: 50% / 32%;
-  background:
-    radial-gradient(ellipse at center, var(--card-accent-soft) 0%, transparent 70%),
-    var(--bg-card);
-  border: 1px solid var(--hairline);
-  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
-}
-
-.blackjack-game .game-inner {
-  width: 100%;
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  top: 0;
-  left: 0;
-}
-
-.blackjack-game .inner-created {
-  margin-top: 210px;
-  color: var(--text-main);
-  font-family: "Poppins", "Inter", sans-serif;
-  font-weight: 600;
-  font-size: 24px;
-  letter-spacing: -0.4px;
-  text-align: center;
-  text-shadow: 0 0 24px var(--card-accent-glow);
-}
-
-.blackjack-game .inner-created .pulse-dots,
-.blackjack-game .inner-created .created-sub {
-  display: none;
-}
-
-.blackjack-game .game-dealer {
-  position: absolute;
-  top: 120px;
-  left: 50%;
-  transform: translate(-50%, 0);
-}
-
-.blackjack-game .game-dealer .dealer-label,
-.blackjack-game .game-dealer .dealer-facedown,
-.blackjack-game .game-dealer .dealer-waiting {
-  display: none;
-}
-
-.blackjack-game .dealer-cards {
-  width: 80px;
-}
-
-.blackjack-game .dealer-cards .dealer-enter-active {
-  transition: all 0.6s;
-}
-
-.blackjack-game .dealer-cards .dealer-enter {
-  transform: translate(5px, 25px);
-  opacity: 0;
-}
-
-.blackjack-game .game-seats {
-  display: flex;
-  width: 72%;
-  position: absolute;
-  top: 0;
-  left: 14%;
-  bottom: calc((100% * 340) / 947);
-}
-
-@container main (max-width: 1280px) {
+@container main (min-width: 769px) {
+  /* =====================================================================
+   * DESKTOP — NEON REDESIGN
+   * Oval green-bordered table at top, dealer NeonCard centered above it,
+   * 5 seat NeonCards arranged in an arc around the bottom (your seat = s3).
+   * ===================================================================== */
   .blackjack-game {
     width: 100%;
+    max-width: 1280px;
+    position: relative;
+    margin: 14px auto 0;
+    padding: 0 16px 24px;
+    min-height: 820px;
+  }
+
+  /* Oval felt — the table */
+  .blackjack-game .game-table {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 30px;
+  }
+
+  .blackjack-game .table-felt {
+    width: 76%;
+    aspect-ratio: 947 / 620;
+    position: relative;
+    border-radius: 50% / 45%;
+    background: transparent;
+    border: 2px solid var(--card-accent);
+    box-shadow: 0 0 40px -10px color-mix(in srgb, var(--card-accent) 40%, transparent);
+  }
+
+  .blackjack-game .table-felt::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border-radius: 50% / 45%;
+    border: 1px dashed color-mix(in srgb, var(--card-accent) 27%, transparent);
+    pointer-events: none;
+  }
+
+  /* Action panel — centered on the felt (swaps between bet / decision / insurance) */
+  .blackjack-game .game-inner {
+    width: auto;
+    max-width: 720px;
+    position: absolute;
+    top: 35%;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .blackjack-game .game-inner > * {
+    pointer-events: auto;
+  }
+
+  .blackjack-game .inner-created {
+    display: none;
+  }
+
+  /* Dealer NeonCard — top center, sits above the felt */
+  .blackjack-game .game-dealer {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    min-height: 130px;
+    padding: 28px 18px 16px;
+    background: #000;
+    border: 1.5px solid var(--card-accent);
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 0 18px -2px color-mix(in srgb, var(--card-accent) 33%, transparent),
+      inset 0 0 24px -8px color-mix(in srgb, var(--card-accent) 20%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .blackjack-game .game-dealer::before,
+  .blackjack-game .game-dealer::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--card-accent) 67%, transparent));
+  }
+  .blackjack-game .game-dealer::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid var(--card-accent);
+    border-left: 2px solid var(--card-accent);
+    border-top-left-radius: 14px;
+  }
+  .blackjack-game .game-dealer::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid var(--card-accent);
+    border-right: 2px solid var(--card-accent);
+    border-bottom-right-radius: 14px;
+  }
+
+  .blackjack-game .game-dealer .dealer-label {
+    display: block;
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .blackjack-game .game-dealer .dealer-facedown {
+    display: block;
+    width: 56px;
+    height: 78px;
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--card-accent) 13%, transparent),
+      color-mix(in srgb, var(--card-accent) 13%, transparent) 4px,
+      color-mix(in srgb, var(--card-accent) 7%, transparent) 4px,
+      color-mix(in srgb, var(--card-accent) 7%, transparent) 8px
+    );
+    border: 1.5px solid color-mix(in srgb, var(--card-accent) 53%, transparent);
+    box-shadow: 0 0 10px -2px color-mix(in srgb, var(--card-accent) 40%, transparent);
+  }
+
+  .blackjack-game .game-dealer .dealer-waiting {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .blackjack-game .game-dealer .dealer-waiting .waiting-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .blackjack-game .game-dealer .dealer-waiting .waiting-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--card-accent);
+    box-shadow: 0 0 8px var(--card-accent);
+    opacity: 0.4;
+    animation: blackjack-dealer-pulse-dot 1.4s ease-in-out infinite;
+  }
+  .blackjack-game .game-dealer .dealer-waiting .waiting-dots span:nth-child(2) { animation-delay: 0.18s; }
+  .blackjack-game .game-dealer .dealer-waiting .waiting-dots span:nth-child(3) { animation-delay: 0.36s; }
+  .blackjack-game .game-dealer .dealer-waiting .waiting-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .blackjack-game .game-dealer .dealer-waiting .waiting-msg {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.2px;
+  }
+  .blackjack-game .game-dealer .dealer-waiting .waiting-sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.32);
+  }
+  @keyframes blackjack-dealer-pulse-dot {
+    0%, 100% { opacity: 0.25; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+
+  .blackjack-game .dealer-cards {
+    width: auto;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .blackjack-game .game-dealer .blackjack-value {
+    position: absolute !important;
+    top: 12px !important;
+    right: 14px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+
+  .blackjack-game .dealer-cards .dealer-enter-active {
+    transition: all 0.6s;
+  }
+
+  .blackjack-game .dealer-cards .dealer-enter {
+    transform: translate(5px, 25px);
+    opacity: 0;
+  }
+
+  /* Seats container — fills the stage so seats can position absolutely */
+  .blackjack-game .game-seats {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .blackjack-game .game-seats > * {
+    pointer-events: auto;
+  }
+
+  /* Fade between bet / decision / insurance panels */
+  .blackjack-game .slide-down-enter-active,
+  .blackjack-game .slide-down-leave-active {
+    transition: transform 0.22s ease, opacity 0.18s ease;
+  }
+  .blackjack-game .slide-down-enter-from,
+  .blackjack-game .slide-down-leave-to {
+    transform: translateY(10px);
+    opacity: 0;
   }
 }
 
@@ -372,21 +531,27 @@ export default {
     font-family: Inter, -apple-system, system-ui, sans-serif;
   }
 
-  /* Default neon-green accent on mobile if no variant override */
+  /* Variant colors mirror lobby suit order (spade/diamond/heart/club).
+     variant-0 = grey, variant-1 = yellow, variant-2 = blue, variant-3 = green. */
   .blackjack-game {
-    --card-accent: #22e06a;
-    --card-accent-soft: rgba(34, 224, 106, 0.06);
-    --card-accent-glow: rgba(34, 224, 106, 0.4);
+    --card-accent: #c8ccd6;
+    --card-accent-soft: rgba(200, 204, 214, 0.06);
+    --card-accent-glow: rgba(200, 204, 214, 0.4);
   }
   .blackjack-game.variant-1 {
+    --card-accent: #ff9d00;
+    --card-accent-soft: rgba(255, 157, 0, 0.06);
+    --card-accent-glow: rgba(255, 157, 0, 0.4);
+  }
+  .blackjack-game.variant-2 {
     --card-accent: #3ab1ff;
     --card-accent-soft: rgba(58, 177, 255, 0.06);
     --card-accent-glow: rgba(58, 177, 255, 0.4);
   }
-  .blackjack-game.variant-2 {
-    --card-accent: #ff5d8f;
-    --card-accent-soft: rgba(255, 93, 143, 0.06);
-    --card-accent-glow: rgba(255, 93, 143, 0.4);
+  .blackjack-game.variant-3 {
+    --card-accent: #22e06a;
+    --card-accent-soft: rgba(34, 224, 106, 0.06);
+    --card-accent-glow: rgba(34, 224, 106, 0.4);
   }
 
   .blackjack-game .slide-down-enter-active,
@@ -416,7 +581,7 @@ export default {
     justify-content: flex-start;
     height: 100%;
     padding: 28px 18px 12px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0) 60%), #0b0f0c;
+    background: #000;
     border: 1.5px solid var(--card-accent, #22e06a);
     border-radius: 18px;
     box-shadow:

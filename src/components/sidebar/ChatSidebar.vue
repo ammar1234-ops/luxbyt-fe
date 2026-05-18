@@ -417,7 +417,7 @@ aside#chat.chat-hidden-desktop { transform: translateX(-100%); }
 .placeholder-avatar {
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: 50%;
   background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 100%);
   background-size: 200% 100%;
   animation: chat-shimmer 1.4s linear infinite;

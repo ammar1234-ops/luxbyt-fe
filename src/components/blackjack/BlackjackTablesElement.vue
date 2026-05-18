@@ -197,10 +197,10 @@ a.blackjack-tables-element.suit-diamond {
 }
 
 a.blackjack-tables-element.suit-heart {
-  --card-accent: var(--loss);
-  --card-accent-soft: rgba(255, 71, 87, 0.18);
-  --card-accent-deep: rgba(255, 71, 87, 0.45);
-  --card-accent-conic: conic-gradient(transparent, rgba(255, 71, 87, 0.9), transparent 30%);
+  --card-accent: #3ab1ff;
+  --card-accent-soft: rgba(58, 177, 255, 0.18);
+  --card-accent-deep: rgba(58, 177, 255, 0.45);
+  --card-accent-conic: conic-gradient(transparent, rgba(58, 177, 255, 0.9), transparent 30%);
 }
 
 a.blackjack-tables-element.suit-club {

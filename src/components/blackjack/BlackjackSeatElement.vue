@@ -1,5 +1,5 @@
 <template>
-  <div class="blackjack-seat-element" v-bind:class="[`pos-${blackjackGridPosition}`, `state-${blackjackSeatState}`, ...blackjackSeatVariantClasses, { 'is-active': blackjackIsActive, 'is-own-seat': blackjackIsOwnSeat, 'actions-visible': blackjackActionsVisible }]">
+  <div class="blackjack-seat-element" v-bind:class="[`pos-${blackjackGridPosition}`, `state-${blackjackSeatState}`, ...blackjackSeatVariantClasses, { 'is-active': blackjackIsActive, 'is-own-seat': blackjackIsOwnSeat, 'is-lost': blackjackPlayerLost, 'actions-visible': blackjackActionsVisible }]">
     <span class="corner-glint corner-tl"></span>
     <span class="corner-glint corner-tr"></span>
     <span class="corner-glint corner-bl"></span>
@@ -302,6 +302,16 @@ export default {
       if (pos === "s1" || pos === "s2") return ["seat-side", "seat-side-left"];
       return ["seat-side", "seat-side-right"];
     },
+    blackjackPlayerLost() {
+      if (this.player === undefined || this.table.game.state !== "completed" || this.player.bet === null) {
+        return false;
+      }
+      const hands = this.player.bet.actions.includes("split") === true
+        ? [this.player.bet.cardsLeft, this.player.bet.cardsRight]
+        : [this.player.bet.cards];
+      const states = hands.map((cards) => this.blackjackGetCardState(cards));
+      return states.some((s) => s === "lose") && states.some((s) => s === "won") === false;
+    },
     blackjackGetAmount() {
       let amount = {
         main: 0,
@@ -322,185 +332,366 @@ export default {
 </script>
 
 <style scoped>
+@container main (min-width: 769px) {
+/* =====================================================================
+ * DESKTOP — NEON REDESIGN
+ * Each seat is a 180x150 NeonCard absolutely positioned around the felt.
+ * Layout inside: SEAT label top-left, cards center, profile (BL), chips (BR).
+ * --card-accent comes from BlackjackGame's variant class.
+ * ===================================================================== */
 .blackjack-seat-element {
-  width: 9%;
-  height: 11%;
+  --seat-w: 210px;
+  --seat-h: 175px;
+  --bjc-w: 30px;
+  --bjc-h: 42px;
+  width: var(--seat-w);
+  height: var(--seat-h);
   position: absolute;
+  padding: 26px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  border: 1.5px solid var(--card-accent, #c8ccd6);
+  border-radius: 16px;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 18px -2px color-mix(in srgb, var(--card-accent, #c8ccd6) 27%, transparent),
+    inset 0 0 18px -8px color-mix(in srgb, var(--card-accent, #c8ccd6) 27%, transparent);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 1;
+  box-sizing: border-box;
 }
 
-.blackjack-seat-element .corner-glint,
-.blackjack-seat-element .seat-fill-glow,
-.blackjack-seat-element .seat-label {
-  display: none;
+/* Your seat — slightly thicker border + stronger outer glow */
+.blackjack-seat-element.is-own-seat {
+  border-width: 2px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 22px -4px color-mix(in srgb, var(--card-accent, #c8ccd6) 67%, transparent),
+    inset 0 0 22px -6px color-mix(in srgb, var(--card-accent, #c8ccd6) 33%, transparent);
 }
 
+/* Seat positions — 5 around the bottom arc, even ~22% vertical step */
 .blackjack-seat-element:nth-child(1) {
-  top: 53%;
-  left: 25px;
-  transform: translate(-50%, 0);
+  top: auto;
+  bottom: 50%;
+  left: 2%;
+  transform: none;
 }
-
 .blackjack-seat-element:nth-child(2) {
-  top: 85%;
-  left: 12%;
+  top: auto;
+  bottom: 30%;
+  left: 22%;
+  transform: none;
 }
-
 .blackjack-seat-element:nth-child(3) {
-  top: 100%;
+  top: auto;
+  bottom: 11%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
 }
-
 .blackjack-seat-element:nth-child(4) {
-  top: 85%;
-  right: 12%;
+  top: auto;
+  bottom: 30%;
+  right: 22%;
 }
-
 .blackjack-seat-element:nth-child(5) {
-  top: 53%;
-  right: 25px;
-  transform: translate(50%, 0);
+  top: auto;
+  bottom: 50%;
+  right: 2%;
+  transform: none;
 }
 
+/* Corner glints — 4 L-shaped accents */
+.blackjack-seat-element .corner-glint {
+  display: block;
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--card-accent, #c8ccd6) 67%, transparent));
+  z-index: 1;
+}
+.blackjack-seat-element .corner-glint.corner-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--card-accent, #c8ccd6);
+  border-left: 2px solid var(--card-accent, #c8ccd6);
+  border-top-left-radius: 16px;
+}
+.blackjack-seat-element .corner-glint.corner-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid var(--card-accent, #c8ccd6);
+  border-right: 2px solid var(--card-accent, #c8ccd6);
+  border-top-right-radius: 16px;
+}
+.blackjack-seat-element .corner-glint.corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid var(--card-accent, #c8ccd6);
+  border-left: 2px solid var(--card-accent, #c8ccd6);
+  border-bottom-left-radius: 16px;
+}
+.blackjack-seat-element .corner-glint.corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--card-accent, #c8ccd6);
+  border-right: 2px solid var(--card-accent, #c8ccd6);
+  border-bottom-right-radius: 16px;
+}
+
+/* Filled glow when joined/playing */
+.blackjack-seat-element .seat-fill-glow {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--card-accent, #c8ccd6) 11%, transparent), transparent 60%);
+  pointer-events: none;
+  border-radius: 16px;
+}
+.blackjack-seat-element.state-joined .seat-fill-glow,
+.blackjack-seat-element.state-playing .seat-fill-glow {
+  display: block;
+}
+
+/* Seat label — top-left */
+.blackjack-seat-element .seat-label {
+  display: block;
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.45);
+  z-index: 2;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+/* Active turn — pulsing accent ring */
+.blackjack-seat-element.is-active {
+  border-color: var(--card-accent, #c8ccd6) !important;
+}
+.blackjack-seat-element.is-active::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 16px;
+  border: 2px solid var(--card-accent, #c8ccd6);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--card-accent, #c8ccd6) 20%, transparent),
+    0 0 24px color-mix(in srgb, var(--card-accent, #c8ccd6) 67%, transparent),
+    inset 0 0 24px -4px color-mix(in srgb, var(--card-accent, #c8ccd6) 33%, transparent);
+  pointer-events: none;
+  animation: blackjack-active-pulse 1.6s ease-in-out infinite;
+  z-index: 3;
+}
+@keyframes blackjack-active-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* Lost-hand: accent flips to red (cascades through border / glints / shadows) */
+.blackjack-seat-element.is-lost {
+  --card-accent: #ff5757;
+}
+
+/* ---- element-user (avatar + name OR join button) ---- */
 .blackjack-seat-element .element-user {
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+/* Empty state — Join button centered in the seat */
+.blackjack-seat-element.state-empty .element-user {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: auto;
+}
+
 .blackjack-seat-element .element-user button.button-join {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: 72px;
+  height: 72px;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 50%;
-  background: var(--bg-card);
-  border: 2px solid var(--card-accent, var(--primary));
-  color: var(--text-main);
-  text-align: center;
-  font-family: "Poppins", "Inter", sans-serif;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 60%);
+  border: 2px solid var(--card-accent, #c8ccd6);
+  color: #fff;
+  font-family: Inter, -apple-system, system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: -0.3px;
-  transition: background 0.15s ease, color 0.15s ease;
+  letter-spacing: 0.2px;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.03),
+    0 0 14px -2px color-mix(in srgb, var(--card-accent, #c8ccd6) 53%, transparent),
+    inset 0 0 12px -4px color-mix(in srgb, var(--card-accent, #c8ccd6) 40%, transparent);
+  transition: transform 0.15s ease, background 0.15s ease;
+  text-shadow: none;
 }
-
 .blackjack-seat-element .element-user button.button-join:hover {
-  background: var(--card-accent, var(--primary));
-  color: #0a0a0a;
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--card-accent, #c8ccd6) 27%, transparent), color-mix(in srgb, var(--card-accent, #c8ccd6) 11%, transparent) 60%, transparent);
+  color: #fff;
+}
+.blackjack-seat-element .element-user button.button-join:active {
+  transform: scale(0.96);
 }
 
+/* Joined / Playing — profile tag (avatar over name) */
 .blackjack-seat-element .user-info {
-  width: 100%;
-  height: 100%;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  position: relative;
-  border-radius: 50%;
-  border: 2px solid var(--card-accent, var(--primary));
-  background: var(--bg-card);
-  z-index: 0;
-}
-
-.blackjack-seat-element .user-info span {
-  position: absolute;
-  bottom: -27px;
-  font-size: 14px;
-  width: 200px;
-  text-align: center;
-  color: #ffffff;
+  gap: 4px;
+  width: auto;
+  height: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  position: static;
 }
 
 .blackjack-seat-element .user-avatar {
-  width: 100%;
-  height: 100%;
-  color: #767c8b;
-  text-align: center;
-  text-shadow: 0px 7px 10px #00000026;
-  font-family: Poppins;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  letter-spacing: -0.48px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--card-accent, #c8ccd6);
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--card-accent, #c8ccd6) 20%, transparent), color-mix(in srgb, var(--card-accent, #c8ccd6) 7%, transparent) 60%, transparent);
+  box-shadow:
+    0 0 10px -2px color-mix(in srgb, var(--card-accent, #c8ccd6) 53%, transparent),
+    inset 0 0 8px -2px color-mix(in srgb, var(--card-accent, #c8ccd6) 27%, transparent);
+  overflow: hidden;
+  flex-shrink: 0;
+  text-shadow: none;
 }
-
 .blackjack-seat-element .user-avatar .avatar-image {
   width: 100%;
   height: 100%;
   border-radius: 50%;
 }
 
+.blackjack-seat-element .user-info span {
+  position: static;
+  bottom: auto;
+  width: auto;
+  max-width: 78px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+/* ---- element-game (cards) ---- */
 .blackjack-seat-element .element-game {
-  position: absolute;
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
 }
 
-.blackjack-seat-element:nth-child(1) .element-game {
-  top: 35%;
-  left: 100%;
-  transform: rotate(70deg);
-}
-
-.blackjack-seat-element:nth-child(2) .element-game {
-  top: 40%;
-  right: -20%;
-  transform: rotate(37deg);
-}
-
-.blackjack-seat-element:nth-child(3) .element-game {
-  top: 0%;
-  left: 40%;
-}
-
-.blackjack-seat-element:nth-child(4) .element-game {
-  top: 40%;
-  left: -20%;
-  transform: rotate(-37deg);
-}
-
+.blackjack-seat-element:nth-child(1) .element-game,
+.blackjack-seat-element:nth-child(2) .element-game,
+.blackjack-seat-element:nth-child(3) .element-game,
+.blackjack-seat-element:nth-child(4) .element-game,
 .blackjack-seat-element:nth-child(5) .element-game {
-  top: 35%;
-  left: 0%;
-  transform: rotate(-70deg);
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
+}
+
+/* state-empty / joined — hide cards box so element-user centers cleanly */
+.blackjack-seat-element.state-empty .element-game,
+.blackjack-seat-element.state-joined .element-game {
+  display: none;
 }
 
 .blackjack-seat-element .game-stack {
-  position: absolute;
-  bottom: 80px;
-  left: 50%;
-  transform: translate(-50%, 0);
-}
-
-.blackjack-seat-element .stack-split {
   position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
 }
 
-.blackjack-seat-element .split-left {
-  position: absolute;
-  bottom: 0;
-  left: -95px;
+.blackjack-seat-element .stack-single {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
 }
 
-.blackjack-seat-element .split-right {
-  position: absolute;
-  bottom: 0;
-  right: -70px;
-}
-
-.blackjack-seat-element .single-cards {
-  position: relative;
-  width: 80px;
-}
-
+.blackjack-seat-element .single-cards,
 .blackjack-seat-element .left-cards,
 .blackjack-seat-element .right-cards {
   position: relative;
-  width: 73px;
+  width: auto;
+  display: flex;
+  align-items: flex-start;
+}
+
+.blackjack-seat-element .stack-split {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: flex-start;
+  position: relative;
+}
+.blackjack-seat-element .split-left,
+.blackjack-seat-element .split-right {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px;
+  border-radius: 10px;
+  border: 1px dashed transparent;
+}
+.blackjack-seat-element .split-active {
+  background: color-mix(in srgb, var(--card-accent, #c8ccd6) 9%, transparent);
+  border-color: color-mix(in srgb, var(--card-accent, #c8ccd6) 60%, transparent);
+  box-shadow:
+    0 0 12px -2px color-mix(in srgb, var(--card-accent, #c8ccd6) 40%, transparent),
+    inset 0 0 8px -2px color-mix(in srgb, var(--card-accent, #c8ccd6) 20%, transparent);
+}
+
+.blackjack-seat-element .stack-split {
+  --bjc-w: 24px;
+  --bjc-h: 34px;
 }
 
 .blackjack-seat-element .player-enter-active {
@@ -512,119 +703,210 @@ export default {
   opacity: 0;
 }
 
-.blackjack-seat-element .game-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--bg-active);
-  border: 1px solid var(--glass-border);
-  position: absolute;
+/* ---- Joined / Playing — grid: cards top, profile bottom-left, chips bottom-right ---- */
+.blackjack-seat-element.state-playing,
+.blackjack-seat-element.state-joined {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "cards cards"
+    "user  chips";
+  align-items: end;
+  column-gap: 8px;
+  row-gap: 6px;
 }
 
-/* Hide the neon CSS chip (desktop uses legacy .webp images) */
+.blackjack-seat-element.state-playing .element-user,
+.blackjack-seat-element.state-joined .element-user { grid-area: user; }
+.blackjack-seat-element.state-playing .element-game,
+.blackjack-seat-element.state-joined .element-game { grid-area: cards; }
+.blackjack-seat-element.state-playing .game-actions,
+.blackjack-seat-element.state-joined .game-actions { grid-area: chips; }
+
+/* Profile: avatar over name, anchored bottom-left */
+.blackjack-seat-element.state-playing .element-user,
+.blackjack-seat-element.state-joined .element-user {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 4px;
+  width: auto;
+}
+
+.blackjack-seat-element.state-playing .user-info,
+.blackjack-seat-element.state-joined .user-info {
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.blackjack-seat-element.state-playing .user-info span,
+.blackjack-seat-element.state-joined .user-info span {
+  text-align: left;
+}
+
+/* Avatar a touch smaller when sharing the bottom row with chips */
+.blackjack-seat-element.state-playing .user-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+/* ---- game-actions (3 bet chip slots: 21+3 / MAIN / PP) ---- */
+.blackjack-seat-element .game-actions {
+  display: none;
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.blackjack-seat-element:nth-child(1) .game-actions,
+.blackjack-seat-element:nth-child(2) .game-actions,
+.blackjack-seat-element:nth-child(3) .game-actions,
+.blackjack-seat-element:nth-child(4) .game-actions,
+.blackjack-seat-element:nth-child(5) .game-actions {
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
+}
+
+.blackjack-seat-element.actions-visible .game-actions {
+  display: flex;
+}
+
+/* Show actions inline with the profile in the bottom row */
+.blackjack-seat-element.actions-visible.state-playing .element-user,
+.blackjack-seat-element.actions-visible.state-joined .element-user {
+  display: flex;
+}
+
+/* The actions row sits inside .element-user via the template structure?
+   No — game-actions is a sibling of element-user. Move it next to element-user. */
+.blackjack-seat-element.actions-visible.state-playing,
+.blackjack-seat-element.actions-visible.state-joined {
+  /* bottom row already laid out via flex column. The actions row will appear
+     after element-user. We want both on the same horizontal line. */
+}
+
+/* Non-own seats: chips are read-only */
+.blackjack-seat-element:not(.is-own-seat) .game-actions button {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Hide the legacy .webp poker-chip ladder on desktop — use neon chips */
+.blackjack-seat-element .game-actions .legacy-chip {
+  display: none !important;
+}
+
+/* Show CSS neon chips + slot labels (replaces the legacy webp display) */
 .blackjack-seat-element .game-actions .neon-chip,
 .blackjack-seat-element .game-actions .slot-label {
-  display: none;
+  display: block;
 }
 
-.blackjack-seat-element:nth-child(1) .game-actions {
-  top: -25%;
-  left: 80%;
-  transform: rotate(80deg);
+/* Slot button — column with chip on top + small label below */
+.blackjack-seat-element .game-actions button.button-main,
+.blackjack-seat-element .game-actions button.button-side {
+  position: relative;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.blackjack-seat-element .game-actions button:not(:disabled):active {
+  transform: scale(0.96);
 }
 
-.blackjack-seat-element:nth-child(2) .game-actions {
-  top: -85%;
-  left: 65%;
-  transform: rotate(40deg);
+.blackjack-seat-element .game-actions .slot-label {
+  order: 2;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.5px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.4);
 }
 
-.blackjack-seat-element:nth-child(3) .game-actions {
-  top: -120%;
-  left: -10%;
-}
-
-.blackjack-seat-element:nth-child(4) .game-actions {
-  top: -85%;
-  right: 65%;
-  transform: rotate(-40deg);
-}
-
-.blackjack-seat-element:nth-child(5) .game-actions {
-  top: -25%;
-  right: 80%;
-  transform: rotate(-80deg);
-}
-
-.blackjack-seat-element .game-actions button.button-main {
-  width: 60px;
-  height: 60px;
+/* Neon CSS chip */
+.blackjack-seat-element .game-actions .neon-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   border-radius: 50%;
+  color: #fff;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow:
+    0 0 8px -1px color-mix(in srgb, var(--card-accent, #c8ccd6) 40%, transparent),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.25),
+    inset 0 0 6px rgba(255, 255, 255, 0.06);
+  width: 22px;
+  height: 22px;
+  border: 2px dashed var(--card-accent, #c8ccd6);
+  font-size: 9px;
+}
+.blackjack-seat-element .game-actions .neon-chip-main {
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
 }
 
-.blackjack-seat-element .game-actions button.button-side {
-  width: 20px;
-  height: 45px;
-  position: relative;
-}
+.blackjack-seat-element .game-actions .neon-chip.tier-1 { background: #cfcfcf; color: #222; }
+.blackjack-seat-element .game-actions .neon-chip.tier-2 { background: #d97a3a; }
+.blackjack-seat-element .game-actions .neon-chip.tier-3 { background: #c43a3a; }
+.blackjack-seat-element .game-actions .neon-chip.tier-4 { background: #2a5a9a; }
+.blackjack-seat-element .game-actions .neon-chip.tier-5 { background: #3a7a3a; }
+.blackjack-seat-element .game-actions .neon-chip.tier-6 { background: #1a1a1a; }
 
-.blackjack-seat-element .game-actions button.button-main .button-chip {
-  width: 50px;
-  height: 50px;
-  position: absolute;
-  top: 5px;
-  left: 5px;
+/* Empty-slot placeholder ring */
+.blackjack-seat-element.actions-visible .game-actions button:not(:has(.neon-chip))::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.25);
+  opacity: 0.5;
 }
-
-.blackjack-seat-element .game-actions button.button-side .button-chip {
-  width: 27px;
-  height: 27px;
-  position: absolute;
-  top: 9px;
-}
-
-.blackjack-seat-element .game-actions button.button-side:first-of-type .button-chip {
-  left: -12.5px;
-}
-
-.blackjack-seat-element .game-actions button.button-side:last-of-type .button-chip {
-  right: -12.5px;
+.blackjack-seat-element.actions-visible .game-actions button.button-main:not(:has(.neon-chip))::before {
+  width: 32px;
+  height: 32px;
 }
 
 .blackjack-seat-element .game-actions button.button-main .slide-fade-enter-active,
 .blackjack-seat-element .game-actions button.button-side .slide-fade-enter-active {
-  transition: all 0.5s ease;
+  transition: all 0.4s ease;
 }
-
 .blackjack-seat-element .game-actions button.button-main .slide-fade-enter,
-.blackjack-seat-element .game-actions button.button-side .slide-fade-enter {
-  transform: translateY(-20px);
+.blackjack-seat-element .game-actions button.button-side .slide-fade-enter,
+.blackjack-seat-element .game-actions button.button-main .slide-fade-enter-from,
+.blackjack-seat-element .game-actions button.button-side .slide-fade-enter-from {
+  transform: translateY(-10px);
   opacity: 0;
 }
-
-.blackjack-seat-element .game-actions button.button-main .button-chip img,
-.blackjack-seat-element .game-actions button.button-side .button-chip img {
-  width: 100%;
-  height: 100%;
-}
-
-.blackjack-seat-element .game-actions button.button-main .chip-amount,
-.blackjack-seat-element .game-actions button.button-side .chip-amount {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 12px;
-  color: #ffffff;
-}
-
-.blackjack-seat-element .game-actions button.button-side .chip-amount {
-  font-size: 8px;
-}
+} /* end @container min-width: 769px (desktop) */
 
 @container main (max-width: 768px) {
   /* =====================================================================
@@ -711,7 +993,7 @@ export default {
     --bjc-w: 28px;
     --bjc-h: 39px;
     overflow: visible;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0) 60%), #0b0f0c;
+    background: #000;
     border: 1.5px solid var(--card-accent, #22e06a);
     border-radius: 18px;
     color: #fff;
@@ -794,6 +1076,12 @@ export default {
     color: rgba(255, 255, 255, 0.45);
     z-index: 2;
     pointer-events: none;
+  }
+
+  /* Lost-hand state — flip accent to red so border, corner glints, fill glow,
+     avatar ring, and shadows all switch together. Win/push are unchanged. */
+  .blackjack-seat-element.is-lost {
+    --card-accent: #ff5757;
   }
 
   /* Active pulse ring (their turn) */

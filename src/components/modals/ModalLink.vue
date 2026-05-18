@@ -1,28 +1,34 @@
 <template>
     <div class="modal-link">
-        <div class="link-title">
-            <span class="gradient-green">LINK EMAIL</span>
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="link-head">
+            <div class="head-eyebrow">Account</div>
+            <div class="head-title">Link Email</div>
+            <p class="head-blurb">Attach an email and password so you can log in across devices.</p>
         </div>
-        <div class="link-element">
-            <div class="element-title">EMAIL</div>
-            <div class="element-content">
-                <input v-model="modalEmail" type="text" placeholder="ENTER EMAIL..." />
-            </div>
+
+        <div class="link-fields">
+            <label class="field">
+                <span class="field-label">Email</span>
+                <input v-model="modalEmail" type="text" placeholder="you@example.com" />
+            </label>
+            <label class="field">
+                <span class="field-label">Password</span>
+                <input v-model="modalPassword" type="password" placeholder="Enter password" />
+            </label>
+            <label class="field">
+                <span class="field-label">Repeat password</span>
+                <input v-model="modalPasswordConfirm" type="password" placeholder="Repeat password" />
+            </label>
         </div>
-        <div class="link-element">
-            <div class="element-title">PASSWORD</div>
-            <div class="element-content">
-                <input v-model="modalPassword" type="password" placeholder="ENTER PASSWORD..." />
-            </div>
-        </div>
-        <div class="link-element">
-            <div class="element-title">REPEAT PASSWORD</div>
-            <div class="element-content">
-                <input v-model="modalPasswordConfirm" type="password" placeholder="ENTER PASSWORD..." />
-            </div>
-        </div>
+
         <button v-on:click="modalLinkButton()" class="button-link" v-bind:disabled="authSendLoginLoading">
-            <div class="button-inner">LINK EMAIL</div>
+            Link Email
         </button>
     </div>
 </template>
@@ -71,115 +77,150 @@ export default {
             'authSendLoginLoading',
             'modalsData'
         ])
-
     }
 }
 </script>
 
 <style scoped>
 .modal-link {
-    width: 773px;
+    width: 460px;
+    max-width: calc(100vw - 24px);
     position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 35px 80px 48px 80px;
-    border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% 0%, #ffbc0033 0%, #07263D00 80%),
-        linear-gradient(256deg, #07263d 0%, #07243a 100%);
+    gap: 20px;
 }
 
-.modal-link .link-title {
-    text-align: center;
-    font-size: 32px;
-  
-}
-
-.modal-link .link-element {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 35px;
-}
-
-.modal-link .element-title {
-    font-size: 14px;
-  
-    color: #bbbfd0;
-}
-
-.modal-link .element-content {
-    width: 100%;
-    height: 72px;
-    position: relative;
-    margin-top: 20px;
-    padding: 1px;
-}
-
-.modal-link .element-content::before {
-    content: '';
-    width: 100%;
-    height: 100%;
+.modal-close {
     position: absolute;
-    top: 0;
-    left: 0;
-    background: linear-gradient(180deg, #04131f 0%, #223a4e 100%);
-    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 25%, 100% 75%, calc(100% - 14px) 100%, 14px 100%, 0 75%, 0 25%);
-}
-
-.modal-link .element-content input {
-    width: 100%;
-    height: 100%;
-    padding: 0 15px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #ffffff;
-    background-color: #072435;
-    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 25%, 100% 75%, calc(100% - 14px) 100%, 14px 100%, 0 75%, 0 25%);
-}
-
-.modal-link .element-content input::placeholder {
-    color: #5e768e;
-}
-
-.modal-link button.button-link {
-    width: 300px;
-    height: 54px;
-    margin-top: 35px;
-}
-
-.modal-link button.button-link .button-inner {
-    width: 100%;
-    height: 100%;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-size: 18px;
-  
-    color: #ffffff;
-    background: #ffbc00;
-    clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 25%, 100% 75%, calc(100% - 11px) 100%, 11px 100%, 0 75%, 0 25%);
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-@media only screen and (max-width: 793px) {
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
+}
 
-    .modal-link {
-        width: calc(100vw - 20px);
-        padding: 35px 10px 48px 10px;
-    }
+.link-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 36px;
+}
 
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+.head-blurb {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+}
+
+.link-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.field input::placeholder {
+    color: var(--text-faint);
+}
+
+.field input:focus {
+    border-color: var(--primary-edge-strong);
+}
+
+.button-link {
+    height: 46px;
+    margin-top: 4px;
+    border-radius: var(--radius-sm);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary-sm);
+    transition: all var(--dur-fast) var(--ease-out);
+}
+
+.button-link:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.button-link:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 @media only screen and (max-width: 500px) {
-
     .modal-link {
-        padding: 55px 10px 48px 10px;
+        padding: 22px 18px 20px 18px;
     }
 
-    .modal-link button.button-reset {
-        width: 100%;
+    .head-title {
+        font-size: 19px;
     }
-
 }
 </style>

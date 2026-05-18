@@ -1,52 +1,54 @@
 <template>
     <div class="modal-link-roblox">
-        <div class="roblox-title">
-            <span class="gradient-green">LINK ROBLOX</span>
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="roblox-head">
+            <div class="head-eyebrow">Account</div>
+            <div class="head-title">Link Roblox</div>
         </div>
+
         <div v-if="authStep === 'captcha'" class="roblox-captcha">
             <iframe v-bind:src="modalsData.captchaUrl" width="320" height="320" />
         </div>
-        <div v-else-if="authStep === 'twostep'" class="roblox-twostep">
-            <div class="twostep-title">FILL IN YOUR 2FA CODE</div>
-            <div class="twostep-input">
-                <input v-model="modalTwoStepCode" type="text" placeholder="ENTER 2FA CODE" />
-            </div>
+        <div v-else-if="authStep === 'twostep'" class="roblox-section">
+            <label class="field">
+                <span class="field-label">2FA code</span>
+                <input v-model="modalTwoStepCode" type="text" placeholder="Enter 2FA code" />
+            </label>
         </div>
-        <div v-else-if="modalTab === 'credentials'" class="roblox-login">
-            <div class="login-element">
-                <div class="element-title">USERNAME</div>
-                <div class="element-input">
-                    <input v-model="modalUsername" type="text" placeholder="ENTER USERNAME" />
-                </div>
-            </div>
-            <div class="login-element">
-                <div class="element-title">PASSWORD</div>
-                <div class="element-input">
-                    <input v-model="modalPassword" type="password" placeholder="ENTER PASSWORD" />
-                </div>
-            </div>
+        <div v-else-if="modalTab === 'credentials'" class="roblox-section">
+            <label class="field">
+                <span class="field-label">Username</span>
+                <input v-model="modalUsername" type="text" placeholder="Enter username" />
+            </label>
+            <label class="field">
+                <span class="field-label">Password</span>
+                <input v-model="modalPassword" type="password" placeholder="Enter password" />
+            </label>
         </div>
-        <div v-else class="roblox-cookie">
-            <div class="cookie-title">FILL IN YOUR .ROBLOSECURITY COOKIE</div>
-            <div class="cookie-input">
-                <input v-model="modalCookie" type="text" placeholder="ENTER .ROBLOSECURITY COOKIE" />
-            </div>
+        <div v-else class="roblox-section">
+            <label class="field">
+                <span class="field-label">.ROBLOSECURITY cookie</span>
+                <input v-model="modalCookie" type="text" placeholder="Paste cookie" />
+            </label>
         </div>
+
         <div class="roblox-buttons">
             <button v-on:click="modalSetTab(modalTab === 'credentials' ? 'cookie' : 'credentials')"
-                class="button-toggle" v-bind:class="{
-                    'button-active': modalTab === 'cookie'
-                }" v-bind:disabled="authSendLoginLoading === true || authStep !== 'login'">
-                <div class="button-inner">.ROBLOSECURITY</div>
+                class="button-toggle" v-bind:class="{ 'button-active': modalTab === 'cookie' }"
+                v-bind:disabled="authSendLoginLoading === true || authStep !== 'login'">
+                .ROBLOSECURITY
             </button>
             <button v-on:click="modalActionButton()" class="button-action"
                 v-bind:disabled="authSendLoginLoading === true || authStep === 'captcha'">
-                <div class="button-inner">
-                    <transition name="fade" mode="out-in">
-                        <ButtonLoading v-if="authSendLoginLoading === true" />
-                        <div v-else class="inner-content">LINK ROBLOX</div>
-                    </transition>
-                </div>
+                <transition name="fade" mode="out-in">
+                    <ButtonLoading v-if="authSendLoginLoading === true" />
+                    <span v-else>Link Roblox</span>
+                </transition>
             </button>
         </div>
     </div>
@@ -132,191 +134,188 @@ export default {
 
 <style scoped>
 .modal-link-roblox {
-    width: 773px;
+    width: 460px;
+    max-width: calc(100vw - 24px);
     position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 35px 80px 48px 80px;
-    border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% 0%, #ffbc0033 0%, #07263D00 80%),
-        linear-gradient(256deg, #07263d 0%, #07243a 100%);
+    gap: 20px;
 }
 
-.modal-link-roblox .roblox-title {
-    text-align: center;
-    font-size: 32px;
-  
-}
-
-.modal-link-roblox .roblox-login {
-    width: 100%;
-    margin-top: 35px;
-}
-
-.modal-link-roblox .roblox-twostep,
-.modal-link-roblox .roblox-cookie,
-.modal-link-roblox .login-element {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 35px;
-}
-
-.modal-link-roblox .login-element:first-child {
-    margin-top: 0;
-}
-
-.modal-link-roblox .twostep-title,
-.modal-link-roblox .cookie-title,
-.modal-link-roblox .element-title {
-    font-size: 14px;
-  
-    color: #bbbfd0;
-}
-
-.modal-link-roblox .twostep-input,
-.modal-link-roblox .cookie-input,
-.modal-link-roblox .element-input {
-    width: 100%;
-    height: 78px;
-    position: relative;
-    margin-top: 20px;
-    padding: 1px;
-    filter: drop-shadow(0px 4px 25px #0F293F59);
-}
-
-.modal-link-roblox .twostep-input:before,
-.modal-link-roblox .cookie-input:before,
-.modal-link-roblox .element-input:before {
-    content: '';
-    width: 100%;
-    height: 100%;
+.modal-close {
     position: absolute;
-    top: 0;
-    left: 0;
-    background: linear-gradient(180deg, #04131f 0%, #223a4e 100%);
-    clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 25%, 100% 75%, calc(100% - 16px) 100%, 16px 100%, 0 75%, 0 25%);
-}
-
-.modal-link-roblox .twostep-input input,
-.modal-link-roblox .cookie-input input,
-.modal-link-roblox .element-input input {
-    width: 100%;
-    height: 100%;
-    padding: 0 115px 0 25px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #ffffff;
-    background-color: #072435;
-    clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 25%, 100% 75%, calc(100% - 16px) 100%, 16px 100%, 0 75%, 0 25%);
-}
-
-.modal-link-roblox .twostep-input input::placeholder,
-.modal-link-roblox .cookie-input input::placeholder,
-.modal-link-roblox .element-input input::placeholder {
-    color: #5e768e;
-}
-
-.modal-link-roblox .roblox-buttons {
-    display: flex;
-    align-items: center;
-    margin-top: 35px;
-}
-
-.modal-link-roblox button.button-toggle {
-    width: 200px;
-    height: 54px;
-    position: relative;
-    margin-right: 20px;
-    padding: 1px;
-    filter: drop-shadow(0px 1px 3px #00000059);
-    transition: filter 0.3s ease;
-    z-index: 1;
-}
-
-.modal-link-roblox button.button-toggle.button-active {
-    filter: drop-shadow(0px 4px 25px #01E6A926) drop-shadow(0px 2px 25px #0F293F59);
-}
-
-.modal-link-roblox button.button-action {
-    width: 180px;
-    height: 54px;
-    position: relative;
-    filter: drop-shadow(0px 1px 3px #00000059) drop-shadow(0px 4px 25px #01E6A926);
-}
-
-.modal-link-roblox button.button-toggle::before {
-    content: '';
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background-color: #1a4f63;
-    clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 25%, 100% 75%, calc(100% - 11px) 100%, 11px 100%, 0 75%, 0 25%);
-    z-index: -1;
-}
-
-.modal-link-roblox button.button-toggle.button-active::before {
-    background: #01e0a3;
-}
-
-.modal-link-roblox button.button-toggle::after {
-    content: '';
-    width: calc(100% - 2px);
-    height: calc(100% - 2px);
-    position: absolute;
-    top: 1px;
-    left: 1px;
-    background-color: #07243a;
-    clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 25%, 100% 75%, calc(100% - 11px) 100%, 11px 100%, 0 75%, 0 25%);
-    z-index: -1;
-}
-
-.modal-link-roblox button.button-toggle .button-inner,
-.modal-link-roblox button.button-action .button-inner {
-    width: 100%;
-    height: 100%;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
-  
-    clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 25%, 100% 75%, calc(100% - 11px) 100%, 11px 100%, 0 75%, 0 25%);
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-link-roblox button.button-toggle .button-inner {
-    color: #bbbfd0;
-    background-color: #1a4f63;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-link-roblox button.button-toggle.button-active .button-inner {
-    color: #ffbc00;
-    background: radial-gradient(60% 60% at 50% 50%, #ffbc0033 0%, #00000000 100%),
-        #ffbc000D;
+.roblox-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
 }
 
-.modal-link-roblox button.button-action .button-inner {
-    color: #ffffff;
-    background: #ffbc00;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-@media only screen and (max-width: 793px) {
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+}
 
-    .modal-link-roblox {
-        width: calc(100vw - 20px);
-        padding: 35px 10px 48px 10px;
-    }
+.roblox-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
 
+.roblox-captcha {
+    display: flex;
+    justify-content: center;
+}
+
+.roblox-captcha iframe {
+    border: 0;
+    border-radius: var(--radius-md);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.field input::placeholder {
+    color: var(--text-faint);
+}
+
+.field input:focus {
+    border-color: var(--primary-edge-strong);
+}
+
+.roblox-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.button-toggle {
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+}
+
+.button-toggle:hover:not(:disabled) {
+    background: var(--bg-elevated-hover);
+    color: var(--text-main);
+}
+
+.button-toggle.button-active {
+    background: var(--primary-wash);
+    border-color: var(--primary-edge);
+    color: var(--primary);
+}
+
+.button-toggle:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.button-action {
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary-sm);
+    transition: all var(--dur-fast) var(--ease-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button-action:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.button-action:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 @media only screen and (max-width: 500px) {
-
     .modal-link-roblox {
-        padding: 55px 10px 48px 10px;
+        padding: 22px 18px 20px 18px;
     }
 
+    .head-title {
+        font-size: 19px;
+    }
+
+    .roblox-buttons {
+        grid-template-columns: 1fr;
+    }
 }
 </style>

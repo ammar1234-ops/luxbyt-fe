@@ -1,219 +1,151 @@
 <template>
-  <div class="modal-redeem">
-    <div class="redeem-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
-      </button>
+    <div class="modal-redeem-value">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="redeem-head">
+            <div class="head-eyebrow">Rewards</div>
+            <div class="head-title">Redeem Code</div>
+        </div>
+
+        <div class="code-box">
+            <div class="code-label">Your code</div>
+            <div class="code-value">{{ this.rewardsCode }}</div>
+        </div>
     </div>
-    <div class="redeem-content">
-      <div class="content-title">REDEEM CODE</div>
-      <div class="content-info">
-        Use Code
-        <span class="info-code">{{ this.rewardsCode }}</span> as your redeem
-        code.
-        <!-- <img src="@/assets/img/coins.webp" alt="coins-image">
-                <div class="info-amount"><span >10</span>.00 </div> -->
-      </div>
-    </div>
-  </div>
 </template>
 
 <script>
 import { mapActions } from "vuex";
 
 export default {
-  name: "ModalRedeemValue",
-  data() {
-    return {
-      rewardsCode: null,
-    };
-  },
-  methods: {
-    ...mapActions(["notificationShow", "modalsSetShow", "modalsSetData"]),
-    rewardsClaimButton() {
-      if (this.rewardsCode === null || this.rewardsCode.trim() === "") {
-        this.notificationShow({
-          type: "error",
-          message: "Your entered code is invalid.",
-        });
-        return;
-      }
-
-      this.modalsSetData({
-        typeCaptcha: "affiliatesClaim",
-        data: { code: this.rewardsCode },
-      });
-      this.modalsSetShow("Captcha");
+    name: "ModalRedeemValue",
+    data() {
+        return {
+            rewardsCode: null,
+        };
     },
-  },
-  mounted() {
-    // Get the query parameter 'a' using Vue Router
-    if (this.$route && this.$route.query) {
-      this.rewardsCode = this.$route.query.ref || "No value provided";
-      // console.log(this.rewardsCode);
-    }
-  },
+    methods: {
+        ...mapActions(["notificationShow", "modalsSetShow", "modalsSetData"]),
+        rewardsClaimButton() {
+            if (this.rewardsCode === null || this.rewardsCode.trim() === "") {
+                this.notificationShow({
+                    type: "error",
+                    message: "Your entered code is invalid.",
+                });
+                return;
+            }
+
+            this.modalsSetData({
+                typeCaptcha: "affiliatesClaim",
+                data: { code: this.rewardsCode },
+            });
+            this.modalsSetShow("Captcha");
+        },
+    },
+    mounted() {
+        if (this.$route && this.$route.query) {
+            this.rewardsCode = this.$route.query.ref || "No value provided";
+        }
+    },
 };
 </script>
 
 <style scoped>
-.modal-redeem {
-  width: 620px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 24px 0 36px 0;
-  border-radius: 18px;
-  background:#141414;
-  border-top: 32px solid#141414;
-  border-bottom: 32px solid#141414;
+.modal-redeem-value {
+    width: 440px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.modal-redeem .redeem-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-redeem .redeem-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-
-  color: #ffbc00;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-redeem .redeem-close button:hover {
-  color: #fff;
+.redeem-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
 }
 
-.modal-redeem .redeem-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-redeem .redeem-close button:hover svg {
-  fill: #fff;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
 }
 
-.modal-redeem .redeem-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.code-box {
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: var(--primary-wash);
+    border: 1px solid var(--primary-edge);
+    text-align: center;
 }
 
-.modal-redeem .content-title {
-
-  font-size: 22px;
-
-  color: #ffbc00;
+.code-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-redeem .content-info {
-  display: flex;
-  align-items: center;
-  margin-top: 16px;
-  font-size: 14px;
-
-  color: #fff;
+.code-value {
+    margin-top: 8px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    word-break: break-all;
 }
 
-.modal-redeem .content-info span.info-code {
-  margin: 0 5px;
-  color: #fd3b31;
-}
+@media only screen and (max-width: 500px) {
+    .modal-redeem-value {
+        padding: 22px 18px 20px 18px;
+    }
 
-.modal-redeem .content-info img {
-  width: 17px;
-  margin-left: 10px;
-  margin-right: 4px;
-}
-
-.modal-redeem .info-amount {
-  font-size: 12px;
-
-  color: #00c74d;
-}
-
-.modal-redeem .info-amount span {
-  font-size: 15px;
-}
-
-.modal-redeem .content-input {
-  width: 370px;
-  position: relative;
-  margin-top: 25px;
-}
-
-.modal-redeem .content-input input {
-  width: 100%;
-  height: 54px;
-  padding: 0 17px;
-  border-radius: 8px;
-  font-size: 13px;
-
-  color: #fff;
-  background: #181420;
-  border: 1px solid #1f1b29;
-}
-
-.modal-redeem .content-input input::-moz-placeholder {
-  font-size: 13px;
-
-  color: #515457;
-}
-
-.modal-redeem .content-input input::placeholder {
-  font-size: 13px;
-
-  color: #515457;
-}
-
-.modal-redeem .content-button {
-  width: 370px;
-  margin-top: 18px;
-}
-
-.modal-redeem .content-button button.button-redeem {
-  width: 100%;
-  height: 55px;
-  border-radius: 5px;
-
-  font-size: 14px;
-
-  color: #fff;
-  background: linear-gradient(180deg, #f8fb3b 0%, #956723 100%);
-  border-bottom: 2px solid #c9a22e;
-}
-
-.modal-redeem .content-button button.button-redeem:hover {
-  background: #dbba56;
-}
-
-@media only screen and (max-width: 650px) {
-  .modal-redeem {
-    width: 100%;
-  }
-}
-
-@media only screen and (max-width: 450px) {
-  .modal-redeem .redeem-content {
-    padding: 0 20px;
-  }
-
-  .modal-redeem .content-button,
-  .modal-redeem .content-input {
-    width: 100%;
-  }
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

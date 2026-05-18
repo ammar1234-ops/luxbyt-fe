@@ -1,147 +1,206 @@
 <template>
-  <div class="modal-chat-rules">
-    <div class="rules-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
-      </button>
+    <div class="modal-rain-system">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="rain-head">
+            <div class="head-icon">💧</div>
+            <div class="head-text">
+                <div class="head-eyebrow">Rewards</div>
+                <div class="head-title">New Rain System</div>
+            </div>
+        </div>
+
+        <p class="rain-intro">
+            We've revamped our Rain system to better reward active and loyal players.
+        </p>
+
+        <div class="rain-section">
+            <div class="section-label">Breakdown</div>
+            <ul class="rain-list">
+                <li><span class="list-bullet">💠</span><span><strong>40%</strong> of the Rain is based on your <strong>XP level</strong>.</span></li>
+                <li><span class="list-bullet">💰</span><span><strong>60%</strong> is based on your <strong>deposits from the past 7 days</strong>.</span></li>
+            </ul>
+        </div>
+
+        <div class="rain-section">
+            <div class="section-label">How to qualify</div>
+            <ul class="rain-list">
+                <li><span class="list-bullet">🎯</span><span>Reach at least <strong>Level 3</strong></span></li>
+                <li><span class="list-bullet">💸</span><span>Make a deposit <strong>within the last 7 days</strong></span></li>
+            </ul>
+        </div>
+
+        <div class="rain-footer">
+            Keep playing. Keep depositing. Claim bigger Rain drops.
+        </div>
     </div>
-    <div class="rain-rules">
-      <h2 class="rules-title">💧 New Rain System</h2>
-
-      <p class="rules-intro">We've revamped our Rain system to better reward active and loyal players.</p>
-
-      <ul class="rain-breakdown">
-        <li>💠 <strong>40%</strong> of the Rain is based on your <strong>XP level</strong>.</li>
-        <li>💰 <strong>60%</strong> is based on your <strong>deposits from the past 7 days</strong>.</li>
-      </ul>
-
-      <h3 class="qualify-title">How to Qualify:</h3>
-      <ul class="qualify-list">
-        <li>🎯 Reach at least <strong>Level 3</strong></li>
-        <li>💸 Make a deposit <strong>within the last 7 days</strong></li>
-      </ul>
-
-      <p class="final-note">Keep playing</p>
-      <p class="final-note">Keep depositing.</p>
-      <p class="final-note">Claim bigger Rain drops.</p>
-    </div>
-
-  </div>
 </template>
 
 <script>
 import { mapActions } from "vuex";
 
 export default {
-  name: "ModalChatRules",
-  methods: {
-    ...mapActions(["modalsSetShow"]),
-  },
+    name: "ModalRainSystem",
+    methods: {
+        ...mapActions(["modalsSetShow"]),
+    },
 };
 </script>
 
 <style scoped>
-.modal-chat-rules {
-  width: 500px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 25px 0 25px 0;
-  border-radius: 18px;
-  background: #141414;
-  border-top: 32px solid #141414;
-  border-bottom: 32px solid #141414;
-  box-shadow: 0 8px 20px #00000080;
+.modal-rain-system {
+    width: 460px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.modal-chat-rules .rules-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-chat-rules .rules-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-  color: #ffbc00;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-chat-rules .rules-close button:hover {
-  color: #fff;
+.rain-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 36px;
 }
 
-.modal-chat-rules .rules-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.head-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: var(--grad-primary);
+    font-size: 22px;
+    box-shadow: var(--shadow-primary);
 }
 
-.modal-chat-rules .rules-close button:hover svg {
-  fill: #fff;
+.head-text {
+    flex: 1;
 }
 
-.rain-rules {
-  background: #141414;
-  color: #ffffff;
-  padding: 24px;
-  border-radius: 16px;
-  width: 90%;
-  max-width: 460px;
-  margin: 0 auto;
-  font-family: 'Segoe UI', sans-serif;
-  box-shadow: 0 4px 12px #0000004D;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-
-.rules-title {
-  font-size: 1.8rem;
-  margin-bottom: 16px;
-  text-align: center;
-  color: #aef1ed;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+    margin-top: 2px;
 }
 
-.rules-intro {
-  font-size: 1rem;
-  margin-bottom: 16px;
-  text-align: center;
+.rain-intro {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.55;
 }
 
-.rain-breakdown,
-.qualify-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 20px 0;
+.rain-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.rain-breakdown li,
-.qualify-list li {
-  margin: 8px 0;
-  font-size: 1rem;
-  background-color: #FFFFFF0D;
-  padding: 8px 12px;
-  border-radius: 8px;
+.section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
 }
 
-.qualify-title {
-  font-size: 1.2rem;
-  margin-bottom: 12px;
-  color: #f2c94c;
+.rain-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
-.final-note {
-  text-align: center;
-  font-size: 1rem;
-  margin-top: 16px;
-  font-weight: bold;
-  color: #8ff0d3;
+.rain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+}
+
+.list-bullet {
+    flex-shrink: 0;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.rain-list li strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.rain-footer {
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: 0.3px;
+}
+
+@media only screen and (max-width: 500px) {
+    .modal-rain-system {
+        padding: 22px 18px 20px 18px;
+    }
+
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

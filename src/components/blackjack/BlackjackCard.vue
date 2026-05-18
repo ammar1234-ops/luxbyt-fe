@@ -44,74 +44,73 @@ export default {
 </script>
 
 <style scoped>
+/* Base — flip-animation perspective applies to both mobile and desktop */
 .blackjack-card {
-  width: 45px;
-  height: 67px;
-  position: absolute;
-  bottom: 0;
-  left: 0;
   perspective: 1000px;
 }
 
-.left-cards .blackjack-card,
-.right-cards .blackjack-card {
-  width: 53px;
-  height: 74px;
-}
+@container main (min-width: 769px) {
+  /* Desktop — flat fan inside seat/dealer NeonCards.
+     Width/height driven by --bjc-w/h so the parent (seat or dealer) sizes them. */
+  .blackjack-card {
+    width: var(--bjc-w, 30px);
+    height: var(--bjc-h, 42px);
+    position: relative;
+    flex-shrink: 0;
+  }
 
-.game-dealer .blackjack-card {
-  top: 0;
-  bottom: inherit;
-}
+  .single-cards .blackjack-card + .blackjack-card,
+  .left-cards .blackjack-card + .blackjack-card,
+  .right-cards .blackjack-card + .blackjack-card,
+  .dealer-cards .blackjack-card + .blackjack-card {
+    margin-left: calc(var(--bjc-w, 30px) * -0.55);
+  }
 
-.blackjack-card:nth-child(2) {
-  bottom: 15px;
-  left: 20px;
-}
+  .single-cards .blackjack-card:nth-child(1),
+  .left-cards .blackjack-card:nth-child(1),
+  .right-cards .blackjack-card:nth-child(1),
+  .dealer-cards .blackjack-card:nth-child(1) {
+    transform: rotate(-2deg);
+  }
+  .single-cards .blackjack-card:nth-child(2),
+  .left-cards .blackjack-card:nth-child(2),
+  .right-cards .blackjack-card:nth-child(2),
+  .dealer-cards .blackjack-card:nth-child(2) {
+    transform: rotate(2deg);
+  }
+  .single-cards .blackjack-card:nth-child(3),
+  .left-cards .blackjack-card:nth-child(3),
+  .right-cards .blackjack-card:nth-child(3),
+  .dealer-cards .blackjack-card:nth-child(3) {
+    transform: rotate(6deg);
+  }
+  .single-cards .blackjack-card:nth-child(4),
+  .left-cards .blackjack-card:nth-child(4),
+  .right-cards .blackjack-card:nth-child(4),
+  .dealer-cards .blackjack-card:nth-child(4) {
+    transform: rotate(10deg);
+  }
+  .single-cards .blackjack-card:nth-child(5),
+  .left-cards .blackjack-card:nth-child(5),
+  .right-cards .blackjack-card:nth-child(5),
+  .dealer-cards .blackjack-card:nth-child(5) {
+    transform: rotate(14deg);
+  }
+  .single-cards .blackjack-card:nth-child(6),
+  .left-cards .blackjack-card:nth-child(6),
+  .right-cards .blackjack-card:nth-child(6),
+  .dealer-cards .blackjack-card:nth-child(6) {
+    transform: rotate(18deg);
+  }
 
-.game-dealer .blackjack-card:nth-child(2) {
-  top: 15px;
-  bottom: inherit;
-}
-
-.blackjack-card:nth-child(3) {
-  bottom: 30px;
-  left: 40px;
-}
-
-.game-dealer .blackjack-card:nth-child(3) {
-  top: 30px;
-  bottom: inherit;
-}
-
-.blackjack-card:nth-child(4) {
-  bottom: 45px;
-  left: 60px;
-}
-
-.game-dealer .blackjack-card:nth-child(4) {
-  top: 45px;
-  bottom: inherit;
-}
-
-.blackjack-card:nth-child(5) {
-  bottom: 60px;
-  left: 80px;
-}
-
-.game-dealer .blackjack-card:nth-child(5) {
-  top: 60px;
-  bottom: inherit;
-}
-
-.blackjack-card:nth-child(6) {
-  bottom: 75px;
-  left: 100px;
-}
-
-.game-dealer .blackjack-card:nth-child(6) {
-  top: 75px;
-  bottom: inherit;
+  /* Dealer cards a touch larger than seat cards on desktop */
+  .game-dealer .blackjack-card {
+    width: 44px;
+    height: 62px;
+  }
+  .game-dealer .dealer-cards .blackjack-card + .blackjack-card {
+    margin-left: -22px;
+  }
 }
 
 .blackjack-card.card-club,

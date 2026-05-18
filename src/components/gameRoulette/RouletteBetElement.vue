@@ -62,7 +62,7 @@ export default {
   width: 25px;
   height: 25px;
   margin-right: 6px;
-  border-radius: 5px;
+  border-radius: 50%;
 }
 
 .roulette-bet-element .user-username {

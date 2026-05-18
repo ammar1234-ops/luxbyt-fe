@@ -1,8 +1,17 @@
 <template>
     <div class="modal-skin-withdraw">
-        <div class="modal-title">Confirm Withdraw</div>
+        <button class="modal-close" v-on:click="closeModal" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
 
-        <div v-if="skin !== null" class="modal-skin-info">
+        <div class="withdraw-head">
+            <div class="head-eyebrow">Skin Withdraw</div>
+            <div class="head-title">Confirm Withdraw</div>
+        </div>
+
+        <div v-if="skin !== null" class="skin-card">
             <div v-if="skinImage !== null" class="skin-thumb">
                 <img :src="skinImage" :alt="skin.name" />
             </div>
@@ -16,33 +25,26 @@
             </div>
         </div>
 
-        <div v-if="!isAuthenticated" class="modal-warning">
+        <div v-if="!isAuthenticated" class="alert alert-warning">
             Sign in to withdraw skins.
         </div>
 
-        <div v-else-if="!hasTradeUrl" class="modal-trade-url">
+        <div v-else-if="!hasTradeUrl" class="trade-url">
             <label class="trade-url-label">Steam Trade URL</label>
-            <input
-                v-model="tradeUrlInput"
-                type="text"
-                class="trade-url-input"
-                placeholder="https://steamcommunity.com/tradeoffer/new/?partner=..."
-            />
-            <div class="trade-url-hint">Find it on Steam → Inventory → Trade Offers → Who can send me Trade Offers.</div>
+            <input v-model="tradeUrlInput" type="text" class="trade-url-input"
+                placeholder="https://steamcommunity.com/tradeoffer/new/?partner=..." />
+            <div class="trade-url-hint">
+                Find it on Steam → Inventory → Trade Offers → Who can send me Trade Offers.
+            </div>
         </div>
 
-        <div v-if="isAuthenticated && userBalance < priceInCoins" class="modal-balance-warning">
+        <div v-if="isAuthenticated && userBalance < priceInCoins" class="alert alert-warning">
             Insufficient balance — you need {{ ((priceInCoins - userBalance) / 1000).toFixed(2) }} more coins.
         </div>
 
-        <div class="modal-actions">
-            <button type="button" class="action-cancel" v-on:click="closeModal">Cancel</button>
-            <button
-                type="button"
-                class="action-confirm"
-                :disabled="!canConfirm"
-                v-on:click="executeBuy"
-            >
+        <div class="actions">
+            <button type="button" class="button-cancel" v-on:click="closeModal">Cancel</button>
+            <button type="button" class="button-confirm" :disabled="!canConfirm" v-on:click="executeBuy">
                 {{ confirmLabel }}
             </button>
         </div>
@@ -62,11 +64,7 @@ export default {
         };
     },
     computed: {
-        ...mapGetters([
-            'authUser',
-            'modalsData',
-            'socketSendLoading'
-        ]),
+        ...mapGetters(['authUser', 'modalsData', 'socketSendLoading']),
         skin() {
             return this.modalsData && this.modalsData.skin ? this.modalsData.skin : null;
         },
@@ -77,16 +75,13 @@ export default {
             return this.authUser && this.authUser.user;
         },
         hasTradeUrl() {
-            return this.isAuthenticated
-                && this.authUser.user.steam
-                && typeof this.authUser.user.steam.tradeUrl === 'string'
-                && this.authUser.user.steam.tradeUrl.length > 0;
+            return this.isAuthenticated && this.authUser.user.steam && typeof this.authUser.user.steam.tradeUrl === 'string' && this.authUser.user.steam.tradeUrl.length > 0;
         },
         userBalance() {
             return this.isAuthenticated ? Number(this.authUser.user.balance || 0) : 0;
         },
         priceInCoins() {
-            if (this.skin === null) { return 0; }
+            if (this.skin === null) return 0;
             const n = Number(this.skin.price) * 1000;
             return Number.isFinite(n) ? Math.floor(n) : 0;
         },
@@ -94,36 +89,32 @@ export default {
             return (this.priceInCoins / 1000).toFixed(2);
         },
         skinImage() {
-            if (this.skin === null || !this.skin.classid) { return null; }
+            if (this.skin === null || !this.skin.classid) return null;
             const appId = ({ csgo: 730, cs2: 730, dota2: 570, rust: 252490, tf2: 440 })[this.game] || 730;
             return `https://steamcommunity-a.akamaihd.net/economy/image/class/${appId}/${this.skin.classid}/256fx256f`;
         },
         canConfirm() {
-            if (this.skin === null) { return false; }
-            if (!this.isAuthenticated) { return false; }
-            if (this.processing) { return false; }
-            if (this.socketSendLoading === 'SteamWithdraw') { return false; }
-            if (this.userBalance < this.priceInCoins) { return false; }
+            if (this.skin === null) return false;
+            if (!this.isAuthenticated) return false;
+            if (this.processing) return false;
+            if (this.socketSendLoading === 'SteamWithdraw') return false;
+            if (this.userBalance < this.priceInCoins) return false;
             return true;
         },
         confirmLabel() {
-            if (!this.isAuthenticated) { return 'Sign In Required'; }
-            if (this.processing || this.socketSendLoading === 'SteamWithdraw') { return 'Processing…'; }
-            if (this.skin !== null && this.userBalance < this.priceInCoins) { return 'Insufficient balance'; }
+            if (!this.isAuthenticated) return 'Sign In Required';
+            if (this.processing || this.socketSendLoading === 'SteamWithdraw') return 'Processing…';
+            if (this.skin !== null && this.userBalance < this.priceInCoins) return 'Insufficient balance';
             return 'Confirm Withdraw';
         }
     },
     methods: {
-        ...mapActions([
-            'modalsSetShow',
-            'cashierSendSteamWithdrawBuySocket',
-            'notificationShow'
-        ]),
+        ...mapActions(['modalsSetShow', 'cashierSendSteamWithdrawBuySocket', 'notificationShow']),
         closeModal() {
             this.modalsSetShow(null);
         },
         async executeBuy() {
-            if (!this.canConfirm) { return; }
+            if (!this.canConfirm) return;
             this.processing = true;
             try {
                 if (!this.hasTradeUrl) {
@@ -133,13 +124,11 @@ export default {
                         return;
                     }
                     const saved = await this.saveTradeUrlInline(tradeUrl);
-                    if (!saved) { return; }
+                    if (!saved) return;
                 }
 
-                // Grouped pricelist entries don't carry an id; fall back to name+game,
-                // which the provider's market_buy accepts equally well.
                 const payload = { skinName: this.skin.name, game: this.game };
-                if (this.skin.id) { payload.skinId = String(this.skin.id); }
+                if (this.skin.id) payload.skinId = String(this.skin.id);
                 this.cashierSendSteamWithdrawBuySocket(payload);
 
                 this.modalsSetShow(null);
@@ -157,7 +146,7 @@ export default {
                 }
                 socket.emit('sendSteamUpdateTradeUrl', { tradeUrl }, (res) => {
                     if (res && res.success === true) {
-                        if (res.user) { this.$store.commit('auth_update_user', res.user); }
+                        if (res.user) this.$store.commit('auth_update_user', res.user);
                         resolve(true);
                     } else {
                         this.notificationShow(res && res.error ? res.error : { type: 'error', message: 'Failed to save Trade URL.' });
@@ -173,31 +162,71 @@ export default {
 <style scoped>
 .modal-skin-withdraw {
     width: 460px;
-    max-width: 92vw;
-    padding: 24px;
-    background: linear-gradient(180deg, var(--bg-modal) 0%, var(--bg-card) 100%);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
     color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.modal-title {
-    font-size: 18px;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+}
+
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.withdraw-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
+}
+
+.head-eyebrow {
+    font-size: 10px;
     font-weight: 700;
-    margin-bottom: 16px;
-    letter-spacing: 0.2px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-skin-info {
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+.skin-card {
     display: flex;
     gap: 14px;
     align-items: center;
     padding: 14px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--glass-border);
-    border-radius: 8px;
-    margin-bottom: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
 }
 
 .skin-thumb {
@@ -208,7 +237,7 @@ export default {
     align-items: center;
     justify-content: center;
     background: radial-gradient(ellipse at center, rgba(255, 188, 0, 0.06) 0%, transparent 70%);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
 }
 
 .skin-thumb img {
@@ -247,97 +276,125 @@ export default {
     font-weight: 500;
 }
 
-.gem-icon { width: 14px; height: 14px; }
+.gem-icon {
+    width: 14px;
+    height: 14px;
+}
 
-.modal-warning,
-.modal-balance-warning {
-    margin-bottom: 16px;
+.alert {
     padding: 12px 14px;
-    background: rgba(255, 71, 87, 0.1);
-    border: 1px solid rgba(255, 71, 87, 0.3);
-    border-radius: 6px;
-    color: var(--accent);
+    border-radius: var(--radius-md);
     font-size: 12px;
     line-height: 1.5;
 }
 
-.modal-trade-url {
-    margin-bottom: 16px;
+.alert-warning {
+    background: var(--danger-wash);
+    border: 1px solid var(--danger-edge);
+    color: var(--danger);
+}
+
+.trade-url {
     padding: 14px;
-    background: var(--bg-active);
-    border: 1px solid rgba(255, 188, 0, 0.3);
-    border-radius: 8px;
+    background: var(--primary-wash);
+    border: 1px solid var(--primary-edge);
+    border-radius: var(--radius-md);
 }
 
 .trade-url-label {
     display: block;
     color: var(--primary);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
     margin-bottom: 8px;
 }
 
 .trade-url-input {
     width: 100%;
-    height: 38px;
+    height: 40px;
     padding: 0 12px;
     background: var(--bg-dark);
     color: var(--text-main);
-    border: 1px solid var(--glass-border);
-    border-radius: 6px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xs);
     font-size: 12px;
-    margin-bottom: 8px;
     box-sizing: border-box;
     outline: none;
-    transition: border-color 0.15s ease;
+    transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.trade-url-input:focus { border-color: rgba(255, 188, 0, 0.5); }
+.trade-url-input:focus {
+    border-color: var(--primary-edge-strong);
+}
 
 .trade-url-hint {
+    margin-top: 8px;
     color: var(--text-dim);
     font-size: 11px;
     line-height: 1.5;
 }
 
-.modal-actions {
-    display: flex;
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
-    justify-content: flex-end;
+    margin-top: 4px;
 }
 
-.action-cancel {
-    height: 40px;
-    padding: 0 18px;
-    background: transparent;
-    color: var(--text-dim);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.action-cancel:hover { color: var(--text-main); border-color: rgba(255, 255, 255, 0.15); }
-
-.action-confirm {
-    height: 40px;
-    padding: 0 22px;
-    background: var(--grad-primary);
-    color: #000000;
-    border: none;
-    border-radius: 6px;
+.button-cancel {
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    color: var(--text-mid);
+    border: 1px solid var(--hairline);
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.15s ease;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.action-confirm:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(255, 188, 0, 0.4); }
-.action-confirm:active:not(:disabled) { transform: translateY(1px); }
-.action-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+.button-cancel:hover {
+    background: var(--bg-elevated-hover);
+    color: var(--text-main);
+}
+
+.button-confirm {
+    height: 44px;
+    padding: 0 22px;
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary-sm);
+    transition: all var(--dur-fast) var(--ease-out);
+}
+
+.button-confirm:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.button-confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media only screen and (max-width: 500px) {
+    .modal-skin-withdraw {
+        padding: 22px 18px 20px 18px;
+    }
+
+    .head-title {
+        font-size: 19px;
+    }
+}
 </style>

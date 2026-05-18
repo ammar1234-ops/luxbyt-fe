@@ -109,7 +109,7 @@ export default {
 .affiliate-users-element .content-avatar {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 50%;
   overflow: hidden;
   background: #0d0d0d;
 }

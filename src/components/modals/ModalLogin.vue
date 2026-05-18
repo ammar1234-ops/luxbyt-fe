@@ -1,15 +1,10 @@
 <template>
   <div class="modal-login">
-    <div class="login-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
-      </button>
-    </div>
+    <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+      <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
 
     <div class="login-layout">
       <aside class="login-showcase">
@@ -24,8 +19,7 @@
         </div>
 
         <p class="showcase-terms">
-          By accessing this site, I confirm that I am at least 18 years
-          old and have read and agree with the
+          By accessing this site, I confirm that I am at least 18 years old and have read and agree with the
           <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>.
           I also confirm that I have read the
           <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>,
@@ -86,9 +80,12 @@ export default {
 <style scoped>
 .modal-login {
   width: 880px;
+  max-width: calc(100vw - 24px);
   position: relative;
-  border-radius: 18px;
-  background: #141414;
+  border-radius: var(--radius-modal);
+  background: var(--bg-modal);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-modal);
   overflow: hidden;
 }
 
@@ -158,7 +155,7 @@ export default {
 }
 
 .showcase-logo .byt {
-  background-image: linear-gradient(90deg, #ffbc00 0%, #ff9d00 50%, #ffbc00 100%);
+  background-image: var(--grad-primary-text);
   padding-left: 4px;
   padding-right: 6px;
 }
@@ -166,7 +163,7 @@ export default {
 .showcase-logo .logo-img {
   height: 30px;
   width: auto;
-  filter: drop-shadow(0 0 12px #ffbc00);
+  filter: drop-shadow(0 0 12px var(--primary));
 }
 
 /* ----- Character image ----- */
@@ -195,19 +192,19 @@ export default {
   font-family: 'Poppins', sans-serif;
   font-size: 11px;
   line-height: 1.55;
-  color: #c9c9c9;
+  color: var(--text-mid);
   text-align: left;
 }
 
 .showcase-terms a {
-  color: #ffbc00;
+  color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
 }
 
 .showcase-terms a:hover {
-  color: #ffd24d;
+  color: var(--primary-soft);
 }
 
 /* ============ Right content panel ============ */
@@ -224,7 +221,7 @@ export default {
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: #ffbc00 transparent;
+  scrollbar-color: var(--primary) transparent;
 }
 
 .login-content::-webkit-scrollbar {
@@ -232,7 +229,7 @@ export default {
 }
 
 .login-content::-webkit-scrollbar-thumb {
-  background: #ffbc00;
+  background: var(--primary);
   border-radius: 3px;
 }
 
@@ -241,37 +238,27 @@ export default {
 }
 
 /* ============ Close button ============ */
-.modal-login .login-close {
+.modal-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  background: var(--glass-bg-hover);
+  border: 1px solid var(--glass-border-soft);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
   z-index: 2;
 }
 
-.modal-login .login-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  color: #ffbc00;
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(4px);
-}
-
-.modal-login .login-close button:hover {
-  color: #fff;
-}
-
-.modal-login .login-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
-}
-
-.modal-login .login-close button:hover svg {
-  fill: #fff;
+.modal-close:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.10);
 }
 
 /* ============ Responsive ============ */
@@ -297,7 +284,7 @@ export default {
 
 @media only screen and (max-width: 700px) {
   .modal-login {
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
   }
 
   .login-content {

@@ -1,23 +1,22 @@
 <template>
-  <div class="modal-captcha">
-    <div class="captcha-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
-      </button>
+    <div class="modal-captcha">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="captcha-head">
+            <div class="head-eyebrow">Verification</div>
+            <div class="head-title">Complete Captcha</div>
+            <p class="head-blurb">Confirm you're human to continue.</p>
+        </div>
+
+        <div class="content-captcha">
+            <VueHcaptcha ref="modalCaptcha" v-bind:sitekey="modalCaptchaKey" @verify="modalOnVerify"
+                @expired="modalOnExpire" @challengeExpired="modalOnExpire" />
+        </div>
     </div>
-    <div class="captcha-content">
-      <div class="content-title">COMPLETE CAPTCHA</div>
-      <div class="content-captcha">
-        <VueHcaptcha ref="modalCaptcha" v-bind:sitekey="modalCaptchaKey" @verify="modalOnVerify"
-          @expired="modalOnExpire" @challengeExpired="modalOnExpire" />
-      </div>
-    </div>
-  </div>
 </template>
 
 <script>
@@ -25,135 +24,143 @@ import { mapGetters, mapActions } from "vuex";
 import VueHcaptcha from "@hcaptcha/vue-hcaptcha";
 
 export default {
-  name: "ModalCaptcha",
-  components: {
-    VueHcaptcha,
-  },
-  data() {
-    return {
-      modalCaptchaKey: process.env.VUE_APP_HCAPTCHA_KEY,
-    };
-  },
-  methods: {
-    ...mapActions([
-      "modalsSetShow",
-      "authSendCredentialsLogin",
-      "authSendCredentialsRegister",
-      "authSendCredentialsRequest",
-      "authSendCredentialsReset",
-      "affiliatesSendClaimCodeSocket",
-      "generalSendPromoClaimSocket",
-      "cashierSendGiftRedeemSocket",
-      "generalSendRainJoinSocket",
-    ]),
-    modalOnVerify(token, eKey) {
-      const data = { ...this.modalsData.data, captcha: token };
-
-      if (this.modalsData.typeCaptcha === "credentialsLogin") {
-        this.authSendCredentialsLogin(data);
-      } else if (this.modalsData.typeCaptcha === "credentialsRegister") {
-        this.authSendCredentialsRegister(data);
-      } else if (this.modalsData.typeCaptcha === "credentialsRequest") {
-        this.authSendCredentialsRequest(data);
-      } else if (this.modalsData.typeCaptcha === "credentialsReset") {
-        this.authSendCredentialsReset(data);
-      } else if (this.modalsData.typeCaptcha === "affiliatesClaim") {
-        this.affiliatesSendClaimCodeSocket(data);
-      } else if (this.modalsData.typeCaptcha === "promoClaim") {
-        this.generalSendPromoClaimSocket(data);
-      } else if (this.modalsData.typeCaptcha === "giftRedeem") {
-        this.cashierSendGiftRedeemSocket(data);
-      } else if (this.modalsData.typeCaptcha === "rainJoin") {
-        this.generalSendRainJoinSocket(data);
-      }
-
-      this.modalsSetShow(null);
+    name: "ModalCaptcha",
+    components: {
+        VueHcaptcha,
     },
-    modalOnExpire() {
-      this.modalsSetShow(null);
+    data() {
+        return {
+            modalCaptchaKey: process.env.VUE_APP_HCAPTCHA_KEY,
+        };
     },
-  },
-  computed: {
-    ...mapGetters(["modalsData"]),
-  },
-  mounted() {
-    this.$refs.modalCaptcha.reset();
-  },
+    methods: {
+        ...mapActions([
+            "modalsSetShow",
+            "authSendCredentialsLogin",
+            "authSendCredentialsRegister",
+            "authSendCredentialsRequest",
+            "authSendCredentialsReset",
+            "affiliatesSendClaimCodeSocket",
+            "generalSendPromoClaimSocket",
+            "cashierSendGiftRedeemSocket",
+            "generalSendRainJoinSocket",
+        ]),
+        modalOnVerify(token, eKey) {
+            const data = { ...this.modalsData.data, captcha: token };
+
+            if (this.modalsData.typeCaptcha === "credentialsLogin") {
+                this.authSendCredentialsLogin(data);
+            } else if (this.modalsData.typeCaptcha === "credentialsRegister") {
+                this.authSendCredentialsRegister(data);
+            } else if (this.modalsData.typeCaptcha === "credentialsRequest") {
+                this.authSendCredentialsRequest(data);
+            } else if (this.modalsData.typeCaptcha === "credentialsReset") {
+                this.authSendCredentialsReset(data);
+            } else if (this.modalsData.typeCaptcha === "affiliatesClaim") {
+                this.affiliatesSendClaimCodeSocket(data);
+            } else if (this.modalsData.typeCaptcha === "promoClaim") {
+                this.generalSendPromoClaimSocket(data);
+            } else if (this.modalsData.typeCaptcha === "giftRedeem") {
+                this.cashierSendGiftRedeemSocket(data);
+            } else if (this.modalsData.typeCaptcha === "rainJoin") {
+                this.generalSendRainJoinSocket(data);
+            }
+
+            this.modalsSetShow(null);
+        },
+        modalOnExpire() {
+            this.modalsSetShow(null);
+        },
+    },
+    computed: {
+        ...mapGetters(["modalsData"]),
+    },
+    mounted() {
+        this.$refs.modalCaptcha.reset();
+    },
 };
 </script>
 
 <style scoped>
 .modal-captcha {
-  width: 620px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 25px 0 44px 0;
-  border-radius: 18px;
-  background: #141414;
-  border-top: 32px solid #141414;
-  border-bottom: 32px solid #141414;
+    width: 460px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.modal-captcha .captcha-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-captcha .captcha-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-  color: #ffbc00;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-captcha .captcha-close button:hover {
-  color: #fff;
+.captcha-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
 }
 
-.modal-captcha .captcha-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-captcha .captcha-close button:hover svg {
-  fill: #fff;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
 }
 
-.modal-captcha .captcha-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.head-blurb {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
 }
 
-.modal-captcha .content-title {
-  font-size: 26px;
-  color: #ffbc00;
+.content-captcha {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 4px;
 }
 
-.modal-captcha .content-captcha {
-  width: 303px;
-  height: 78px;
-  margin-top: 25px;
-  border-radius: 3px;
-  background: #141414;
-}
+@media only screen and (max-width: 500px) {
+    .modal-captcha {
+        padding: 22px 18px 20px 18px;
+    }
 
-@media only screen and (max-width: 650px) {
-  .modal-captcha {
-    width: 100%;
-  }
-}
-
-@media only screen and (max-width: 450px) {
-  .modal-captcha .captcha-content {
-    padding: 0 20px;
-  }
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

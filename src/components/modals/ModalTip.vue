@@ -1,42 +1,35 @@
 <template>
-  <div class="modal-tip">
-    <div class="tip-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
-      </button>
-    </div>
-    <div class="tip-content">
-      <div class="content-title">SEND TIP</div>
-      <div class="content-info">
-        <div class="info-user">
-          You are about to tip
-          <span v-html="generalUserInfo.data.username" class="info-username username-user"></span>!
-        </div>
-        Please note that all tipped balance must be wagered before it is
-        withdrawn.
-      </div>
-      <div class="content-input">
-        <img src="@/assets/img/coins.webp" alt="coins-image" class="input-icon" />
-        <input v-model="modalAmount" v-on:input="modalValidateInput" type="text" />
-        <transition name="fade" mode="out-in">
-          <div v-if="
-            generalUserInfo.data === null || generalUserInfo.loading === true
-          " class="avatar-loading"></div>
-          <AvatarImage v-else v-bind:image="generalUserInfo.data.avatar" />
-        </transition>
-      </div>
-      <div class="content-button">
-        <button v-on:click="modalTipButton" class="button-tip" v-bind:disabled="socketSendLoading !== null">
-          <div class="button-content">SEND TIP</div>
+    <div class="modal-tip">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
         </button>
-      </div>
+
+        <div class="tip-head">
+            <div class="head-eyebrow">Tip</div>
+            <div class="head-title">Send Tip</div>
+            <p class="head-blurb">
+                You are tipping <span class="tip-user" v-html="generalUserInfo.data.username"></span>. Tipped balance
+                must be wagered before withdrawal.
+            </p>
+        </div>
+
+        <div class="tip-amount">
+            <img class="amount-coin" src="@/assets/img/coins.webp" alt="coins" />
+            <input v-model="modalAmount" v-on:input="modalValidateInput" type="text" placeholder="0.00" />
+            <transition name="fade" mode="out-in">
+                <div v-if="generalUserInfo.data === null || generalUserInfo.loading === true" class="amount-avatar amount-loading"></div>
+                <div v-else class="amount-avatar">
+                    <AvatarImage v-bind:image="generalUserInfo.data.avatar" />
+                </div>
+            </transition>
+        </div>
+
+        <button v-on:click="modalTipButton" class="button-tip" v-bind:disabled="socketSendLoading !== null">
+            Send Tip
+        </button>
     </div>
-  </div>
 </template>
 
 <script>
@@ -47,303 +40,230 @@ import BoxRank from "@/components/BoxRank";
 import ButtonLoading from "@/components/ButtonLoading";
 
 export default {
-  name: "ModalTip",
-  components: {
-    AvatarImage,
-    BoxLevel,
-    BoxRank,
-    ButtonLoading,
-  },
-  data() {
-    return {
-      modalAmount: 0.0,
-    };
-  },
-  methods: {
-    ...mapActions([
-      "notificationShow",
-      "userSendUserTipSocket",
-      "modalsSetShow",
-    ]),
-    modalValidateInput() {
-      this.modalAmount = this.modalAmount.replace(/[^\d.]/g, "");
+    name: "ModalTip",
+    components: {
+        AvatarImage,
+        BoxLevel,
+        BoxRank,
+        ButtonLoading,
     },
-    modalTipButton() {
-      const amount = Math.floor(this.modalAmount * 1000);
-
-      if (amount === undefined || isNaN(amount) === true || amount < 10) {
-        this.notificationShow({
-          type: "error",
-          message: "Your entered tip amount is invalid.",
-        });
-        return;
-      }
-
-      const data = {
-        receiverId: this.generalUserInfo.data._id,
-        amount: amount,
-      };
-      this.userSendUserTipSocket(data);
+    data() {
+        return {
+            modalAmount: 0.0,
+        };
     },
-  },
-  computed: {
-    ...mapGetters(["socketSendLoading", "modalsData", "generalUserInfo"]),
-    modalGetLevelColor() {
-      let color = "";
+    methods: {
+        ...mapActions([
+            "notificationShow",
+            "userSendUserTipSocket",
+            "modalsSetShow",
+        ]),
+        modalValidateInput() {
+            this.modalAmount = this.modalAmount.toString().replace(/[^\d.]/g, "");
+        },
+        modalTipButton() {
+            const amount = Math.floor(this.modalAmount * 1000);
 
-      if (
-        this.generalUserInfo.data.level >= 10 &&
-        this.generalUserInfo.data.level < 26
-      ) {
-        color = "blue";
-      } else if (
-        this.generalUserInfo.data.level >= 26 &&
-        this.generalUserInfo.data.level < 51
-      ) {
-        color = "green";
-      } else if (
-        this.generalUserInfo.data.level >= 51 &&
-        this.generalUserInfo.data.level < 76
-      ) {
-        color = "orange";
-      } else if (
-        this.generalUserInfo.data.level >= 76 &&
-        this.generalUserInfo.data.level < 100
-      ) {
-        color = "red";
-      } else if (this.generalUserInfo.data.level >= 100) {
-        color = "purple";
-      }
+            if (amount === undefined || isNaN(amount) === true || amount < 10) {
+                this.notificationShow({
+                    type: "error",
+                    message: "Your entered tip amount is invalid.",
+                });
+                return;
+            }
 
-      return color;
+            const data = {
+                receiverId: this.generalUserInfo.data._id,
+                amount: amount,
+            };
+            this.userSendUserTipSocket(data);
+        },
     },
-    modalGetRank() {
-      let rank = null;
-
-      if (this.generalUserInfo.data.rank !== "user") {
-        rank = this.generalUserInfo.data.rank;
-      }
-
-      return rank;
+    computed: {
+        ...mapGetters(["socketSendLoading", "modalsData", "generalUserInfo"]),
+        modalGetLevelColor() {
+            let color = "";
+            if (this.generalUserInfo.data.level >= 10 && this.generalUserInfo.data.level < 26) color = "blue";
+            else if (this.generalUserInfo.data.level >= 26 && this.generalUserInfo.data.level < 51) color = "green";
+            else if (this.generalUserInfo.data.level >= 51 && this.generalUserInfo.data.level < 76) color = "orange";
+            else if (this.generalUserInfo.data.level >= 76 && this.generalUserInfo.data.level < 100) color = "red";
+            else if (this.generalUserInfo.data.level >= 100) color = "purple";
+            return color;
+        },
+        modalGetRank() {
+            let rank = null;
+            if (this.generalUserInfo.data.rank !== "user") rank = this.generalUserInfo.data.rank;
+            return rank;
+        },
+        modalGetDate() {
+            const date = new Date(this.generalUserInfo.data.createdAt);
+            return date.getMonth() + 1 + "/" + date.getDate() + "/" + date.getFullYear();
+        },
     },
-    modalGetDate() {
-      const date = new Date(this.generalUserInfo.data.createdAt);
-      return (
-        date.getMonth() + 1 + "/" + date.getDate() + "/" + date.getFullYear()
-      );
-    },
-  },
 };
 </script>
 
 <style scoped>
 .modal-tip {
-  width: 620px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 25px 0 44px 0;
-  border-radius: 18px;
-  background:#141414;
-
-  border-top: 32px solid#141414;
-  border-bottom: 32px solid#141414;
+    width: 440px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.modal-tip .tip-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-tip .tip-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-
-  color: #ffbc00;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-tip .tip-close button:hover {
-  color: #fff;
+.tip-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
 }
 
-.modal-tip .tip-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-tip .tip-close button:hover svg {
-  fill: #fff;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
 }
 
-.modal-tip .tip-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.head-blurb {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
 }
 
-.modal-tip .content-title {
-
-  font-size: 26px;
-
-  color: #ffbc00;
+.tip-user {
+    color: var(--primary);
+    font-weight: 700;
 }
 
-.modal-tip .content-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 7px;
-  font-size: 12px;
-
-  color: #eee;
+.tip-amount {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.modal-tip .info-user {
-  display: flex;
-  align-items: center;
-  margin-bottom: 5px;
-  font-size: 14px;
-
-  color: #fff;
+.tip-amount:focus-within {
+    border-color: var(--primary-edge-strong);
 }
 
-.modal-tip .info-user span.info-username {
-  margin-left: 5px;
-  font-size: 14px;
-
-  color: #ffbc00;
+.amount-coin {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
 }
 
-.modal-tip .info-user span.info-username.username-mod {
-  color: #00c74d;
+.tip-amount input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 700;
 }
 
-.modal-tip .info-user span.info-username.username-admin {
-  color: #fd3b31;
+.tip-amount input::placeholder {
+    color: var(--text-faint);
+    font-weight: 500;
 }
 
-.modal-tip .content-input {
-  width: 370px;
-  position: relative;
-  margin-top: 25px;
+.amount-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 2px solid var(--primary-edge);
 }
 
-.modal-tip .content-input input {
-  width: 100%;
-  height: 54px;
-  padding: 0 60px 0 50px;
-  border-radius: 8px;
-  font-size: 13px;
-
-  color: #fff;
-  background: #0d0d0d;
+.amount-loading {
+    border-color: var(--hairline);
 }
 
-.modal-tip .content-input input::-moz-placeholder {
-  font-size: 13px;
-
-  color: #596076;
+.amount-avatar :deep(.avatar-image) {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
 }
 
-.modal-tip .content-input input::placeholder {
-  font-size: 13px;
-
-  color: #596076;
+.button-tip {
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary-sm);
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-tip .content-input img.input-icon {
-  width: 18px;
-  position: absolute;
-  top: 50%;
-  left: 16px;
-  transform: translateY(-50%);
+.button-tip:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
 }
 
-.modal-tip .content-input .avatar-image {
-  width: 33px;
-  height: 33px;
-  position: absolute;
-  top: 50%;
-  right: 11px;
-  transform: translateY(-50%);
-  border-radius: 5px;
+.button-tip:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-.modal-tip .content-button {
-  width: 370px;
-  margin-top: 18px;
-}
+@media only screen and (max-width: 500px) {
+    .modal-tip {
+        padding: 22px 18px 20px 18px;
+    }
 
-.modal-tip .content-button button.button-tip {
-  width: 100%;
-  height: 55px;
-  border-radius: 5px;
-
-  font-size: 14px;
-
-  color: #fff;
-  background: linear-gradient(180deg, #f8fb3b 0%, #956723 100%);
-  border-bottom: 2px solid #c9a22e;
-}
-
-.modal-tip .content-button button.button-tip:hover {
-  background: #dbba56;
-}
-
-.modal-tip .content-button button.button-tip.button-loading {
-  background: #d4af3c;
-  cursor: not-allowed;
-}
-
-.modal-tip .content-button button.button-tip .button-loading {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.modal-tip .content-button button.button-tip .button-loading svg {
-  font-size: 16px;
-}
-
-.modal-tip .content-button button.button-tip .button-loading.fade-leave-active {
-  transition: opacity 0.5s;
-}
-
-.modal-tip .content-button button.button-tip .button-loading.fade-leave-to {
-  opacity: 0;
-}
-
-.modal-tip .content-button button.button-tip .button-content.fade-enter-active {
-  transition: opacity 0.5s;
-}
-
-.modal-tip .content-button button.button-tip .button-content.fade-enter-from {
-  opacity: 0;
-}
-
-@media only screen and (max-width: 650px) {
-  .modal-tip {
-    width: 100%;
-  }
-}
-
-@media only screen and (max-width: 450px) {
-  .modal-tip .tip-content {
-    padding: 0 20px;
-  }
-
-  .modal-tip .content-button,
-  .modal-tip .content-input {
-    width: 100%;
-  }
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

@@ -1,182 +1,111 @@
 <template>
-  <div class="modal-admin-user">
-    <div class="modal-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
-      </button>
+    <div class="modal-case-item">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="case-head">
+            <div class="head-eyebrow">Admin</div>
+            <div class="head-title">Case Item</div>
+        </div>
+
+        <div class="case-content">
+            <AdminItemSettings />
+        </div>
     </div>
-    <div class="modal-title">Case Item</div>
-    <div class="modal-content">
-      <div class="user-content">
-        <AdminItemSettings />
-      </div>
-    </div>
-  </div>
 </template>
 
 <script>
 import AdminItemSettings from "@/components/admin/AdminItemSettings";
-import { mapGetters, mapActions } from "vuex";
+import { mapActions } from "vuex";
 
 export default {
-  name: "ModalCaseItem",
-  components: {
-    AdminItemSettings,
-  },
-  data() {
-    return {
-    };
-  },
-  methods: {
-    ...mapActions(["modalsSetShow"]),
-  },
+    name: "ModalCaseItem",
+    components: {
+        AdminItemSettings,
+    },
+    methods: {
+        ...mapActions(["modalsSetShow"]),
+    },
 };
 </script>
 
 <style scoped>
-.modal-admin-user {
-  width: 770px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 25px 20px 44px 20px;
-  border-radius: 18px;
-  background:#141414;
-  border-top: 32px solid#141414;
-  border-bottom: 32px solid#141414;
+.modal-case-item {
+    width: 770px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .modal-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+    z-index: 2;
 }
 
-.modal-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-
-  color: #ffbc00;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-close button:hover {
-  color: #fff;
+.case-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline);
 }
 
-.modal-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-close button:hover svg {
-  fill: #fff;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
 }
 
-.modal-title {
-
-  font-size: 26px;
-
-  color: #ffbc00;
+.case-content {
+    width: 100%;
 }
 
-.modal-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+@media only screen and (max-width: 500px) {
+    .modal-case-item {
+        padding: 22px 18px 20px 18px;
+    }
 
-.modal-admin-user .user-nav {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 35px;
-}
-
-.modal-admin-user .user-nav button.button-nav {
-  width: calc(20% - 16px);
-  height: 54px;
-  position: relative;
-  margin-right: 10px;
-  transition: all 0.3s ease;
-}
-
-.modal-admin-user .user-nav button.button-nav:last-of-type {
-  margin-right: 0;
-}
-
-.modal-admin-user .user-nav button.button-nav .button-inner {
-  width: calc(100% - 2px);
-  height: 42px;
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  top: 1px;
-  left: 1px;
-  background: #0d0d0d;
-  box-shadow: 0 2px 0 0 #191e27;
-  border-radius: 5px;
-  transition: all 0.3s ease;
-  z-index: 1;
-}
-
-.modal-admin-user .user-nav button.button-nav.button-active .button-inner {
-  background: #282f3b;
-}
-
-.modal-admin-user .user-nav button.button-nav .button-inner span {
-  font-size: 13px;
-
-  color: #767c8b;
-}
-
-.modal-admin-user .user-nav button.button-nav.button-active .button-inner span {
-  color: #fff;
-}
-
-.modal-admin-user .user-content {
-  width: 100%;
-  margin-top: 35px;
-}
-
-@media only screen and (max-width: 790px) {
-  .modal-admin-user {
-    width: calc(100vw - 20px);
-    padding: 35px 10px 30px 10px;
-  }
-}
-
-@media only screen and (max-width: 600px) {
-  .modal-admin-user .user-nav {
-    flex-wrap: wrap;
-  }
-
-  .modal-admin-user .user-nav button.button-nav {
-    width: calc(50% - 5px);
-    margin-top: 10px;
-    margin-right: 10px;
-  }
-
-  .modal-admin-user .user-nav button.button-nav:nth-child(1),
-  .modal-admin-user .user-nav button.button-nav:nth-child(2) {
-    margin-top: 0;
-  }
-
-  .modal-admin-user .user-nav button.button-nav:nth-child(2n) {
-    margin-right: 0;
-  }
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

@@ -1,28 +1,31 @@
 <template>
-  <div class="modal-remove">
-    <div class="remove-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
-      </button>
-    </div>
-    <div class="remove-content">
-      <div class="content-title">REMOVE MESSAGE</div>
-      <div class="content-input">
-        <div>{{ modalsData.message.message }}</div>
-      </div>
-      <div class="content-button">
-        <button class="button-remove" v-on:click="modalRemoveButton()"
-          v-bind:disabled="socketSendLoading === 'ChatRemove'">
-          Remove CODE
+    <div class="modal-remove">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
         </button>
-      </div>
+
+        <div class="remove-head">
+            <div class="head-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                </svg>
+            </div>
+            <div class="head-text">
+                <div class="head-eyebrow">Moderation</div>
+                <div class="head-title">Remove Message</div>
+            </div>
+        </div>
+
+        <div class="remove-quote">{{ modalsData.message.message }}</div>
+
+        <button class="button-remove" v-on:click="modalRemoveButton()"
+            v-bind:disabled="socketSendLoading === 'ChatRemove'">
+            Remove Message
+        </button>
     </div>
-  </div>
 </template>
 
 <script>
@@ -33,175 +36,152 @@ import BoxRank from "@/components/BoxRank";
 import ButtonLoading from "@/components/ButtonLoading";
 
 export default {
-  name: "ModalRemove",
-  components: {
-    AvatarImage,
-    BoxLevel,
-    BoxRank,
-    ButtonLoading,
-  },
-  methods: {
-    ...mapActions([
-      "notificationShow",
-      "chatSendRemoveSocket",
-      "modalsSetShow",
-      "modalsSetData",
-    ]),
-    modalRemoveButton() {
-      const data = { messageId: this.modalsData.message._id };
-      this.chatSendRemoveSocket(data);
+    name: "ModalRemove",
+    components: {
+        AvatarImage,
+        BoxLevel,
+        BoxRank,
+        ButtonLoading,
     },
-  },
-  computed: {
-    ...mapGetters(["socketSendLoading", "modalsData"]),
-  },
+    methods: {
+        ...mapActions([
+            "notificationShow",
+            "chatSendRemoveSocket",
+            "modalsSetShow",
+            "modalsSetData",
+        ]),
+        modalRemoveButton() {
+            const data = { messageId: this.modalsData.message._id };
+            this.chatSendRemoveSocket(data);
+        },
+    },
+    computed: {
+        ...mapGetters(["socketSendLoading", "modalsData"]),
+    },
 };
 </script>
 
 <style scoped>
 .modal-remove {
-  width: 620px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 25px 0 44px 0;
-  border-radius: 18px;
-  background:#141414;
-  border-top: 32px solid#141414;
-  border-bottom: 32px solid#141414;
+    width: 440px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.modal-remove .remove-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-remove .remove-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-
-  color: #ffbc00;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-remove .remove-close button:hover {
-  color: #fff;
+.remove-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 36px;
 }
 
-.modal-remove .remove-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.head-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: var(--grad-danger);
+    color: #fff;
+    box-shadow: var(--shadow-danger);
 }
 
-.modal-remove .remove-close button:hover svg {
-  fill: #fff;
+.head-text {
+    flex: 1;
 }
 
-.modal-remove .remove-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--danger);
 }
 
-.modal-remove .content-title {
-
-  font-size: 26px;
-
-  color: #ffbc00;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+    margin-top: 2px;
 }
 
-.modal-remove .content-info {
-  display: flex;
-  align-items: center;
-  margin-top: 7px;
-  font-size: 14px;
-
-  color: #fff;
+.remove-quote {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-left: 3px solid var(--danger);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-mid);
+    word-break: break-word;
 }
 
-.modal-remove .content-info span.info-code {
-  margin: 0 5px;
-  color: #fd3b31;
+.button-remove {
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--danger-wash-strong);
+    border: 1px solid var(--danger-edge-strong);
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-remove .content-info img {
-  width: 21px;
-  margin-left: 10px;
-  margin-right: 8px;
+.button-remove:hover:not(:disabled) {
+    background: rgba(253, 59, 49, 0.30);
+    transform: translateY(-1px);
 }
 
-.modal-remove .info-amount {
-  font-size: 12px;
-
-  color: #00c74d;
+.button-remove:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-.modal-remove .info-amount span {
-  font-size: 15px;
-}
+@media only screen and (max-width: 500px) {
+    .modal-remove {
+        padding: 22px 18px 20px 18px;
+    }
 
-.modal-remove .content-input {
-  width: 370px;
-  position: relative;
-  margin-top: 25px;
-}
-
-.modal-remove .content-input div {
-  width: 100%;
-  height: 54px;
-  padding: 0 17px;
-  border-radius: 8px;
-  font-size: 13px;
-
-  color: #fff;
-  background: #0d0d0d;
-
-  display: flex;
-  align-items: center;
-}
-
-.modal-remove .content-button {
-  width: 370px;
-  margin-top: 18px;
-}
-
-.modal-remove .content-button button.button-remove {
-  width: 100%;
-  height: 55px;
-  border-radius: 5px;
-
-  font-size: 14px;
-
-  color: #eee;
-  background: #ffbc00;
-  border-bottom: 2px solid #44c544;
-}
-
-.modal-remove .content-button button.button-remove:hover {
-  color: #fff;
-  background: #2fc568;
-}
-
-@media only screen and (max-width: 650px) {
-  .modal-remove {
-    width: 100%;
-  }
-}
-
-@media only screen and (max-width: 450px) {
-  .modal-remove .remove-content {
-    padding: 0 20px;
-  }
-
-  .modal-remove .content-button,
-  .modal-remove .content-input {
-    width: 100%;
-  }
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

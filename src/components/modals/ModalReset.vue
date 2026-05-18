@@ -1,29 +1,31 @@
 <template>
-    <div class="modal-login">
-        <div class="login-content">
-        <div class="login-credientials">
-            <div class="content-title">
-                <span class="gradient-green">RESET PASSWORD</span>
-            </div>
-            <div class="email-content">
-                <div class="email-title">NEW PASSWORD</div>
-                <div class="email-input">
-                    <input v-model="modalPassword" type="password" placeholder="ENTER PASSWORD..." />
-                </div>
-            </div>
-            <div class="password-content">
-                <div class="password-title">REPEAT PASSWORD</div>
-                <div class="password-input">
-                    <input v-model="modalPasswordConfirm" type="password" placeholder="ENTER PASSWORD..." />
-                </div>
-            </div>
-            <div class="content-buttons">
-                <button v-on:click="modalResetButton()" class="button-login">
-                    SET NEW PASSWORD
-                </button>
-            </div>
-            </div>
+    <div class="modal-reset">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="reset-head">
+            <div class="head-eyebrow">Recovery</div>
+            <div class="head-title">Reset Password</div>
+            <p class="head-blurb">Choose a new password for your account.</p>
         </div>
+
+        <div class="reset-fields">
+            <label class="field">
+                <span class="field-label">New password</span>
+                <input v-model="modalPassword" type="password" placeholder="Enter password" />
+            </label>
+            <label class="field">
+                <span class="field-label">Repeat password</span>
+                <input v-model="modalPasswordConfirm" type="password" placeholder="Repeat password" />
+            </label>
+        </div>
+
+        <button v-on:click="modalResetButton()" class="button-reset">
+            Set New Password
+        </button>
     </div>
 </template>
 
@@ -65,333 +67,145 @@ export default {
         ...mapGetters([
             'modalsData'
         ])
-
     }
 }
 </script>
 
 <style scoped>
-.modal-login {
-  width: 620px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 25px 0 25px 0;
-  border-radius: 18px;
-  background:#141414;
-  border-top: 32px solid#141414;
-  border-bottom: 32px solid#141414;
+.modal-reset {
+    width: 440px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.login-content {
-  width: 100%;
-  position: relative;
-  display: flex;
-  justify-content: center;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-login .login-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-login .login-credientials {
-  width: 100%;
-  padding: 10px 50px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.reset-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 36px;
 }
 
-.modal-login .content-title {
-  /*    */
-  font-size: 26px;
-  font-weight: 600;
-  color: #ffbc00;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-login .email-content {
-  width: 100%;
-  margin-top: 20px;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
 }
 
-.email-content .email-title {
-  color: #ffbc00;
-  font-size: 14px;
+.head-blurb {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
 }
 
-.modal-login .email-input {
-  width: 100%;
-  position: relative;
-  margin-top: 5px;
+.reset-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.modal-login .email-input input {
-  width: 100%;
-  height: 54px;
-  padding: 0 17px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 300;
-  color: #fff;
-  background: #141414;
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
-.modal-login .email-input input::-moz-placeholder {
-  font-size: 13px;
-  font-weight: 300;
-  color: #ddd;
+.field-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
 }
 
-.modal-login .email-input input::placeholder {
-  font-size: 13px;
-  font-weight: 300;
-  color: #ddd;
-}
-
-.modal-login .password-content {
-  width: 100%;
-  margin-top: 20px;
-}
-
-.password-content .password-title {
-  color: #ffbc00;
-  font-size: 14px;
-}
-
-.modal-login .password-input {
-  width: 100%;
-  position: relative;
-  margin-top: 5px;
-  display: flex;
-  align-items: center;
-}
-
-.modal-login .password-input input {
-  width: 100%;
-  height: 54px;
-  padding: 0 17px;
-  padding-right: 200px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 300;
-  color: #fff;
-  background: #0d0d0d;
-}
-
-.modal-login .password-input input::-moz-placeholder {
-  font-size: 13px;
-  font-weight: 300;
-  color: #ddd;
-}
-
-.modal-login .password-input input::placeholder {
-  font-size: 13px;
-  font-weight: 300;
-  color: #ddd;
-}
-
-.modal-login .password-input button {
-  position: absolute;
-  right: 0px;
-  top: 0px;
-  bottom: 0px;
-  margin-top: auto;
-  margin-bottom: auto;
-  margin-right: 7px;
-  height: 40px;
-  padding: 0px 20px;
-  border-radius: 5px;
-
-  background: linear-gradient(180deg, #328291 0%, #1d4d55 100%);
-
-  color: #eee;
-  text-shadow: 0px 3px 3px #00000026;
-  font-family: Poppins;
-  font-size: 15px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  letter-spacing: -0.45px;
-}
-
-.modal-login .password-input button:hover {
-  color: #fff;
-}
-
-.modal-login .content-info {
-  margin-top: 10px;
-  color: #ffbc00;
-  font-family: Poppins;
-  font-size: 10.673px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  letter-spacing: -0.32px;
-
-}
-
-.modal-login .content-buttons {
-  margin-top: 20px;
-  display: flex;
-}
-
-.modal-login .content-buttons .button-register {
-  border-radius: 9.583px;
-
-  background: linear-gradient(180deg, #2d7683 0%, #1e5058 100%);
-  border-bottom: 2px solid #0b1c1f;
-  padding: 10px 18px;
-  color: #eee;
-  text-shadow: 0px 3.833px 3.833px #0000003B;
-  font-family: Poppins;
-  font-size: 16.291px;
-  font-style: normal;
-  font-weight: 300;
-  line-height: normal;
-  letter-spacing: -0.489px;
-
-}
-
-.modal-login .content-buttons .button-register:hover {
-  color: #fff;
-  background: #358c9b;
-}
-
-.modal-login .content-buttons .button-login {
-  border-radius: 9.583px;
-
-  background: linear-gradient(180deg, #f8fb3b 0%, #956723 100%);
-
-  border-bottom: 2px solid #c9a22e;
-  padding: 10px 22px;
-  color: #fff;
-  text-shadow: 0px 3.833px 3.833px #0000003B;
-  font-family: Poppins;
-  font-size: 16.291px;
-  font-style: normal;
-  font-weight: 300;
-  line-height: normal;
-  letter-spacing: -0.489px;
-
-}
-
-.modal-login .content-buttons .button-login:hover {
-  background: #e4be4c;
-}
-
-.modal-login .button-roblox {
-  margin-top: 15px;
-  padding: 4px 0px;
-  width: 80%;
-  border-radius: 9.583px;
-  background: #222833;
-  color: #767c8b;
-  text-shadow: 0px 3.833px 3.833px #0000003B;
-  font-family: Poppins;
-  font-size: 16.291px;
-  font-style: normal;
-  font-weight: 300;
-  line-height: normal;
-  letter-spacing: -0.489px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-}
-
-.modal-login .button-roblox:hover {
-  color: #fff;
-}
-
-.modal-login .button-roblox svg {
-  margin-top: 8px;
-  width: 30px;
-  transition: all 0.2s ease;
-}
-
-.modal-login .button-roblox:hover svg {
-  fill: #fff;
-}
-
-.modal-login .content-button button.button-login {
-  width: 100%;
-  height: 55px;
-  border-radius: 5px;
-
-  font-size: 14px;
-  font-weight: 300;
-  color: #fff;
-  background: #00c74d;
-  border-bottom: 2px solid #00732c;
-}
-
-.modal-login .content-button button.button-login:hover {
-  background: #00de56;
-}
-
-@media only screen and (max-width: 650px) {
-  .modal-login {
+.field input {
     width: 100%;
-  }
-
-  .modal-login .login-credientials {
-    padding: 10px;
-  }
-
-  .modal-login .email-input input {
-    height: 45px;
-    padding: 0 17px;
-  }
-
-  .modal-login .password-input input {
-    height: 45px;
-    padding: 0 17px;
-  }
-
-  .modal-login .password-input button {
-    height: 36px;
-    padding: 0px 20px;
-  }
-
-  .modal-login .content-buttons .button-register {
-    padding: 10px 38px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    color: var(--text-main);
     font-size: 14px;
-  }
-
-  .modal-login .content-buttons .button-login {
-    padding: 10px 38px;
-    font-size: 14px;
-  }
-
-  .modal-login .button-roblox {
-    padding: 10px 0px;
-    width: 100%;
-    font-size: 14px;
-    gap: 10px;
-  }
-
-  .modal-login .button-roblox svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .modal-login .content-title {
-    font-size: 24px;
-  }
+    font-weight: 500;
+    transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-@media only screen and (max-width: 450px) {
-  .modal-login .login-content {
-    padding: 0 20px;
-  }
+.field input::placeholder {
+    color: var(--text-faint);
+}
 
-  .modal-login .content-button,
-  .modal-login .content-input {
-    width: 100%;
-  }
+.field input:focus {
+    border-color: var(--primary-edge-strong);
+}
+
+.button-reset {
+    height: 46px;
+    margin-top: 4px;
+    border-radius: var(--radius-sm);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary-sm);
+    transition: all var(--dur-fast) var(--ease-out);
+}
+
+.button-reset:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+@media only screen and (max-width: 500px) {
+    .modal-reset {
+        padding: 22px 18px 20px 18px;
+    }
+
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

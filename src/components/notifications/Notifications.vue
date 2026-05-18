@@ -30,25 +30,40 @@ export default {
     right: 30px;
     bottom: 70px;
     z-index: 103;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 
-.notifications .slide-enter-active,
+.notifications .slide-enter-active {
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .notifications .slide-leave-active {
-    transition: all 0.4s;
+    transition: all 0.35s cubic-bezier(0.55, 0, 0.68, 0.06);
+    position: absolute;
 }
 
-.notifications .slide-enter,
+.notifications .slide-enter {
+    opacity: 0;
+    transform: translate(40px, 0) scale(0.96);
+}
+
 .notifications .slide-leave-to {
     opacity: 0;
-    transform: translate(50px, 0);
+    transform: translate(60px, 0) scale(0.94);
+}
+
+.notifications .slide-move {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media only screen and (max-width: 640px) {
     .notifications {
-        right: 0px;
-        bottom: 10px;        
-        display: flex;
-        justify-content: flex-end;
+        right: 15px;
+        left: 15px;
+        bottom: 14px;
+        align-items: stretch;
     }
 }
 </style>

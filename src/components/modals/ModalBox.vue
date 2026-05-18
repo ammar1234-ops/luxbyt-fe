@@ -1,35 +1,29 @@
 <template>
     <div class="modal-box">
-        <button v-on:click="modalsSetShow(null)" class="button-close">
-            <div class="button-inner">
-                <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-                    </path>
-                </svg>
-                CLOSE
-            </div>
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
         </button>
-        <div class="box-header">
-            <div class="header-info">
-                <img v-bind:src="modalsData.box.image" />
+
+        <div class="box-head">
+            <div class="head-info">
+                <img v-bind:src="modalsData.box.image" class="info-image" />
                 <div class="info-text">
                     <div class="text-name">{{ modalsData.box.name }}</div>
                     <div class="text-amount">
                         <img src="@/assets/img/coins.webp" alt="icon" />
                         <div class="amount-value">
-                            <span>{{ modalFormatValue(modalsData.box.amount).split('.')[0] }}</span>.{{
-                                modalFormatValue(modalsData.box.amount).split('.')[1] }}
+                            <span>{{ modalFormatValue(modalsData.box.amount).split('.')[0] }}</span>.{{ modalFormatValue(modalsData.box.amount).split('.')[1] }}
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="header-title">CASE CONTAINS</div>
+            <div class="head-title">Case Contains</div>
         </div>
+
         <div class="box-items">
-
             <UnboxItemElement v-for="(item, index) in battlesGetBoxItems" v-bind:key="index" v-bind:item="item" />
-
         </div>
     </div>
 </template>
@@ -49,38 +43,16 @@ export default {
         return {}
     },
     methods: {
-        ...mapActions([
-            'modalsSetShow'
-        ]),
+        ...mapActions(['modalsSetShow']),
         modalFormatValue(value) {
             return parseFloat(Math.floor(value / 10) / 100).toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         }
     },
     computed: {
-        ...mapGetters([
-            'socketUnbox',
-            'socketBattles',
-            'modalsData'
-        ]),
+        ...mapGetters(['socketUnbox', 'socketBattles', 'modalsData']),
         battlesGetBoxItems() {
-            // let items = this.modalsData.box.items;
-            let items = [...this.modalsData.box.items]; // for arrays
-
-            // let pos = 0;
-
-            // for (let item of items) {
-            //     pos = pos + item.tickets;
-
-            //     if (pos < 1000 - 1) { item.color = 'yellow'; }
-            //     else if (pos < 5000 - 1) { item.color = 'red'; }
-            //     else if (pos < 20000 - 1) { item.color = 'green'; }
-            //     else if (pos < 50000 - 1) { item.color = 'purple'; }
-            //     else { item.color = 'blue'; }
-            // }
-            // console.log(items);
-            items.sort((a, b) => {
-                return b.item.amountFixed - a.item.amountFixed;
-            })
+            let items = [...this.modalsData.box.items];
+            items.sort((a, b) => b.item.amountFixed - a.item.amountFixed);
             return items;
         }
     }
@@ -89,160 +61,150 @@ export default {
 
 <style scoped>
 .modal-box {
-
-    max-width: 1020px;
+    width: 1020px;
+    max-width: calc(100vw - 24px);
     position: relative;
-    padding: 0 12px 12px 12px;
-    border-radius: 18px;
-    background:#141414;
-    /* border: 1px solid #0a273f; */
-}
-
-.modal-box button.button-close {
-    /* width: 46px; */
-    height: 34px;
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    z-index: 1;
-}
-
-.modal-box button.button-close .button-inner {
-    width: 100%;
-    height: 27px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0 16px;
-    font-size: 12px;
-    color: #ffbc00;
-
-}
-
-.modal-box button.button-close .button-inner svg {
-    margin-right: 8px;
-    fill: #ffbc00;
-    transition: all 0.3s ease;
-}
-
-.modal-box button.button-close:hover .button-inner svg {
-    fill: #ffffff;
-}
-
-.modal-box .box-header {
-    width: 100%;
-    height: 87px;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.modal-box .box-header:after {
-    content: '';
-    width: 100%;
-    height: 1px;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    background: linear-gradient(90deg, #61F16D26 0%, #40B61CA1 100%);
-}
-
-.modal-box .header-info {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    display: flex;
-    align-items: center;
-    transform: translate(0, -50%);
-}
-
-.modal-box .header-info img {
-    height: 60px;
-}
-
-.modal-box .info-text {
+    padding: 24px 24px 20px 24px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
-    margin-left: 18px;
+    gap: 18px;
 }
 
-.modal-box .text-name {
-    font-size: 16px;
-  
-    color: #8de725;
-}
-
-.modal-box .text-amount {
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
-    margin-top: 3px;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+    z-index: 2;
 }
 
-.modal-box .text-amount img {
-    width: 18px;
-    height: 18px;
-    margin-right: 8px;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-box .amount-value {
+.box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-right: 48px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.head-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.info-image {
+    height: 56px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 12px rgba(255, 188, 0, 0.2));
+}
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.text-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.text-amount {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.text-amount img {
+    width: 16px;
+    height: 16px;
+}
+
+.amount-value {
     font-size: 12px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
-.modal-box .amount-value span {
-    font-size: 15px;
-  
-    color: #ffffff;
+.amount-value span {
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 800;
 }
 
-.modal-box .header-title {
-    font-weight: 600;
-    font-size: 26px;
-    color: #ffbc00;
+.head-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--primary);
+    flex-shrink: 0;
 }
 
-.modal-box .box-items {
-    width: 100%;
-    /* display: flex; */
+.box-items {
     display: grid;
-    grid-template-columns: repeat(5, minmax(100px, 300px));
+    grid-template-columns: repeat(5, 1fr);
     gap: 8px;
-
-    margin-top: 10px;
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-edge) transparent;
 }
+
+.box-items::-webkit-scrollbar { width: 5px; }
+.box-items::-webkit-scrollbar-track { background-color: transparent; }
+.box-items::-webkit-scrollbar-thumb { background-color: var(--primary-edge); border-radius: 3px; }
 
 @media only screen and (max-width: 1024px) {
-    .modal-box {
-        width: 748px;
-    }
-
-    .modal-box .box-items {
-        grid-template-columns: repeat(4, minmax(100px, 300px));
+    .box-items {
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
 @media only screen and (max-width: 768px) {
-
     .modal-box {
-        width: calc(100vw - 20px);
-        padding: 0 10px 20px 10px;
+        padding: 20px 16px 18px 16px;
     }
 
-    .modal-box .info-text {
+    .info-text {
         display: none;
     }
 
-    .modal-box .box-items {
-        grid-template-columns: repeat(3, minmax(100px, 300px));
+    .box-items {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
 @media only screen and (max-width: 450px) {
-    .modal-box .box-items {
-
-        grid-template-columns: repeat(2, minmax(100px, 300px));
+    .box-items {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 </style>

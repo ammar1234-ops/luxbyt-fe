@@ -347,7 +347,7 @@ export default {
 .avatar-frame {
   width: 140px;
   height: 140px;
-  border-radius: 28%;
+  border-radius: 50%;
   background: #0d0d0d;
   padding: 4px;
   position: relative;
@@ -366,7 +366,7 @@ export default {
 .avatar-frame >>> .avatar-image img {
   width: 100% !important;
   height: 100% !important;
-  border-radius: 24%;
+  border-radius: 50%;
   background: #0d0d0d;
   display: block;
 }
@@ -374,7 +374,7 @@ export default {
 .avatar-edit-overlay {
   position: absolute;
   inset: 0;
-  border-radius: 24%;
+  border-radius: 50%;
   background: rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: center;

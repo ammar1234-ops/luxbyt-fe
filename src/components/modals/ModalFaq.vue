@@ -1,14 +1,21 @@
 <template>
     <div class="modal-faq">
-        <div class="faq-header">
-            <span class="gradient-green">QUESTIONS AND ANSWERS</span>
-            <p>Here are some answers to frequently asked questions we have collected for you. New content is added on
-                a regular basis to help you quickly overcome any difficulties. Of course you can also contact our
-                support
-                or ask questions directly in our Discord.</p>
-        </div>
-        <div class="faq-list">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
 
+        <div class="faq-head">
+            <div class="head-eyebrow">Help</div>
+            <div class="head-title">Questions & Answers</div>
+            <p class="head-blurb">
+                Common questions answered. New content is added regularly. You can also reach our support team or
+                ask directly in our Discord.
+            </p>
+        </div>
+
+        <div class="faq-list">
             <FaqElement title="What is Luxbyt?"
                 text="Luxbyt is a skin marketplace and crypto gaming hub. Buy, sell, and trade CS2 skins, deposit and withdraw crypto, and play provably-fair games on the same balance — trade instantly, play on your terms, withdraw anytime." />
             <FaqElement title="Why do you need my email address?"
@@ -39,88 +46,128 @@
                 text="Luxbyt is provably fair. Every game result is generated from a server seed, your client seed, and a public nonce — all verifiable from the Provably Fair page linked at the bottom of the site." />
             <FaqElement title="Can I make money by promoting Luxbyt?"
                 text="If you're a creator interested in sponsorship, join our Discord and open a ticket. You can link your Discord account from the Settings page in your profile." />
-
         </div>
     </div>
 </template>
 
 <script>
+import { mapActions } from 'vuex';
 import FaqElement from '@/components/faq/FaqElement';
 
 export default {
     name: 'ModalFaq',
     components: {
         FaqElement
-    }
+    },
+    methods: {
+        ...mapActions(['modalsSetShow']),
+    },
 }
 </script>
 
 <style scoped>
 .modal-faq {
-    width: 1000px;
+    width: 760px;
+    max-width: calc(100vw - 24px);
     position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
+    gap: 18px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
     align-items: center;
-    padding: 30px 30px 0 30px;
-    border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% -30%, #ffbc0033 0%, #00000000 100%),
-        linear-gradient(255deg, #07263d 0%, #07243a 100%);
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+    z-index: 2;
 }
 
-.modal-faq .faq-header {
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.faq-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+.head-blurb {
+    margin: 6px 0 0 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.55;
+}
+
+.faq-list {
     width: 100%;
-    padding-bottom: 30px;
-    border-bottom: 1px solid #335361;
-}
-
-.modal-faq .faq-header span {
-    font-size: 32px;
-  
-}
-
-.modal-faq .faq-header p {
-    margin-top: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #bbbfd0;
-}
-
-.modal-faq .faq-list {
-    width: 100%;
-    height: 600px;
-    padding: 30px 10px 30px 0;
+    max-height: 560px;
+    padding-right: 6px;
     overflow-x: hidden;
-    overflow-y: scroll;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-edge) transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.modal-faq .faq-list::-webkit-scrollbar {
+.faq-list::-webkit-scrollbar {
     width: 5px;
-    height: 0;
 }
 
-.modal-faq .faq-list::-webkit-scrollbar-track {
-    margin: 30px 0;
-    background-color: #181d25;
+.faq-list::-webkit-scrollbar-track {
+    background-color: transparent;
 }
 
-.modal-faq .faq-list::-webkit-scrollbar-thumb {
-    background-color: #323944;
+.faq-list::-webkit-scrollbar-thumb {
+    background-color: var(--primary-edge);
+    border-radius: 3px;
 }
 
-@media only screen and (max-width: 1190px) {
-
+@media only screen and (max-width: 500px) {
     .modal-faq {
-        width: calc(100vw - 20px);
+        padding: 22px 18px 20px 18px;
     }
 
-}
-
-@media only screen and (max-width: 700px) {
-
-    .modal-faq {
-        padding: 80px 15px 0 15px;
+    .head-title {
+        font-size: 19px;
     }
-
 }
 </style>

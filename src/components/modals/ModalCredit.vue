@@ -1,81 +1,53 @@
 <template>
     <div class="modal-credit">
-        <button v-on:click="modalBackButton()" class="button-back">
-            <div class="button-inner">BACK</div>
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
         </button>
-        <div class="credit-title">
-            <span class="gradient-green">DEPOSIT WITH CREDIT CARD</span>
+
+        <button class="button-back" v-on:click="modalBackButton()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back
+        </button>
+
+        <div class="credit-head">
+            <div class="head-eyebrow">Cashier</div>
+            <div class="head-title">Deposit with Card</div>
         </div>
-        <div class="credit-amount">
-            <div class="amount-buttons">
-                <button v-on:click="modalAmountButton(0)"
-                    v-bind:class="{ 'button-active': [50000, 35000, 20000, 10000, 5000, 2000].includes(modalAmount) !== true }">
-                    <div class="button-inner">
-                        Custom
-                    </div>
-                </button>
-                <button v-on:click="modalAmountButton(50000)" v-bind:class="{ 'button-active': modalAmount === 50000 }">
-                    <div class="button-inner">
-                        <img src="@/assets/img/coins.webp" alt="icon" />
-                        50,000
-                    </div>
-                </button>
-                <button v-on:click="modalAmountButton(35000)" v-bind:class="{ 'button-active': modalAmount === 35000 }">
-                    <div class="button-inner">
-                        <img src="@/assets/img/coins.webp" alt="icon" />
-                        35,000
-                    </div>
-                </button>
-                <button v-on:click="modalAmountButton(20000)" v-bind:class="{ 'button-active': modalAmount === 20000 }">
-                    <div class="button-inner">
-                        <img src="@/assets/img/coins.webp" alt="icon" />
-                        20,000
-                    </div>
-                </button>
-                <button v-on:click="modalAmountButton(10000)" v-bind:class="{ 'button-active': modalAmount === 10000 }">
-                    <div class="button-inner">
-                        <img src="@/assets/img/coins.webp" alt="icon" />
-                        10,000
-                    </div>
-                </button>
-                <button v-on:click="modalAmountButton(5000)" v-bind:class="{ 'button-active': modalAmount === 5000 }">
-                    <div class="button-inner">
-                        <img src="@/assets/img/coins.webp" alt="icon" />
-                        5,000
-                    </div>
-                </button>
-                <button v-on:click="modalAmountButton(2000)" v-bind:class="{ 'button-active': modalAmount === 2000 }">
-                    <div class="button-inner">
-                        <img src="@/assets/img/coins.webp" alt="icon" />
-                        2,000
-                    </div>
-                </button>
-            </div>
-            <div class="amount-input">
-                <div class="input-info">
-                    <div class="info-inner">
-                        <img src="@/assets/img/coins.webp" alt="icon" />
-                        ROBUX AMOUNT
-                    </div>
-                </div>
-                <input v-model="modalAmount" v-on:input="modalValidateInput" type="text" />
-            </div>
-        </div>
-        <div class="credit-button">
-            <button v-on:click="modalDepositButton()" class="button-deposit"
-                v-bind:disabled="socketSendLoading !== null">
-                <div class="button-inner">
-                    <transition name="fade" mode="out-in">
-                        <ButtonLoading v-if="socketSendLoading === 'CreditDeposit'" key="loading" />
-                        <div v-else class="inner-content" key="content">BUY FOR ${{
-                            Number(modalGetAmountFiat).toFixed(2) }}</div>
-                    </transition>
-                </div>
+
+        <div class="credit-presets">
+            <button v-for="preset in presets" v-bind:key="preset.value"
+                v-on:click="modalAmountButton(preset.value)"
+                v-bind:class="{ 'is-active': modalAmount === preset.value }">
+                <img v-if="preset.value > 0" src="@/assets/img/coins.webp" alt="icon" />
+                {{ preset.label }}
+            </button>
+            <button v-on:click="modalAmountButton(0)"
+                v-bind:class="{ 'is-active': [50000, 35000, 20000, 10000, 5000, 2000].includes(modalAmount) !== true }">
+                Custom
             </button>
         </div>
+
+        <div class="credit-amount">
+            <img class="amount-coin" src="@/assets/img/coins.webp" alt="icon" />
+            <span class="amount-label">Robux</span>
+            <input v-model="modalAmount" v-on:input="modalValidateInput" type="text" placeholder="0" />
+        </div>
+
+        <button v-on:click="modalDepositButton()" class="button-deposit"
+            v-bind:disabled="socketSendLoading !== null">
+            <transition name="fade" mode="out-in">
+                <ButtonLoading v-if="socketSendLoading === 'CreditDeposit'" key="loading" />
+                <span v-else key="content">Buy for ${{ Number(modalGetAmountFiat).toFixed(2) }}</span>
+            </transition>
+        </button>
+
         <div class="credit-info">
-            Card payments are processed through a secure third-party processor. casino does not store or process your
-            card details.
+            Card payments are processed through a secure third-party processor. We do not store or process your card details.
         </div>
     </div>
 </template>
@@ -91,7 +63,15 @@ export default {
     },
     data() {
         return {
-            modalAmount: 0
+            modalAmount: 0,
+            presets: [
+                { value: 50000, label: '50,000' },
+                { value: 35000, label: '35,000' },
+                { value: 20000, label: '20,000' },
+                { value: 10000, label: '10,000' },
+                { value: 5000, label: '5,000' },
+                { value: 2000, label: '2,000' },
+            ]
         }
     },
     methods: {
@@ -101,7 +81,7 @@ export default {
             'cashierSendCreditDepositSocket'
         ]),
         modalValidateInput() {
-            this.modalAmount = Number(this.modalAmount.replace(',', '').replace('.', '').replace(/[^\d.]/g, ''));
+            this.modalAmount = Number(this.modalAmount.toString().replace(',', '').replace('.', '').replace(/[^\d.]/g, ''));
         },
         modalBackButton() {
             this.modalsSetShow(null);
@@ -133,293 +113,222 @@ export default {
 
 <style scoped>
 .modal-credit {
-    width: 900px;
+    width: 540px;
+    max-width: calc(100vw - 24px);
     position: relative;
+    padding: 56px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 35px 30px 50px 30px;
-    border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% -30%, #ffbc0033 0%, #00000000 100%),
-        linear-gradient(255deg, #07263d 0%, #07243a 100%);
+    gap: 18px;
 }
 
-.modal-credit button.button-back {
-    height: 33px;
+.modal-close {
     position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    top: 15px;
-    left: 20px;
-    filter: drop-shadow(0px 4px 10px #0000001A);
-    z-index: 1;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-credit button.button-back .button-inner {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.button-back {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    height: 32px;
     padding: 0 12px;
-    font-size: 14px;
-  
-    color: #75adc2;
-    background-color: #1a4f63;
-    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 25%, 100% 75%, calc(100% - 6px) 100%, 6px 100%, 0 75%, 0 25%);
-    transition: color 0.3s ease;
-}
-
-.modal-credit button.button-back:hover .button-inner {
-    color: #ffffff;
-}
-
-.modal-credit .credit-title {
-    text-align: center;
-
-    font-size: 32px;
-  
-}
-
-.modal-credit .credit-amount {
-    width: 100%;
-    margin-top: 35px;
-    padding-top: 25px;
-    border-top: 1px dashed #335361;
-}
-
-.modal-credit .amount-buttons {
-    width: 100%;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-credit .amount-buttons button {
-    width: calc(14.2% - 13.71px);
+.button-back:hover {
+    color: var(--text-main);
+}
+
+.credit-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+.credit-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.credit-presets button {
     height: 44px;
-    position: relative;
-    margin-right: 16px;
-    padding: 1px;
-    z-index: 1;
-}
-
-.modal-credit .amount-buttons button:last-child {
-    margin-right: 0;
-}
-
-.modal-credit .amount-buttons button:before {
-    content: '';
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 5px;
-    background: #174e64;
-    z-index: -1;
-}
-
-.modal-credit .amount-buttons button.button-active:before {
-    background: #ffbc00;
-}
-
-.modal-credit .amount-buttons button .button-inner {
-    width: 100%;
-    height: 100%;
     display: flex;
-    justify-content: center;
     align-items: center;
-    border-radius: 5px;
-    font-size: 16px;
-  
-    color: #ffffff;
-    background: #10253c;
-    box-shadow: 0px 5px 50px 0px #00000040 inset;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 8px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    color: var(--text-mid);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-credit .amount-buttons button.button-active .button-inner {
-    background: #ffbc0003,
-        radial-gradient(80% 80% at 50% 50%, #ffbc0059 0%, #00000000 100%), #10253c;
+.credit-presets button:hover {
+    border-color: var(--primary-edge);
+    color: var(--text-main);
 }
 
-.modal-credit .amount-buttons button .button-inner img {
-    width: 21px;
-    height: 21px;
-    margin-right: 8px;
+.credit-presets button.is-active {
+    background: var(--primary-wash);
+    border-color: var(--primary-edge-strong);
+    color: var(--primary);
 }
 
-.modal-credit .amount-input {
-    width: 100%;
-    height: 65px;
-    position: relative;
-    margin-top: 25px;
-    padding: 1px;
-    z-index: 1;
+.credit-presets button img {
+    width: 16px;
+    height: 16px;
 }
 
-.modal-credit .amount-input:before {
-    content: '';
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: linear-gradient(180deg, #04131f 0%, #223a4e 100%);
-    clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 25%, 100% 75%, calc(100% - 13px) 100%, 13px 100%, 0 75%, 0 25%);
-    z-index: -1;
+.credit-amount {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.modal-credit .amount-input input {
-    width: 100%;
-    height: 100%;
-    padding: 0 15px 0 216px;
+.credit-amount:focus-within {
+    border-color: var(--primary-edge-strong);
+}
+
+.amount-coin {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.amount-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.credit-amount input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
     font-size: 18px;
-  
-    color: #49687d;
-    background: #072435;
-    clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 25%, 100% 75%, calc(100% - 13px) 100%, 13px 100%, 0 75%, 0 25%);
+    font-weight: 700;
+    text-align: right;
 }
 
-.modal-credit .input-info {
-    width: 180px;
-    height: 37px;
-    position: absolute;
-    top: 50%;
-    left: 15px;
-    padding: 1px;
-    transform: translate(0, -50%);
-    z-index: 1;
+.credit-amount input::placeholder {
+    color: var(--text-faint);
+    font-weight: 500;
 }
 
-.modal-credit .input-info:before {
-    content: '';
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: #10374e;
-    z-index: -1;
-    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 25%, 100% 75%, calc(100% - 8px) 100%, 8px 100%, 0 75%, 0 25%);
-}
-
-.modal-credit .input-info:after {
-    content: '';
-    width: calc(100% - 2px);
-    height: calc(100% - 2px);
-    position: absolute;
-    top: 1px;
-    left: 1px;
-    background: #072435;
-    z-index: -1;
-    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 25%, 100% 75%, calc(100% - 8px) 100%, 8px 100%, 0 75%, 0 25%);
-}
-
-.modal-credit .info-inner {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 14px;
-  
-    color: #49687d;
-    background: #0C314766;
-    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 25%, 100% 75%, calc(100% - 8px) 100%, 8px 100%, 0 75%, 0 25%);
-}
-
-.modal-credit .info-inner img {
-    width: 15px;
-    height: 15px;
-    margin-right: 8px;
-}
-
-.modal-credit .credit-button {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    margin-top: 35px;
-    padding-top: 35px;
-    border-top: 1px dashed #335361;
-}
-
-.modal-credit .credit-button button.button-deposit {
-    min-width: 165px;
+.button-deposit {
     height: 48px;
-}
-
-.modal-credit .credit-button button.button-deposit .button-inner {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #ffbc00;
-    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 25%, 100% 75%, calc(100% - 6px) 100%, 6px 100%, 0 75%, 0 25%);
-}
-
-.modal-credit .credit-button button.button-deposit .button-loading.fade-leave-active {
-    transition: opacity 0.5s;
-}
-
-.modal-credit .credit-button button.button-deposit .button-loading.fade-leave-to {
-    opacity: 0;
-}
-
-.modal-credit .credit-button button.button-deposit .inner-content {
-    padding: 0 24px;
-    font-size: 16px;
-  
-    color: #ffffff;
-}
-
-.modal-credit .credit-button button.button-deposit .inner-content.fade-enter-active {
-    transition: opacity 0.5s;
-}
-
-.modal-credit .credit-button button.button-deposit .inner-content.fade-enter-from {
-    opacity: 0;
-}
-
-.modal-credit .credit-info {
-    width: 100%;
-    margin-top: 35px;
-    text-align: center;
+    border-radius: var(--radius-sm);
+    background: var(--grad-primary);
+    color: var(--primary-on);
     font-size: 14px;
-    font-weight: 600;
-    color: #db7d48;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary-sm);
+    transition: all var(--dur-fast) var(--ease-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-@media only screen and (max-width: 920px) {
+.button-deposit:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
 
+.button-deposit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.credit-info {
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline);
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-mute);
+    line-height: 1.5;
+}
+
+@media only screen and (max-width: 500px) {
     .modal-credit {
-        width: calc(100vw - 20px);
-        padding: 65px 10px 50px 10px;
+        padding: 56px 18px 20px 18px;
     }
 
-}
-
-@media only screen and (max-width: 775px) {
-
-    .modal-credit .credit-amount {
-        padding-top: 19px;
+    .head-title {
+        font-size: 19px;
     }
 
-    .modal-credit .amount-buttons button {
-        width: calc(33.33% - 8px);
-        margin-top: 6px;
-        margin-right: 12px;
+    .credit-presets {
+        grid-template-columns: repeat(2, 1fr);
     }
-
-    .modal-credit .amount-buttons button:first-child {
-        display: none;
-    }
-
-    .modal-credit .amount-buttons button:nth-child(4),
-    .modal-credit .amount-buttons button:last-child {
-        margin-right: 0;
-    }
-
 }
 </style>

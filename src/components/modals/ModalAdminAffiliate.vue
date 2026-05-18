@@ -1,201 +1,87 @@
 <template>
-  <div class="modal-admin-affiliate">
-    <div class="modal-close">
-      <button v-on:click="modalsSetShow(null)"><svg width="11" height="11" viewBox="0 0 11 11"
-          xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg> CLOSE
-      </button>
+    <div class="modal-admin-affiliate">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="affiliate-head">
+            <div class="head-eyebrow">Admin</div>
+            <div class="head-title">Affiliate</div>
+        </div>
+
+        <div class="affiliate-identity">
+            <div class="identity-avatar" v-bind:class="['avatar-' + adminGetLevelColor, 'avatar-' + modalsData.affiliate.rank]">
+                <AvatarImage v-bind:image="modalsData.affiliate.avatar" />
+            </div>
+            <div class="identity-info">
+                <div class="identity-username">
+                    <span v-html="modalsData.affiliate.username"></span>
+                    <BoxLevel v-if="['admin', 'mod'].includes(modalsData.affiliate.rank) === false"
+                        v-bind:level="adminGetLevel" v-bind:color="adminGetLevelColor" />
+                    <BoxRank v-if="adminGetRank !== null" v-bind:rank="adminGetRank" />
+                </div>
+                <div class="identity-meta">Member since {{ modalGetDate }}</div>
+                <div class="identity-id">{{ modalsData.affiliate._id }}</div>
+            </div>
+        </div>
+
+        <div class="affiliate-settings">
+            <div class="setting-row">
+                <div class="setting-label">Affiliate Lock</div>
+                <button class="toggle" v-bind:class="{ 'is-on': modalsData.affiliate.limits.blockAffiliate === true }"
+                    v-on:click="adminBlockToggle" v-bind:disabled="socketSendLoading !== null"></button>
+            </div>
+
+            <div v-if="authUser.user.fullrank === 'fulladmin'" class="setting-row">
+                <div class="setting-label">Clear Affiliates</div>
+                <button class="setting-btn setting-btn-danger" v-on:click="adminClearButton">Clear</button>
+            </div>
+
+            <div class="setting-row setting-row-stack">
+                <div class="setting-label">Affiliate Code</div>
+                <div class="setting-input">
+                    <input v-model="modalCode" type="text" />
+                    <button v-on:click="adminCodeButton">Update</button>
+                </div>
+            </div>
+
+            <div v-if="authUser.user.fullrank === 'fulladmin'" class="setting-row setting-row-stack">
+                <div class="setting-label">Available Earnings</div>
+                <div class="setting-input setting-input-coin">
+                    <img src="@/assets/img/coins.webp" alt="icon" />
+                    <input v-model="modalAvailable" type="text" />
+                    <button v-on:click="adminAvailableToggle">Update</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="affiliate-stats">
+            <div class="stat">
+                <div class="stat-label">Referred</div>
+                <div class="stat-value">
+                    <div v-if="adminAffiliateItem.data === null || adminAffiliateItem.loading === true">0</div>
+                    <div v-else>{{ adminAffiliateItem.data.users.amount }}</div>
+                </div>
+            </div>
+            <div class="stat" v-for="s in coinStats" v-bind:key="s.key">
+                <div class="stat-label">{{ s.label }}</div>
+                <div class="stat-value">
+                    <img src="@/assets/img/coins.webp" alt="icon" />
+                    <div v-if="adminAffiliateItem.data === null || adminAffiliateItem.loading === true">0</div>
+                    <div v-else><span>{{ modalFormatValue(adminAffiliateItem.data[s.key].amount).split('.')[0] }}</span>.{{ modalFormatValue(adminAffiliateItem.data[s.key].amount).split('.')[1] }}</div>
+                </div>
+            </div>
+            <div class="stat stat-highlight">
+                <div class="stat-label">Total Earned</div>
+                <div class="stat-value">
+                    <img src="@/assets/img/coins.webp" alt="icon" />
+                    <div><span>{{ modalFormatValue(modalsData.affiliate.affiliates.earned).split('.')[0] }}</span>.{{ modalFormatValue(modalsData.affiliate.affiliates.earned).split('.')[1] }}</div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="modal-title">Admin Affiliate</div>
-    <div class="modal-content">
-      <div class="affiliate-avatar" v-bind:class="[
-        'avatar-' + adminGetLevelColor,
-        'avatar-' + modalsData.affiliate.rank
-      ]">
-        <AvatarImage v-bind:image="modalsData.affiliate.avatar" />
-      </div>
-      <div class="affiliate-username">
-        <span v-html="modalsData.affiliate.username"></span>
-        <BoxLevel v-if="['admin', 'mod'].includes(modalsData.affiliate.rank) === false" v-bind:level="adminGetLevel"
-          v-bind:color="adminGetLevelColor" />
-        <BoxRank v-if="adminGetRank !== null" v-bind:rank="adminGetRank" />
-      </div>
-      <div class="affiliate-date">Member since {{ modalGetDate }}</div>
-      <div class="affiliate-id">{{ modalsData.affiliate._id }}</div>
-      <div class="affiliate-settings">
-        <div class="settings-element element-toggle">
-          <div class="element-name">AFFILIATE LOCK</div>
-          <button v-on:click="adminBlockToggle"
-            v-bind:class="{ 'button-active': modalsData.affiliate.limits.blockAffiliate === true }"
-            v-bind:disabled="socketSendLoading !== null"></button>
-        </div>
-        <div class="settings-element element-button" v-if="authUser.user.fullrank === 'fulladmin'">
-          <div class="element-name">CLEAR AFFILIATES</div>
-          <button v-on:click="adminClearButton">
-            <div class="button-inner">CLEAR</div>
-          </button>
-        </div>
-        <div class="settings-element element-text">
-          <div class="element-name">SET AFFILIATE CODE</div>
-          <div class="element-input">
-            <input v-model="modalCode" type="text" />
-            <button v-on:click="adminCodeButton">
-              <div class="button-inner">UPDATE</div>
-            </button>
-          </div>
-        </div>
-        <div class="settings-element element-number" v-if="authUser.user.fullrank === 'fulladmin'">
-          <div class="element-name">SET AVAILABLE EARNINGS</div>
-          <div class="element-input">
-            <img src="@/assets/img/coins.webp" alt="icon" />
-            <input v-model="modalAvailable" type="text" />
-            <button v-on:click="adminAvailableToggle">
-              <div class="button-inner">UPDATE</div>
-            </button>
-          </div>
-        </div>
-        <!-- <div class="settings-element element-number">
-          <div class="element-name">SET CashOut</div>
-          <div class="element-input">
-            <img src="@/assets/img/coins.webp" alt="icon" />
-            <input v-model="cashAvailable" type="text" />
-            <button v-on:click="cashAvailableToggle">
-              <div class="button-inner">UPDATE</div>
-            </button>
-          </div>
-        </div> -->
-      </div>
-      <div class="affiliate-stats">
-        <div class="stats-element">
-          <div class="element-inner">
-            TOTAL REFERRED
-            <div class="inner-amount">
-              <div class="amount-value" v-if="adminAffiliateItem.data === null || adminAffiliateItem.loading === true">
-                <span>0</span>.0
-              </div>
-              <div class="amount-value" v-else>
-                <span>{{ adminAffiliateItem.data.users.amount }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="stats-element">
-          <div class="element-inner">
-            TOTAL DEPOSITED
-            <div class="inner-amount">
-              <img src="@/assets/img/coins.webp" alt="icon" />
-              <div class="amount-value" v-if="adminAffiliateItem.data === null || adminAffiliateItem.loading === true">
-                <span>0</span>.0
-              </div>
-              <div class="amount-value" v-else>
-                <span>{{ modalFormatValue(adminAffiliateItem.data.deposit.amount).split('.')[0]
-                }}</span>.{{ modalFormatValue(adminAffiliateItem.data.deposit.amount).split('.')[1]
-                  }}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="stats-element">
-          <div class="element-inner">
-            TOTAL BALANCE
-            <div class="inner-amount">
-              <img src="@/assets/img/coins.webp" alt="icon" />
-              <div class="amount-value" v-if="adminAffiliateItem.data === null || adminAffiliateItem.loading === true">
-                <span>0</span>.0
-              </div>
-              <div class="amount-value" v-else>
-                <span>{{ modalFormatValue(adminAffiliateItem.data.balance.amount).split('.')[0]
-                }}</span>.{{ modalFormatValue(adminAffiliateItem.data.balance.amount).split('.')[1]
-                  }}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="stats-element">
-          <div class="element-inner">
-            TOTAL Withdraw
-            <div class="inner-amount">
-              <img src="@/assets/img/coins.webp" alt="icon" />
-              <div class="amount-value" v-if="adminAffiliateItem.data === null || adminAffiliateItem.loading === true">
-                <span>0</span>.0
-              </div>
-              <div class="amount-value" v-else>
-                <span>{{ modalFormatValue(adminAffiliateItem.data.withdraw.amount).split('.')[0]
-                }}</span>.{{ modalFormatValue(adminAffiliateItem.data.withdraw.amount).split('.')[1]
-                  }}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="stats-element">
-          <div class="element-inner">
-            TOTAL Wager
-            <div class="inner-amount">
-              <img src="@/assets/img/coins.webp" alt="icon" />
-              <div class="amount-value" v-if="adminAffiliateItem.data === null || adminAffiliateItem.loading === true">
-                <span>0</span>.0
-              </div>
-              <div class="amount-value" v-else>
-                <span>{{ modalFormatValue(adminAffiliateItem.data.wager.amount).split('.')[0]
-                }}</span>.{{ modalFormatValue(adminAffiliateItem.data.wager.amount).split('.')[1]
-                  }}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="stats-element">
-          <div class="element-inner">
-            TOTAL Revenue
-            <div class="inner-amount">
-              <img src="@/assets/img/coins.webp" alt="icon" />
-              <div class="amount-value" v-if="adminAffiliateItem.data === null || adminAffiliateItem.loading === true">
-                <span>0</span>.0
-              </div>
-              <div class="amount-value" v-else>
-                <span>{{ modalFormatValue(adminAffiliateItem.data.revenue.amount).split('.')[0]
-                }}</span>.{{ modalFormatValue(adminAffiliateItem.data.revenue.amount).split('.')[1]
-                  }}
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- <div class="stats-element">
-          <div class="element-inner">
-            Remaining Revenue
-            <div class="inner-amount">
-              <img src="@/assets/img/coins.webp" alt="icon" />
-              <div class="amount-value" v-if="adminAffiliateItem.data === null || adminAffiliateItem.loading === true">
-                <span>0</span>.0
-              </div>
-              <div class="amount-value" v-else>
-                <span>{{ modalFormatValue(adminAffiliateItem.data.revenue.amount -
-                  this.modalsData.affiliate.affiliates.cashOut).split('.')[0]
-                }}</span>.{{ modalFormatValue(adminAffiliateItem.data.revenue.amount -
-                    this.modalsData.affiliate.affiliates.cashOut).split('.')[1]
-                  }}
-              </div>
-            </div>
-          </div>
-        </div> -->
-        <div class="stats-element element-profit">
-          <div class="element-inner">
-            TOTAL EARNED
-            <div class="inner-amount">
-              <img src="@/assets/img/coins.webp" alt="icon" />
-              <div class="amount-value">
-                <span>{{ modalFormatValue(modalsData.affiliate.affiliates.earned).split('.')[0]
-                }}</span>.{{ modalFormatValue(modalsData.affiliate.affiliates.earned).split('.')[1]
-                  }}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 </template>
 
 <script>
@@ -205,461 +91,457 @@ import BoxLevel from '@/components/BoxLevel';
 import BoxRank from '@/components/BoxRank';
 
 export default {
-  name: 'ModalAdminAffiliate',
-  components: {
-    AvatarImage,
-    BoxLevel,
-    BoxRank
-  },
-  data() {
-    return {
-      modalCode: null,
-      modalAvailable: null,
-      cashAvailable: null
-    }
-  },
-  methods: {
-    ...mapActions([
-      'notificationShow',
-      'modalsSetShow',
-      'adminSendAffiliateBlockSocket',
-      'adminSendAffiliateClearSocket',
-      'adminSendAffiliateCodeSocket',
-      'adminSendAffiliateAvailableSocket',
-      'adminGetAffiliateItemSocket',
-      'adminSendAffiliateCashSocket'
-    ]),
-    modalFormatValue(value) {
-      return parseFloat(Math.floor(value / 10) / 100).toFixed(2).toString();
+    name: 'ModalAdminAffiliate',
+    components: {
+        AvatarImage,
+        BoxLevel,
+        BoxRank
     },
-    adminBlockToggle() {
-      const data = { userId: this.modalsData.affiliate._id, block: !this.modalsData.affiliate.limits.affiliateBlock };
-      this.adminSendAffiliateBlockSocket(data);
+    data() {
+        return {
+            modalCode: null,
+            modalAvailable: null,
+            cashAvailable: null,
+            coinStats: [
+                { key: 'deposit', label: 'Deposited' },
+                { key: 'balance', label: 'Balance' },
+                { key: 'withdraw', label: 'Withdrawn' },
+                { key: 'wager', label: 'Wagered' },
+                { key: 'revenue', label: 'Revenue' },
+            ],
+        }
     },
-    adminClearButton() {
-      const data = { userId: this.modalsData.affiliate._id };
-      this.adminSendAffiliateClearSocket(data);
+    methods: {
+        ...mapActions([
+            'notificationShow',
+            'modalsSetShow',
+            'adminSendAffiliateBlockSocket',
+            'adminSendAffiliateClearSocket',
+            'adminSendAffiliateCodeSocket',
+            'adminSendAffiliateAvailableSocket',
+            'adminGetAffiliateItemSocket',
+            'adminSendAffiliateCashSocket'
+        ]),
+        modalFormatValue(value) {
+            return parseFloat(Math.floor(value / 10) / 100).toFixed(2).toString();
+        },
+        adminBlockToggle() {
+            const data = { userId: this.modalsData.affiliate._id, block: !this.modalsData.affiliate.limits.affiliateBlock };
+            this.adminSendAffiliateBlockSocket(data);
+        },
+        adminClearButton() {
+            const data = { userId: this.modalsData.affiliate._id };
+            this.adminSendAffiliateClearSocket(data);
+        },
+        adminCodeButton() {
+            if (this.modalCode !== null && this.modalCode.trim() !== '' && (this.modalCode.trim().length <= 3 || this.modalCode.trim().length > 20)) {
+                this.notificationShow({ type: 'error', message: 'Your entered affiliate code is invalid.' });
+                return;
+            }
+
+            this.modalCode = this.modalCode.trim() === '' ? null : this.modalCode;
+
+            const data = { userId: this.modalsData.affiliate._id, code: this.modalCode };
+            this.adminSendAffiliateCodeSocket(data);
+        },
+        adminAvailableToggle() {
+            const amount = Math.floor(this.modalAvailable * 1000);
+
+            if (amount === null || isNaN(amount) === true || amount < 0) {
+                this.notificationShow({ type: 'error', message: 'Your entered available earnings amount is invalid.' });
+                return;
+            }
+
+            const data = { userId: this.modalsData.affiliate._id, amount: amount };
+            this.adminSendAffiliateAvailableSocket(data);
+        },
     },
-    adminCodeButton() {
-      if (this.modalCode !== null && this.modalCode.trim() !== '' && (this.modalCode.trim().length <= 3 || this.modalCode.trim().length > 20)) {
-        this.notificationShow({ type: 'error', message: 'Your entered affiliate code is invalid.' });
-        return;
-      }
-
-      this.modalCode = this.modalCode.trim() === '' ? null : this.modalCode;
-
-      const data = { userId: this.modalsData.affiliate._id, code: this.modalCode };
-      this.adminSendAffiliateCodeSocket(data);
+    computed: {
+        ...mapGetters([
+            'socketSendLoading',
+            'modalsData',
+            'adminAffiliateItem',
+            'authUser'
+        ]),
+        adminGetLevel() {
+            let level = Math.floor(Math.pow(this.modalsData.affiliate.xp / 1000 / 100, 1 / 3));
+            return level >= 100 ? 100 : level;
+        },
+        adminGetLevelColor() {
+            let color = '';
+            if (this.adminGetLevel >= 10 && this.adminGetLevel < 26) color = 'blue';
+            else if (this.adminGetLevel >= 26 && this.adminGetLevel < 51) color = 'green';
+            else if (this.adminGetLevel >= 51 && this.adminGetLevel < 76) color = 'orange';
+            else if (this.adminGetLevel >= 76 && this.adminGetLevel < 100) color = 'red';
+            else if (this.adminGetLevel >= 100) color = 'purple';
+            return color;
+        },
+        adminGetRakebackName() {
+            const betAmount = this.modalsData.affiliate.stats.bet / 1000;
+            let rakeback = null;
+            if (betAmount >= 100000 && betAmount < 250000) rakeback = 'bronze';
+            else if (betAmount >= 250000 && betAmount < 500000) rakeback = 'silver';
+            else if (betAmount >= 500000 && betAmount < 1000000) rakeback = 'gold';
+            else if (betAmount >= 1000000 && betAmount < 2000000) rakeback = 'platinum';
+            else if (betAmount >= 2000000) rakeback = 'titanium';
+            return rakeback;
+        },
+        adminGetRank() {
+            let rank = this.adminGetRakebackName;
+            if (this.modalsData.affiliate.rank !== 'user') rank = this.modalsData.affiliate.rank;
+            return rank;
+        },
+        modalGetDate() {
+            const date = new Date(this.modalsData.affiliate.createdAt);
+            return (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
+        }
     },
-    adminAvailableToggle() {
-      const amount = Math.floor(this.modalAvailable * 1000);
-
-      if (amount === null || isNaN(amount) === true || amount < 0) {
-        this.notificationShow({ type: 'error', message: 'Your entered available earnings amount is invalid.' });
-        return;
-      }
-
-      const data = { userId: this.modalsData.affiliate._id, amount: amount };
-      this.adminSendAffiliateAvailableSocket(data);
+    watch: {
+        'modalsData': {
+            handler() {
+                this.modalCode = this.modalsData.affiliate.affiliates.code;
+                this.modalAvailable = parseFloat(Math.floor(this.modalsData.affiliate.affiliates.available / 10) / 100).toFixed(2);
+                this.cashAvailable = parseFloat(Math.floor(this.modalsData.affiliate.affiliates.cashOut / 10) / 100).toFixed(2);
+            },
+            deep: true
+        }
     },
-    cashAvailableToggle() {
-      const amount = Math.floor(this.cashAvailable * 1000);
-
-      if (amount === null || isNaN(amount) === true || amount < 0) {
-        this.notificationShow({ type: 'error', message: 'Your entered available earnings amount is invalid.' });
-        return;
-      }
-
-      const data = { userId: this.modalsData.affiliate._id, amount: amount };
-      this.adminSendAffiliateCashSocket(data);
-    }
-  },
-  computed: {
-    ...mapGetters([
-      'socketSendLoading',
-      'modalsData',
-      'adminAffiliateItem',
-      'authUser'
-    ]),
-    adminGetLevel() {
-      let level = Math.floor(Math.pow(this.modalsData.affiliate.xp / 1000 / 100, 1 / 3));
-      return level >= 100 ? 100 : level;
-    },
-    adminGetLevelColor() {
-      let color = '';
-
-      if (this.adminGetLevel >= 10 && this.adminGetLevel < 26) { color = 'blue'; }
-      else if (this.adminGetLevel >= 26 && this.adminGetLevel < 51) { color = 'green'; }
-      else if (this.adminGetLevel >= 51 && this.adminGetLevel < 76) { color = 'orange'; }
-      else if (this.adminGetLevel >= 76 && this.adminGetLevel < 100) { color = 'red'; }
-      else if (this.adminGetLevel >= 100) { color = 'purple'; }
-
-      return color;
-    },
-    adminGetRakebackName() {
-      const betAmount = this.modalsData.affiliate.stats.bet / 1000;
-      let rakeback = null;
-
-      if (betAmount >= 100000 && betAmount < 250000) { rakeback = 'bronze'; }
-      else if (betAmount >= 250000 && betAmount < 500000) { rakeback = 'silver'; }
-      else if (betAmount >= 500000 && betAmount < 1000000) { rakeback = 'gold'; }
-      else if (betAmount >= 1000000 && betAmount < 2000000) { rakeback = 'platinum'; }
-      else if (betAmount >= 2000000) { rakeback = 'titanium'; }
-
-      return rakeback;
-    },
-    adminGetRank() {
-      let rank = this.adminGetRakebackName;
-
-      if (this.modalsData.affiliate.rank !== 'user') { rank = this.modalsData.affiliate.rank; }
-
-      return rank;
-    },
-    modalGetDate() {
-      const date = new Date(this.modalsData.affiliate.createdAt);
-      return (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
-    }
-  },
-  watch: {
-    'modalsData': {
-      handler(data, oldData) {
+    created() {
         this.modalCode = this.modalsData.affiliate.affiliates.code;
         this.modalAvailable = parseFloat(Math.floor(this.modalsData.affiliate.affiliates.available / 10) / 100).toFixed(2);
         this.cashAvailable = parseFloat(Math.floor(this.modalsData.affiliate.affiliates.cashOut / 10) / 100).toFixed(2);
-      },
-      deep: true
+        if (this.adminAffiliateItem.loading === false) {
+            const data = { referrer_id: this.modalsData.affiliate._id };
+            this.adminGetAffiliateItemSocket(data);
+        }
     }
-  },
-  created() {
-    this.modalCode = this.modalsData.affiliate.affiliates.code;
-    this.modalAvailable = parseFloat(Math.floor(this.modalsData.affiliate.affiliates.available / 10) / 100).toFixed(2);
-    this.cashAvailable = parseFloat(Math.floor(this.modalsData.affiliate.affiliates.cashOut / 10) / 100).toFixed(2);
-    if (this.adminAffiliateItem.loading === false) {
-      const data = { referrer_id: this.modalsData.affiliate._id };
-      this.adminGetAffiliateItemSocket(data);
-    }
-  }
 }
 </script>
 
 <style scoped>
 .modal-admin-affiliate {
-  width: 770px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 25px 20px 44px 20px;
-  border-radius: 18px;
-  background:#141414;
-  border-top: 32px solid#141414;
-  border-bottom: 32px solid#141414;
+    width: 620px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .modal-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+    z-index: 2;
 }
 
-.modal-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-
-  color: #ffbc00;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-close button:hover {
-  color: #fff;
+.affiliate-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
 }
 
-.modal-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-close button:hover svg {
-  fill: #fff;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
 }
 
-.modal-title {
-
-  font-size: 26px;
-
-  color: #ffbc00;
+.affiliate-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
 }
 
-.modal-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.identity-avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--hairline-strong);
 }
 
-.modal-admin-affiliate .affiliate-avatar {
-  width: 95px;
-  height: 95px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  margin-top: 20px;
-  border-radius: 50%;
-  border: 2px solid #9e9e9e;
-  overflow: hidden;
+.identity-avatar.avatar-blue { border-color: #559ee4; }
+.identity-avatar.avatar-green { border-color: #b8e92d; }
+.identity-avatar.avatar-orange { border-color: #fca311; }
+.identity-avatar.avatar-red { border-color: #ff4e4e; }
+.identity-avatar.avatar-purple { border-color: #6953f1; }
+.identity-avatar.avatar-mod { border-color: #ffb703; }
+.identity-avatar.avatar-admin { border-color: var(--primary); }
+
+.identity-avatar :deep(.avatar-image) {
+    width: 100% !important;
+    height: 100% !important;
 }
 
-.modal-admin-affiliate .affiliate-avatar.avatar-blue {
-  border: 2px solid #559ee4;
+.identity-info {
+    flex: 1;
+    min-width: 0;
 }
 
-.modal-admin-affiliate .affiliate-avatar.avatar-green {
-  border: 2px solid #b8e92d;
+.identity-username {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
 }
 
-.modal-admin-affiliate .affiliate-avatar.avatar-orange {
-  border: 2px solid #fca311;
+.identity-meta {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-dim);
 }
 
-.modal-admin-affiliate .affiliate-avatar.avatar-red {
-  border: 2px solid #ff4e4e;
+.identity-id {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--text-faint);
+    font-family: monospace;
+    word-break: break-all;
 }
 
-.modal-admin-affiliate .affiliate-avatar.avatar-purple {
-  border: 2px solid #6953f1;
+.affiliate-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.modal-admin-affiliate .affiliate-avatar.avatar-mod {
-  border: 2px solid #ffb703;
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
 }
 
-.modal-admin-affiliate .affiliate-avatar.avatar-admin {
-  border: 2px solid #00c74d;
+.setting-row-stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
 }
 
-.modal-admin-affiliate .affiliate-avatar .avatar-image {
-  width: 100%;
-  height: 100%;
+.setting-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
 }
 
-.modal-admin-affiliate .affiliate-username {
-  display: flex;
-  align-items: center;
-  margin-top: 18px;
-  font-size: 22px;
-
-  color: #ffffff;
+.toggle {
+    width: 44px;
+    height: 24px;
+    position: relative;
+    border-radius: var(--radius-pill);
+    background: var(--danger-wash-strong);
+    border: 1px solid var(--danger-edge);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-admin-affiliate .affiliate-date {
-  margin-top: 3px;
-  font-size: 14px;
-  font-weight: 400;
-  color: #767c8b;
+.toggle::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    border-radius: 50%;
+    background: var(--danger);
+    transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.modal-admin-affiliate .affiliate-id {
-  margin-top: 5px;
-  font-size: 14px;
-  font-weight: 400;
-  color: #db7d48;
+.toggle.is-on {
+    background: var(--primary-wash);
+    border-color: var(--primary-edge);
 }
 
-.modal-admin-affiliate .affiliate-settings {
-  width: 100%;
-  margin-top: 25px;
+.toggle.is-on::after {
+    transform: translateX(20px);
+    background: var(--primary);
 }
 
-.modal-admin-affiliate .settings-element {
-  width: 100%;
-  height: 47px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 15px;
-  padding: 0 20px;
-  border-radius: 5px;
-  background: #0d0d0d;
+.setting-btn {
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--radius-xs);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-admin-affiliate .settings-element:first-of-type {
-  margin-top: 0;
+.setting-btn-danger {
+    background: var(--danger-wash-strong);
+    border: 1px solid var(--danger-edge-strong);
+    color: var(--danger);
 }
 
-.modal-admin-affiliate .element-name {
-  display: flex;
-  align-items: center;
-  font-size: 14px;
-
-  color: #bbbfd0;
+.setting-btn-danger:hover {
+    background: rgba(253, 59, 49, 0.30);
 }
 
-.modal-admin-affiliate .settings-element.element-toggle button {
-  width: 45px;
-  height: 22px;
-  position: relative;
-  filter: drop-shadow(0px 4px 25px #0F293F59);
+.setting-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 4px 4px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xs);
 }
 
-.modal-admin-affiliate .settings-element.element-toggle button:disabled {
-  cursor: not-allowed;
+.setting-input-coin img {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
 }
 
-.modal-admin-affiliate .settings-element.element-toggle button::before {
-  content: "";
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 34px;
-  background: #FD3B3166;
+.setting-input input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 500;
 }
 
-.modal-admin-affiliate .settings-element.element-toggle button::after {
-  content: "";
-  width: 19px;
-  height: 19px;
-  position: absolute;
-  top: 1px;
-  left: 2px;
-  border-radius: 50%;
-  background: #fd3b31;
-  transition: transform 0.3s ease;
+.setting-input button {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--radius-xs);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: filter var(--dur-fast) var(--ease-out);
 }
 
-.modal-admin-affiliate .settings-element.element-toggle button.button-active::before {
-  background: #0d0d0d;
+.setting-input button:hover {
+    filter: brightness(1.08);
 }
 
-.modal-admin-affiliate .settings-element.element-toggle button.button-active::after {
-  transform: translateX(26px);
-  background: #1a1a1a;
+.affiliate-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
 }
 
-.modal-admin-affiliate .settings-element.element-text .element-input,
-.modal-admin-affiliate .settings-element.element-number .element-input {
-  position: relative;
-  display: flex;
-  align-items: center;
+.stat {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
 }
 
-.modal-admin-affiliate .settings-element.element-number .element-input img {
-  width: 15px;
-  height: 15px;
-  position: absolute;
-  top: 9px;
-  left: 15px;
+.stat-highlight {
+    grid-column: span 2;
+    background: var(--primary-wash);
+    border-color: var(--primary-edge);
 }
 
-.modal-admin-affiliate .settings-element.element-text .element-input input,
-.modal-admin-affiliate .settings-element.element-number .element-input input {
-  width: 220px;
-  height: 33px;
-  margin-right: 20px;
-  padding: 0 15px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #db7d48;
-  background: #191e27;
+.stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
 }
 
-.modal-admin-affiliate .settings-element.element-number .element-input input {
-  padding: 0 15px 0 37px;
-  color: #ffffff;
+.stat-highlight .stat-label {
+    color: var(--primary);
 }
 
-.modal-admin-affiliate .settings-element.element-button button,
-.modal-admin-affiliate .settings-element.element-text .element-input button,
-.modal-admin-affiliate .settings-element.element-number .element-input button {
-  width: 60px;
-  height: 30px;
-  filter: drop-shadow(0px 4px 25px #01ECAE26) drop-shadow(0px 4px 25px #0F293F59);
+.stat-value {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
 }
 
-.modal-admin-affiliate .settings-element.element-button button .button-inner,
-.modal-admin-affiliate .settings-element.element-text .element-input button .button-inner,
-.modal-admin-affiliate .settings-element.element-number .element-input button .button-inner {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 12px;
-
-  color: #ffffff;
-  border-radius: 5px;
-  background: #0d0d0d;
+.stat-highlight .stat-value {
+    color: var(--primary);
 }
 
-.modal-admin-affiliate .affiliate-stats {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 35px;
+.stat-value img {
+    width: 16px;
+    height: 16px;
 }
 
-.modal-admin-affiliate .stats-element {
-  width: calc(50% - 17px);
-  height: 78px;
-  position: relative;
-  padding: 1px;
+.stat-value span {
+    font-size: 16px;
+    font-weight: 800;
 }
 
-.modal-admin-affiliate .stats-element:nth-of-type(1),
-.modal-admin-affiliate .stats-element:nth-of-type(3),
-.modal-admin-affiliate .stats-element:nth-of-type(5) {
-  margin-right: 34px;
-}
+@media only screen and (max-width: 500px) {
+    .modal-admin-affiliate {
+        padding: 22px 18px 20px 18px;
+    }
 
-.modal-admin-affiliate .element-inner {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 16px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #767c8b;
-  background: #191e27;
-  border: 1px solid #262c3a;
-  border-radius: 8px;
-}
+    .head-title {
+        font-size: 19px;
+    }
 
-.modal-admin-affiliate .inner-amount {
-  display: flex;
-  align-items: center;
-}
+    .affiliate-stats {
+        grid-template-columns: 1fr;
+    }
 
-.modal-admin-affiliate .inner-amount img {
-  width: 20px;
-  height: 20px;
-  margin-right: 12px;
-}
-
-.modal-admin-affiliate .amount-value {
-  font-size: 14px;
-  font-weight: 600;
-  color: #c1c1c1;
-}
-
-.modal-admin-affiliate .amount-value span {
-  font-size: 18px;
-
-  color: #ffffff;
-}
-
-@media only screen and (max-width: 790px) {
-  .modal-admin-affiliate {
-    width: calc(100vw - 20px);
-    padding: 35px 10px 30px 10px;
-  }
+    .stat-highlight {
+        grid-column: span 1;
+    }
 }
 </style>

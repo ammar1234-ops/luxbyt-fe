@@ -1,36 +1,21 @@
 <template>
     <div class="modal-claim">
-        <div class="claim-close">
-            <button v-on:click="modalsSetShow(null)">
-                <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-                    </path>
-                </svg>
-                CLOSE
-            </button>
-        </div>
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
         <div class="claim-header">
             <div class="header-icon">
                 <img src="@/assets/img/gift.png" alt="gift" />
             </div>
-            <span class="gradient-green">CLAIM FREE COINS</span>
+            <div class="header-text">
+                <div class="head-eyebrow">Rewards</div>
+                <div class="head-title">Claim Free Coins</div>
+            </div>
         </div>
-        <!-- <div class="claim-info">Claim free coins by inviting users, playing on our games or by being active in our discord!</div>
-        <div class="claim-input input-affiliate">
-            <div class="input-title">Affiliate Code</div>
-            <div class="input-info">
-                Don't have an affiliate code? Use code "<span>ROLL</span>" for a free
-                <img src="@/assets/img/coins.webp" alt="icon" />
-                <span>10 Robux</span>
-            </div>
-            <div class="input-content">
-                <input v-model="modalAffiliateCode" type="text" placeholder="Enter a affiliate code..." />
-                <button v-on:click="modalAffiliateButton()" class="button-claim">
-                    <div class="button-inner">CLAIM</div>
-                </button>
-            </div>
-        </div> -->
+
         <div class="claim-input">
             <div class="input-title">Promotional Code</div>
             <div class="input-info">
@@ -39,7 +24,7 @@
             <div class="input-content">
                 <input v-model="modalPromoCode" type="text" placeholder="Enter a promo code..." />
                 <button v-on:click="modalPromoButton()" class="button-claim">
-                    <div class="button-inner">CLAIM</div>
+                    Claim
                 </button>
             </div>
         </div>
@@ -104,198 +89,160 @@ export default {
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Doppio+One&display=swap');
-
 .modal-claim {
-    width: 720px;
-    height: 400px;
+    width: 460px;
+    max-width: calc(100vw - 24px);
     position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 35px 30px 30px 30px;
-    border-radius: 17px;
-    background: #141414;
-
+    gap: 20px;
 }
 
-.modal-claim .claim-close {
+.modal-close {
     position: absolute;
     top: 14px;
-    right: 12px;
-}
-
-.modal-claim .claim-close button {
-    height: 27px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
-    padding: 0 16px;
-    border-radius: 5px;
-    font-size: 12px;
-    color: #ffbc00;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-claim .claim-close button:hover {
-    color: #fff;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-claim .claim-close button svg {
-    margin-right: 8px;
-    fill: #ffbc00;
-    transition: all 0.3s ease;
-}
-
-.modal-claim .claim-close button:hover svg {
-    fill: #fff;
-}
-
-.modal-claim .claim-header {
-    width: 100%;
+.claim-header {
     display: flex;
-    flex-direction: column;
     align-items: center;
+    gap: 14px;
 }
 
-.modal-claim .header-icon {
-    width: 80px;
-    height: 80px;
+.header-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 50%;
-    background: linear-gradient(255deg,#141414 0%, #235a64 100%);
+    border-radius: var(--radius-md);
+    background: var(--grad-primary);
+    box-shadow: var(--shadow-primary);
 }
 
-.modal-claim .header-icon img {
-    width: 48px;
-    height: 48px;
+.header-icon img {
+    width: 32px;
+    height: 32px;
 }
 
-.modal-claim .claim-header span {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 32px;
-  
-    color: #ffbc00;
+.header-text {
+    flex: 1;
 }
 
-.modal-claim .claim-info {
-    width: 100%;
-    margin-top: 12px;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 600;
-    color: #bbbfd0;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-claim .claim-input {
-    width: 100%;
-    margin-top: 25px;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+    margin-top: 2px;
 }
 
-.modal-claim .claim-input.input-affiliate {
-    margin-top: 35px;
-}
-
-.modal-claim .input-title {
-    font-size: 18px;
-
-    font-family: 'Doppio One', sans-serif;
-  
-    color: #ffffff;
-}
-
-.modal-claim .input-info {
+.claim-input {
     display: flex;
-    flex-wrap: wrap;
-    margin-top: 8px;
-    font-size: 16px;
-    font-weight: 300;
-    font-family: 'Doppio One', sans-serif;
-    color: #fff;
+    flex-direction: column;
+    gap: 6px;
 }
 
-.modal-claim .input-info span {
-    color: #ffffff;
+.input-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
 }
 
-.modal-claim .input-info img {
-    width: 20px;
-    height: 20px;
-    margin: 0 5px;
+.input-info {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dim);
+    line-height: 1.5;
 }
 
-.modal-claim .input-content {
-    width: 100%;
+.input-content {
     position: relative;
-    margin-top: 16px;
+    margin-top: 10px;
 }
 
-.modal-claim .input-content input {
+.input-content input {
     width: 100%;
-    height: 56px;
-    padding: 0 98px 0 20px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #ffffff;
-    background: #0d0d0d;
+    height: 48px;
+    padding: 0 96px 0 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.modal-claim .input-content input::placeholder {
-    color: #515457;
+.input-content input::placeholder {
+    color: var(--text-faint);
 }
 
-.modal-claim button.button-claim {
-    width: 90px;
-    height: 42px;
+.input-content input:focus {
+    border-color: var(--primary-edge-strong);
+}
+
+.button-claim {
     position: absolute;
     top: 50%;
-    right: 8px;
-    transform: translate(0, -50%);
-    transition: all .2s;
+    right: 6px;
+    transform: translateY(-50%);
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--radius-xs);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
 .button-claim:hover {
-    transition-duration: .2s;
-    opacity: .8;
-}
-
-.button-claim:active {
-    transition-duration: .2s;
-    scale: .9;
-}
-
-
-.modal-claim button.button-claim .button-inner {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 14px;
-  
-    color: #ffffff;
-    background: #ffbc00;
-    border-radius: 9.583px;
-    border-bottom: 2px solid #ffbc00;
-
-}
-
-@media only screen and (max-width: 740px) {
-
-    .modal-claim {
-        width: calc(100vw - 20px);
-        padding: 35px 10px 30px 10px;
-    }
-
+    filter: brightness(1.08);
 }
 
 @media only screen and (max-width: 500px) {
-
     .modal-claim {
-        padding: 65px 10px 30px 10px;
+        padding: 22px 18px 20px 18px;
     }
 
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

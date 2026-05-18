@@ -4,33 +4,103 @@
  * ===================================================== */
 
 :root {
-  /* Surfaces */
-  --bg-dark:        #060606;
-  --bg-card:        #0d0d0d;
-  --bg-chat:        #0a0a0a;
-  --bg-modal:       #141414;
-  --bg-active:      rgba(255, 188, 0, 0.08);
+  /* ---------- Surfaces ---------- */
+  --bg-dark:            #060606;
+  --bg-card:            #0d0d0d;
+  --bg-chat:            #0a0a0a;
+  --bg-modal:           #141414;
+  --bg-modal-soft:      #161616;
+  --bg-modal-deep:      #0f0f0f;
+  --bg-input:           #0d0d0d;
+  --bg-elevated:        #1a1a1a;
+  --bg-elevated-hover:  #222222;
+  --bg-active:          rgba(255, 188, 0, 0.08);
+  --bg-active-strong:   rgba(255, 188, 0, 0.16);
 
-  /* Brand */
-  --primary:        #ffbc00;
-  --secondary:      #ff9d00;
-  --accent:         #ff4757;
+  /* ---------- Brand ---------- */
+  --primary:            #ffbc00;
+  --primary-soft:       #ffd24d;
+  --primary-on:         #1a1300;       /* foreground on primary surfaces */
+  --secondary:          #ff9d00;
+  --accent:             #ff4757;
 
-  /* Text */
-  --text-main:      #ffffff;
-  --text-dim:       #9499b3;
+  /* ---------- Text ---------- */
+  --text-main:          #ffffff;
+  --text-mid:           #aaaaaa;
+  --text-dim:           #888888;
+  --text-mute:          #666666;
+  --text-faint:         #555555;
+  --text-disabled:      #444444;
 
-  /* Glass / borders */
-  --glass-bg:       rgba(13, 13, 13, 0.7);
-  --glass-border:   rgba(255, 255, 255, 0.03);
-  --hairline:       #1f1f1f;
+  /* ---------- Glass / borders ---------- */
+  --glass-bg:           rgba(13, 13, 13, 0.7);
+  --glass-border:       rgba(255, 255, 255, 0.03);
+  --glass-border-soft:  rgba(255, 255, 255, 0.06);
+  --glass-bg-hover:     rgba(255, 255, 255, 0.08);
+  --hairline:           #1f1f1f;
+  --hairline-strong:    #2a2a2a;
 
-  /* Semantic */
-  --win:            #2ed573;
-  --loss:           #ff4757;
+  /* ---------- Primary tints (border/background washes) ---------- */
+  --primary-wash:       rgba(255, 188, 0, 0.06);
+  --primary-wash-hover: rgba(255, 188, 0, 0.12);
+  --primary-edge:       rgba(255, 188, 0, 0.20);
+  --primary-edge-hover: rgba(255, 188, 0, 0.30);
+  --primary-edge-strong:rgba(255, 188, 0, 0.55);
 
-  /* Gradients */
-  --grad-primary:   linear-gradient(135deg, #ffbc00, #ff9d00);
+  /* ---------- Semantic ---------- */
+  --win:                #2ed573;
+  --win-strong:         #00c74d;
+  --win-wash:           rgba(0, 199, 77, 0.12);
+  --win-edge:           rgba(0, 199, 77, 0.35);
+  --loss:               #ff4757;
+  --danger:             #fd3b31;
+  --danger-strong:      #c92520;
+  --danger-wash:        rgba(253, 59, 49, 0.10);
+  --danger-wash-strong: rgba(253, 59, 49, 0.20);
+  --danger-edge:        rgba(253, 59, 49, 0.35);
+  --danger-edge-strong: rgba(253, 59, 49, 0.70);
+
+  /* ---------- Gradients ---------- */
+  --grad-primary:       linear-gradient(135deg, #ffbc00, #ff9d00);
+  --grad-primary-text:  linear-gradient(90deg, #ffbc00 0%, #ff9d00 50%, #ffbc00 100%);
+  --grad-danger:        linear-gradient(135deg, #fd3b31, #c92520);
+  --grad-modal-bg:      linear-gradient(180deg, #161616 0%, #0f0f0f 100%);
+  --grad-modal-glow:    radial-gradient(circle at 20% 0%, rgba(255, 188, 0, 0.18), transparent 55%);
+
+  /* ---------- Shadows ---------- */
+  --shadow-modal:       0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-primary:     0 6px 16px rgba(255, 188, 0, 0.30);
+  --shadow-primary-sm:  0 4px 14px rgba(255, 188, 0, 0.25);
+  --shadow-danger:      0 6px 16px rgba(253, 59, 49, 0.30);
+  --shadow-card:        0 4px 12px rgba(0, 0, 0, 0.35);
+
+  /* ---------- Radii ---------- */
+  --radius-modal:       18px;
+  --radius-lg:          14px;
+  --radius-md:          12px;
+  --radius-sm:          10px;
+  --radius-xs:          8px;
+  --radius-pill:        999px;
+
+  /* ---------- Spacing rhythm ---------- */
+  --space-1:            4px;
+  --space-2:            8px;
+  --space-3:            12px;
+  --space-4:            16px;
+  --space-5:            20px;
+  --space-6:            24px;
+  --space-7:            28px;
+
+  /* ---------- Motion ---------- */
+  --ease-out:           cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:        cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:           150ms;
+  --dur-mid:            220ms;
+  --dur-slow:           320ms;
+
+  /* ---------- Modal overlay ---------- */
+  --overlay-bg:         rgba(6, 6, 6, 0.72);
+  --overlay-blur:       8px;
 }
 
 /* =====================================================

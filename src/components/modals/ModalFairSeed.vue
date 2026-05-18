@@ -1,59 +1,69 @@
 <template>
     <div class="modal-fair-seed">
-        <div class="seed-header">
-            <div class="header-icon">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="seed-head">
+            <div class="head-icon">
                 <img src="@/assets/img/fair.png" alt="fair" />
             </div>
-            <span class="gradient-green">PROVABLY FAIR</span>
+            <div class="head-text">
+                <div class="head-eyebrow">Trust</div>
+                <div class="head-title">Provably Fair Seeds</div>
+            </div>
         </div>
+
         <div class="seed-element">
-            <div class="element-title">ACTIVE CLIENT SEED</div>
+            <div class="element-label">Active Client Seed</div>
             <div class="element-content">
                 <span v-if="userSeedData.data !== null">{{ userSeedData.data.seed.seedClient }}</span>
-                <button v-on:click="modalCopyButton(userSeedData.data.seed.seedClient)" class="button-copy">
-                    <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M6.16493 13.7385C4.51414 13.7385 3.17051 12.3949 3.17051 10.7441V3.52246H1.93758C0.868744 3.52246 0 4.39108 0 5.45991V14.9715C0 16.0403 0.868744 16.909 1.93758 16.909H10.7445C11.8133 16.909 12.6821 16.0403 12.6821 14.9715V13.7385H6.16493Z" />
-                        <path
-                            d="M15.5004 1.93758C15.5004 0.867325 14.6331 0 13.563 0H6.16512C5.09486 0 4.22754 0.867325 4.22754 1.93758V10.7445C4.22754 11.8147 5.09486 12.6821 6.16512 12.6821H13.563C14.6331 12.6821 15.5004 11.8147 15.5004 10.7445V1.93758Z" />
+                <button v-on:click="modalCopyButton(userSeedData.data.seed.seedClient)" class="button-copy" aria-label="Copy">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                     </svg>
                 </button>
             </div>
         </div>
+
         <div class="seed-element">
-            <div class="element-title">ACTIVE SERVER SEED(HASHED)</div>
+            <div class="element-label">Active Server Seed (hashed)</div>
             <div class="element-content">
                 <span v-if="userSeedData.data !== null">{{ userSeedData.data.seed.hash }}</span>
-                <button v-on:click="modalCopyButton(userSeedData.data.seed.hash)" class="button-copy">
-                    <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M6.16493 13.7385C4.51414 13.7385 3.17051 12.3949 3.17051 10.7441V3.52246H1.93758C0.868744 3.52246 0 4.39108 0 5.45991V14.9715C0 16.0403 0.868744 16.909 1.93758 16.909H10.7445C11.8133 16.909 12.6821 16.0403 12.6821 14.9715V13.7385H6.16493Z" />
-                        <path
-                            d="M15.5004 1.93758C15.5004 0.867325 14.6331 0 13.563 0H6.16512C5.09486 0 4.22754 0.867325 4.22754 1.93758V10.7445C4.22754 11.8147 5.09486 12.6821 6.16512 12.6821H13.563C14.6331 12.6821 15.5004 11.8147 15.5004 10.7445V1.93758Z" />
+                <button v-on:click="modalCopyButton(userSeedData.data.seed.hash)" class="button-copy" aria-label="Copy">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                     </svg>
                 </button>
             </div>
         </div>
-        <div class="seed-element element-input">
-            <div class="element-title">NEXT CLIENT SEED</div>
-            <div class="element-content">
+
+        <div class="seed-element">
+            <div class="element-label">Next Client Seed</div>
+            <div class="element-content element-input">
                 <input v-model="modalClientSeed" type="text" />
                 <button v-on:click="modalCycleButton()" class="button-cycle"
                     v-bind:disabled="socketSendLoading !== null">
-                    <div class="button-inner">CYCLE</div>
+                    Cycle
                 </button>
             </div>
         </div>
+
         <div class="seed-element">
-            <div class="element-title">NEXT SERVER SEED(HASHED)</div>
+            <div class="element-label">Next Server Seed (hashed)</div>
             <div class="element-content">
                 <span v-if="userSeedData.data !== null">{{ userSeedData.data.seedNext.hash }}</span>
-                <button v-on:click="modalCopyButton(userSeedData.data.seedNext.hash)" class="button-copy">
-                    <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M6.16493 13.7385C4.51414 13.7385 3.17051 12.3949 3.17051 10.7441V3.52246H1.93758C0.868744 3.52246 0 4.39108 0 5.45991V14.9715C0 16.0403 0.868744 16.909 1.93758 16.909H10.7445C11.8133 16.909 12.6821 16.0403 12.6821 14.9715V13.7385H6.16493Z" />
-                        <path
-                            d="M15.5004 1.93758C15.5004 0.867325 14.6331 0 13.563 0H6.16512C5.09486 0 4.22754 0.867325 4.22754 1.93758V10.7445C4.22754 11.8147 5.09486 12.6821 6.16512 12.6821H13.563C14.6331 12.6821 15.5004 11.8147 15.5004 10.7445V1.93758Z" />
+                <button v-on:click="modalCopyButton(userSeedData.data.seedNext.hash)" class="button-copy" aria-label="Copy">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                     </svg>
                 </button>
             </div>
@@ -74,6 +84,7 @@ export default {
     methods: {
         ...mapActions([
             'notificationShow',
+            'modalsSetShow',
             'userGetSeedSocket',
             'userSendSeedSocket'
         ]),
@@ -124,148 +135,185 @@ export default {
 
 <style scoped>
 .modal-fair-seed {
-    width: 720px;
+    width: 560px;
+    max-width: calc(100vw - 24px);
     position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 35px 30px 30px 30px;
-    border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% 0%, #ffbc0040 0%, #07263D00 80%),
-        linear-gradient(256deg, #07263d 0%, #07243a 100%);
+    gap: 16px;
 }
 
-.modal-fair-seed .seed-header {
-    width: 100%;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-}
-
-.modal-fair-seed .header-icon {
-    width: 80px;
-    height: 80px;
-    display: flex;
     justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background: linear-gradient(255deg, #ffbc00330%, #ffbc0033 100%);
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-fair-seed .header-icon img {
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.seed-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 36px;
+}
+
+.head-icon {
     width: 48px;
     height: 48px;
-}
-
-.modal-fair-seed .seed-header span {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 32px;
-  
-}
-
-.modal-fair-seed .seed-element {
-    width: 100%;
-    margin-top: 25px;
-}
-
-.modal-fair-seed .seed-element:first-of-type {
-    margin-top: 0;
-}
-
-.modal-fair-seed .element-title {
-    font-weight: 16;
-  
-    color: #ffffff;
-}
-
-.modal-fair-seed .element-content {
-    width: 100%;
-    height: 56px;
-    position: relative;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
-    margin-top: 12px;
-    padding: 0 52px 0 20px;
-    border-radius: 8px;
-    background: #0d0d0d;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: var(--grad-primary);
+    box-shadow: var(--shadow-primary);
 }
 
-.modal-fair-seed .element-content span {
-    font-size: 16px;
-    font-weight: 600;
-    color: #5e768e;
+.head-icon img {
+    width: 26px;
+    height: 26px;
+}
+
+.head-text {
+    flex: 1;
+}
+
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+.seed-element {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.element-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.element-content {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 8px 0 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    gap: 8px;
+}
+
+.element-content span {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--text-mid);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    font-family: monospace;
 }
 
-.modal-fair-seed .element-content input {
-    width: 100%;
-    height: 100%;
-    font-size: 16px;
-    font-weight: 600;
-    color: #5e768e;
+.element-content input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
     background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-size: 13px;
+    font-family: monospace;
 }
 
-.modal-fair-seed button.button-cycle {
-    width: 90px;
-    height: 42px;
-    position: absolute;
-    top: 50%;
-    right: 8px;
-    transform: translate(0, -50%);
-    transition: all .2s;
-}
-
-.modal-fair-seed button.button-cycle:hover {
-    transition-duration: .2s;
-    opacity: .8;
-}
-
-.modal-fair-seed button.button-cycle:active {
-    transition-duration: .2s;
-    scale: .9;
-}
-
-.modal-fair-seed button.button-cycle .button-inner {
-    width: 100%;
-    height: 100%;
+.button-copy {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-size: 14px;
-  
-    color: #ffffff;
-    background: #ffbc00;
-    clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 25%, 100% 75%, calc(100% - 7px) 100%, 7px 100%, 0 75%, 0 25%);
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-fair-seed .element-content button.button-copy {
-    position: absolute;
-    top: 50%;
-    right: 22px;
-    transform: translate(0, -50%);
+.button-copy:hover {
+    color: var(--primary);
+    background: var(--primary-wash);
 }
 
-.modal-fair-seed .element-content button.button-copy svg {
-    width: 20px;
-    height: auto;
-    fill: #49687d;
-    transition: fill 0.3s ease;
+.button-cycle {
+    height: 32px;
+    padding: 0 14px;
+    flex-shrink: 0;
+    border-radius: var(--radius-xs);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-fair-seed .element-content button.button-copy:hover svg {
-    fill: #ffffff;
+.button-cycle:hover:not(:disabled) {
+    filter: brightness(1.08);
 }
 
-@media only screen and (max-width: 740px) {
+.button-cycle:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
+@media only screen and (max-width: 500px) {
     .modal-fair-seed {
-        width: calc(100vw - 20px);
-        padding: 35px 10px 30px 10px;
+        padding: 22px 18px 20px 18px;
     }
 
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

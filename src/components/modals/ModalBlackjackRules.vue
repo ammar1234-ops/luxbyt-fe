@@ -1,240 +1,251 @@
 <template>
     <div class="modal-blackjack-rules">
-        <div class="rules-title">
-            <span class="gradient-green">BLACKJACK GAME RULES</span>
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="rules-head">
+            <div class="head-eyebrow">Game Guide</div>
+            <div class="head-title">Blackjack Rules</div>
         </div>
+
         <div class="rules-list">
-            <div class="list-section">
-                <div class="section-name">21 + 3 PAYOUTS</div>
+            <section class="rules-section">
+                <div class="section-name">21 + 3 Payouts</div>
+                <div class="section-rows">
+                    <div class="rule-row">
+                        <span class="rule-mult">5×</span>
+                        <div class="rule-info">
+                            <span class="rule-name">Flush</span>
+                            <span class="rule-desc">Three cards in the same suit</span>
+                        </div>
+                    </div>
+                    <div class="rule-row">
+                        <span class="rule-mult">10×</span>
+                        <div class="rule-info">
+                            <span class="rule-name">Straight</span>
+                            <span class="rule-desc">Three cards of consecutive values (e.g. 2/3/4). Aces high or low.</span>
+                        </div>
+                    </div>
+                    <div class="rule-row">
+                        <span class="rule-mult">30×</span>
+                        <div class="rule-info">
+                            <span class="rule-name">Three of a Kind</span>
+                            <span class="rule-desc">Three cards of the same value / face card</span>
+                        </div>
+                    </div>
+                    <div class="rule-row">
+                        <span class="rule-mult">40×</span>
+                        <div class="rule-info">
+                            <span class="rule-name">Suited of a Kind</span>
+                            <span class="rule-desc">Three consecutive values, all in the same suit</span>
+                        </div>
+                    </div>
+                    <div class="rule-row">
+                        <span class="rule-mult">100×</span>
+                        <div class="rule-info">
+                            <span class="rule-name">Suited Three of a Kind</span>
+                            <span class="rule-desc">Three cards of the same value / face card and same suit</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                <div class="section-element">
-                    <span class="gradient-green">5X</span>
-                    <div class="element-info">
-                        <span class="gradient-green">FLUSH</span>
-                        THREE CARDS IN THE SAME SUIT
+            <section class="rules-section">
+                <div class="section-name">Blackjack</div>
+                <div class="section-rows">
+                    <div class="rule-row">
+                        <span class="rule-mult">1.5×</span>
+                        <div class="rule-info">
+                            <span class="rule-name">Blackjack</span>
+                            <span class="rule-desc">Get 21</span>
+                        </div>
                     </div>
                 </div>
-                <div class="section-element">
-                    <span class="gradient-green">10X</span>
-                    <div class="element-info">
-                        <span class="gradient-green">STRAIGHT</span>
-                        THREE CARDS OF CONSECUTIVE VALUES, SUCH AS 2/3/4. ACES CAN BE HIGH OR LOW.
-                    </div>
-                </div>
-                <div class="section-element">
-                    <span class="gradient-green">30X</span>
-                    <div class="element-info">
-                        <span class="gradient-green">THREE OF A KIND</span>
-                        THREE CARDS OF THE SAME VALUE / FACE CARD
-                    </div>
-                </div>
-                <div class="section-element">
-                    <span class="gradient-green">40X</span>
-                    <div class="element-info">
-                        <span class="gradient-green">SUITED OF A KIND</span>
-                        THREE CARDS OF CONSECUTIVE VALUES THAT ARE ALL IN THE SAME SUIT
-                    </div>
-                </div>
-                <div class="section-element">
-                    <span class="gradient-green">100X</span>
-                    <div class="element-info">
-                        <span class="gradient-green">SUITED THREE OF A KIND</span>
-                        THREE CARDS OF THE SAME VALUE / FACE CARD AND THE SAME SUIT
-                    </div>
-                </div>
+            </section>
 
-            </div>
-            <div class="list-section">
-                <div class="section-name">BLACKJACK</div>
-
-                <div class="section-element">
-                    <span class="gradient-green">1.5X</span>
-                    <div class="element-info">
-                        <span class="gradient-green">BLACKJACK</span>
-                        GET 21
+            <section class="rules-section">
+                <div class="section-name">Perfect Pairs — Side Bet</div>
+                <div class="section-rows">
+                    <div class="rule-row">
+                        <span class="rule-mult">25×</span>
+                        <div class="rule-info">
+                            <span class="rule-name">Perfect Pair</span>
+                        </div>
+                    </div>
+                    <div class="rule-row">
+                        <span class="rule-mult">10×</span>
+                        <div class="rule-info">
+                            <span class="rule-name">Coloured Pair</span>
+                        </div>
                     </div>
                 </div>
-
-            </div>
-            <div class="list-section">
-                <div class="section-name">PERFECT PAIRS: SIDE BET</div>
-
-                <div class="section-element">
-                    <span class="gradient-green">25X</span>
-                    <div class="element-info">
-                        <span class="gradient-green">PERFECT PAIR </span>
-                    </div>
-                </div>
-                <div class="section-element">
-                    <span class="gradient-green">10X</span>
-                    <div class="element-info">
-                        <span class="gradient-green">COLOURED PAIR</span>
-                    </div>
-                </div>
-
-            </div>
+            </section>
         </div>
     </div>
 </template>
 
 <script>
+import { mapActions } from 'vuex';
+
 export default {
-    name: 'ModalBlackjackRules'
+    name: 'ModalBlackjackRules',
+    methods: {
+        ...mapActions(['modalsSetShow']),
+    },
 }
 </script>
 
 <style scoped>
 .modal-blackjack-rules {
-    width: 970px;
+    width: 620px;
+    max-width: calc(100vw - 24px);
     position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 35px 36px 0 0;
-    border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% -31.45%, #ffbc0033 0%, #00000000 100%), linear-gradient(255deg, #07263d 0%, #07243a 100%);
+    gap: 18px;
 }
 
-.modal-blackjack-rules::after {
-    content: '';
-    width: 100%;
-    height: 50px;
+.modal-close {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    border-radius: 0 0 15px 15px;
-    background: #07263d;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+    z-index: 2;
 }
 
-.modal-blackjack-rules .rules-title {
-    text-align: center;
-
-    font-size: 32px;
-  
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-blackjack-rules .rules-list {
-    width: 100%;
-    height: 570px;
-    margin-top: 45px;
-    padding: 0 37px 60px 78px;
+.rules-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
+}
+
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+.rules-list {
+    max-height: 540px;
+    padding-right: 6px;
     overflow-x: hidden;
-    overflow-y: scroll;
-}
-
-.modal-blackjack-rules .rules-list::-webkit-scrollbar {
-    width: 5px;
-    height: 0;
-}
-
-.modal-blackjack-rules .rules-list::-webkit-scrollbar-track {
-    margin-bottom: 60px;
-    background-color: #181d25;
-}
-
-.modal-blackjack-rules .rules-list::-webkit-scrollbar-thumb {
-    background-color: #323944;
-}
-
-.modal-blackjack-rules .list-section {
-    position: relative;
-    padding-top: 35px;
-    padding-bottom: 35px;
-    border-bottom: 1px solid #18486D80;
-}
-
-.modal-blackjack-rules .list-section:first-of-type {
-    padding-top: 0;
-}
-
-.modal-blackjack-rules .list-section:last-of-type {
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
-.modal-blackjack-rules .section-name {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    transform: translate(0, -50%);
-    font-size: 24px;
-  
-    color: #ffffff;
-}
-
-.modal-blackjack-rules .section-element {
-    display: flex;
-    align-items: center;
-    margin-top: 14px;
-}
-
-.modal-blackjack-rules .section-element:first-child {
-    margin-top: 0;
-}
-
-.modal-blackjack-rules .section-element span {
-    /* font-family: 'Rubik'; */
-    font-size: 64px;
-  
-}
-
-.modal-blackjack-rules .element-info {
-    width: 400px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-edge) transparent;
     display: flex;
     flex-direction: column;
-    padding-left: 15px;
-    font-size: 16px;
-  
-    color: #bbbfd0;
+    gap: 18px;
 }
 
-.modal-blackjack-rules .element-info span {
-    font-size: 20px;
-  
+.rules-list::-webkit-scrollbar { width: 5px; }
+.rules-list::-webkit-scrollbar-track { background-color: transparent; }
+.rules-list::-webkit-scrollbar-thumb { background-color: var(--primary-edge); border-radius: 3px; }
+
+.rules-section {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
 }
 
-@media only screen and (max-width: 990px) {
+.section-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--primary);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--hairline);
+}
 
+.section-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rule-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.rule-mult {
+    flex-shrink: 0;
+    width: 64px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.rule-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.rule-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.rule-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+}
+
+@media only screen and (max-width: 500px) {
     .modal-blackjack-rules {
-        width: calc(100vw - 20px);
-        padding: 85px 20px 0 0;
+        padding: 22px 18px 20px 18px;
     }
 
-    .modal-blackjack-rules .rules-list {
-        padding: 0 37px 60px 62px;
+    .head-title {
+        font-size: 19px;
     }
 
-    .modal-blackjack-rules .section-name {
-        position: static;
-        transform: translate(0, 0);
+    .rule-mult {
+        width: 48px;
+        font-size: 18px;
     }
-
-}
-
-@media only screen and (max-width: 650px) {
-
-    .modal-blackjack-rules .rules-list {
-        padding: 0 20px 60px 45px;
-    }
-
-    .modal-blackjack-rules .section-element {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .modal-blackjack-rules .element-info {
-        width: 100%;
-        margin-top: 5px;
-        padding-left: 0;
-    }
-
-}
-
-@media only screen and (max-width: 550px) {
-
-    .modal-blackjack-rules .rules-list {
-        padding: 0 10px 60px 20px;
-    }
-
 }
 </style>

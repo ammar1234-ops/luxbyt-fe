@@ -246,7 +246,7 @@ export default {
 .ready-avatar .avatar-image {
   width: 100%;
   height: 100%;
-  border-radius: 30%;
+  border-radius: 50%;
   border: 2px solid var(--win);
   box-shadow: 0 0 14px rgba(46, 213, 115, 0.4);
 }
@@ -284,7 +284,7 @@ export default {
 .completed-avatar .avatar-image {
   width: 100%;
   height: 100%;
-  border-radius: 30%;
+  border-radius: 50%;
   border: 2px solid var(--accent);
   box-shadow: 0 0 14px rgba(255, 71, 87, 0.4);
 }

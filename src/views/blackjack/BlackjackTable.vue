@@ -106,6 +106,26 @@ export default {
   height: 23px;
 }
 
+@container main (min-width: 769px) {
+  /* Desktop — neon top bar matching the sketch */
+  .blackjack-table {
+    padding: 16px 16px 0;
+  }
+
+  .blackjack-table .table-header {
+    max-width: 1280px;
+    padding: 0 20px 0 16px;
+    height: 56px;
+    gap: 14px;
+  }
+
+  .blackjack-table a.link-back svg {
+    fill: #22e06a;
+    width: 22px;
+    height: 22px;
+  }
+}
+
 .blackjack-table .title-limits {
   display: flex;
   align-items: center;
@@ -143,6 +163,17 @@ export default {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@container main (min-width: 769px) {
+  .blackjack-table .left-info {
+    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+  }
 }
 
 .blackjack-table .table-header button.button-rules {

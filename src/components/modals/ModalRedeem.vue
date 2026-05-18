@@ -1,221 +1,187 @@
 <template>
-  <div class="modal-redeem">
-    <div class="redeem-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
-      </button>
-    </div>
-    <div class="redeem-content">
-      <div class="content-title">REDEEM CODE</div>
-      <div class="content-info">
-        Use Code _ if you don't have any.
-        <!-- <img src="@/assets/img/coins.webp" alt="coins-image">
-                <div class="info-amount"><span >10</span>.00 </div> -->
-      </div>
-      <div class="content-input">
-        <input v-model="rewardsCode" type="text" placeholder="Enter code..." />
-      </div>
-      <div class="content-button">
-        <button class="button-redeem" v-on:click="rewardsClaimButton()">
-          REDEEM CODE
+    <div class="modal-redeem">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
         </button>
-      </div>
+
+        <div class="redeem-head">
+            <div class="head-eyebrow">Rewards</div>
+            <div class="head-title">Redeem Code</div>
+            <p class="head-blurb">Enter a code below to claim free coins.</p>
+        </div>
+
+        <label class="field">
+            <span class="field-label">Code</span>
+            <input v-model="rewardsCode" type="text" placeholder="Enter code..." />
+        </label>
+
+        <button class="button-redeem" v-on:click="rewardsClaimButton()">
+            Redeem Code
+        </button>
     </div>
-  </div>
 </template>
 
 <script>
 import { mapActions } from "vuex";
 
 export default {
-  name: "ModalRedeem",
-  data() {
-    return {
-      rewardsCode: null,
-    };
-  },
-  methods: {
-    ...mapActions(["notificationShow", "modalsSetShow", "modalsSetData"]),
-    rewardsClaimButton() {
-      if (this.rewardsCode === null || this.rewardsCode.trim() === "") {
-        this.notificationShow({
-          type: "error",
-          message: "Your entered code is invalid.",
-        });
-        return;
-      }
-
-      this.modalsSetData({
-        typeCaptcha: "affiliatesClaim",
-        data: { code: this.rewardsCode },
-      });
-      this.modalsSetShow("Captcha");
+    name: "ModalRedeem",
+    data() {
+        return {
+            rewardsCode: null,
+        };
     },
-  },
+    methods: {
+        ...mapActions(["notificationShow", "modalsSetShow", "modalsSetData"]),
+        rewardsClaimButton() {
+            if (this.rewardsCode === null || this.rewardsCode.trim() === "") {
+                this.notificationShow({
+                    type: "error",
+                    message: "Your entered code is invalid.",
+                });
+                return;
+            }
+
+            this.modalsSetData({
+                typeCaptcha: "affiliatesClaim",
+                data: { code: this.rewardsCode },
+            });
+            this.modalsSetShow("Captcha");
+        },
+    },
 };
 </script>
 
 <style scoped>
 .modal-redeem {
-  width: 620px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 25px 0 44px 0;
-  border-radius: 18px;
-  background:#141414;
-  border-top: 32px solid#141414;
-  border-bottom: 32px solid#141414;
+    width: 440px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.modal-redeem .redeem-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-redeem .redeem-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-
-  color: #ffbc00;
-  /* background: #382f48; */
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-redeem .redeem-close button:hover {
-  color: #fff;
+.redeem-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
 }
 
-.modal-redeem .redeem-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-redeem .redeem-close button:hover svg {
-  fill: #fff;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
 }
 
-.modal-redeem .redeem-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.head-blurb {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
 }
 
-.modal-redeem .content-title {
-
-  font-size: 26px;
-
-  color: #ffbc00;
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
-.modal-redeem .content-info {
-  display: flex;
-  align-items: center;
-  margin-top: 27px;
-  font-size: 14px;
-
-  color: #fff;
+.field-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
 }
 
-.modal-redeem .content-info span.info-code {
-  margin: 0 5px;
-  color: #2ebe41;
-}
-
-.modal-redeem .content-info img {
-  width: 17px;
-  margin-left: 10px;
-  margin-right: 4px;
-}
-
-.modal-redeem .info-amount {
-  font-size: 12px;
-
-  color: #00c74d;
-}
-
-.modal-redeem .info-amount span {
-  font-size: 15px;
-}
-
-.modal-redeem .content-input {
-  width: 370px;
-  position: relative;
-  margin-top: 35px;
-}
-
-.modal-redeem .content-input input {
-  width: 100%;
-  height: 54px;
-  padding: 0 17px;
-  border-radius: 8px;
-  font-size: 13px;
-
-  color: #fff;
-  background: #0d0d0d;
-  /* border: 1px solid #1f1b29; */
-}
-
-.modal-redeem .content-input input::-moz-placeholder {
-  font-size: 13px;
-
-  color: #515457;
-}
-
-.modal-redeem .content-input input::placeholder {
-  font-size: 13px;
-
-  color: #515457;
-}
-
-.modal-redeem .content-button {
-  display: flex;
-  width: 370px;
-  margin-top: 38px;
-  justify-content: center;
-}
-
-.modal-redeem .content-button button.button-redeem {
-  width: 100%;
-  height: 55px;
-  border-radius: 5px;
-
-  font-size: 14px;
-
-  color: #fff;
-  background: linear-gradient(180deg, #f8fb3b 0%, #956723 100%);
-  border-bottom: 2px solid #c9a22e;
-}
-
-.modal-redeem .content-button button.button-redeem:hover {
-  background: #dbba56;
-}
-
-@media only screen and (max-width: 650px) {
-  .modal-redeem {
+.field input {
     width: 100%;
-  }
+    height: 48px;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-@media only screen and (max-width: 450px) {
-  .modal-redeem .redeem-content {
-    padding: 0 20px;
-  }
+.field input::placeholder {
+    color: var(--text-faint);
+}
 
-  .modal-redeem .content-button,
-  .modal-redeem .content-input {
-    width: 100%;
-  }
+.field input:focus {
+    border-color: var(--primary-edge-strong);
+}
+
+.button-redeem {
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary-sm);
+    transition: all var(--dur-fast) var(--ease-out);
+}
+
+.button-redeem:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+@media only screen and (max-width: 500px) {
+    .modal-redeem {
+        padding: 22px 18px 20px 18px;
+    }
+
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

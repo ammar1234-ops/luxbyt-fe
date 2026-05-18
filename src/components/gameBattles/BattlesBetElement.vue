@@ -397,14 +397,14 @@ export default {
   align-items: center;
   background: var(--bg-card);
   border: 1px solid var(--glass-border);
-  border-radius: 8.9868px;
+  border-radius: 50%;
   position: relative;
 }
 
 .battles-bet-element .user-avatar .avatar-image {
   width: 80%;
   height: 80%;
-  border-radius: 30%;
+  border-radius: 50%;
   position: relative;
 }
 

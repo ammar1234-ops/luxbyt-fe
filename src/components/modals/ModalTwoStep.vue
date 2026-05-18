@@ -1,26 +1,30 @@
 <template>
     <div class="modal-two-step">
-        <div class="step-title">
-            <span class="gradient-green">2FA INPUT</span>
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="step-head">
+            <div class="head-eyebrow">Security</div>
+            <div class="head-title">2FA Verification</div>
+            <p class="head-blurb">
+                For security reasons we require two-factor authentication when trading.
+            </p>
         </div>
-        <div class="step-info">For security reasons we require our users to have two factor authentication enabled when
-            trading</div>
-        <div class="step-input">
-            <div class="input-title">To proceed please input the 2FA code below</div>
-            <div class="input-container">
-                <input v-model="modalCode" type="text" />
-            </div>
-        </div>
-        <div class="step-buttons">
-            <button v-on:click="modalVerifyButton()" class="button-verify" v-bind:disabled="socketSendLoading !== null">
-                <div class="button-inner">
-                    <transition name="fade" mode="out-in">
-                        <ButtonLoading v-if="socketSendLoading === 'LimitedVerify'" key="loading" />
-                        <div v-else class="inner-content" key="content">VERIFY 2FA</div>
-                    </transition>
-                </div>
-            </button>
-        </div>
+
+        <label class="field">
+            <span class="field-label">2FA code</span>
+            <input v-model="modalCode" type="text" placeholder="000000" />
+        </label>
+
+        <button v-on:click="modalVerifyButton()" class="button-verify" v-bind:disabled="socketSendLoading !== null">
+            <transition name="fade" mode="out-in">
+                <ButtonLoading v-if="socketSendLoading === 'LimitedVerify'" key="loading" />
+                <span v-else key="content">Verify 2FA</span>
+            </transition>
+        </button>
     </div>
 </template>
 
@@ -29,7 +33,7 @@ import { mapGetters, mapActions } from 'vuex';
 import ButtonLoading from '@/components/ButtonLoading';
 
 export default {
-    name: 'ModalTip',
+    name: 'ModalTwoStep',
     components: {
         ButtonLoading
     },
@@ -41,6 +45,7 @@ export default {
     methods: {
         ...mapActions([
             'notificationShow',
+            'modalsSetShow',
             'cashierSendLimitedEnableSocket'
         ]),
         modalVerifyButton() {
@@ -64,120 +69,144 @@ export default {
 
 <style scoped>
 .modal-two-step {
-    width: 773px;
+    width: 440px;
+    max-width: calc(100vw - 24px);
     position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 35px 44px 48px 44px;
-    border-radius: 15px;
-    background: radial-gradient(100% 100% at 50% -31.45%, #ffbc0033 0%, #00000000 100%), linear-gradient(255deg, #07263d 0%, #07243a 100%);
+    gap: 18px;
 }
 
-.modal-two-step .step-title {
-    text-align: center;
-    font-size: 32px;
-  
-}
-
-.modal-two-step .step-info {
-    width: 100%;
-    margin-top: 30px;
-    padding: 0 40px;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 600;
-    color: #db7d48;
-}
-
-.modal-two-step .step-input {
-    width: 100%;
-    position: relative;
-    margin-top: 30px;
-    padding: 25px 0;
-    border-top: 1px dashed #33536180;
-    border-bottom: 1px dashed #33536180;
-}
-
-.modal-two-step .input-title {
-    text-align: center;
-    font-size: 14px;
-    font-weight: 600;
-    color: #467187;
-}
-
-.modal-two-step .input-container {
-    width: 100%;
-    height: 72px;
-    position: relative;
-    margin-top: 25px;
-    padding: 1px;
-}
-
-.modal-two-step .input-container::before {
-    content: '';
-    width: 100%;
-    height: 100%;
+.modal-close {
     position: absolute;
-    top: 0;
-    left: 0;
-    background: linear-gradient(180deg, #04131f 0%, #223a4e 100%);
-    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 25%, 100% 75%, calc(100% - 14px) 100%, 14px 100%, 0 75%, 0 25%);
-}
-
-.modal-two-step .input-container input {
-    width: 100%;
-    height: 100%;
-    padding: 0 45px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #ffffff;
-    background-color: #072435;
-    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 25%, 100% 75%, calc(100% - 14px) 100%, 14px 100%, 0 75%, 0 25%);
-}
-
-.modal-two-step .step-buttons {
-    margin-top: 35px;
-}
-
-.modal-two-step .step-buttons button.button-verify {
-    width: 200px;
-    height: 48px;
-    filter: drop-shadow(0px 1px 3px #00000059), drop-shadow(0px 4px 25px #01E6A926);
-}
-
-.modal-two-step .step-buttons button.button-verify .button-inner {
-    width: 100%;
-    height: 100%;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
     display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: center;
-    background: #ffbc00;
-    clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 25%, 100% 75%, calc(100% - 7px) 100%, 7px 100%, 0 75%, 0 25%);
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
 }
 
-.modal-two-step .step-buttons button.button-verify .button-loading.fade-enter-active {
-    transition: opacity 0.5s;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-two-step .step-buttons button.button-verify .button-loading.fade-enter-from {
-    opacity: 0;
+.step-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
 }
 
-.modal-two-step .step-buttons button.button-verify .inner-content {
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+.head-blurb {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    border: 1px solid var(--hairline);
+    color: var(--text-main);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-align: center;
+    transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.field input::placeholder {
+    color: var(--text-faint);
+    font-weight: 500;
+    letter-spacing: 4px;
+}
+
+.field input:focus {
+    border-color: var(--primary-edge-strong);
+}
+
+.button-verify {
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--grad-primary);
+    color: var(--primary-on);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary-sm);
+    transition: all var(--dur-fast) var(--ease-out);
     display: flex;
     align-items: center;
-
-    font-size: 16px;
-  
-    color: #ffffff;
+    justify-content: center;
 }
 
-@media only screen and (max-width: 793px) {
+.button-verify:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
 
+.button-verify:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media only screen and (max-width: 500px) {
     .modal-two-step {
-        width: calc(100vw - 20px);
+        padding: 22px 18px 20px 18px;
     }
 
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>

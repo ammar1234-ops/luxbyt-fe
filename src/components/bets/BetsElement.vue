@@ -192,7 +192,7 @@ export default {
 .cell-user .avatar-image {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
 }

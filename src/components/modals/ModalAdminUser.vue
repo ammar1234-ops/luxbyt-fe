@@ -1,54 +1,27 @@
 <template>
-  <div class="modal-admin-user">
-    <div class="modal-close">
-      <button v-on:click="modalsSetShow(null)">
-        <svg width="11" height="11" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd"
-            d="M11.0005 1.22222L9.77827 0L5.50019 4.27808L1.22222 0.000111474L0 1.22233L4.27797 5.5003L0.000501987 9.77776L1.22272 11L5.50019 6.72252L9.77776 11.0001L11 9.77788L6.72241 5.5003L11.0005 1.22222Z">
-          </path>
-        </svg>
-        CLOSE
-      </button>
+    <div class="modal-admin-user">
+        <button class="modal-close" v-on:click="modalsSetShow(null)" aria-label="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <div class="user-head">
+            <div class="head-eyebrow">Admin</div>
+            <div class="head-title">User</div>
+        </div>
+
+        <div class="user-tabs">
+            <button v-for="tab in tabs" v-bind:key="tab" v-on:click="modalSetTab(tab)"
+                v-bind:class="{ 'is-active': modalTab === tab }">
+                {{ tab }}
+            </button>
+        </div>
+
+        <div class="user-content">
+            <component v-bind:is="'AdminUser' + modalTab" />
+        </div>
     </div>
-    <div class="modal-title">Admin User</div>
-    <div class="modal-content">
-      <div class="user-nav">
-        <button v-on:click="modalSetTab('Profile')" class="button-nav"
-          v-bind:class="{ 'button-active': modalTab === 'Profile' }">
-          <div class="button-inner">
-            <span>PROFILE</span>
-          </div>
-        </button>
-        <button v-on:click="modalSetTab('Transactions')" class="button-nav"
-          v-bind:class="{ 'button-active': modalTab === 'Transactions' }">
-          <div class="button-inner">
-            <span>TRANSACTIONS</span>
-          </div>
-        </button>
-        <button v-on:click="modalSetTab('Games')" class="button-nav"
-          v-bind:class="{ 'button-active': modalTab === 'Games' }">
-          <div class="button-inner">
-            <span>GAMES</span>
-          </div>
-        </button>
-        <button v-on:click="modalSetTab('Addresses')" class="button-nav"
-          v-bind:class="{ 'button-active': modalTab === 'Addresses' }">
-          <div class="button-inner">
-            <span>ADDRESSES</span>
-          </div>
-        </button>
-        <button v-on:click="modalSetTab('Settings')" class="button-nav"
-          v-bind:class="{ 'button-active': modalTab === 'Settings' }">
-          <div class="button-inner">
-            <span>SETTINGS</span>
-          </div>
-        </button>
-      </div>
-      <div class="user-content">
-        <component v-bind:is="'AdminUser' + modalTab" />
-      </div>
-    </div>
-  </div>
 </template>
 
 <script>
@@ -57,170 +30,139 @@ import AdminUserTransactions from "@/components/admin/user/AdminUserTransactions
 import AdminUserGames from "@/components/admin/user/AdminUserGames";
 import AdminUserAddresses from "@/components/admin/user/AdminUserAddresses";
 import AdminUserSettings from "@/components/admin/user/AdminUserSettings";
-import { mapGetters, mapActions } from "vuex";
+import { mapActions } from "vuex";
 
 export default {
-  name: "ModalAdminUser",
-  components: {
-    AdminUserProfile,
-    AdminUserTransactions,
-    AdminUserGames,
-    AdminUserAddresses,
-    AdminUserSettings,
-  },
-  data() {
-    return {
-      modalTab: "Profile",
-    };
-  },
-  methods: {
-    ...mapActions(["modalsSetShow"]),
-    modalSetTab(tab) {
-      this.modalTab = tab;
+    name: "ModalAdminUser",
+    components: {
+        AdminUserProfile,
+        AdminUserTransactions,
+        AdminUserGames,
+        AdminUserAddresses,
+        AdminUserSettings,
     },
-  },
+    data() {
+        return {
+            modalTab: "Profile",
+            tabs: ["Profile", "Transactions", "Games", "Addresses", "Settings"],
+        };
+    },
+    methods: {
+        ...mapActions(["modalsSetShow"]),
+        modalSetTab(tab) {
+            this.modalTab = tab;
+        },
+    },
 };
 </script>
 
 <style scoped>
 .modal-admin-user {
-  width: 770px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 25px 20px 44px 20px;
-  border-radius: 18px;
-  background:#141414;
-  border-top: 32px solid#141414;
-  border-bottom: 32px solid#141414;
+    width: 770px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    padding: 28px 26px 24px 26px;
+    border-radius: var(--radius-modal);
+    background: var(--grad-modal-glow), var(--grad-modal-bg);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .modal-close {
-  position: absolute;
-  top: -14px;
-  right: 12px;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border-soft);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+    z-index: 2;
 }
 
-.modal-close button {
-  height: 27px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-size: 12px;
-
-  color: #ffbc00;
+.modal-close:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.10);
 }
 
-.modal-close button:hover {
-  color: #fff;
+.user-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 36px;
 }
 
-.modal-close button svg {
-  margin-right: 8px;
-  fill: #ffbc00;
-  transition: all 0.3s ease;
+.head-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
 }
 
-.modal-close button:hover svg {
-  fill: #fff;
+.head-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
 }
 
-.modal-title {
-
-  font-size: 26px;
-
-  color: #ffbc00;
-}
-
-.modal-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.modal-admin-user .user-nav {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 35px;
-}
-
-.modal-admin-user .user-nav button.button-nav {
-  width: calc(20% - 16px);
-  height: 54px;
-  position: relative;
-  margin-right: 10px;
-  transition: all 0.3s ease;
-}
-
-.modal-admin-user .user-nav button.button-nav:last-of-type {
-  margin-right: 0;
-}
-
-.modal-admin-user .user-nav button.button-nav .button-inner {
-  width: calc(100% - 2px);
-  height: 42px;
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  top: 1px;
-  left: 1px;
-  background: #0d0d0d;
-  box-shadow: 0 2px 0 0 #191e27;
-  border-radius: 5px;
-  transition: all 0.3s ease;
-  z-index: 1;
-}
-
-.modal-admin-user .user-nav button.button-nav.button-active .button-inner {
-  background: #282f3b;
-}
-
-.modal-admin-user .user-nav button.button-nav .button-inner span {
-  font-size: 13px;
-
-  color: #767c8b;
-}
-
-.modal-admin-user .user-nav button.button-nav.button-active .button-inner span {
-  color: #fff;
-}
-
-.modal-admin-user .user-content {
-  width: 100%;
-  margin-top: 35px;
-}
-
-@media only screen and (max-width: 790px) {
-  .modal-admin-user {
-    width: calc(100vw - 20px);
-    padding: 35px 10px 30px 10px;
-  }
-}
-
-@media only screen and (max-width: 600px) {
-  .modal-admin-user .user-nav {
+.user-tabs {
+    display: flex;
     flex-wrap: wrap;
-  }
+    gap: 6px;
+    padding: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+}
 
-  .modal-admin-user .user-nav button.button-nav {
-    width: calc(50% - 5px);
-    margin-top: 10px;
-    margin-right: 10px;
-  }
+.user-tabs button {
+    flex: 1;
+    min-width: 80px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-out);
+}
 
-  .modal-admin-user .user-nav button.button-nav:nth-child(1),
-  .modal-admin-user .user-nav button.button-nav:nth-child(2) {
-    margin-top: 0;
-  }
+.user-tabs button:hover {
+    color: var(--text-main);
+}
 
-  .modal-admin-user .user-nav button.button-nav:nth-child(2n) {
-    margin-right: 0;
-  }
+.user-tabs button.is-active {
+    background: var(--primary-wash);
+    color: var(--primary);
+}
+
+.user-content {
+    width: 100%;
+}
+
+@media only screen and (max-width: 500px) {
+    .modal-admin-user {
+        padding: 22px 18px 20px 18px;
+    }
+
+    .head-title {
+        font-size: 19px;
+    }
 }
 </style>
