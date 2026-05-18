@@ -27,7 +27,7 @@
         </div>
         <div class="robux-info">
             <div class="info-deposit">
-                Using casino for saving (storing in order to avoid bans) or reselling DLs is strictly prohibited.
+                Using Luxbyt for saving (storing in order to avoid bans) or reselling DLs is strictly prohibited.
                 Doing so will result in your balance getting removed without any warnings.
             </div>
         </div>

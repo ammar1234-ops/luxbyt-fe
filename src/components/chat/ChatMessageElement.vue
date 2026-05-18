@@ -220,56 +220,56 @@ export default {
       if (
         this.message.message
           .replace(/&#x2F;/g, "/")
-          .match(/(casino\.com\/battles\/[0-9a-fA-F]{24})/) !== null ||
+          .match(/(luxbyt\.com\/battles\/[0-9a-fA-F]{24})/) !== null ||
         this.message.message
           .replace(/&#x2F;/g, "/")
-          .match(/(casino\.com\/battles\/[0-9a-fA-F]{24})/) !== null ||
+          .match(/(luxbyt\.com\/battles\/[0-9a-fA-F]{24})/) !== null ||
         this.message.message
           .replace(/&#x2F;/g, "/")
-          .match(/(casino\.onrender\.com\/battles\/[0-9a-fA-F]{24})/) !==
+          .match(/(luxbyt\.onrender\.com\/battles\/[0-9a-fA-F]{24})/) !==
         null ||
         this.message.message
           .replace(/&#x2F;/g, "/")
           .match(
-            /(casino-stage\.onrender\.com\/battles\/[0-9a-fA-F]{24})/
+            /(luxbyt-stage\.onrender\.com\/battles\/[0-9a-fA-F]{24})/
           ) !== null ||
         this.message.message
           .replace(/&#x2F;/g, "/")
-          .match(/(casino\.com\/duels\?game=[0-9a-fA-F]{24})$/) !== null
+          .match(/(luxbyt\.com\/duels\?game=[0-9a-fA-F]{24})$/) !== null
       ) {
         link = this.message.message
           .replace(/&#x2F;/g, "/")
-          .replace(/.*casino\.com/, "");
+          .replace(/.*luxbyt\.com/, "");
       }
       if (
         this.message.message
           .replace(/&#x2F;/g, "/")
-          .match(/(casino\.com\/battles\/[0-9a-fA-F]{24})/) !== null
+          .match(/(luxbyt\.com\/battles\/[0-9a-fA-F]{24})/) !== null
       ) {
         link = this.message.message
           .replace(/&#x2F;/g, "/")
-          .replace(/.*casino\.com/, "");
+          .replace(/.*luxbyt\.com/, "");
       }
       if (
         this.message.message
           .replace(/&#x2F;/g, "/")
-          .match(/(casino\.onrender\.com\/battles\/[0-9a-fA-F]{24})/) !==
+          .match(/(luxbyt\.onrender\.com\/battles\/[0-9a-fA-F]{24})/) !==
         null
       ) {
         link = this.message.message
           .replace(/&#x2F;/g, "/")
-          .replace(/.*casino\.onrender\.com/, "");
+          .replace(/.*luxbyt\.onrender\.com/, "");
       }
       if (
         this.message.message
           .replace(/&#x2F;/g, "/")
           .match(
-            /(casino-stage\.onrender\.com\/battles\/[0-9a-fA-F]{24})/
+            /(luxbyt-stage\.onrender\.com\/battles\/[0-9a-fA-F]{24})/
           ) !== null
       ) {
         link = this.message.message
           .replace(/&#x2F;/g, "/")
-          .replace(/.*casino-stage\.onrender\.com/, "");
+          .replace(/.*luxbyt-stage\.onrender\.com/, "");
       }
 
       return link;

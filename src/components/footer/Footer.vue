@@ -63,9 +63,9 @@
       </div>
 
       <div class="footer-socials">
-        <a href="https://x.com/luxbytcasino" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://x.com/luxbyt" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
         <a href="https://discord.gg/wUm54sUrgb" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
-        <a href="https://www.instagram.com/luxbytcasino" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.instagram.com/luxbyt" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         <a href="#" aria-label="Steam"><i class="fab fa-steam"></i></a>
       </div>
 

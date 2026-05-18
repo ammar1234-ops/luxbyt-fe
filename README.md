@@ -1,4 +1,6 @@
-# casino-frontend
+# luxbyt-frontend
+
+Luxbyt — Skin Marketplace and Crypto Gaming Hub. Buy, sell, and trade CS2 skins, deposit and withdraw crypto, and play provably-fair Cases, Crash, Mines, Roulette, Plinko, and Battles on the same balance.
 
 ## Project setup
 ```

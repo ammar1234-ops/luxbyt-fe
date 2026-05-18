@@ -8,7 +8,7 @@
                 <!-- <img src="@/assets/img/chest_coins.png" alt="chest" /> -->
             </div>
             <div class="inner-title">EARN FREE REWARDS</div>
-            <div class="inner-info">Start your journey on casino with a little bonus! Redeem a code to earn a free 10 Robux.</div>
+            <div class="inner-info">Start your journey on Luxbyt with a little bonus! Redeem a code to earn a free 10 Robux.</div>
             <div class="inner-input">
                 <div class="input-content">
                     <!-- <img src="@/assets/img/icons/coin.svg" alt="coin" /> -->
