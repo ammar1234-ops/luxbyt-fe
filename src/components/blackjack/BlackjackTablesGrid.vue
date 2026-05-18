@@ -60,25 +60,13 @@ export default {
   opacity: 0;
 }
 
-/* ===== Desktop: 3×3 grid, 4 cards in a plus shape ===== */
+/* ===== 2×2 grid for all viewports (collapses to 1 column on phones) ===== */
 .grid-cards,
 .grid-loading {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
-
-/* Plus shape — cells 2, 4, 6, 8 of a 3×3 grid */
-.grid-cards > :nth-child(1) { grid-column: 2; grid-row: 1; }
-.grid-cards > :nth-child(2) { grid-column: 1; grid-row: 2; }
-.grid-cards > :nth-child(3) { grid-column: 3; grid-row: 2; }
-.grid-cards > :nth-child(4) { grid-column: 2; grid-row: 3; }
-
-.grid-loading > :nth-child(1) { grid-column: 2; grid-row: 1; }
-.grid-loading > :nth-child(2) { grid-column: 1; grid-row: 2; }
-.grid-loading > :nth-child(3) { grid-column: 3; grid-row: 2; }
-.grid-loading > :nth-child(4) { grid-column: 2; grid-row: 3; }
 
 /* Reset element's own width/margin so grid controls layout */
 :deep(.grid-cards > .blackjack-tables-element) {
@@ -129,64 +117,12 @@ export default {
   background: rgba(13, 13, 13, 0.4);
 }
 
-/* ===== Mobile: flatten to flex (2 col, then 1 col) ===== */
-@container main (max-width: 900px) {
+/* ===== Phones: collapse to a single column ===== */
+@container main (max-width: 480px) {
   .grid-cards,
   .grid-loading {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0;
-  }
-
-  .grid-cards > :nth-child(n),
-  .grid-loading > :nth-child(n) {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  :deep(.grid-cards > .blackjack-tables-element) {
-    width: calc(50% - 8px);
-    margin-right: 16px;
-    margin-top: 16px;
-  }
-  :deep(.grid-cards > .blackjack-tables-element:nth-child(1)),
-  :deep(.grid-cards > .blackjack-tables-element:nth-child(2)) {
-    margin-top: 0;
-  }
-  :deep(.grid-cards > .blackjack-tables-element:nth-child(2n)) {
-    margin-right: 0;
-  }
-
-  .loading-placeholder {
-    width: calc(50% - 8px);
-    height: 220px;
-    margin-right: 16px;
-    margin-top: 16px;
-  }
-  .loading-placeholder:nth-child(1),
-  .loading-placeholder:nth-child(2) {
-    margin-top: 0;
-  }
-  .loading-placeholder:nth-child(2n) {
-    margin-right: 0;
-  }
-}
-
-@container main (max-width: 480px) {
-  :deep(.grid-cards > .blackjack-tables-element) {
-    width: 100%;
-    margin-right: 0;
-  }
-  :deep(.grid-cards > .blackjack-tables-element:nth-child(n + 2)) {
-    margin-top: 12px;
-  }
-
-  .loading-placeholder {
-    width: 100%;
-    margin-right: 0;
-  }
-  .loading-placeholder:nth-child(n + 2) {
-    margin-top: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 }
 </style>

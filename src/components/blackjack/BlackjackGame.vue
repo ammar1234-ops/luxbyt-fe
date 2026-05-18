@@ -276,6 +276,19 @@ export default {
     min-height: 820px;
   }
 
+  /* Character art centered behind the lobby table (desktop only) */
+  .blackjack-game::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("~@/assets/img/background-character.png");
+    background-repeat: no-repeat;
+    background-position: center 25%;
+    background-size: min(600px, 50%) auto;
+    pointer-events: none;
+    z-index: 0;
+  }
+
   /* Oval felt — the table */
   .blackjack-game .game-table {
     width: 100%;
