@@ -4,9 +4,9 @@
         v-bind:to="'/cases/' + box._id">
         <div class="ellipse"></div>
         <div class="element-image">
-            <img v-bind:src="box.image" />
+            <img v-bind:src="box.image" v-bind:alt="box.name" loading="lazy" />
         </div>
-        <img class='logo-img' v-bind:src="logoSrc" />
+        <img class='logo-img' v-bind:src="logoSrc" alt="" loading="lazy" />
 
         <div class="element-info">
             <div class="element-name"> {{ box.name }}</div>

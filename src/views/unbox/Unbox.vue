@@ -1,5 +1,6 @@
 <template>
     <div class="cases">
+        <h1 class="sr-only">CS2 Cases — Open Provably-Fair Cases on Luxbyt</h1>
         <transition name="slide-fade" mode="out-in">
             <router-view />
         </transition>
@@ -8,12 +9,19 @@
 
 <script>
 import { mapActions } from 'vuex';
+import { seoMeta } from '@/utils/seo';
 
 export default {
     name: 'Unbox',
-    metaInfo: {
-        title: 'Cases - luxbyt.com'
-    },
+    metaInfo: seoMeta({
+        title: 'CS2 Cases — Open Provably-Fair Cases',
+        description: 'Open CS2 cases on Luxbyt with crypto. Provably-fair, instant payouts, real-skin withdrawals.',
+        path: '/cases',
+        breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Cases', path: '/cases' },
+        ],
+    }),
     methods: {
         ...mapActions([
             'socketConnectUnbox',

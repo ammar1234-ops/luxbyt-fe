@@ -16,12 +16,15 @@
 
 <script>
 import AdminFilterNavbar from '@/components/admin/AdminFilterNavbar';
+import { seoMeta } from '@/utils/seo';
 
 export default {
     name: 'Admin',
-    metaInfo: {
-        title: 'Admin - luxbyt.com'
-    },
+    metaInfo: seoMeta({
+        title: 'Admin',
+        path: '/admin',
+        noindex: true,
+    }),
     components: {
         AdminFilterNavbar
     }

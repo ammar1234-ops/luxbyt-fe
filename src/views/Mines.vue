@@ -1,5 +1,6 @@
 <template>
   <div class="mines">
+    <h1 class="sr-only">Mines — Provably-Fair Crypto Game on Luxbyt</h1>
     <div class="blur-layer">
       <div class="mines-container">
         <MinesGame />
@@ -16,12 +17,19 @@ import { mapActions } from "vuex";
 import Bets from "@/components/bets/Bets";
 import MinesControls from "@/components/gameMines/MinesControls";
 import MinesGame from "@/components/gameMines/MinesGame";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Mines",
-  metaInfo: {
-    title: "Mines - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Mines — Provably-Fair Crypto Game",
+    description: "Play Mines on Luxbyt — pick tiles, avoid mines, cash out. Provably-fair crypto gaming with real-skin payouts.",
+    path: "/mines",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Mines", path: "/mines" },
+    ],
+  }),
   components: {
     Bets,
     MinesControls,

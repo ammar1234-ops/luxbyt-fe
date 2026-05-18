@@ -1,5 +1,6 @@
 <template>
   <div class="rewards">
+    <h1 class="sr-only">Rewards & Promo Codes on Luxbyt — Rakeback and Ranks</h1>
     <div class="rewards-banner">
       <HomeBannerAffiliate />
       <HomeBannerRewards />
@@ -165,12 +166,15 @@ import RewardsBoxElement from '@/components/rewards/RewardsBoxElement';
 import HomeBannerAffiliate from '@/components/home/HomeBannerAffiliate';
 import HomeBannerPromo from '@/components/home/HomeBannerPromo';
 import HomeBannerRewards from '@/components/home/HomeBannerRewards';
+import { seoMeta } from '@/utils/seo';
 
 export default {
   name: 'Rewards',
-  metaInfo: {
-    title: 'Rewards - luxbyt.com'
-  },
+  metaInfo: seoMeta({
+    title: 'Rewards & Promo Codes — Rakeback and Ranks',
+    description: 'Earn rakeback, redeem promo codes, and climb the ranks on Luxbyt. Free rewards for active players.',
+    path: '/rewards',
+  }),
   data() {
     return {
       scrollIndex: 0,

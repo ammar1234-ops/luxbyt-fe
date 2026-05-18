@@ -8,11 +8,14 @@
 
 <script>
 import { mapActions } from "vuex";
+import { seoMeta } from "@/utils/seo";
 export default {
   name: "MinesBattles",
-  metaInfo: {
-    title: "MinesBattles - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Mines Battles",
+    path: "/mbattles",
+    noindex: true,
+  }),
   methods: {
     ...mapActions(["socketConnectBattles", "socketDisconnectBattles"]),
   },

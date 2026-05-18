@@ -146,6 +146,7 @@ import AvatarImage from "@/components/AvatarImage";
 import ProfileSettings from "@/views/profile/ProfileSettings.vue";
 import ProfileBets from "@/views/profile/ProfileBets.vue";
 import ProfileTransactions from "@/views/profile/ProfileTransactions.vue";
+import { seoMeta } from "@/utils/seo";
 export default {
   name: "ProfileOverview",
   components: {
@@ -154,9 +155,11 @@ export default {
     ProfileBets,
     ProfileTransactions,
   },
-  metaInfo: {
-    title: "Profile - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Profile",
+    path: "/profile",
+    noindex: true,
+  }),
   methods: {
     ...mapActions(["notificationShow", "authSendCredentialsProfileImage"]),
     profileFormatValue(value) {

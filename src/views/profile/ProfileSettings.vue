@@ -57,6 +57,7 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import ButtonLoading from "@/components/ButtonLoading";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "ProfileSettings",
@@ -72,9 +73,11 @@ export default {
       userName: null,
     };
   },
-  metaInfo: {
-    title: "Profile - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Profile Settings",
+    path: "/profile/settings",
+    noindex: true,
+  }),
   methods: {
     ...mapActions([
       "authSendRobloxCookie",

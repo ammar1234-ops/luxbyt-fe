@@ -1,5 +1,6 @@
 <template>
   <div class="plinko">
+    <h1 class="sr-only">Plinko — Provably-Fair Crypto Game on Luxbyt</h1>
     <div class="plinko-container">
       <PlinkoGame v-bind:risk="plinkoRisk" />
       <div class="plinko-controls">
@@ -87,12 +88,19 @@
 import { mapGetters, mapActions } from "vuex";
 import PlinkoFilterRows from "@/components/gamePlinko/PlinkoFilterRows";
 import PlinkoGame from "@/components/gamePlinko/PlinkoGame";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Plinko",
-  metaInfo: {
-    title: "Plinko luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Plinko — Provably-Fair Crypto Game",
+    description: "Play Plinko on Luxbyt — drop the ball, hit the multiplier. Provably-fair crypto gaming with real-skin payouts.",
+    path: "/plinko",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Plinko", path: "/plinko" },
+    ],
+  }),
   components: {
     PlinkoFilterRows,
     PlinkoGame,

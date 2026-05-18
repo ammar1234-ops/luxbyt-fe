@@ -1,12 +1,13 @@
 <template>
   <div class="leaderboard">
+    <h1 class="sr-only">Leaderboard — Top Wagered Players on Luxbyt</h1>
 
     <!-- Scattered weapon decorations -->
-    <img class="deco deco-1" src="~@/assets/img/skins/sport-pandoras-box.png" aria-hidden="true" />
-    <img class="deco deco-2" src="~@/assets/img/skins/awp-dragon-lore.png" aria-hidden="true" />
-    <img class="deco deco-3" src="~@/assets/img/skins/m9-tiger-tooth.png" aria-hidden="true" />
-    <img class="deco deco-4" src="~@/assets/img/skins/ak-fuel-injector.png" aria-hidden="true" />
-    <img class="deco deco-5" src="~@/assets/img/skins/butterfly-tiger-tooth.png" aria-hidden="true" />
+    <img class="deco deco-1" src="~@/assets/img/skins/sport-pandoras-box.png" alt="" aria-hidden="true" />
+    <img class="deco deco-2" src="~@/assets/img/skins/awp-dragon-lore.png" alt="" aria-hidden="true" />
+    <img class="deco deco-3" src="~@/assets/img/skins/m9-tiger-tooth.png" alt="" aria-hidden="true" />
+    <img class="deco deco-4" src="~@/assets/img/skins/ak-fuel-injector.png" alt="" aria-hidden="true" />
+    <img class="deco deco-5" src="~@/assets/img/skins/butterfly-tiger-tooth.png" alt="" aria-hidden="true" />
 
     <!-- ── 1. Podium ───────────────────────────────────────────── -->
     <transition name="fade" mode="out-in">
@@ -93,10 +94,15 @@ import LoadingAnimation from '@/components/LoadingAnimation';
 import LeaderboardUserElement from '@/components/leaderboard/LeaderboardUserElement';
 import LeaderboardPodiumElement from '@/components/leaderboard/LeaderboardPodiumElement';
 import LeaderboardTimeline from '@/components/leaderboard/LeaderboardTimeline';
+import { seoMeta } from '@/utils/seo';
 
 export default {
   name: 'Leaderboard',
-  metaInfo: { title: 'Leaderboard - luxbyt.com' },
+  metaInfo: seoMeta({
+    title: 'Leaderboard — Top Wagered Players',
+    description: 'Top wagered players on Luxbyt. See live rankings and weekly/monthly leaderboard rewards.',
+    path: '/leaderboard',
+  }),
   components: { LoadingAnimation, LeaderboardUserElement, LeaderboardPodiumElement, LeaderboardTimeline },
   data() {
     return {

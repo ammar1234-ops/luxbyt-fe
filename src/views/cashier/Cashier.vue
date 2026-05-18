@@ -102,13 +102,16 @@ import AmountNumber from "@/components/AmountNumber";
 import DepositCrypto from "@/components/modalCashier/DepositCrypto.vue";
 import DepositSteam from "@/components/modalCashier/DepositSteam.vue";
 import WithdrawCrypto from "@/components/modalCashier/WithdrawCrypto.vue";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Cashier",
   components: { AmountNumber, DepositCrypto, DepositSteam, WithdrawCrypto },
-  metaInfo: {
-    title: "Cashier - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Cashier",
+    path: "/cashier",
+    noindex: true,
+  }),
   data() {
     return {
       tab: "deposit",

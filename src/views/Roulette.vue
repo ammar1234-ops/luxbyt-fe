@@ -1,5 +1,6 @@
 <template>
   <div class="roulette">
+    <h1 class="sr-only">Roulette — Provably-Fair Crypto Game on Luxbyt</h1>
     <RouletteHeader />
     <RouletteGame />
     <div class="container">
@@ -21,12 +22,19 @@ import RouletteHeader from "@/components/gameRoulette/RouletteHeader";
 import RouletteGame from "@/components/gameRoulette/RouletteGame";
 import RouletteControls from "@/components/gameRoulette/RouletteControls";
 import RouletteBets from "@/components/gameRoulette/RouletteBets";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Roulette",
-  metaInfo: {
-    title: "Roulette - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Roulette — Provably-Fair Crypto Game",
+    description: "Play Roulette on Luxbyt — a provably-fair crypto roulette with multipliers and real-skin payouts.",
+    path: "/roulette",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Roulette", path: "/roulette" },
+    ],
+  }),
   components: {
     RouletteHeader,
     RouletteGame,

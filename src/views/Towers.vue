@@ -1,5 +1,6 @@
 <template>
   <div class="towers">
+    <h1 class="sr-only">Towers — Provably-Fair Crypto Game on Luxbyt</h1>
     <div class="towers-container">
       <TowersControls />
       <TowersGame />
@@ -13,12 +14,19 @@ import { mapGetters, mapActions } from "vuex";
 import Bets from "@/components/bets/Bets";
 import TowersControls from "@/components/gameTowers/TowersControls";
 import TowersGame from "@/components/gameTowers/TowersGame";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Towers",
-  metaInfo: {
-    title: "Towers - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Towers — Provably-Fair Crypto Game",
+    description: "Play Towers on Luxbyt — climb the tower, dodge the traps. Provably-fair crypto gaming with real-skin payouts.",
+    path: "/towers",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Towers", path: "/towers" },
+    ],
+  }),
   components: {
     Bets,
     TowersControls,

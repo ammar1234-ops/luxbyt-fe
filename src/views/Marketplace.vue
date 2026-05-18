@@ -179,12 +179,19 @@
 
 <script>
 import { mapGetters, mapActions } from 'vuex';
+import { seoMeta } from '@/utils/seo';
 
 export default {
   name: 'Marketplace',
-  metaInfo: {
-    title: 'Marketplace - luxbyt.com'
-  },
+  metaInfo: seoMeta({
+    title: 'CS2 Skin Marketplace — Buy, Sell, Trade',
+    description: 'Browse, buy, and sell CS2 skins on the Luxbyt marketplace. Trade with crypto and on-site coins on the same balance you play with.',
+    path: '/marketplace',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Marketplace', path: '/marketplace' },
+    ],
+  }),
   data() {
     return {
       searchInput: '',

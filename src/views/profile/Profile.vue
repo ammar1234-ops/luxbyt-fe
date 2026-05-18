@@ -13,6 +13,7 @@
 
 <script>
 import ProfileOverview from "@/views/profile/ProfileOverview.vue";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Profile",
@@ -20,9 +21,11 @@ export default {
     ProfileOverview,
 
   },
-  metaInfo: {
-    title: "Profile - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Profile",
+    path: "/profile",
+    noindex: true,
+  }),
 
 };
 

@@ -1,5 +1,6 @@
 <template>
   <div class="roll">
+    <h1 class="sr-only">Slide — Provably-Fair Crypto Game on Luxbyt</h1>
     <div class="roll-container">
       <div class="roll-background"></div>
       <RollGame />
@@ -21,12 +22,19 @@ import RollGame from "@/components/roll/RollGame";
 import RollHistory from "@/components/roll/RollHistory";
 import RollControls from "@/components/roll/RollControls";
 import RollUserBets from "@/components/roll/RollUserBets";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Roll",
-  metaInfo: {
-    title: "Slide - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Slide — Provably-Fair Crypto Game",
+    description: "Play Slide (Roll) on Luxbyt — a provably-fair social multiplier game with real-skin payouts.",
+    path: "/slide",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Slide", path: "/slide" },
+    ],
+  }),
   components: {
     RollBets,
     RollGame,

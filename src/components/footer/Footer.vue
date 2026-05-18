@@ -73,7 +73,7 @@
         <div class="footer-copy">© {{ year }} Luxbyt. All rights reserved.</div>
         <div class="footer-legal">
           <div class="age-limit-badge">18+</div>
-          <img src="@/assets/img/gambleaware.png" alt="GambleAware" class="gamble-aware-img" />
+          <img src="@/assets/img/gambleaware.png" alt="GambleAware" class="gamble-aware-img" loading="lazy" />
         </div>
       </div>
     </div>

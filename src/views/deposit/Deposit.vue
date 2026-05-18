@@ -65,6 +65,7 @@
 import CashierRobuxTransaction from "@/components/cashier/CashierRobuxTransaction";
 import CashierCryptoTransaction from "@/components/cashier/CashierCryptoTransaction";
 import { mapGetters } from "vuex";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Deposit",
@@ -72,9 +73,11 @@ export default {
     CashierRobuxTransaction,
     CashierCryptoTransaction,
   },
-  metaInfo: {
-    title: "Deposit - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Deposit",
+    path: "/deposit",
+    noindex: true,
+  }),
   data() {
     return {
       sidebarToggle: false,

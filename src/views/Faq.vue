@@ -1,7 +1,7 @@
 <template>
   <div class="faq">
     <div class="faq-header">
-      <div class="header-title">FREQUENTLY ASKED QUESTIONS</div>
+      <h1 class="header-title">FREQUENTLY ASKED QUESTIONS</h1>
       <div class="header-support">
         Can't find anything related to your problem?
         <a href="https://discord.gg/luxbyt" target="_blank">Contact Support</a>
@@ -306,12 +306,15 @@
 
 <script>
 import { mapActions } from "vuex";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Faq",
-  metaInfo: {
-    title: "FAQ - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "FAQ — Deposits, Withdrawals, and Games",
+    description: "Frequently asked questions about Luxbyt — deposits, withdrawals, skin trading, provably-fair games, and account support.",
+    path: "/faq",
+  }),
   data() {
     return {
       faqOpenedTab: [

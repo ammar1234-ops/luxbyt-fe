@@ -210,11 +210,16 @@ import { mapGetters, mapActions } from "vuex";
 import ButtonLoading from "@/components/ButtonLoading";
 import AffiliateUsers from "../components/affiliate/AffiliateUsers.vue";
 import LineChart from "../components/LineChart.vue";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Affiliate",
   components: { ButtonLoading, AffiliateUsers, LineChart },
-  metaInfo: { title: "Affiliate - luxbyt.com" },
+  metaInfo: seoMeta({
+    title: "Affiliate Program — Earn Commissions",
+    description: "Join the Luxbyt affiliate program. Earn commission on every player you refer to the skin marketplace and crypto gaming hub.",
+    path: "/affiliate",
+  }),
   data() {
     return {
       tab: "overview",

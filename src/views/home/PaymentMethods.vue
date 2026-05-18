@@ -1,11 +1,11 @@
 <template>
   <section class="payment-strip">
     <div class="payment-icons">
-      <img v-for="(p, i) in paymentIconsLoop" :key="`p-${i}`" :src="p.src" :alt="p.alt" />
+      <img v-for="(p, i) in paymentIconsLoop" :key="`p-${i}`" :src="p.src" :alt="p.alt" loading="lazy" />
     </div>
     <!-- Mobile-only second row, scrolling right→left -->
     <div class="payment-icons payment-icons-reverse">
-      <img v-for="(p, i) in paymentIconsLoop" :key="`pr-${i}`" :src="p.src" :alt="p.alt" />
+      <img v-for="(p, i) in paymentIconsLoop" :key="`pr-${i}`" :src="p.src" :alt="p.alt" loading="lazy" />
     </div>
   </section>
 </template>

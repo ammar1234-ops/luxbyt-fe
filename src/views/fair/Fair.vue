@@ -1,7 +1,7 @@
 <template>
   <div class="fair">
     <div class="fair-header">
-      <div class="header-title">PROVABLY FAIR</div>
+      <h1 class="header-title">PROVABLY FAIR</h1>
     </div>
     <div class="fair-nav">
       <router-link to="/fair" class="link-overview" aria-current="page">OVERVIEW</router-link>
@@ -24,11 +24,18 @@
 </template>
 
 <script>
+import { seoMeta } from "@/utils/seo";
 export default {
   name: "Fair",
-  metaInfo: {
-    title: "Fair - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Provably Fair — Verify Every Game Outcome",
+    description: "How Luxbyt's provably-fair system works. Verify the seed and result of every Crash, Mines, Plinko, Roulette, Blackjack, Towers, Cases, and Battles round.",
+    path: "/fair",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Provably Fair", path: "/fair" },
+    ],
+  }),
 };
 </script>
 

@@ -17,7 +17,7 @@
           v-on:click="onCardClick(skin)"
         >
           <span class="skin-condition">{{ skin.condition }}</span>
-          <div class="skin-img-wrapper"><img :src="skin.img" :alt="skin.displayName" /></div>
+          <div class="skin-img-wrapper"><img :src="skin.img" :alt="skin.displayName" loading="lazy" /></div>
           <div class="skin-info">
             <span class="skin-name" v-html="skin.displayName"></span>
             <div class="skin-price-row">

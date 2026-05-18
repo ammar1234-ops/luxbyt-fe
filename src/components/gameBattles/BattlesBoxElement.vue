@@ -8,7 +8,7 @@
     </div>
     <div class="element-image" v-on:click="
       battlesBoxButton(box)">
-      <img v-bind:src="box.image" />
+      <img v-bind:src="box.image" v-bind:alt="box.name" loading="lazy" />
     </div>
 
     <div class="select-amount">

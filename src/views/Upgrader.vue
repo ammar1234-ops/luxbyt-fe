@@ -1,5 +1,6 @@
 <template>
     <div class="upgrader">
+        <h1 class="sr-only">Skin Upgrader — Trade Up CS2 Skins on Luxbyt</h1>
         <UpgraderGame />
         <UpgraderItems />
     </div>
@@ -9,12 +10,19 @@
 import { mapActions } from 'vuex';
 import UpgraderGame from '@/components/gameUpgrader/UpgraderGame';
 import UpgraderItems from '@/components/gameUpgrader/UpgraderItems';
+import { seoMeta } from '@/utils/seo';
 
 export default {
     name: 'Upgrader',
-    metaInfo: {
-        title: 'Upgrader - luxbyt.com'
-    },
+    metaInfo: seoMeta({
+        title: 'Skin Upgrader — Trade Up CS2 Skins',
+        description: 'Upgrade your CS2 skins on Luxbyt — provably-fair skin trade-ups with adjustable multipliers.',
+        path: '/upgrader',
+        breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Upgrader', path: '/upgrader' },
+        ],
+    }),
     components: {
         UpgraderGame,
         UpgraderItems

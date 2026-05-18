@@ -1,6 +1,17 @@
 User-agent: *
 Allow: /
-Allow: /battles
-Allow: /blackjack
-Allow: /cases
+Disallow: /admin
 Disallow: /admin/
+Disallow: /profile
+Disallow: /profile/
+Disallow: /cashier
+Disallow: /deposit
+Disallow: /deposit/
+Disallow: /withdraw
+Disallow: /withdraw/
+Disallow: /verify
+Disallow: /reset
+Disallow: /steam-success
+Disallow: /google-success
+
+Sitemap: https://luxbyt.com/sitemap.xml

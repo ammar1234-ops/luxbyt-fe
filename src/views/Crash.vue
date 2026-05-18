@@ -1,5 +1,6 @@
 <template>
   <div class="crash">
+    <h1 class="sr-only">Crash — Provably-Fair Crypto Game on Luxbyt</h1>
 
     <div class="crash-container">
       <!-- <div class="title">
@@ -32,12 +33,19 @@ import CrashGame from "@/components/crash/CrashGame";
 import CrashHistory from "@/components/crash/CrashHistory";
 import CrashControls from "@/components/crash/CrashControls";
 import IconCrash from "@/components/icons/IconCrash"
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Crash",
-  metaInfo: {
-    title: "Crash - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Crash — Provably-Fair Crypto Game",
+    description: "Play Crash on Luxbyt — a provably-fair crypto multiplier game. Cash out before the crash. Real-skin and crypto payouts.",
+    path: "/crash",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Crash", path: "/crash" },
+    ],
+  }),
   components: {
     Bets,
     CrashGame,

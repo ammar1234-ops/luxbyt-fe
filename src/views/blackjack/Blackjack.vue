@@ -1,5 +1,6 @@
 <template>
   <div class="blackjack">
+    <h1 class="sr-only">Blackjack on Luxbyt — Provably-Fair Crypto Blackjack Tables</h1>
     <transition name="slide-fade" mode="out-in">
       <router-view />
     </transition>
@@ -8,12 +9,19 @@
 
 <script>
 import { mapActions } from "vuex";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Blackjack",
-  metaInfo: {
-    title: "Blackjack - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Blackjack — Provably-Fair Crypto Game",
+    description: "Play Blackjack on Luxbyt — classic 21 with provably-fair shuffles, multi-seat tables, and real-skin payouts.",
+    path: "/blackjack",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Blackjack", path: "/blackjack" },
+    ],
+  }),
   methods: {
     ...mapActions(["socketConnectBlackjack", "socketDisconnectBlackjack"]),
   },

@@ -1,7 +1,7 @@
 <template>
   <div class="terms">
     <div class="terms-header">
-      <div class="header-title">TERMS OF SERVICE</div>
+      <h1 class="header-title">TERMS OF SERVICE</h1>
       <div class="header-support">
         Can't find anything related to your problem?
         <a href="https://discord.gg/luxbyt" target="_blank">Contact Support</a>
@@ -461,11 +461,14 @@
 </template>
 
 <script>
+import { seoMeta } from "@/utils/seo";
 export default {
   name: "Terms",
-  metaInfo: {
-    title: "TOS - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Terms of Service",
+    description: "Luxbyt Terms of Service — rules for using the skin marketplace and crypto gaming hub.",
+    path: "/terms",
+  }),
 };
 </script>
 

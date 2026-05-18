@@ -12,12 +12,13 @@ import Banner from "@/views/home/Banner";
 import FeaturedSkins from "@/views/home/FeaturedSkins";
 import Games from "@/views/home/Games";
 import PaymentMethods from "@/views/home/PaymentMethods";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Home",
-  metaInfo: {
-    title: "Luxbyt | Skin Marketplace and Crypto Gaming Hub",
-  },
+  metaInfo: seoMeta({
+    path: "/",
+  }),
   components: {
     Banner,
     FeaturedSkins,

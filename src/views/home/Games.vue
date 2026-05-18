@@ -22,7 +22,7 @@
           :to="game.to"
           class="game-card"
         >
-          <img :src="game.img" :alt="game.name" />
+          <img :src="game.img" :alt="game.name" loading="lazy" />
         </router-link>
       </div>
       <button

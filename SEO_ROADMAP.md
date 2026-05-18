@@ -14,6 +14,34 @@ This document tracks the work needed to make Luxbyt discoverable and shareable. 
 
 > Note: the off-brand social handles in [src/components/footer/Footer.vue](src/components/footer/Footer.vue) were changed to `luxbyt`. **Verify the real handles exist** before deploy.
 
+## Phase 1 — Static essentials (DONE)
+
+- [x] [public/robots.txt](public/robots.txt) — allows public routes, disallows admin/profile/cashier/deposit/withdraw + OAuth/verify redirects, links sitemap.
+- [x] [public/sitemap.xml](public/sitemap.xml) — 27 public URLs with `changefreq` + `priority`.
+- [x] [public/index.html](public/index.html) — `lang="en"`, theme color, canonical, full OG + Twitter Card, JSON-LD `Organization` + `WebSite` with `SearchAction`, `<noscript>` fallback. **Still TODO: create `og-default.png` (1200×630).**
+- [x] [vercel.json](vercel.json) — SPA rewrites, security headers (X-Frame, Referrer-Policy, Permissions-Policy), immutable cache for hashed assets, no-cache for `index.html`.
+
+## Phase 2 — Per-route metadata (DONE)
+
+- [x] Created [src/utils/seo.js](src/utils/seo.js) — single helper builds full meta block (title, description, OG, Twitter, canonical, optional `noindex`, optional `BreadcrumbList` JSON-LD).
+- [x] Migrated all 29 views from minimal `metaInfo: { title }` to `metaInfo: seoMeta({ ... })`. Public views get descriptive titles + descriptions; auth/admin views (`profile/*`, `cashier`, `deposit/*`, `withdraw/*`, `admin/*`, `streammer/*`, `mbattles/*`) get `noindex: true`.
+
+## Phase 4 — Content & on-page (PARTIAL)
+
+- [x] Added `.sr-only` utility to [src/assets/css/global.css](src/assets/css/global.css).
+- [x] Semantic `<h1>` on every public landing view (visible where the page already had a title element; sr-only on game pages where the UI is canvas/control-heavy).
+- [x] `BreadcrumbList` JSON-LD on all public game/landing pages via `breadcrumbs: [...]` option of the helper.
+- [x] `loading="lazy"` + `alt` added on high-impact catalog images: home `PaymentMethods`, `Games`, `FeaturedSkins`, footer `gambleaware`, `UnboxBoxElement`, `BattlesBoxElement`.
+- [ ] **Remaining (large surface, low marginal SEO value):** the rest of the ~290 `<img>` tags in components/admin/modals. Add `loading="lazy"` + `alt` per file as you touch them, rather than in one risky sweep.
+- [ ] Public "Provably Fair" explainer page content (you write; the route + JSON-LD is already wired).
+
+## Phase 5 — Performance (PARTIAL)
+
+- [x] Routes already lazy-loaded in [src/router/index.js](src/router/index.js) (only `Home` eager, by design).
+- [ ] FontAwesome bulk CSS replacement (deferred — risky refactor, separate task).
+- [ ] Self-host fonts / drop unused families (deferred).
+- [ ] Hero image preload (depends on which hero variant goes live).
+
 ---
 
 ## Phase 1 — Static essentials (1 day)

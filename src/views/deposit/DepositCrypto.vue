@@ -20,6 +20,7 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import CashierCryptoDepositItem from "@/components/cashier/CashierCryptoDepositItem";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "DepositCypto",
@@ -31,9 +32,11 @@ export default {
       cryptoElement: null,
     };
   },
-  metaInfo: {
-    title: "Deposit - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Deposit Crypto",
+    path: "/deposit/crypto",
+    noindex: true,
+  }),
   methods: {
     ...mapActions([
       "notificationShow",

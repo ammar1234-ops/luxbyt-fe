@@ -1,7 +1,7 @@
 <template>
   <div class="privacy">
     <div class="privacy-header">
-      <div class="header-title">PRIVACY POLICY</div>
+      <h1 class="header-title">PRIVACY POLICY</h1>
       <div class="header-support">
         Have a privacy question we haven't answered?
         <a href="https://discord.gg/luxbyt" target="_blank">Contact Support</a>
@@ -226,11 +226,14 @@
 </template>
 
 <script>
+import { seoMeta } from "@/utils/seo";
 export default {
   name: "Privacy",
-  metaInfo: {
-    title: "Privacy Policy - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Privacy Policy",
+    description: "How Luxbyt collects, uses, and protects your data on the skin marketplace and crypto gaming hub.",
+    path: "/privacy",
+  }),
 };
 </script>
 

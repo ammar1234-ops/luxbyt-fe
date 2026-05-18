@@ -64,6 +64,7 @@
 <script>
 import CashierRobuxTransaction from "@/components/cashier/CashierRobuxTransaction";
 import CashierCryptoTransaction from "@/components/cashier/CashierCryptoTransaction";
+import { seoMeta } from "@/utils/seo";
 
 export default {
   name: "Withdraw",
@@ -71,9 +72,11 @@ export default {
     CashierRobuxTransaction,
     CashierCryptoTransaction,
   },
-  metaInfo: {
-    title: "Withdraw - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Withdraw",
+    path: "/withdraw",
+    noindex: true,
+  }),
   data() {
     return {
       sidebarToggle: false,

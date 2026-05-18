@@ -1,5 +1,6 @@
 <template>
   <div class="battles">
+    <h1 class="sr-only">Case Battles on Luxbyt — Open CS2 Cases Head-to-Head</h1>
     <transition name="slide-fade" mode="out-in">
       <router-view v-bind:key="$route.fullPath" />
     </transition>
@@ -8,11 +9,18 @@
 
 <script>
 import { mapActions } from "vuex";
+import { seoMeta } from "@/utils/seo";
 export default {
   name: "Battles",
-  metaInfo: {
-    title: "Battles - luxbyt.com",
-  },
+  metaInfo: seoMeta({
+    title: "Case Battles — 1v1, 2v2, Group",
+    description: "Play CS2 Case Battles on Luxbyt. Open cases head-to-head with friends or strangers — provably fair, real-skin payouts.",
+    path: "/battles",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Battles", path: "/battles" },
+    ],
+  }),
   methods: {
     ...mapActions(["socketConnectBattles", "socketDisconnectBattles"]),
   },

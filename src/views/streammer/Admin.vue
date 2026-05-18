@@ -16,12 +16,15 @@
 
 <script>
 import AdminFilterNavbar from '@/components/streammer/AdminFilterNavbar';
+import { seoMeta } from '@/utils/seo';
 
 export default {
     name: 'Admin',
-    metaInfo: {
-        title: 'Manage - luxbyt.com'
-    },
+    metaInfo: seoMeta({
+        title: 'Manage',
+        path: '/manage',
+        noindex: true,
+    }),
     components: {
         AdminFilterNavbar
     }
