@@ -19,6 +19,9 @@
         <button v-on:click="navbarCashierButton()" type="button">
           <i class="fas fa-wallet"></i><span>Cashier</span>
         </button>
+        <button v-on:click="navbarVaultButton()" type="button">
+          <i class="fas fa-vault"></i><span>Vault</span>
+        </button>
         <button v-on:click="navbarClaimButton()" type="button">
           <i class="fas fa-gift"></i><span>Promo</span>
         </button>
@@ -68,7 +71,12 @@ export default {
       this.navbarDropdown = value;
     },
     navbarCashierButton() {
-      this.modalsSetShow("Cashier");
+      this.$router.push("/cashier");
+      if (this.generalChatMobileShow && window.innerWidth <= 1024) this.generalSetChatMobileShow(false);
+      this.navbarSetDropdown(false);
+    },
+    navbarVaultButton() {
+      this.modalsSetShow("Vault");
       if (this.generalChatMobileShow && window.innerWidth <= 1024) this.generalSetChatMobileShow(false);
       this.navbarSetDropdown(false);
     },

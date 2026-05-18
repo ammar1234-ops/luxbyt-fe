@@ -1,6 +1,6 @@
 <template>
     <div class="navbar-cashier">
-        <button v-on:click="modalsSetShow('Cashier')" class="button-cashier">
+        <button v-on:click="$router.push('/cashier')" class="button-cashier">
             <div class="button-inner">
                 <IconCashier />
                 <span>CASHIER</span>

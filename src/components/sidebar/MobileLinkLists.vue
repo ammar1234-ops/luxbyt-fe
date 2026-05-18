@@ -101,7 +101,7 @@ export default {
   methods: {
     ...mapActions(["modalsSetShow", "authLogoutUser"]),
     buttonCashier() {
-      this.modalsSetShow('Cashier');
+      this.$router.push('/cashier');
     },
   },
   computed: {

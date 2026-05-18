@@ -45,6 +45,7 @@ const Privacy = () => import(/* webpackChunkName: "group-misc" */ "../views/Priv
 const Affiliate = () => import(/* webpackChunkName: "group-misc" */ "../views/Affiliate.vue");
 const Rewards = () => import(/* webpackChunkName: "group-misc" */ "../views/Rewards.vue");
 const Marketplace = () => import(/* webpackChunkName: "group-misc" */ "../views/Marketplace.vue");
+const Cashier = () => import(/* webpackChunkName: "group-user" */ "../views/cashier/Cashier");
 const Deposit = () => import(/* webpackChunkName: "group-user" */ "../views/deposit/Deposit");
 const DepositCrypto = () => import(/* webpackChunkName: "group-user" */ "../views/deposit/DepositCrypto");
 const DepositDLS = () => import(/* webpackChunkName: "group-user" */ "../views/deposit/DepositDLS");
@@ -355,6 +356,14 @@ const routes = [
     path: "/marketplace",
     name: "Marketplace",
     component: Marketplace,
+  },
+  {
+    path: "/cashier",
+    name: "Cashier",
+    component: Cashier,
+    meta: {
+      auth: true,
+    },
   },
   {
     path: "/faq",

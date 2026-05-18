@@ -34,7 +34,6 @@ import ModalRemove from '@/components/modals/ModalRemove';
 import ModalMute from '@/components/modals/ModalMute';
 import ModalBan from '@/components/modals/ModalBan';
 import ModalCredit from '@/components/modals/ModalCredit';
-import ModalCashier from '@/components/modals/ModalCashier';
 import ModalProceed from '@/components/modals/ModalProceed';
 import ModalTwoStep from '@/components/modals/ModalTwoStep';
 import ModalVault from '@/components/modals/ModalVault';
@@ -78,7 +77,6 @@ export default {
         ModalBan,
         ModalVault,
         ModalCredit,
-        ModalCashier,
         ModalProceed,
         ModalTwoStep,
         ModalTip,

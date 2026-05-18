@@ -30,7 +30,7 @@
           <img class="gem-icon" src="@/assets/img/gem.png" alt="Gem" />
           <AmountNumber class="balance-amount" v-bind:amount="authUser.user.balance" />
         </div>
-        <button class="cashier-btn" v-on:click="modalsSetShow('Cashier')">CASHIER</button>
+        <button class="cashier-btn" v-on:click="$router.push('/cashier')">CASHIER</button>
       </div>
     </div>
 

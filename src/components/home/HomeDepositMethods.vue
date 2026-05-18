@@ -59,7 +59,7 @@ export default {
         return;
       }
 
-      this.modalsSetShow("Cashier");
+      this.$router.push("/cashier");
     },
   },
   computed: {

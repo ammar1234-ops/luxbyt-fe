@@ -60,12 +60,13 @@ export default {
 <style scoped>
 .deposit-steam {
   width: 100%;
-  padding: 16px 0;
+  padding: 4px 0;
 }
 
 .steam-text {
-  color: #cabfdd;
+  color: #aaa;
   font-size: 14px;
+  line-height: 1.5;
   margin-bottom: 16px;
 }
 
@@ -77,35 +78,57 @@ export default {
 }
 
 .steam-game {
-  padding: 8px 14px;
-  border-radius: 5px;
-  background: #1a2632;
-  color: #cabfdd;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: #0d0d0d;
+  color: #999;
   font-size: 13px;
-  border: 2px solid transparent;
+  font-weight: 600;
+  border: 1px solid #1f1f1f;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.steam-game.active {
-  border-color: #b4ff00;
+.steam-game:hover {
+  border-color: rgba(255, 188, 0, 0.4);
   color: #fff;
+}
+
+.steam-game.active {
+  background: rgba(255, 188, 0, 0.1);
+  border-color: rgba(255, 188, 0, 0.55);
+  color: #ffbc00;
 }
 
 .steam-submit {
   width: 100%;
-  height: 38px;
+  height: 44px;
   margin-top: 12px;
   padding: 0 20px;
-  background: #b4ff00;
-  color: #0a0d12;
-  border-radius: 5px;
+  background: linear-gradient(135deg, #ffbc00, #ff9d00);
+  color: #1a1300;
+  border-radius: 8px;
   font-size: 13px;
-  font-weight: 600;
-  transition: opacity 0.2s ease;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 188, 0, 0.2);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.steam-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 .steam-submit:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
+  filter: grayscale(0.3);
 }
 </style>

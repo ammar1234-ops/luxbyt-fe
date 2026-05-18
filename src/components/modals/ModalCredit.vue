@@ -105,7 +105,7 @@ export default {
         },
         modalBackButton() {
             this.modalsSetShow(null);
-            setTimeout(() => { this.modalsSetShow('Cashier'); }, 200);
+            this.$router.push('/cashier');
         },
         modalAmountButton(amount) {
             this.modalAmount = amount;

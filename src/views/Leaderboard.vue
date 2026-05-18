@@ -53,7 +53,7 @@
         <span class="stats-value">{{ userRacesWon }} Races Won</span>
       </div>
       <div class="stats-divider"></div>
-      <button class="claim-btn" v-on:click="modalsSetShow('Cashier')">
+      <button class="claim-btn" v-on:click="$router.push('/cashier')">
         Claim Rewards <i class="fas fa-check-circle"></i>
       </button>
     </div>
