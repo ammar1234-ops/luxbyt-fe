@@ -10,10 +10,16 @@
           '_' +
           card.suit +
           '.jpg')
-          " alt="blackjack-logo" />
+          " alt="blackjack-logo" class="card-image" />
+        <div class="card-face">
+          <div class="face-rank">{{ card.rank }}</div>
+          <div class="face-suit-small">{{ suitSymbol }}</div>
+          <div class="face-suit-large">{{ suitSymbol }}</div>
+        </div>
       </div>
       <div class="inner-back">
-        <img src="@/assets/img/blackjack/cards/back.webp" alt="blackjack-logo" />
+        <img src="@/assets/img/blackjack/cards/back.webp" alt="blackjack-logo" class="back-image" />
+        <div class="back-pattern"></div>
       </div>
     </div>
   </div>
@@ -23,6 +29,17 @@
 export default {
   name: "BlackjackCard",
   props: ["card"],
+  computed: {
+    suitSymbol() {
+      const map = {
+        heart: "♥",
+        diamond: "♦",
+        club: "♣",
+        spade: "♠",
+      };
+      return map[this.card.suit] || "";
+    },
+  },
 };
 </script>
 
@@ -144,13 +161,18 @@ export default {
   display: none;
 }
 
-.blackjack-card .inner-front img {
+.blackjack-card .inner-front .card-image {
   height: 100%;
   border-radius: 5px;
   transition: opacity 0.3s ease;
 }
 
-.game-completed .blackjack-card .inner-front img {
+.blackjack-card .card-face {
+  display: none;
+}
+
+.game-completed .blackjack-card .inner-front .card-image,
+.game-completed .blackjack-card .card-face {
   opacity: 0.5;
 }
 
@@ -164,9 +186,13 @@ export default {
   filter: drop-shadow(0px 4px 8px #00000026);
 }
 
-.blackjack-game .inner-back img {
+.blackjack-game .inner-back .back-image {
   height: 100%;
   border-radius: 5px;
+}
+
+.blackjack-card .inner-back .back-pattern {
+  display: none;
 }
 
 @keyframes dealcard-dealer {
@@ -183,66 +209,163 @@ export default {
   }
 }
 
-/* ===== Mobile: shrink cards (scaled ~80% of desktop) ===== */
-@media (max-width: 768px) {
+/* ===== Mobile: neon redesign — CSS-drawn faces, no images ===== */
+@container main (max-width: 768px) {
   .blackjack-card {
-    width: 36px;
-    height: 54px;
+    width: var(--bjc-w, 28px);
+    height: var(--bjc-h, 39px);
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-left: 0;
+    transform: rotate(0deg);
+  }
+
+  /* Overlap subsequent cards in a hand */
+  .single-cards .blackjack-card + .blackjack-card,
+  .left-cards .blackjack-card + .blackjack-card,
+  .right-cards .blackjack-card + .blackjack-card,
+  .dealer-cards .blackjack-card + .blackjack-card {
+    margin-left: calc(var(--bjc-w, 28px) * -0.55);
+  }
+
+  /* Slight fan rotation per card */
+  .single-cards .blackjack-card:nth-child(1),
+  .left-cards .blackjack-card:nth-child(1),
+  .right-cards .blackjack-card:nth-child(1),
+  .dealer-cards .blackjack-card:nth-child(1) {
+    transform: rotate(-2deg);
+  }
+  .single-cards .blackjack-card:nth-child(2),
+  .left-cards .blackjack-card:nth-child(2),
+  .right-cards .blackjack-card:nth-child(2),
+  .dealer-cards .blackjack-card:nth-child(2) {
+    transform: rotate(2deg);
+    top: auto;
+    bottom: auto;
+    left: auto;
+  }
+  .single-cards .blackjack-card:nth-child(3),
+  .left-cards .blackjack-card:nth-child(3),
+  .right-cards .blackjack-card:nth-child(3),
+  .dealer-cards .blackjack-card:nth-child(3) {
+    transform: rotate(6deg);
+    top: auto;
+    bottom: auto;
+    left: auto;
+  }
+  .single-cards .blackjack-card:nth-child(4),
+  .left-cards .blackjack-card:nth-child(4),
+  .right-cards .blackjack-card:nth-child(4),
+  .dealer-cards .blackjack-card:nth-child(4) {
+    transform: rotate(10deg);
+    top: auto;
+    bottom: auto;
+    left: auto;
+  }
+  .single-cards .blackjack-card:nth-child(5),
+  .left-cards .blackjack-card:nth-child(5),
+  .right-cards .blackjack-card:nth-child(5),
+  .dealer-cards .blackjack-card:nth-child(5) {
+    transform: rotate(14deg);
+    top: auto;
+    bottom: auto;
+    left: auto;
+  }
+  .single-cards .blackjack-card:nth-child(6),
+  .left-cards .blackjack-card:nth-child(6),
+  .right-cards .blackjack-card:nth-child(6),
+  .dealer-cards .blackjack-card:nth-child(6) {
+    transform: rotate(18deg);
+    top: auto;
+    bottom: auto;
+    left: auto;
   }
 
   .left-cards .blackjack-card,
   .right-cards .blackjack-card {
-    width: 42px;
-    height: 60px;
+    width: var(--bjc-w, 28px);
+    height: var(--bjc-h, 39px);
   }
 
-  .blackjack-card:nth-child(2) {
-    bottom: 12px;
-    left: 16px;
-  }
-  .game-dealer .blackjack-card:nth-child(2) {
-    top: 12px;
-  }
-
-  .blackjack-card:nth-child(3) {
-    bottom: 24px;
-    left: 32px;
-  }
-  .game-dealer .blackjack-card:nth-child(3) {
-    top: 24px;
-  }
-
-  .blackjack-card:nth-child(4) {
-    bottom: 36px;
-    left: 48px;
-  }
-  .game-dealer .blackjack-card:nth-child(4) {
-    top: 36px;
-  }
-
-  .blackjack-card:nth-child(5) {
-    bottom: 48px;
-    left: 64px;
-  }
-  .game-dealer .blackjack-card:nth-child(5) {
-    top: 48px;
-  }
-
-  .blackjack-card:nth-child(6) {
-    bottom: 60px;
-    left: 80px;
-  }
-  .game-dealer .blackjack-card:nth-child(6) {
-    top: 60px;
+  /* Hide image; show CSS face */
+  .blackjack-card .inner-front .card-image {
+    display: none;
   }
 
   .blackjack-card .inner-front {
-    padding: 3px;
-    border-radius: 4px;
+    padding: 3px 4px;
+    border-radius: 5px;
+    background: #f7f3ea;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.3);
+    filter: none;
+    overflow: hidden;
   }
 
+  .blackjack-card .card-face {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .blackjack-card.card-club .card-face,
+  .blackjack-card.card-spade .card-face {
+    color: #1a1a1a;
+  }
+
+  .blackjack-card.card-heart .card-face,
+  .blackjack-card.card-diamond .card-face {
+    color: #c43a3a;
+  }
+
+  .blackjack-card .face-rank {
+    font-size: calc(var(--bjc-w, 28px) * 0.32);
+  }
+
+  .blackjack-card .face-suit-small {
+    font-size: calc(var(--bjc-w, 28px) * 0.30);
+    margin-top: 1px;
+  }
+
+  .blackjack-card .face-suit-large {
+    position: absolute;
+    right: 4px;
+    bottom: 3px;
+    font-size: calc(var(--bjc-w, 28px) * 0.40);
+    opacity: 0.85;
+  }
+
+  /* Card back — neon diagonal stripes */
   .blackjack-card .inner-back {
-    border-radius: 4px;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--card-accent, #22e06a) 53%, transparent);
+    border-radius: 5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5),
+      0 0 8px -2px color-mix(in srgb, var(--card-accent, #22e06a) 33%, transparent);
+    filter: none;
+  }
+
+  .blackjack-card .inner-back .back-image {
+    display: none;
+  }
+
+  .blackjack-card .inner-back .back-pattern {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--card-accent, #22e06a) 20%, transparent) 0,
+      color-mix(in srgb, var(--card-accent, #22e06a) 20%, transparent) 3px,
+      color-mix(in srgb, var(--card-accent, #22e06a) 7%, transparent) 3px,
+      color-mix(in srgb, var(--card-accent, #22e06a) 7%, transparent) 6px
+    );
   }
 }
 </style>

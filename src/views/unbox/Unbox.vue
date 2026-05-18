@@ -60,10 +60,9 @@ export default {
     }
 } */
 
-/* @container main (max-width: 768px) {
+@container main (max-width: 768px) {
     .cases {
-        width: 100%;
-        padding: 0px 10px;
+        padding: 12px 10px 0;
     }
-} */
+}
 </style>

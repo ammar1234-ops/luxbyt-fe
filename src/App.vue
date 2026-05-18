@@ -266,7 +266,12 @@ body .app-page main .slide-fade-enter {
 }
 
 @media only screen and (max-width: 768px) {
+  /* Navbar is 64px tall on mobile (see Navbar.vue), so main starts at 64
+     instead of the desktop 90 — eliminates the dead-zone gap between the
+     navbar and page content. */
   body .app-page main {
+    top: 64px;
+    height: calc(100vh - 64px);
     left: 0;
     right: 0;
   }

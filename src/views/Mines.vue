@@ -72,7 +72,7 @@ export default {
 
 @container main (max-width: 768px) {
   .mines {
-    padding: 0 10px;
+    padding: 12px 10px 0;
   }
 
   .mines .mines-container {

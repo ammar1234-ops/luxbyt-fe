@@ -200,7 +200,7 @@ export default {
 
 @container main (max-width: 768px) {
   .crash {
-    padding: 0 10px;
+    padding: 12px 10px 0;
   }
 
   .crash .container-loading,

@@ -294,6 +294,11 @@ export default {
 }
 
 @container main (max-width: 768px) {
+  /* =====================================================================
+   * NEON REDESIGN — Bet controls slide-down panel
+   * Matches the seat NeonCard aesthetic: dark bg, neon-accent border,
+   * corner glints, JetBrains Mono labels.
+   * ===================================================================== */
   .blackjack-controls-bet {
     position: relative;
     bottom: auto;
@@ -301,40 +306,81 @@ export default {
     right: auto;
     width: 100%;
     margin: 0;
-    padding: 12px 16px 14px;
+    padding: 8px 14px 12px;
     border-radius: 0 0 18px 18px;
-    background: rgba(6, 6, 6, 0.94);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0) 60%), #0b0f0c;
+    border: 1.5px solid var(--card-accent, #22e06a);
+    border-top: none;
     backdrop-filter: blur(14px);
     box-shadow:
       0 18px 40px -10px rgba(0, 0, 0, 0.7),
-      0 0 36px var(--card-accent-soft);
+      0 0 36px color-mix(in srgb, var(--card-accent, #22e06a) 20%, transparent);
     z-index: 1;
     text-shadow: none;
-    font-size: 11px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: var(--text-dim);
-    gap: 6px;
+    color: rgba(255, 255, 255, 0.78);
+    /* Title text node + .bet-timer share one row; bet-container wraps below */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 10px;
+    row-gap: 0;
+  }
+  .blackjack-controls-bet > .bet-container {
+    flex-basis: 100%;
+  }
+
+  .blackjack-controls-bet::before,
+  .blackjack-controls-bet::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--card-accent, #22e06a) 67%, transparent));
+  }
+  .blackjack-controls-bet::before {
+    bottom: -1px;
+    left: -1px;
+    border-bottom: 2px solid var(--card-accent, #22e06a);
+    border-left: 2px solid var(--card-accent, #22e06a);
+    border-bottom-left-radius: 18px;
+  }
+  .blackjack-controls-bet::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid var(--card-accent, #22e06a);
+    border-right: 2px solid var(--card-accent, #22e06a);
+    border-bottom-right-radius: 18px;
   }
 
   .blackjack-controls-bet .bet-timer {
     margin-top: 0;
-    font-size: 11px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.8px;
-    color: var(--text-dim);
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.45);
     text-shadow: none;
+    display: inline-flex;
+    align-items: baseline;
   }
 
   .blackjack-controls-bet .bet-timer span {
     width: auto;
-    min-width: 48px;
-    margin-left: 6px;
+    min-width: 40px;
+    margin-left: 4px;
     justify-content: flex-start;
-    color: var(--primary);
+    color: var(--card-accent, #22e06a);
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 8px var(--card-accent-glow);
+    font-weight: 700;
+    text-shadow: 0 0 12px color-mix(in srgb, var(--card-accent, #22e06a) 53%, transparent);
   }
 
   .blackjack-controls-bet .bet-container {
@@ -342,7 +388,7 @@ export default {
     max-width: 100%;
     height: auto;
     padding: 0;
-    margin-top: 6px;
+    margin-top: 4px;
     border-radius: 0;
     background: transparent;
     box-shadow: none;
@@ -353,9 +399,10 @@ export default {
 
   .blackjack-controls-bet .container-amount {
     height: auto;
-    padding: 6px 4px;
+    padding: 8px 4px;
     gap: 6px;
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid color-mix(in srgb, var(--card-accent, #22e06a) 13%, transparent);
     border-radius: 10px;
   }
 
@@ -377,7 +424,7 @@ export default {
   .blackjack-controls-bet .container-amount button.button-active {
     opacity: 1;
     transform: translateY(-2px);
-    filter: drop-shadow(0 4px 10px var(--card-accent-glow));
+    filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--card-accent, #22e06a) 53%, transparent));
   }
 
   .blackjack-controls-bet .container-buttons {
@@ -386,15 +433,18 @@ export default {
 
   .blackjack-controls-bet .container-buttons button {
     width: calc(33.33% - 4px);
-    height: 34px;
+    height: 36px;
   }
 
   .blackjack-controls-bet .container-buttons button.button-clear .button-inner,
   .blackjack-controls-bet .container-buttons button.button-redo .button-inner,
   .blackjack-controls-bet .container-buttons button.button-max .button-inner {
+    font-family: "JetBrains Mono", monospace;
     font-size: 11px;
-    letter-spacing: 0.6px;
-    box-shadow: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 0 12px -2px color-mix(in srgb, var(--card-accent, #22e06a) 47%, transparent);
+    background: var(--card-accent, #22e06a);
     color: #0a0a0a;
     border-radius: 8px;
   }

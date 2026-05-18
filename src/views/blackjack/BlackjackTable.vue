@@ -159,27 +159,40 @@ export default {
 
 @container main (max-width: 768px) {
   .blackjack-table {
-    padding: 10px 10px 0;
-    min-height: calc(100dvh - 128px);
+    padding: 0;
+    height: calc(100svh - 128px);
+    min-height: 0;
+    max-height: calc(100svh - 128px);
+    background: #06080a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
   .blackjack-table .table-header {
     align-items: center;
-    gap: 6px;
+    gap: 14px;
+    padding: 10px 18px 8px;
+    flex-shrink: 0;
   }
 
   .blackjack-table .header-left {
     width: 100%;
-    gap: 8px;
+    gap: 14px;
   }
 
   .blackjack-table a.link-back svg {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
   }
 
   .blackjack-table .left-info {
-    font-size: 11px;
+    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #fff;
+    text-transform: uppercase;
   }
 }
 </style>

@@ -285,6 +285,9 @@ export default {
 }
 
 @container main (max-width: 768px) {
+  /* =====================================================================
+   * NEON REDESIGN — Action controls slide-down panel
+   * ===================================================================== */
   .blackjack-controls-action {
     position: relative;
     bottom: auto;
@@ -292,39 +295,81 @@ export default {
     right: auto;
     width: 100%;
     margin: 0;
-    padding: 12px 16px 14px;
+    padding: 8px 14px 12px;
     border-radius: 0 0 18px 18px;
-    background: rgba(6, 6, 6, 0.94);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0) 60%), #0b0f0c;
+    border: 1.5px solid var(--card-accent, #22e06a);
+    border-top: none;
     backdrop-filter: blur(14px);
     box-shadow:
       0 18px 40px -10px rgba(0, 0, 0, 0.7),
-      0 0 36px var(--card-accent-soft);
+      0 0 36px color-mix(in srgb, var(--card-accent, #22e06a) 20%, transparent);
     z-index: 1;
     text-shadow: none;
-    font-size: 11px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: var(--text-dim);
+    color: rgba(255, 255, 255, 0.78);
+    /* Title + .action-timer share one row; .action-container wraps below */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 10px;
+    row-gap: 0;
+  }
+  .blackjack-controls-action > .action-container {
+    flex-basis: 100%;
+  }
+
+  .blackjack-controls-action::before,
+  .blackjack-controls-action::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--card-accent, #22e06a) 67%, transparent));
+  }
+  .blackjack-controls-action::before {
+    bottom: -1px;
+    left: -1px;
+    border-bottom: 2px solid var(--card-accent, #22e06a);
+    border-left: 2px solid var(--card-accent, #22e06a);
+    border-bottom-left-radius: 18px;
+  }
+  .blackjack-controls-action::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid var(--card-accent, #22e06a);
+    border-right: 2px solid var(--card-accent, #22e06a);
+    border-bottom-right-radius: 18px;
   }
 
   .blackjack-controls-action .action-timer {
     margin-top: 0;
-    font-size: 11px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.8px;
-    color: var(--text-dim);
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.45);
     text-shadow: none;
+    display: inline-flex;
+    align-items: baseline;
   }
 
   .blackjack-controls-action .action-timer span {
     width: auto;
-    min-width: 48px;
-    margin-left: 6px;
+    min-width: 40px;
+    margin-left: 4px;
     justify-content: flex-start;
-    color: var(--primary);
+    color: var(--card-accent, #22e06a);
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 8px var(--card-accent-glow);
+    font-weight: 700;
+    text-shadow: 0 0 12px color-mix(in srgb, var(--card-accent, #22e06a) 53%, transparent);
   }
 
   .blackjack-controls-action .action-container {
@@ -334,7 +379,7 @@ export default {
     transform: none;
     width: 100%;
     height: auto;
-    margin-top: 8px;
+    margin-top: 4px;
     padding: 0;
     background: transparent;
     box-shadow: none;
@@ -361,22 +406,27 @@ export default {
   .blackjack-controls-action .container-insurance button .button-inner,
   .blackjack-controls-action .container-normal button .button-inner {
     padding: 0 6px;
+    font-family: "JetBrains Mono", monospace;
     font-size: 11px;
-    letter-spacing: 0.4px;
+    font-weight: 700;
+    letter-spacing: 1px;
     background: rgba(13, 13, 13, 0.9);
-    color: var(--text-main);
-    border: 1px solid var(--hairline);
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    color: #fff;
+    border: 1px solid color-mix(in srgb, var(--card-accent, #22e06a) 33%, transparent);
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   }
 
-  .blackjack-controls-action .container-normal button:not(:disabled):hover .button-inner {
-    background: var(--bg-active);
-    border-color: var(--primary);
-    color: var(--primary);
+  .blackjack-controls-action .container-normal button:not(:disabled):hover .button-inner,
+  .blackjack-controls-action .container-normal button:not(:disabled):active .button-inner {
+    background: color-mix(in srgb, var(--card-accent, #22e06a) 13%, rgba(13, 13, 13, 0.9));
+    border-color: var(--card-accent, #22e06a);
+    color: var(--card-accent, #22e06a);
+    box-shadow: 0 0 12px -2px color-mix(in srgb, var(--card-accent, #22e06a) 47%, transparent);
   }
 
   .blackjack-controls-action .container-normal button:disabled .button-inner {
-    color: var(--text-dim);
+    color: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.06);
     opacity: 0.5;
   }
 

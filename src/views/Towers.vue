@@ -72,20 +72,7 @@ export default {
 
 @container main (max-width: 768px) {
   .towers {
-    padding-top: 0;
-  }
-}
-
-@container main (max-width: 530px) {
-  .towers .towers-container {
-    padding-top: 20px;
-    gap: 12px;
-  }
-}
-
-@container main (max-width: 425px) {
-  .towers .towers-container {
-    padding-top: 0;
+    padding-top: 12px;
   }
 }
 </style>
