@@ -176,7 +176,7 @@ export default {
 .profile-settings .settings-element.element-range,
 .profile-settings .settings-element.element-username,
 .profile-settings .settings-element.element-toggle {
-  height: 50px;
+  min-height: 72px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -341,6 +341,7 @@ export default {
 
 .profile-settings .element-input input[type="range"] {
   width: 250px;
+  max-width: 100%;
   height: 6px;
   border-radius: 3px;
   -webkit-appearance: none;
@@ -395,44 +396,80 @@ export default {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 100%;
 }
 
 .profile-settings .element-username-input input {
   width: 150px;
-  height: 100%;
+  height: 44px;
   border-radius: 7px;
-  padding: 0px 20px;
+  padding: 0 12px;
+  font-size: 14px;
   background: #0d0d0d;
   color: white;
-  transition: all 0.3s ease;
+  border: 1px solid #1f1f1f;
+  transition: all 0.2s ease;
+}
+
+.profile-settings .element-username-input input:focus {
+  border-color: rgba(255, 188, 0, 0.5);
 }
 
 .profile-settings .element-username-input button {
-  border-radius: 5px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 7px;
   background: #1a1a1a;
-  color: white;
-  transition: all 0.3s ease;
-  width: 90px;
-  height: 100%;
+  color: #ffbc00;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  border: 1px solid #1f1f1f;
+  transition: all 0.2s ease;
 }
 
-@media only screen and (max-width: 450px) {
+.profile-settings .element-username-input button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffbc00, #ff9d00);
+  color: #1a1300;
+  border-color: transparent;
+}
+
+@container main (max-width: 520px) {
+  .profile-settings .settings-element.element-button,
+  .profile-settings .settings-element.element-range,
+  .profile-settings .settings-element.element-username,
+  .profile-settings .settings-element.element-toggle {
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 6px;
+  }
+
+  .profile-settings .element-input {
+    width: 100%;
+  }
+
+  .profile-settings .element-input input[type="range"] {
+    width: 100%;
+  }
+
+  .profile-settings .element-username-input {
+    width: 100%;
+  }
+
   .profile-settings .element-username-input input {
-    width: 100px;
-    border-radius: 4px;
-    padding: 0px 12px;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
   }
 
   .profile-settings .element-username-input button {
-    border-radius: 4px;
-    width: 70px;
-    font-size: 11px;
+    flex: 0 0 auto;
+    min-width: 96px;
+    padding: 0 18px;
   }
 }
 </style>
