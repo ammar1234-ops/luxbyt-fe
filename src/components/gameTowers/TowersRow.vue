@@ -140,9 +140,10 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #060606;
+  background: var(--bg-elevated);
   border-radius: 12px;
   box-shadow: 0px 3.84px 3.84px 0px #00000040;
+  transition: background 0.2s ease;
 }
 
 .towers-row.row-medium button.row-button {
@@ -156,6 +157,10 @@ export default {
 
 .towers-row.row-active button.row-button {
   opacity: 1;
+}
+
+.towers-row.row-active button.row-button:not(:disabled):hover {
+  background: var(--bg-elevated-hover);
 }
 
 .towers-row.row-revealed button.row-button {

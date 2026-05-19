@@ -464,11 +464,6 @@ export default {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  /* Pin Fairness / Mute to the bottom of the panel. The parent
-     mines-container is `display: flex` with default align-items: stretch,
-     so this panel fills the full 633px height — without margin-top: auto
-     the buttons would sit right after the CTA with ~200px of empty space
-     below them. */
   margin-top: auto;
   padding-top: 16px;
 }

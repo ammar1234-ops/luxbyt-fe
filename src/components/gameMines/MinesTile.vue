@@ -590,7 +590,8 @@ export default {
   justify-content: center;
   align-items: center;
   border-radius: 20%;
-  background: #060606;
+  background: var(--bg-elevated);
+  transition: background 0.2s ease;
 
   cursor: not-allowed;
 }
@@ -600,16 +601,8 @@ export default {
   cursor: pointer;
 }
 
-.mines-tile .inner-back button.button-reveal img {
-  width: 64px;
-  height: 64px;
-  mix-blend-mode: luminosity;
-  transition: all 0.3s ease;
-  opacity: 1;
-}
-
-.mines-tile .inner-back button.button-reveal.button-active:hover img {
-  opacity: 0.1;
+.mines-tile .inner-back button.button-reveal.button-active:hover {
+  background: var(--bg-elevated-hover);
 }
 
 /* ---------- Mobile icon scaling ----------

@@ -89,11 +89,8 @@ export default {
 
 <style scoped>
 .mines-game {
-  width: calc(100% - 380px);
+  width: 633px;
   position: relative;
-  align-content: center;
-  padding-left: 16px;
-  padding-right: 16px;
 }
 
 .mines-game .game-result {
@@ -183,6 +180,7 @@ export default {
   align-items: center;
   border-radius: 18px;
   background: var(--bg-card);
+  border: 1px solid var(--hairline);
 }
 
 .mines-game .inner-tiles {

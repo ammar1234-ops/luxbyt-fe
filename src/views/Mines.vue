@@ -1,11 +1,9 @@
 <template>
   <div class="mines">
     <h1 class="sr-only">Mines — Provably-Fair Crypto Game on Luxbyt</h1>
-    <div class="blur-layer">
-      <div class="mines-container">
-        <MinesGame />
-        <MinesControls />
-      </div>
+    <div class="mines-container">
+      <MinesGame />
+      <MinesControls />
     </div>
 
     <!-- <Bets /> -->
@@ -58,24 +56,9 @@ export default {
 .mines .mines-container {
   width: 100%;
   display: flex;
+  justify-content: center;
+  gap: 35px;
   height: 633px;
-  top: 123px;
-  left: 294px;
-  gap: 0px;
-  border-radius: 15px;
-  opacity: 1;
-  padding-top: 20px;
-  padding-bottom: 20px;
-  backdrop-filter: blur(2px);
-  box-shadow: 0px 4px 4px 0px #00000040;
-}
-
-.mines .blur-layer {
-  /* background-image: url("~@/assets/img/mines/mines-background.webp");
-  background-size: cover;
-  background-position: center; */
-  border-radius: 15px;
-  flex-wrap: wrap;
 }
 
 @container main (max-width: 768px) {
