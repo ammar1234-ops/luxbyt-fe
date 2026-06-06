@@ -4,8 +4,8 @@
             <div class="list-header">
                 <div class="header-username">USERNAME</div>
                 <div class="header-code">CODE</div>
-                <div class="header-earned" v-if="authUser.user.fullrank==='fulladmin'">Reffered</div>
-                <div class="header-earned" v-if="authUser.user.fullrank==='fulladmin'">Deposited</div>
+                <div class="header-earned" v-if="authUser.user.rank==='admin'">Reffered</div>
+                <div class="header-earned" v-if="authUser.user.rank==='admin'">Deposited</div>
                 <div class="header-option">OPTION</div>
             </div>
             <div class="list-content">
@@ -52,7 +52,7 @@
             <div class="affiliates-filters">
 
                 <AdminFilterSearch />
-                <AdminFilterSort v-if="authUser.user.fullrank==='fulladmin'"/>
+                <AdminFilterSort v-if="authUser.user.rank==='admin'"/>
 
             </div>
         </div>

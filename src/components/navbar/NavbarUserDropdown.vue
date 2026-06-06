@@ -29,16 +29,9 @@
           <i class="fas fa-crown"></i><span>Leaderboard</span>
         </router-link>
         <router-link
-          v-if="authUser.user !== null && authUser.user.fullrank === 'fulladmin'"
+          v-if="authUser.user !== null && authUser.user.rank === 'admin'"
           v-on:click.native="navbarSetDropdown(false)"
           to="/admin"
-        >
-          <i class="fas fa-user-shield"></i><span>Admin</span>
-        </router-link>
-        <router-link
-          v-if="authUser.user !== null && authUser.user.rank === 'admin' && authUser.user.fullrank !== 'fulladmin'"
-          v-on:click.native="navbarSetDropdown(false)"
-          to="/admin/users"
         >
           <i class="fas fa-user-shield"></i><span>Admin</span>
         </router-link>

@@ -456,7 +456,8 @@ const routes = [
         name: "AdminRain",
         component: AdminRain,
         meta: {
-          fulladmin: true,
+          auth: true,
+          admin: true,
         },
       },
       {
@@ -464,7 +465,8 @@ const routes = [
         name: "AdminLeaderboard",
         component: AdminLeaderboards,
         meta: {
-          fulladmin: true,
+          auth: true,
+          admin: true,
         },
       },
       {
@@ -472,7 +474,8 @@ const routes = [
         name: "AdminFilter",
         component: AdminFilter,
         meta: {
-          fulladmin: true,
+          auth: true,
+          admin: true,
         },
       },
       {
@@ -480,7 +483,8 @@ const routes = [
         name: "AdminStats",
         component: AdminStats,
         meta: {
-          fulladmin: true,
+          auth: true,
+          admin: true,
         },
       },
       {
@@ -501,7 +505,8 @@ const routes = [
         name: "AdminSettings",
         component: AdminSettings,
         meta: {
-          fulladmin: true,
+          auth: true,
+          admin: true,
         },
       },
       // {

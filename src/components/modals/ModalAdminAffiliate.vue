@@ -34,7 +34,7 @@
                     v-on:click="adminBlockToggle" v-bind:disabled="socketSendLoading !== null"></button>
             </div>
 
-            <div v-if="authUser.user.fullrank === 'fulladmin'" class="setting-row">
+            <div v-if="authUser.user.rank === 'admin'" class="setting-row">
                 <div class="setting-label">Clear Affiliates</div>
                 <button class="setting-btn setting-btn-danger" v-on:click="adminClearButton">Clear</button>
             </div>
@@ -47,7 +47,7 @@
                 </div>
             </div>
 
-            <div v-if="authUser.user.fullrank === 'fulladmin'" class="setting-row setting-row-stack">
+            <div v-if="authUser.user.rank === 'admin'" class="setting-row setting-row-stack">
                 <div class="setting-label">Available Earnings</div>
                 <div class="setting-input setting-input-coin">
                     <img src="@/assets/img/coins.webp" alt="icon" />

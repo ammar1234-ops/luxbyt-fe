@@ -54,7 +54,7 @@
             <div class="users-filters">
 
                 <AdminFilterSearch />
-                <AdminFilterSort v-if="authUser.user.fullrank === 'fulladmin'"/>
+                <AdminFilterSort v-if="authUser.user.rank === 'admin'"/>
 
             </div>
         </div>

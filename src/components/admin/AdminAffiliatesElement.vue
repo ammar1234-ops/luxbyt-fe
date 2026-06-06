@@ -17,7 +17,7 @@
                 {{ affiliate.affiliates.code }}
             </div>
         </div>
-        <div class="element-section section-earned" v-if="authUser.user.fullrank==='fulladmin'">
+        <div class="element-section section-earned" v-if="authUser.user.rank==='admin'">
             <div class="section-title">Reffered</div>
             <div class="section-content">
                 <img src="@/assets/img/coins.webp" alt="icon" />
@@ -26,7 +26,7 @@
                 </div>
             </div>
         </div>
-        <div class="element-section section-earned" v-if="authUser.user.fullrank==='fulladmin'">
+        <div class="element-section section-earned" v-if="authUser.user.rank==='admin'">
             <div class="section-title">Deposited</div>
             <div class="section-content">
                 <img src="@/assets/img/coins.webp" alt="icon" />

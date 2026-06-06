@@ -29,7 +29,7 @@
                 </button>
             </div>
         </div>
-        <div class="settings-element element-number" v-if="authUser.user.fullrank === 'fulladmin'">
+        <div class="settings-element element-number" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">SET State</div>
             <div class="element-input">
                 <input v-model="state" type="text" />
@@ -38,7 +38,7 @@
                 </button>
             </div>
         </div>
-        <div class="settings-element element-number" v-if="authUser.user.fullrank === 'fulladmin'">
+        <div class="settings-element element-number" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">SET Type</div>
             <div class="element-input">
                 <input v-model="type" type="text" />

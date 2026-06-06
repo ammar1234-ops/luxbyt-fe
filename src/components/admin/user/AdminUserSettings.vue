@@ -1,6 +1,6 @@
 <template>
     <div class="admin-user-settings">
-        <div class="settings-element element-toggle" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-toggle" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">RAIN LOCK</div>
             <button v-on:click="adminValueButton('limits.blockRain', !modalsData.user.limits.blockRain)" v-bind:class="{
                 'button-active': modalsData.user.limits.blockRain === true
@@ -24,27 +24,27 @@
                 </button>
             </div>
         </div>
-        <div class="settings-element element-toggle" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-toggle" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">SPONSORSHIP LOCK</div>
             <button v-on:click="adminValueButton('limits.blockSponsor', !modalsData.user.limits.blockSponsor)"
                 v-bind:class="{
                     'button-active': modalsData.user.limits.blockSponsor === true
                 }" v-bind:disabled="socketSendLoading !== null"></button>
         </div>
-        <div class="settings-element element-toggle" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-toggle" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">LEADERBOARD LOCK</div>
             <button v-on:click="adminValueButton('limits.blockLeaderboard', !modalsData.user.limits.blockLeaderboard)"
                 v-bind:class="{
                     'button-active': modalsData.user.limits.blockLeaderboard === true
                 }" v-bind:disabled="socketSendLoading !== null"></button>
         </div>
-        <div class="settings-element element-button" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-button" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">CLEAR LEADERBOARD</div>
             <button v-on:click="adminValueButton('leaderboard.points', 0)">
                 <div class="button-inner">CLEAR</div>
             </button>
         </div>
-        <div class="settings-element element-select" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-select" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">SET RANK</div>
             <div class="element-input">
                 <select v-model="adminRank">
@@ -68,7 +68,7 @@
                 </button>
             </div>
         </div>
-        <div class="settings-element element-number" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-number" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">SET LIMIT</div>
             <div class="element-input">
                 <img src="@/assets/img/coins.webp" alt="icon" />
@@ -78,7 +78,7 @@
                 </button>
             </div>
         </div>
-        <div class="settings-element element-number" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-number" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">SET VAULT</div>
             <div class="element-input">
                 <img src="@/assets/img/coins.webp" alt="icon" />
@@ -89,7 +89,7 @@
                 </button>
             </div>
         </div>
-        <div class="settings-element element-number" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-number" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">SET DEPOSIT</div>
             <div class="element-input">
                 <img src="@/assets/img/coins.webp" alt="icon" />
@@ -100,7 +100,7 @@
                 </button>
             </div>
         </div>
-        <div class="settings-element element-number" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-number" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">SET WITHDRAW</div>
             <div class="element-input">
                 <img src="@/assets/img/coins.webp" alt="icon" />
@@ -111,7 +111,7 @@
                 </button>
             </div>
         </div>
-        <div class="settings-element element-number" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-number" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">SET PAYOUT LIMIT</div>
             <div class="element-input">
                 <img src="@/assets/img/coins.webp" alt="icon" />
@@ -122,13 +122,13 @@
                 </button>
             </div>
         </div>
-        <div class="settings-element element-button" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-button" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">MUTE USER</div>
             <button v-on:click="adminMuteButton()" class="button-red">
                 <div class="button-inner">MUTE</div>
             </button>
         </div>
-        <div class="settings-element element-button" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'">
+        <div class="settings-element element-button" v-if="authUser.user.rank === 'admin'">
             <div class="element-name">BAN USER</div>
             <button v-on:click="adminBanButton()" class="button-red">
                 <div class="button-inner">BAN</div>
