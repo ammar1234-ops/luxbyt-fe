@@ -200,8 +200,8 @@ export default {
     align-items: center;
     padding: 0 20px;
     font-size: 14px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-promo .header-code {
@@ -223,8 +223,8 @@ export default {
     width: 100%;
     margin-top: 20px;
     padding: 20px 0;
-    border-top: 1px solid #252525;
-    border-bottom: 1px solid #252525;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
 }
 
 .admin-promo .content-loading {
@@ -256,7 +256,7 @@ export default {
 
     font-size: 12px;
     font-weight: 600;
-    color: #aaa;
+    color: var(--text-dim);
 }
 
 .admin-promo .content-list.fade-enter-active,
@@ -295,26 +295,26 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #03142245;
+    background: var(--bg-dark);
 }
 
 .admin-promo .list-pagination button:disabled .button-inner {
-    background: #03142245;
+    background: var(--bg-dark);
     box-shadow: inset 0px 2px 4px #00000059;
 }
 
 .admin-promo .list-pagination button .button-inner svg {
-    fill: #ffbc00;
+    fill: var(--primary);
 }
 
 .admin-promo .list-pagination button:disabled .button-inner svg {
-    fill: #5f6779;
+    fill: var(--text-dim);
 }
 
 .admin-promo .pagination-info {
     font-size: 12px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-promo .promo-filters {
@@ -352,9 +352,9 @@ export default {
     border-radius: 5px;
     font-size: 16px;
     font-weight: 600;
-    color: #ffffff;
-    background: #0d0d0d;
-    border: 1px dashed #282e3a;
+    color: var(--text-main);
+    background: var(--bg-dark);
+    border: 1px dashed var(--hairline);
 }
 
 .admin-promo .generate-input.input-reward input {
@@ -362,7 +362,7 @@ export default {
 }
 
 .admin-promo .generate-input input::placeholder {
-    color: #5f6779;
+    color: var(--text-dim);
 }
 
 .admin-promo .filters-generate button.button-generate {
@@ -371,10 +371,10 @@ export default {
     margin-top: 12px;
     border-radius: 5px;
     font-size: 16px;
-  
-    color: #ffffff;
-    background: #00c74d;
-    box-shadow: 0 2px 0 0 #00732c;
+
+    color: var(--text-main);
+    background: var(--win);
+    box-shadow: 0 2px 0 0 var(--win);
 }
 
 .admin-promo .filter-generate button.button-generate .button-loading.fade-leave-active {
@@ -387,8 +387,8 @@ export default {
 
 .admin-promo .filter-generate button.button-generate .button-content {
     font-size: 16px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-promo .filter-generate button.button-generate .button-content.fade-enter-active {

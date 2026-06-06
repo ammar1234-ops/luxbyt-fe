@@ -65,13 +65,13 @@ export default {
     border-radius: 5px;
     font-size: 16px;
     font-weight: 600;
-    color: #ffffff;
-    background: #0d0d0d;
-    border: 1px dashed #333;
+    color: var(--text-main);
+    background: var(--bg-dark);
+    border: 1px dashed var(--hairline);
 }
 
 .admin-item-element input::placeholder {
-    color: #767c8b;
+    color: var(--text-dim);
 }
 
 .admin-item-element .element-info {
@@ -81,10 +81,10 @@ export default {
     padding: 5px;
     border-radius: 5px;
     font-size: 14px;
-  
-    color: #999;
-    background: #0d0d0d;
-    border: 1px dashed #333;
+
+    color: var(--text-dim);
+    background: var(--bg-dark);
+    border: 1px dashed var(--hairline);
 }
 
 .admin-item-element .element-info img {
@@ -113,13 +113,13 @@ export default {
 .admin-item-element .amount-value {
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-item-element .amount-value span {
     font-size: 14px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-item-element button.button-remove {
@@ -130,10 +130,10 @@ export default {
     align-items: center;
     margin-top: 5px;
     border-radius: 5px;
-    background: #f24034;
+    background: var(--loss);
 }
 
 .admin-item-element button.button-remove svg {
-    fill: #ffffff;
+    fill: var(--text-main);
 }
 </style>

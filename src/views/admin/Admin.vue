@@ -41,7 +41,7 @@ export default {
     width: 100%;
     padding: 30px;
     border-radius: 15px;
-    background: #141414;
+    background: var(--bg-card);
 }
 
 .admin .container-header {
@@ -53,13 +53,13 @@ export default {
 
 .admin .container-header a.header-title {
     font-size: 32px;
-    color: #ffbc00;
+    color: var(--primary);
 }
 
 .admin .container-content {
     width: 100%;
     margin-top: 30px;
-    border-top: 1px solid #0d1416;
+    border-top: 1px solid var(--bg-dark);
 }
 
 .admin .container-content .slide-fade-enter-active {

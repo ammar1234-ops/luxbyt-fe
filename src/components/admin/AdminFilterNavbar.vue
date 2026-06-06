@@ -25,7 +25,7 @@
           v-on:click.native="adminToggleDropdown()">Rain</router-link>
         <router-link to="/admin/leaderboard" v-if="authUser.user.rank === 'admin'"
           v-on:click.native="adminToggleDropdown()">Leaderboard</router-link>
-        <router-link to="/admin/transactions" v-if="authUser.user.fullrank.toLowerCase().trim() === 'fulladmin'"
+        <router-link to="/admin/transactions" v-if="authUser.user.rank === 'admin'"
           v-on:click.native="adminToggleDropdown()">Transaction History</router-link>
         <router-link to="/admin/settings" v-if="authUser.user.rank === 'admin'"
           v-on:click.native="adminToggleDropdown()">Settings</router-link>
@@ -86,12 +86,12 @@ export default {
   align-items: center;
   padding: 0 20px;
   border-radius: 8px;
-  background: #0d0d0d;
-  border: 1px solid #185e49;
+  background: var(--bg-dark);
+  border: 1px solid var(--hairline);
 }
 
 .admin-filter-navbar button.button-toggle svg {
-  fill: #626c7e;
+  fill: var(--text-dim);
   transition: all 0.3s ease;
 }
 
@@ -102,7 +102,7 @@ export default {
 .admin-filter-navbar button.button-toggle .button-value {
   font-size: 16px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .admin-filter-navbar .navbar-menu {
@@ -122,9 +122,9 @@ export default {
 .admin-filter-navbar .menu-inner {
   width: 100%;
   padding: 3px;
-  background: #0d0d0d;
+  background: var(--bg-dark);
   border-radius: 8px;
-  border: 1px solid #185e49;
+  border: 1px solid var(--hairline);
 }
 
 .admin-filter-navbar .menu-inner a {
@@ -136,12 +136,12 @@ export default {
   border-radius: 5px;
   font-size: 14px;
   font-weight: 600;
-  color: #fff;
+  color: var(--text-main);
   transition: 0.3s ease;
 }
 
 .admin-filter-navbar .menu-inner a:hover {
-  background: #13425826;
+  background: var(--bg-active);
 }
 
 @media only screen and (max-width: 650px) {

@@ -180,8 +180,8 @@ export default {
     align-items: center;
     padding: 0 20px;
     font-size: 14px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-cashier .header-user {
@@ -207,8 +207,8 @@ export default {
     width: 100%;
     margin-top: 20px;
     padding: 20px 0;
-    border-top: 1px solid #252525;
-    border-bottom: 1px solid #252525;
+    border-top: 1px solid var(--bg-card);
+    border-bottom: 1px solid var(--bg-card);
 }
 
 .admin-cashier .content-loading {
@@ -240,7 +240,7 @@ export default {
 
     font-size: 12px;
     font-weight: 600;
-    color: #aaa;
+    color: var(--text-dim);
 }
 
 .admin-cashier .content-list.fade-enter-active,
@@ -279,26 +279,26 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #03142245;
+    background: var(--bg-dark);
 }
 
 .admin-cashier .list-pagination button:disabled .button-inner {
-    background: #03142245;
+    background: var(--bg-dark);
     box-shadow: inset 0px 2px 4px #00000059;
 }
 
 .admin-cashier .list-pagination button .button-inner svg {
-    fill: #ffbc00;
+    fill: var(--primary);
 }
 
 .admin-cashier .list-pagination button:disabled .button-inner svg {
-    fill: #5f6779;
+    fill: var(--text-dim);
 }
 
 .admin-cashier .pagination-info {
     font-size: 12px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-cashier .cashier-filters {
@@ -323,9 +323,9 @@ export default {
     border-radius: 5px;
     font-size: 16px;
     font-weight: 600;
-    color: #ffffff;
-    background: #0d0d0d;
-    border: 1px dashed #333;
+    color: var(--text-main);
+    background: var(--bg-dark);
+    border: 1px dashed var(--hairline);
 }
 
 .admin-cashier .filters-generate input {
@@ -339,7 +339,7 @@ export default {
 }
 
 .admin-cashier .filters-generate input::placeholder {
-    color: #5f6779;
+    color: var(--text-dim);
 }
 
 .admin-cashier .filters-generate button {
@@ -348,16 +348,16 @@ export default {
     margin-top: 12px;
     border-radius: 5px;
     font-size: 16px;
-  
-    color: #ffffff;
-    background: #00c74d;
+
+    color: var(--text-main);
+    background: var(--win);
 }
 
 .admin-cashier .filters-stats {
     width: 300px;
     margin-top: 25px;
     padding-top: 25px;
-    border-top: 1px dashed #252525;
+    border-top: 1px dashed var(--bg-card);
 }
 
 .admin-cashier .stats-deposit,
@@ -369,23 +369,23 @@ export default {
     justify-content: center;
     align-items: center;
     border-radius: 15px;
-    border: 1px dashed #252525;
+    border: 1px dashed var(--bg-card);
 }
 
 .admin-cashier .stats-deposit {
-    background: radial-gradient(60% 55% at 50% 100%, #01F6B933 0%, #01F7B900 100%);
+    background: radial-gradient(60% 55% at 50% 100%, rgba(46,213,115,.2) 0%, rgba(46,213,115,0) 100%);
 }
 
 .admin-cashier .stats-withdraw {
     margin-top: 15px;
-    background: radial-gradient(80% 70% at 50% 100%, #F5504633 0%, #F5504600 100%);
+    background: radial-gradient(80% 70% at 50% 100%, rgba(255,71,87,.2) 0%, rgba(255,71,87,0) 100%);
 }
 
 .admin-cashier .deposit-title,
 .admin-cashier .withdraw-title {
     font-size: 16px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-cashier .deposit-amount,
@@ -405,8 +405,8 @@ export default {
 .admin-cashier .deposit-amount span,
 .admin-cashier .withdraw-amount span {
     font-size: 32px;
-  
-    color: #f55046;
+
+    color: var(--loss);
 }
 
 @media only screen and (max-width: 1250px) {

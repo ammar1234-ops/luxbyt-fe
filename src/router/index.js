@@ -492,7 +492,8 @@ const routes = [
         name: "AdminTransactions",
         component: AdminCryptoTransactions,
         meta: {
-          fulladmin: true,
+          auth: true,
+          admin: true,
         },
       },
       // Legacy path — keeps existing bookmarks working.

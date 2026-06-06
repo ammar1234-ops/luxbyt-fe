@@ -86,7 +86,7 @@ export default {
 }
 
 .admin-boxes-element:nth-child(even) {
-    background: #0d0d0d7a;
+    background: var(--glass-bg);
 }
 
 .admin-boxes-element .element-section {
@@ -111,7 +111,7 @@ export default {
     display: none;
     font-size: 13px;
     font-weight: 600;
-    color: #8bacc8;
+    color: var(--text-dim);
 }
 
 .admin-boxes-element .section-content {
@@ -122,7 +122,7 @@ export default {
 .admin-boxes-element .element-section.section-name .section-content {
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-boxes-element .element-section.section-name .section-content img {
@@ -140,13 +140,13 @@ export default {
 .admin-boxes-element .element-section.section-amount .content-value {
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-boxes-element .element-section.section-amount .content-value span {
     font-size: 14px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-boxes-element .element-section.section-state .section-content {
@@ -156,11 +156,11 @@ export default {
 }
 
 .admin-boxes-element .element-section.section-state.state-active .section-content {
-    color: #ffbc00;
+    color: var(--primary);
 }
 
 .admin-boxes-element .element-section.section-state.state-paused .section-content {
-    color: #d15e5e;
+    color: var(--loss);
 }
 
 .admin-boxes-element .element-section.section-option .section-content {
@@ -172,22 +172,22 @@ export default {
     align-items: center;
     font-size: 14px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
     transition: color 0.3s ease;
 }
 
 .admin-boxes-element .element-section.section-option .section-content button:hover {
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .admin-boxes-element .element-section.section-option .section-content button svg {
     margin-right: 8px;
-    fill: #bbbfd0;
+    fill: var(--text-dim);
     transition: fill 0.3s ease;
 }
 
 .admin-boxes-element .element-section.section-option .section-content button:hover svg {
-    fill: #ffffff;
+    fill: var(--text-main);
 }
 
 @media only screen and (max-width: 1250px) {

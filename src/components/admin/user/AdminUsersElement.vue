@@ -126,7 +126,7 @@ export default {
 }
 
 .admin-users-element:nth-child(odd) {
-    background: #0d0d0d7a;
+    background: var(--glass-bg);
 }
 
 .admin-users-element .element-user {
@@ -156,7 +156,7 @@ export default {
     display: none;
     font-size: 13px;
     font-weight: 600;
-    color: #8bacc8;
+    color: var(--text-dim);
 }
 
 .admin-users-element .user-content {
@@ -171,7 +171,7 @@ export default {
     justify-content: center;
     align-items: flex-end;
     border-radius: 50%;
-    border: 1px solid #9e9e9e;
+    border: 1px solid var(--hairline);
     overflow: hidden;
 }
 
@@ -184,32 +184,32 @@ export default {
     margin-left: 10px;
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-users-element .content-rank {
     margin-left: 17px;
     font-size: 12px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-users-element .content-rank.rank-partner {
-    color: #d6b233;
+    color: var(--primary);
 }
 
 .admin-users-element .content-rank.rank-mod {
-    color: #ffb703;
+    color: var(--secondary);
 }
 
 .admin-users-element .content-rank.rank-admin {
-    color: #00c74d;
+    color: var(--win);
 }
 
 .admin-users-element .rbxid-content {
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-users-element .balance-content {
@@ -226,13 +226,13 @@ export default {
 .admin-users-element .content-value {
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-users-element .content-value span {
     font-size: 14px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-users-element .option-content {
@@ -245,22 +245,22 @@ export default {
     align-items: center;
     font-size: 14px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
     transition: color 0.3s ease;
 }
 
 .admin-users-element .option-content button:hover {
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .admin-users-element .option-content button svg {
     margin-right: 8px;
-    fill: #bbbfd0;
+    fill: var(--text-dim);
     transition: fill 0.3s ease;
 }
 
 .admin-users-element .option-content button:hover svg {
-    fill: #ffffff;
+    fill: var(--text-main);
 }
 
 @media only screen and (max-width: 1250px) {

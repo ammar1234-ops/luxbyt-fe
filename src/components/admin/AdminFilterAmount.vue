@@ -72,11 +72,11 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 5px;
-    background: #212732;
+    background: var(--bg-card);
 }
 
 .admin-filter-amount button.button-toggle svg {
-    fill: #5f6779;
+    fill: var(--text-dim);
     transition: all 0.3s ease;
 }
 
@@ -87,7 +87,7 @@ export default {
 .admin-filter-amount button.button-toggle .button-value {
     font-size: 16px;
     font-weight: 600;
-    color: #5f6779;
+    color: var(--text-dim);
 }
 
 /* .admin-filter-amount button.button-toggle .button-value span {
@@ -112,7 +112,7 @@ export default {
     width: 100%;
     padding: 3px;
     border-radius: 5px;
-    background: #212732;
+    background: var(--bg-card);
 }
 
 .admin-filter-amount .menu-inner button {
@@ -124,11 +124,11 @@ export default {
     border-radius: 5px;
     font-size: 14px;
     font-weight: 600;
-    color: #5f6779;
+    color: var(--text-dim);
     transition: 0.3s ease;
 }
 
 .admin-filter-amount .menu-inner button:hover {
-    background: #13425826;
+    background: var(--bg-active);
 }
 </style>

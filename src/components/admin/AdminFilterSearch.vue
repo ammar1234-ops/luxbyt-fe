@@ -84,8 +84,8 @@ export default {
     height: 47px;
     position: relative;
     border-radius: 8px;
-    background: #0d0d0d;
-    border: 1px solid #185e49;
+    background: var(--bg-dark);
+    border: 1px solid var(--hairline);
     margin-top: 12px;
 }
 
@@ -94,7 +94,7 @@ export default {
     top: 50%;
     left: 15px;
     transform: translate(0, -50%);
-    fill: #5f6779;
+    fill: var(--text-dim);
 }
 
 .admin-filter-search input {
@@ -103,11 +103,11 @@ export default {
     padding: 0 20px 0 40px;
     font-size: 16px;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--text-main);
     background-color: transparent;
 }
 
 .admin-filter-search input::placeholder {
-    color: #5f6779;
+    color: var(--text-dim);
 }
 </style>

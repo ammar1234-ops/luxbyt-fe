@@ -188,7 +188,7 @@ export default {
   justify-content: center;
   align-items: flex-end;
   border-radius: 50%;
-  border: 1px solid #9e9e9e;
+  border: 1px solid var(--hairline);
   overflow: hidden;
   margin-right: 20px;
 }
@@ -204,7 +204,7 @@ export default {
 
 .profile-transactions-element:nth-child(odd) {
   border-radius: 8px;
-  background: #0d0d0d7a;
+  background: var(--glass-bg);
 }
 
 .profile-element-element .element-section {
@@ -230,7 +230,7 @@ export default {
   display: none;
   font-size: 12px;
 
-  color: #767c8b;
+  color: var(--text-dim);
 }
 
 .profile-transactions-element .section-content {
@@ -241,7 +241,7 @@ export default {
 .profile-transactions-element .element-section.section-date .section-content,
 .profile-transactions-element .element-section.section-type .section-content {
   font-size: 15px;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .profile-transactions-element .element-section.section-amount .section-content img {
@@ -251,7 +251,7 @@ export default {
 
 .profile-transactions-element .amount-value {
   font-size: 12px;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .profile-transactions-element .amount-value span {
@@ -277,21 +277,21 @@ export default {
   margin-left: 5px;
   font-size: 12px;
 
-  color: #bbb;
+  color: var(--text-dim);
 }
 
 .profile-transactions-element .content-crypto {
   width: 100%;
   display: flex;
   align-items: center;
-  color: #bbb;
+  color: var(--text-dim);
 }
 
 .profile-transactions-element a.link-explorer {
   display: block;
   font-size: 15px;
 
-  color: #fd3b31;
+  color: var(--loss);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

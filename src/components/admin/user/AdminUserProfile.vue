@@ -145,7 +145,7 @@ export default {
     justify-content: center;
     align-items: flex-end;
     border-radius: 50%;
-    border: 2px solid #9e9e9e;
+    border: 2px solid var(--hairline);
     overflow: hidden;
 }
 
@@ -170,15 +170,15 @@ export default {
 }
 
 .admin-user-profile .profile-avatar.avatar-partner {
-    border: 2px solid #eca822;
+    border: 2px solid var(--primary);
 }
 
 .admin-user-profile .profile-avatar.avatar-mod {
-    border: 2px solid #ffb703;
+    border: 2px solid var(--secondary);
 }
 
 .admin-user-profile .profile-avatar.avatar-admin {
-    border: 2px solid #00c74d;
+    border: 2px solid var(--win);
 }
 
 .admin-user-profile .profile-avatar .avatar-image {
@@ -191,8 +191,8 @@ export default {
     align-items: center;
     margin-top: 18px;
     font-size: 22px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-user-profile .username-level {
@@ -221,14 +221,14 @@ export default {
     margin-top: 5px;
     font-size: 14px;
     font-weight: 400;
-    color: #767c8b;
+    color: var(--text-dim);
 }
 
 .admin-user-profile .profile-id {
     margin-top: 5px;
     font-size: 14px;
     font-weight: 400;
-    color: #db7d48;
+    color: var(--secondary);
 }
 
 .admin-user-profile .profile-actions {
@@ -250,9 +250,9 @@ export default {
     justify-content: center;
     align-items: center;
     font-size: 14px;
-  
-    color: #bbbfd0;
-    background-color: #191e27;
+
+    color: var(--text-dim);
+    background-color: var(--bg-card);
 }
 
 .admin-user-profile .profile-stats {
@@ -267,9 +267,9 @@ export default {
     width: calc(50% - 17px);
     height: 54px;
     position: relative;
-    color: #fff;
-    background: #191e27;
-    border: 1px solid #262c3a;
+    color: var(--text-main);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
     border-radius: 8px;
 }
 
@@ -293,8 +293,8 @@ export default {
     padding: 0 16px;
     font-size: 12px;
     font-weight: 600;
-    color: #767c8b;
-    background: #0d0d0d7a;
+    color: var(--text-dim);
+    background: var(--glass-bg);
     z-index: 1;
 }
 
@@ -312,13 +312,13 @@ export default {
 .admin-user-profile .amount-value {
     font-size: 14px;
     font-weight: 600;
-    color: #c1c1c1;
+    color: var(--text-dim);
 }
 
 .admin-user-profile .amount-value span {
     font-size: 18px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 @media only screen and (max-width: 650px) {

@@ -47,11 +47,11 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 5px;
-    background: #0d0d0d;
+    background: var(--bg-dark);
 }
 
 .admin-filter-element:nth-child(even) {
-    background: #1d222c;
+    background: var(--bg-card);
 }
 
 .admin-filter-element .element-section {
@@ -72,7 +72,7 @@ export default {
     display: none;
     font-size: 13px;
     font-weight: 600;
-    color: #8bacc8;
+    color: var(--text-dim);
 }
 
 .admin-filter-element .section-content {
@@ -83,7 +83,7 @@ export default {
 .admin-filter-element .element-section.section-phrase .section-content {
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-filter-element .element-section.section-option .section-content {
@@ -95,22 +95,22 @@ export default {
     align-items: center;
     font-size: 14px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
     transition: all 0.3s ease;
 }
 
 .admin-filter-element .element-section.section-option .section-content button:hover {
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .admin-filter-element .element-section.section-option .section-content button svg {
     margin-right: 8px;
-    fill: #bbbfd0;
+    fill: var(--text-dim);
     transition: fill 0.3s ease;
 }
 
 .admin-filter-element .element-section.section-option .section-content button:hover svg {
-    fill: #ffffff;
+    fill: var(--text-main);
 }
 
 @media only screen and (max-width: 1250px) {

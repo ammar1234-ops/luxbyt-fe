@@ -90,7 +90,7 @@ export default {
 }
 
 .admin-affiliates-element:nth-child(even) {
-    background: #0d0d0d7a;
+    background: var(--glass-bg);
 }
 
 .admin-affiliates-element .element-section {
@@ -115,7 +115,7 @@ export default {
     display: none;
     font-size: 13px;
     font-weight: 600;
-    color: #8bacc8;
+    color: var(--text-dim);
 }
 
 .admin-affiliates-element .section-content {
@@ -126,7 +126,7 @@ export default {
 .admin-affiliates-element .element-section.section-code .section-content {
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-affiliates-element .element-section.section-option .section-content {
@@ -140,7 +140,7 @@ export default {
     justify-content: center;
     align-items: flex-end;
     border-radius: 50%;
-    border: 1px solid #9e9e9e;
+    border: 1px solid var(--hairline);
     overflow: hidden;
 }
 
@@ -153,14 +153,14 @@ export default {
     margin-left: 10px;
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-affiliates-element .element-section.section-user .content-rank {
     margin-left: 12px;
     font-size: 12px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-affiliates-element .element-section.section-user .content-rank.rank-partner {
@@ -187,13 +187,13 @@ export default {
 .admin-affiliates-element .element-section.section-earned .content-value {
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-affiliates-element .element-section.section-earned .content-value span {
     font-size: 14px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-affiliates-element .element-section.section-option .section-content button {
@@ -201,22 +201,22 @@ export default {
     align-items: center;
     font-size: 14px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
     transition: color 0.3s ease;
 }
 
 .admin-affiliates-element .element-section.section-option .section-content button:hover {
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .admin-affiliates-element .element-section.section-option .section-content button svg {
     margin-right: 8px;
-    fill: #bbbfd0;
+    fill: var(--text-dim);
     transition: fill 0.3s ease;
 }
 
 .admin-affiliates-element .element-section.section-option .section-content button:hover svg {
-    fill: #ffffff;
+    fill: var(--text-main);
 }
 
 @media only screen and (max-width: 1250px) {

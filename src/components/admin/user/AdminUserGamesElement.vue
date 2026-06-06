@@ -95,7 +95,7 @@ export default {
 }
 
 .admin-user-games-element:nth-child(odd) {
-    background-color: #0d0d0d7a;
+    background-color: var(--glass-bg);
 }
 
 .admin-user-games-element .element-section {
@@ -123,7 +123,7 @@ export default {
     display: none;
     font-size: 13px;
     font-weight: 600;
-    color: #8bacc8;
+    color: var(--text-dim);
 }
 
 .admin-user-games-element .section-content {
@@ -136,7 +136,7 @@ export default {
 .admin-user-games-element .element-section.section-id .section-content {
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-user-games-element .element-section.section-amount .section-content {
@@ -152,7 +152,7 @@ export default {
 .admin-user-games-element .element-section.section-amount .content-value {
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-user-games-element .element-section.section-amount .content-value span {
@@ -161,7 +161,7 @@ export default {
 }
 
 .admin-user-games-element .element-section.section-amount .content-value.value-positive span {
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 @media only screen and (max-width: 725px) {

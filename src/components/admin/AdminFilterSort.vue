@@ -96,12 +96,12 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 8px;
-    background: #0d0d0d;
-    border: 1px solid #185e49;
+    background: var(--bg-dark);
+    border: 1px solid var(--hairline);
 }
 
 .admin-filter-sort button.button-toggle svg {
-    fill: #5f6779;
+    fill: var(--text-dim);
     transition: all 0.3s ease;
 }
 
@@ -112,11 +112,11 @@ export default {
 .admin-filter-sort button.button-toggle .button-value {
     font-size: 16px;
     font-weight: 600;
-    color: #5f6779;
+    color: var(--text-dim);
 }
 
 .admin-filter-sort button.button-toggle .button-value span {
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .admin-filter-sort .sort-menu {
@@ -137,9 +137,9 @@ export default {
     width: 100%;
     padding: 3px;
     border-radius: 5px;
-    background: #0d0d0d;
+    background: var(--bg-dark);
     border-radius: 8px;
-    border: 1px solid #185e49;
+    border: 1px solid var(--hairline);
 }
 
 .admin-filter-sort .menu-inner button {
@@ -151,11 +151,11 @@ export default {
     border-radius: 5px;
     font-size: 14px;
     font-weight: 600;
-    color: #ddd;
+    color: var(--text-dim);
     transition: 0.3s ease;
 }
 
 .admin-filter-sort .menu-inner button:hover {
-    background: #13425826;
+    background: var(--bg-active);
 }
 </style>

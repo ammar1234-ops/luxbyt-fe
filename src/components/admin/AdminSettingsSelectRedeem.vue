@@ -73,15 +73,15 @@ export default {
     margin-top: 10px;
     padding: 0 10px;
     border-radius: 5px;
-    background-color: #252b36;
+    background-color: var(--bg-card);
 }
 
 .admin-settings-select .select-name {
     display: flex;
     align-items: center;
     font-size: 14px;
-  
-    color: #7c808d;
+
+    color: var(--text-dim);
 }
 
 .admin-settings-select select {
@@ -91,7 +91,7 @@ export default {
     border-radius: 5px;
     font-size: 12px;
     font-weight: 600;
-    color: #8a8e99;
-    background: #2c333f;
+    color: var(--text-dim);
+    background: var(--bg-modal);
 }
 </style>

@@ -96,11 +96,11 @@
         align-items: center;
         padding: 0 20px;
         border-radius: 5px;
-        background: #13425840;
+        background: var(--bg-active);
     }
-  
+
     .admin-filter-select button.button-toggle svg {
-        fill: #49687d;
+        fill: var(--text-dim);
         transition: all 0.3s ease;
     }
   
@@ -111,11 +111,11 @@
     .admin-filter-select button.button-toggle .button-value {
         font-size: 16px;
         font-weight: 600;
-        color: #49687d;
+        color: var(--text-dim);
     }
-  
+
     .admin-filter-select button.button-toggle .button-value span {
-        color: #ffffff;
+        color: var(--text-main);
     }
   
     .admin-filter-select .select-menu {
@@ -136,7 +136,7 @@
         width: 100%;
         padding: 3px;
         border-radius: 5px;
-        background: #022038;
+        background: var(--bg-card);
     }
   
     .admin-filter-select .menu-inner button {
@@ -148,11 +148,11 @@
         border-radius: 5px;
         font-size: 14px;
         font-weight: 600;
-        color: #8bacc8;
+        color: var(--text-dim);
         transition: 0.3s ease;
     }
-  
+
     .admin-filter-select .menu-inner button:hover {
-        background: #13425826;
+        background: var(--bg-active);
     }
   </style>

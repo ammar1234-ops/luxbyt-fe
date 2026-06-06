@@ -63,7 +63,7 @@
         align-items: center;
         padding: 0 20px;
         border-radius: 5px;
-        background: #0d0d0d;
+        background: var(--bg-dark);
     }
 
     .admin-leaderboard-element .element-section {
@@ -88,7 +88,7 @@
         display: none;
         font-size: 13px;
         font-weight: 600;
-        color: #8bacc8;
+        color: var(--text-dim);
     }
 
     .admin-leaderboard-element .section-content {
@@ -101,7 +101,7 @@
     .admin-leaderboard-element .element-section.section-state .section-content {
         font-size: 14px;
         font-weight: 400;
-        color: #bbbfd0;
+        color: var(--text-dim);
     }
 
     .admin-leaderboard-element .element-section.section-option .section-content {
@@ -109,19 +109,19 @@
     }
 
     .admin-leaderboard-element .element-section.section-state.state-created .section-content {
-        color: #db7d48;
+        color: var(--secondary);
     }
 
     .admin-leaderboard-element .element-section.section-state.state-running .section-content {
-        color: #fca311;
+        color: var(--primary);
     }
 
     .admin-leaderboard-element .element-section.section-state.state-completed .section-content {
-        color: #ffbc00;
+        color: var(--primary);
     }
 
     .admin-leaderboard-element .element-section.section-state.state-canceled .section-content {
-        color: #d15e5e;
+        color: var(--loss);
     }
 
     .admin-leaderboard-element .element-section.section-option .section-content button {
@@ -130,7 +130,7 @@
         margin-right: 15px;
         font-size: 14px;
         font-weight: 600;
-        color: #bbbfd0;
+        color: var(--text-dim);
         transition: color 0.3s ease;
     }
 
@@ -139,17 +139,17 @@
     }
 
     .admin-leaderboard-element .element-section.section-option .section-content button:hover {
-        color: #ffffff;
+        color: var(--text-main);
     }
 
     .admin-leaderboard-element .element-section.section-option .section-content button svg {
         margin-right: 8px;
-        fill: #bbbfd0;
+        fill: var(--text-dim);
         transition: fill 0.3s ease;
     }
 
     .admin-leaderboard-element .element-section.section-option .section-content button:hover svg {
-        fill: #ffffff;
+        fill: var(--text-main);
     }
 
     @media only screen and (max-width: 1250px) {

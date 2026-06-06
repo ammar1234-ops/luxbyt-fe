@@ -106,42 +106,42 @@ export default {
     display: flex;
     align-items: center;
     padding: 0 30px 20px 20px;
-    border-bottom: 1px solid #252931;
+    border-bottom: 1px solid var(--hairline);
 }
 
 .admin-user-games .head-date {
     width: 30%;
     font-size: 14px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 .admin-user-games .head-game {
     width: 14%;
     font-size: 14px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 .admin-user-games .head-id {
     width: 37%;
     font-size: 14px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 .admin-user-games .head-amount {
     width: 19%;
     text-align: right;
     font-size: 14px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 .admin-user-games .games-content {
     width: 100%;
     padding: 20px 0;
-    border-bottom: 1px solid #252931;
+    border-bottom: 1px solid var(--hairline);
 }
 
 .admin-user-games .content-loading {
@@ -174,11 +174,11 @@ export default {
 }
 
 .admin-user-games .content-list::-webkit-scrollbar-track {
-    background-color: #181d25;
+    background-color: var(--bg-card);
 }
 
 .admin-user-games .content-list::-webkit-scrollbar-thumb {
-    background-color: #323944;
+    background-color: var(--hairline);
 }
 
 .admin-user-games .content-empty {
@@ -190,7 +190,7 @@ export default {
 
     font-size: 12px;
     font-weight: 600;
-    color: #767c8b;
+    color: var(--text-dim);
 }
 
 .admin-user-games .content-list.fade-enter-active,
@@ -229,26 +229,26 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #0000001A;
+    background: var(--bg-dark);
 }
 
 .admin-user-games .games-pagination button:disabled .button-inner {
-    background: #03142245;
+    background: var(--bg-dark);
     box-shadow: inset 0px 2px 4px #00000059;
 }
 
 .admin-user-games .games-pagination button .button-inner svg {
-    fill: #ffbc00;
+    fill: var(--primary);
 }
 
 .admin-user-games .games-pagination button:disabled .button-inner svg {
-    fill: #767c8b;
+    fill: var(--text-dim);
 }
 
 .admin-user-games .pagination-info {
     font-size: 12px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 @media only screen and (max-width: 725px) {

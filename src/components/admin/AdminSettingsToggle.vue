@@ -54,21 +54,21 @@ export default {
     margin-top: 10px;
     padding: 0 10px;
     border-radius: 5px;
-    background-color: #252b36;
+    background-color: var(--bg-card);
 }
 
 .admin-settings-toggle .toggle-name {
     display: flex;
     align-items: center;
     font-size: 14px;
-    color: #7c808d;
+    color: var(--text-dim);
 }
 
 .admin-settings-toggle button {
     width: 45px;
     height: 22px;
     position: relative;
-    filter: drop-shadow(0px 4px 25px #0F293F59);
+    filter: drop-shadow(0px 4px 25px var(--bg-dark));
 }
 
 .admin-settings-toggle button:disabled {
@@ -83,11 +83,11 @@ export default {
     top: 0;
     left: 0;
     border-radius: 34px;
-    background: #FD3B3166
+    background: rgba(255,71,87,.4)
 }
 
 .admin-settings-toggle button.button-active::before {
-    background: #00C74D66
+    background: rgba(46,213,115,.4)
 }
 
 .admin-settings-toggle button::after {
@@ -98,12 +98,12 @@ export default {
     top: 1px;
     left: 2px;
     border-radius: 50%;
-    background: #fd3b31;
+    background: var(--loss);
     transition: transform .3s ease
 }
 
 .admin-settings-toggle button.button-active::after {
     transform: translateX(26px);
-    background: #00c74d
+    background: var(--win)
 }
 </style>

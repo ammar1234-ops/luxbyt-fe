@@ -109,8 +109,8 @@ export default {
     align-items: center;
     padding: 0 20px;
     font-size: 14px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-stats .header-date,
@@ -138,8 +138,8 @@ export default {
     width: 100%;
     margin-top: 20px;
     padding: 20px 0;
-    border-top: 1px solid #252525;
-    border-bottom: 1px solid #252525;
+    border-top: 1px solid var(--bg-card);
+    border-bottom: 1px solid var(--bg-card);
 }
 
 .admin-stats .content-loading {
@@ -171,7 +171,7 @@ export default {
 
     font-size: 12px;
     font-weight: 600;
-    color: #aaa;
+    color: var(--text-dim);
 }
 
 .admin-stats .content-list.fade-enter-active,
@@ -210,26 +210,26 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #03142245;
+    background: var(--bg-dark);
 }
 
 .admin-stats .list-pagination button:disabled .button-inner {
-    background: #03142245;
+    background: var(--bg-dark);
     box-shadow: inset 0px 2px 4px #00000059;
 }
 
 .admin-stats .list-pagination button .button-inner svg {
-    fill: #ffbc00;
+    fill: var(--primary);
 }
 
 .admin-stats .list-pagination button:disabled .button-inner svg {
-    fill: #5f6779;
+    fill: var(--text-dim);
 }
 
 .admin-stats .pagination-info {
     font-size: 12px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 @media only screen and (max-width: 1250px) {

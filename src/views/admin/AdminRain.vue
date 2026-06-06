@@ -180,8 +180,8 @@ export default {
     align-items: center;
     padding: 0 20px;
     font-size: 14px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-rain .header-type,
@@ -203,8 +203,8 @@ export default {
     width: 100%;
     margin-top: 20px;
     padding: 20px 0;
-    border-top: 1px solid #252525;
-    border-bottom: 1px solid #252525;
+    border-top: 1px solid var(--bg-card);
+    border-bottom: 1px solid var(--bg-card);
 }
 
 .admin-rain .content-loading {
@@ -236,7 +236,7 @@ export default {
 
     font-size: 12px;
     font-weight: 600;
-    color: #aaa;
+    color: var(--text-dim);
 }
 
 .admin-rain .content-list.fade-enter-active,
@@ -275,26 +275,26 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #03142245;
+    background: var(--bg-dark);
 }
 
 .admin-rain .list-pagination button:disabled .button-inner {
-    background: #03142245;
+    background: var(--bg-dark);
     box-shadow: inset 0px 2px 4px #00000059;
 }
 
 .admin-rain .list-pagination button .button-inner svg {
-    fill: #ffbc00;
+    fill: var(--primary);
 }
 
 .admin-rain .list-pagination button:disabled .button-inner svg {
-    fill: #5f6779;
+    fill: var(--text-dim);
 }
 
 .admin-rain .pagination-info {
     font-size: 12px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-rain .rain-filters {
@@ -330,13 +330,13 @@ export default {
     border-radius: 5px;
     font-size: 16px;
     font-weight: 600;
-    color: #ffffff;
-    background: #0d0d0d;
-    border: 1px dashed #333;
+    color: var(--text-main);
+    background: var(--bg-dark);
+    border: 1px dashed var(--hairline);
 }
 
 .admin-rain .filter-actions input::placeholder {
-    color: #49687d;
+    color: var(--text-dim);
 }
 
 .admin-rain .filter-actions button.button-update {
@@ -347,13 +347,13 @@ export default {
     align-items: center;
     margin-top: 12px;
     border-radius: 5px;
-    color: #fff;
-    background: #00c74d;
-    box-shadow: 0 2px 0 0 #00732c;
+    color: var(--text-main);
+    background: var(--win);
+    box-shadow: 0 2px 0 0 var(--win);
 }
 
 .admin-rain .filter-actions button.button-update.button-save {
-    background: #f55046;
+    background: var(--loss);
 }
 
 .admin-rain .filter-actions button.button-update .button-loading.fade-leave-active {
@@ -366,8 +366,8 @@ export default {
 
 .admin-rain .filter-actions button.button-update .button-content {
     font-size: 16px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-rain .filter-actions button.button-update .button-content.fade-enter-active {
@@ -382,7 +382,7 @@ export default {
     width: 300px;
     margin-top: 25px;
     padding-top: 25px;
-    border-top: 1px dashed #333;
+    border-top: 1px dashed var(--hairline);
 }
 
 .admin-rain .stats-pot {
@@ -393,14 +393,14 @@ export default {
     justify-content: center;
     align-items: center;
     border-radius: 15px;
-    background: radial-gradient(60% 55% at 50% 100%, #682824 0%, #212732 100%);
-    border: 1px dashed #333;
+    background: radial-gradient(60% 55% at 50% 100%, rgba(255,71,87,.12) 0%, var(--bg-card) 100%);
+    border: 1px dashed var(--hairline);
 }
 
 .admin-rain .pot-title {
     font-size: 16px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-rain .pot-amount {
@@ -418,7 +418,7 @@ export default {
 .admin-rain .amount-value {
     font-size: 20px;
     font-weight: 600;
-    background: linear-gradient(250deg, #fd3b31 0%, #f7453b 100%), #f7453b;
+    background: linear-gradient(250deg, var(--loss) 0%, var(--loss) 100%), var(--loss);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

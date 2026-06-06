@@ -95,11 +95,11 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 5px;
-    background: #0d0d0d;
+    background: var(--bg-dark);
 }
 
 .admin-stats-element:nth-child(even) {
-    background: #1d222c;
+    background: var(--bg-card);
 }
 
 .admin-stats-element .element-section {
@@ -126,7 +126,7 @@ export default {
     display: none;
     font-size: 13px;
     font-weight: 600;
-    color: #8bacc8;
+    color: var(--text-dim);
 }
 
 .admin-stats-element .section-content {
@@ -138,7 +138,7 @@ export default {
 .admin-stats-element .element-section.section-npc .section-content {
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-stats-element .element-section.section-steam .section-content,
@@ -147,8 +147,8 @@ export default {
 .admin-stats-element .element-section.section-cc .section-content,
 .admin-stats-element .element-section.section-profit .section-content {
     font-size: 14px;
-  
-    color: #f55046;
+
+    color: var(--loss);
 }
 
 .admin-stats-element .element-section.section-profit .section-content {
@@ -166,14 +166,14 @@ export default {
 .admin-stats-element .element-section.section-robux .content-value {
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-stats-element .element-section.section-limiteds .content-value span,
 .admin-stats-element .element-section.section-robux .content-value span {
     font-size: 14px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-stats-element .element-section.section-steam.section-positive .section-content,
@@ -181,7 +181,7 @@ export default {
 .admin-stats-element .element-section.section-crypto.section-positive .section-content,
 .admin-stats-element .element-section.section-cc.section-positive .section-content,
 .admin-stats-element .element-section.section-profit.section-positive .section-content {
-    color: #00C74D;
+    color: var(--win);
 }
 
 @media only screen and (max-width: 1250px) {

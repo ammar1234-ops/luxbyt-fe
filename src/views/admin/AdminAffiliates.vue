@@ -119,8 +119,8 @@ export default {
     align-items: center;
     padding: 0 20px;
     font-size: 14px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-affiliates .header-username {
@@ -142,8 +142,8 @@ export default {
     width: 100%;
     margin-top: 20px;
     padding: 20px 0;
-    border-top: 1px solid #252525;
-    border-bottom: 1px solid #252525;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
 }
 
 .admin-affiliates .content-loading {
@@ -175,7 +175,7 @@ export default {
 
     font-size: 12px;
     font-weight: 600;
-    color: #ddd;
+    color: var(--text-dim);
 }
 
 .admin-affiliates .content-list.fade-enter-active,
@@ -214,26 +214,26 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #03142245;
+    background: var(--bg-dark);
 }
 
 .admin-affiliates .list-pagination button:disabled .button-inner {
-    background: #03142245;
+    background: var(--bg-dark);
     box-shadow: inset 0px 2px 4px #00000059;
 }
 
 .admin-affiliates .list-pagination button .button-inner svg {
-    fill: #ffbc00;
+    fill: var(--primary);
 }
 
 .admin-affiliates .list-pagination button:disabled .button-inner svg {
-    fill: #5f6779;
+    fill: var(--text-dim);
 }
 
 .admin-affiliates .pagination-info {
     font-size: 12px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-affiliates .affiliates-filters {

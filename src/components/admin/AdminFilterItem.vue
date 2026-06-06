@@ -76,12 +76,12 @@
         border-radius: 5px;
         font-size: 16px;
         font-weight: 600;
-        color: #ffffff;
-        background: #0d0d0d;
+        color: var(--text-main);
+        background: var(--bg-dark);
     }
 
     .admin-filter-item input::placeholder {
-        color: #5f6779;
+        color: var(--text-dim);
     }
 
     .admin-filter-item .item-menu {
@@ -104,7 +104,7 @@
         padding: 3px;
         border-radius: 5px;
         overflow-x: scroll;
-        background: #0d0d0d;
+        background: var(--bg-dark);
     }
   
     .admin-filter-item .menu-inner button {
@@ -116,12 +116,12 @@
         border-radius: 5px;
         font-size: 14px;
         font-weight: 600;
-        color: #ffffff;
+        color: var(--text-main);
         transition: 0.3s ease;
     }
-  
+
     .admin-filter-item .menu-inner button:hover {
-        background: #13425826;
+        background: var(--bg-active);
     }
 
     .admin-filter-item .menu-inner button img {
@@ -135,6 +135,6 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        color: #666d7e;
+        color: var(--text-dim);
     }
   </style>

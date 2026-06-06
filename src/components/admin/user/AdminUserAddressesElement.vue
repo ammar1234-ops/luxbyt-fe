@@ -35,7 +35,7 @@
     }
 
     .admin-user-addresses-element:nth-child(odd) {
-        background-color: #0d0d0d7a;
+        background-color: var(--glass-bg);
     }
 
     .admin-user-addresses-element .element-section {
@@ -52,7 +52,7 @@
         display: none;
         font-size: 13px;
         font-weight: 600;
-        color: #8bacc8;
+        color: var(--text-dim);
     }
 
     .admin-user-addresses-element .section-content {
@@ -64,7 +64,7 @@
     .admin-user-addresses-element .element-section.section-address .section-content {
         font-size: 14px;
         font-weight: 400;
-        color: #bbbfd0;
+        color: var(--text-dim);
     }
 
     .admin-user-addresses-element .element-section.section-address .section-content {

@@ -329,7 +329,7 @@ export default {
     margin-top: 15px;
     padding: 0 20px;
     border-radius: 5px;
-    background: #0d0d0d;
+    background: var(--bg-dark);
 }
 
 
@@ -342,7 +342,7 @@ export default {
     margin-top: 15px;
     padding: 0 20px;
     border-radius: 5px;
-    background: #0d0d0d;
+    background: var(--bg-dark);
 }
 
 .admin-user-settings .settings-element:first-of-type {
@@ -353,8 +353,8 @@ export default {
     display: flex;
     align-items: center;
     font-size: 14px;
-  
-    color: #bbbfd0;
+
+    color: var(--text-dim);
 }
 
 .admin-user-settings .settings-element.element-toggle button {
@@ -376,7 +376,7 @@ export default {
     top: 0;
     left: 0;
     border-radius: 34px;
-    background: #FD3B3166
+    background: rgba(255,71,87,.4)
 }
 
 .admin-user-settings .settings-element.element-toggle button::after {
@@ -387,17 +387,17 @@ export default {
     top: 1px;
     left: 2px;
     border-radius: 50%;
-    background: #fd3b31;
+    background: var(--loss);
     transition: transform .3s ease
 }
 
 .admin-user-settings .settings-element.element-toggle button.button-active::before {
-    background: #0d0d0d;
+    background: var(--bg-dark);
 }
 
 .admin-user-settings .settings-element.element-toggle button.button-active::after {
     transform: translateX(26px);
-    background: #0d0d0d;
+    background: var(--bg-dark);
 }
 
 .admin-user-settings .settings-element.element-text .element-input,
@@ -433,8 +433,8 @@ export default {
     border-radius: 5px;
     font-size: 12px;
     font-weight: 600;
-    color: #ffffff;
-    background: #1b2029;
+    color: var(--text-main);
+    background: var(--bg-card);
 }
 
 .admin-user-settings .settings-element.element-number .element-input input {
@@ -459,15 +459,15 @@ export default {
     justify-content: center;
     align-items: center;
     font-size: 12px;
-  
-    color: #fff;
+
+    color: var(--text-main);
     border-radius: 5px;
-    background: #0d0d0d;
+    background: var(--bg-dark);
 }
 
 .admin-user-settings .settings-element.element-button button.button-red .button-inner {
-    background: #f55046;
-    box-shadow: 0 2px 0 0 #e94840;
+    background: var(--loss);
+    box-shadow: 0 2px 0 0 var(--loss);
 }
 
 .button-remove {
@@ -477,13 +477,13 @@ export default {
     justify-content: center;
     align-items: center;
     font-size: 12px;
-  
-    color: #fff;
+
+    color: var(--text-main);
     border-radius: 5px;
     padding: 16px 32px;
     margin-top: 60px;
-    background: #f55046;
-    box-shadow: 0 2px 0 0 #e94840;
+    background: var(--loss);
+    box-shadow: 0 2px 0 0 var(--loss);
 }
 
 .boxes-filters {
@@ -505,15 +505,15 @@ export default {
     border-radius: 5px;
     font-size: 16px;
     font-weight: 600;
-    color: #ffffff;
-    background: #0d0d0d;
-    border: 1px dashed #333;
+    color: var(--text-main);
+    background: var(--bg-dark);
+    border: 1px dashed var(--hairline);
 }
 
 .filters-create input[type="file"] {
     padding: 11.5px 15px;
     font-size: 14px;
-    color: #5f6779;
+    color: var(--text-dim);
 }
 
 .filters-create input:first-child {
@@ -521,7 +521,7 @@ export default {
 }
 
 .filters-create input::placeholder {
-    color: #5f6779;
+    color: var(--text-dim);
 }
 
 .create-items {
@@ -530,7 +530,7 @@ export default {
 
 .items-title {
     font-size: 14px;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .button-add {
@@ -540,9 +540,9 @@ export default {
     justify-content: center;
     align-items: center;
     font-size: 12px;
-    color: #fff;
+    color: var(--text-main);
     border-radius: 5px;
-    background: #0d0d0d;
+    background: var(--bg-dark);
     margin-top: 20px;
     padding: 6px;
 }

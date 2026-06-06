@@ -48,13 +48,13 @@
         border-radius: 5px;
         font-size: 16px;
         font-weight: 600;
-        color: #ffffff;
-        background: #0d0d0d;
-        border: 1px dashed #333;
+        color: var(--text-main);
+        background: var(--bg-dark);
+        border: 1px dashed var(--hairline);
     }
 
     .admin-prize-element input::placeholder {
-        color: #5f6779;
+        color: var(--text-dim);
     }
 
     .admin-prize-element button.button-remove {
@@ -65,11 +65,11 @@
         align-items: center;
         margin-top: 5px;
         border-radius: 5px;
-        background: #f24034;
+        background: var(--loss);
     }
 
     .admin-prize-element button.button-remove svg {
-        fill: #ffffff;
+        fill: var(--text-main);
     }
 
 </style>

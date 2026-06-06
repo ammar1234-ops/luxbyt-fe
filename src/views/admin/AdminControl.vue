@@ -185,8 +185,8 @@ export default {
     flex-direction: column;
     padding: 10px;
     border-radius: 5px;
-    background-color: #0d0d0d7a;
-    box-shadow: 0 2px 0 0 #191e27;
+    background-color: var(--glass-bg);
+    box-shadow: 0 2px 0 0 var(--bg-card);
 }
 
 .profit-control .total-profit {
@@ -196,16 +196,16 @@ export default {
     align-items: center;
     gap: 30px;
     padding: 0 10px 10px 10px;
-    background-color: #112427;
+    background-color: var(--bg-card);
 }
 
 .total-profit .total-profit-value {
     margin-top: 10px;
     width: 180px;
     height: 47px;
-    color: #FFFFFF;
+    color: var(--text-main);
     font-size: 35px;
-    background-color: #252B36;
+    background-color: var(--bg-card);
 
     display: flex;
     align-items: center;
@@ -225,7 +225,7 @@ export default {
     margin-top: 10px;
     padding: 0 10px 10px 10px;
     gap: 10px;
-    background-color: #112427;
+    background-color: var(--bg-card);
 }
 
 .private-control .values-container {
@@ -246,8 +246,8 @@ export default {
 .private-control .values-container input {
     width: 100%;
     height: 35px;
-    color: #FFFFFF;
-    background-color: #252B36;
+    color: var(--text-main);
+    background-color: var(--bg-card);
     padding: 10px;
 
     box-sizing: border-box;
@@ -260,10 +260,10 @@ export default {
     justify-content: center;
     align-items: center;
     font-size: 12px;
-    color: #fff;
+    color: var(--text-main);
     border-radius: 5px;
-    background: #00c74d;
+    background: var(--win);
     padding: 16px 30px;
-    box-shadow: 0 2px 0 0 #00732c;
+    box-shadow: 0 2px 0 0 var(--win);
 }
 </style>

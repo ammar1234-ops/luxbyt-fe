@@ -105,8 +105,8 @@ export default {
                     yAxisID: 'yUsers',
                     data: [],
                     fill: true,
-                    backgroundColor: '#00C74D33',
-                    borderColor: '#00c74d',
+                    backgroundColor: 'rgba(255, 188, 0, 0.18)',
+                    borderColor: '#ffbc00',
                     pointRadius: 5,
                     pointBorderColor: '#ffffff'
                 }
@@ -185,12 +185,12 @@ export default {
     top: 16px;
     left: 135px;
     right: 273px;
-    background: #333;
+    background: var(--hairline);
 }
 
 .admin-dashboard .header-title {
     font-size: 24px;
-    color: #ffbc00;
+    color: var(--primary);
 }
 
 .admin-dashboard .header-actions {
@@ -201,8 +201,8 @@ export default {
 .admin-dashboard .header-actions button {
     margin-right: 22px;
     font-size: 16px;
-  
-    color: #908e92;
+
+    color: var(--text-dim);
     transition: color 0.3s ease;
 }
 
@@ -211,7 +211,7 @@ export default {
 }
 
 .admin-dashboard .header-actions button.button-active {
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .admin-dashboard .growth-content {
@@ -219,8 +219,8 @@ export default {
     height: 250px;
     margin-top: 25px;
     border-radius: 15px;
-    background: radial-gradient(180% 125% at 50% 15%, #032B4F00 0%, #131f1b 100%);
-    border: 1px solid #39393a;
+    background: radial-gradient(180% 125% at 50% 15%, transparent 0%, var(--bg-card) 100%);
+    border: 1px solid var(--hairline);
     overflow: hidden;
 }
 
@@ -228,8 +228,8 @@ export default {
     width: 100%;
     height: 100%;
     position: relative;
-    background: repeating-linear-gradient(#134b26 0 1px, transparent 1px 100%),
-        repeating-linear-gradient(90deg, #134b26 0 1px, transparent 1px 100%);
+    background: repeating-linear-gradient(rgba(255,188,0,.1) 0 1px, transparent 1px 100%),
+        repeating-linear-gradient(90deg, rgba(255,188,0,.1) 0 1px, transparent 1px 100%);
     background-size: 7.69% 41.66px;
 }
 

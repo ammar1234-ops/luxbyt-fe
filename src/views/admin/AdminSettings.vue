@@ -90,8 +90,8 @@ export default {
     width: 100%;
     padding: 15px 10px;
     border-radius: 5px;
-    background-color: #0d0d0d7a;
-    box-shadow: 0 2px 0 0 #191e27;
+    background-color: var(--glass-bg);
+    box-shadow: 0 2px 0 0 var(--bg-card);
 }
 
 .admin-settings .settings-section:nth-child(1) {
@@ -113,7 +113,7 @@ export default {
     padding-left: 10px;
     font-size: 14px;
     font-weight: 600;
-    color: #5f6779;
+    color: var(--text-dim);
 }
 
 @media only screen and (max-width: 1100px) {

@@ -165,8 +165,8 @@ export default {
     align-items: center;
     padding: 0 20px;
     font-size: 14px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-leaderboards .header-type {
@@ -188,8 +188,8 @@ export default {
     width: 100%;
     margin-top: 20px;
     padding: 20px 0;
-    border-top: 1px solid #252525;
-    border-bottom: 1px solid #252525;
+    border-top: 1px solid var(--bg-card);
+    border-bottom: 1px solid var(--bg-card);
 }
 
 .admin-leaderboards .content-loading {
@@ -221,7 +221,7 @@ export default {
 
     font-size: 12px;
     font-weight: 600;
-    color: #aaa;
+    color: var(--text-dim);
 }
 
 .admin-leaderboards .content-list.fade-enter-active,
@@ -260,26 +260,26 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #03142245;
+    background: var(--bg-dark);
 }
 
 .admin-leaderboards .list-pagination button:disabled .button-inner {
-    background: #03142245;
+    background: var(--bg-dark);
     box-shadow: inset 0px 2px 4px #00000059;
 }
 
 .admin-leaderboards .list-pagination button .button-inner svg {
-    fill: #ffbc00;
+    fill: var(--primary);
 }
 
 .admin-leaderboards .list-pagination button:disabled .button-inner svg {
-    fill: #5f6779;
+    fill: var(--text-dim);
 }
 
 .admin-leaderboards .pagination-info {
     font-size: 12px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-leaderboards .leaderboards-filters {
@@ -299,13 +299,13 @@ export default {
     border-radius: 5px;
     font-size: 16px;
     font-weight: 600;
-    color: #ffffff;
-    background: #0d0d0d;
-    border: 1px dashed #333;
+    color: var(--text-main);
+    background: var(--bg-dark);
+    border: 1px dashed var(--hairline);
 }
 
 .admin-leaderboards .filters-create input::placeholder {
-    color: #5f6779;
+    color: var(--text-dim);
 }
 
 .admin-leaderboards .create-prize {
@@ -314,8 +314,8 @@ export default {
 
 .admin-leaderboards .prize-title {
     font-size: 14px;
-  
-    color: #5f6779;
+
+    color: var(--text-dim);
 }
 
 .admin-leaderboards .filters-create button.button-add,
@@ -325,20 +325,20 @@ export default {
     margin-top: 12px;
     border-radius: 5px;
     font-size: 16px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-leaderboards .filters-create button.button-add {
-    color: #5f6779;
-    background: #0d0d0d;
+    color: var(--text-dim);
+    background: var(--bg-dark);
 }
 
 .admin-leaderboards .filters-create button.button-create {
     margin-top: 17px;
-    color: #fff;
-    background: #00c74d;
-    box-shadow: 0 2px 0 0 #00732c;
+    color: var(--text-main);
+    background: var(--win);
+    box-shadow: 0 2px 0 0 var(--win);
 }
 
 @media only screen and (max-width: 1250px) {

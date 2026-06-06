@@ -55,7 +55,7 @@ export default {
     height: 230px;
     margin-right: 30px;
     border-radius: 15px;
-    background: #0d0d0d7a;
+    background: var(--glass-bg);
     box-shadow: 0px 1.5px 1px 0.2px #000000BB;
 }
 
@@ -113,22 +113,22 @@ export default {
 
 .admin-profit-element span {
     font-size: 32px;
-  
-    color: #e4bf51;
+
+    color: var(--primary);
 }
 
 .admin-profit-element .element-title {
     text-align: center;
     font-size: 16px;
-  
-    color: #ffbc00;
+
+    color: var(--primary);
 }
 
 .admin-profit-element .element-date {
     text-align: center;
     font-size: 14px;
-  
-    color: #a6a2ad;
+
+    color: var(--text-dim);
 }
 
 @keyframes loading_animation {

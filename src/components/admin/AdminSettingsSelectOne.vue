@@ -90,15 +90,15 @@ export default {
     margin-top: 10px;
     padding: 0 10px;
     border-radius: 5px;
-    background-color: #252b36;
+    background-color: var(--bg-card);
 }
 
 .admin-settings-select .select-name {
     display: flex;
     align-items: center;
     font-size: 14px;
-  
-    color: #7c808d;
+
+    color: var(--text-dim);
 }
 
 .admin-settings-select select,
@@ -109,14 +109,14 @@ export default {
     border-radius: 5px;
     font-size: 12px;
     font-weight: 600;
-    color: #8a8e99;
-    background: #2c333f;
+    color: var(--text-dim);
+    background: var(--bg-modal);
 }
 
 .admin-settings-select button {
     width: 45px;
     height: 22px;
-    filter: drop-shadow(0px 4px 25px #0F293F59);
+    filter: drop-shadow(0px 4px 25px var(--bg-dark));
 }
 
 .admin-settings-select button:disabled {
@@ -130,10 +130,10 @@ export default {
     justify-content: center;
     align-items: center;
     font-size: 12px;
-    color: #fff;
+    color: var(--text-main);
     border-radius: 5px;
-    background: #00c74d;
+    background: var(--win);
     padding: 12px 30px;
-    box-shadow: 0 2px 0 0 #00732c;
+    box-shadow: 0 2px 0 0 var(--win);
 }
 </style>

@@ -103,42 +103,42 @@ export default {
     display: flex;
     align-items: center;
     padding: 0 30px 20px 20px;
-    border-bottom: 1px solid #252931;
+    border-bottom: 1px solid var(--hairline);
 }
 
 .admin-user-transactions .head-date {
     width: 30%;
     font-size: 14px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 .admin-user-transactions .head-method {
     width: 30%;
     font-size: 14px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 .admin-user-transactions .head-type {
     width: 20%;
     font-size: 14px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 .admin-user-transactions .head-amount {
     width: 20%;
     text-align: right;
     font-size: 14px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 .admin-user-transactions .transactions-content {
     width: 100%;
     padding: 20px 0;
-    border-bottom: 1px solid #252931;
+    border-bottom: 1px solid var(--hairline);
 }
 
 .admin-user-transactions .content-loading {
@@ -171,11 +171,11 @@ export default {
 }
 
 .admin-user-transactions .content-list::-webkit-scrollbar-track {
-    background-color: #181d25;
+    background-color: var(--bg-card);
 }
 
 .admin-user-transactions .content-list::-webkit-scrollbar-thumb {
-    background-color: #323944;
+    background-color: var(--hairline);
 }
 
 .admin-user-transactions .content-empty {
@@ -187,7 +187,7 @@ export default {
 
     font-size: 12px;
     font-weight: 600;
-    color: #767c8b;
+    color: var(--text-dim);
 }
 
 .admin-user-transactions .content-list.fade-enter-active,
@@ -226,26 +226,26 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #0000001A;
+    background: var(--bg-dark);
 }
 
 .admin-user-transactions .transactions-pagination button:disabled .button-inner {
-    background: #03142245;
+    background: var(--bg-dark);
     box-shadow: inset 0px 2px 4px #00000059;
 }
 
 .admin-user-transactions .transactions-pagination button .button-inner svg {
-    fill: #ffbc00;
+    fill: var(--primary);
 }
 
 .admin-user-transactions .transactions-pagination button:disabled .button-inner svg {
-    fill: #767c8b;
+    fill: var(--text-dim);
 }
 
 .admin-user-transactions .pagination-info {
     font-size: 12px;
-  
-    color: #767c8b;
+
+    color: var(--text-dim);
 }
 
 @media only screen and (max-width: 725px) {

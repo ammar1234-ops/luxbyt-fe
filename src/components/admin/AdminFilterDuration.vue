@@ -71,11 +71,11 @@
       align-items: center;
       padding: 0 20px;
       border-radius: 5px;
-      background: #0d0d0d;
+      background: var(--bg-dark);
   }
 
   .admin-filter-duration button.button-toggle svg {
-      fill: #5f6779;
+      fill: var(--text-dim);
       transition: all 0.3s ease;
   }
 
@@ -86,11 +86,11 @@
   .admin-filter-duration button.button-toggle .button-value {
       font-size: 16px;
       font-weight: 600;
-      color: #5f6779;
+      color: var(--text-dim);
   }
 
   .admin-filter-duration button.button-toggle .button-value span {
-      color: #ffffff;
+      color: var(--text-main);
   }
 
   .admin-filter-duration .duration-menu {
@@ -111,7 +111,7 @@
       width: 100%;
       padding: 3px;
       border-radius: 5px;
-      background: #0d0d0d;
+      background: var(--bg-dark);
   }
 
   .admin-filter-duration .menu-inner button {
@@ -123,11 +123,11 @@
       border-radius: 5px;
       font-size: 14px;
       font-weight: 600;
-      color: #5f6779;
+      color: var(--text-dim);
       transition: 0.3s ease;
   }
 
   .admin-filter-duration .menu-inner button:hover {
-      background: #13425826;
+      background: var(--bg-active);
   }
 </style>

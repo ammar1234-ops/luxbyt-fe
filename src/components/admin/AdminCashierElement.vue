@@ -94,11 +94,11 @@ export default {
     align-items: center;
     padding: 0 20px;
     border-radius: 5px;
-    background: #0d0d0d;
+    background: var(--bg-dark);
 }
 
 .admin-cashier-element:nth-child(even) {
-    background: #1d222c;
+    background: var(--bg-card);
 }
 
 .admin-cashier-element .element-section {
@@ -124,7 +124,7 @@ export default {
     display: none;
     font-size: 13px;
     font-weight: 600;
-    color: #8bacc8;
+    color: var(--text-dim);
 }
 
 .admin-cashier-element .section-content {
@@ -136,15 +136,15 @@ export default {
 .admin-cashier-element .element-section.section-type .section-content {
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-cashier-element .element-section.section-type.type-deposit .section-content {
-    color: #00C74D;
+    color: var(--win);
 }
 
 .admin-cashier-element .element-section.section-type.type-withdraw .section-content {
-    color: #f55046;
+    color: var(--loss);
 }
 
 .admin-cashier-element .element-section.section-option .section-content {
@@ -158,7 +158,7 @@ export default {
     justify-content: center;
     align-items: flex-end;
     border-radius: 50%;
-    border: 1px solid #9e9e9e;
+    border: 1px solid var(--hairline);
     overflow: hidden;
 }
 
@@ -171,22 +171,22 @@ export default {
     margin-left: 10px;
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-cashier-element .element-section.section-user .content-rank {
     margin-left: 12px;
     font-size: 12px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-cashier-element .element-section.section-user .content-rank.rank-mod {
-    color: #ffb703;
+    color: var(--primary);
 }
 
 .admin-cashier-element .element-section.section-user .content-rank.rank-admin {
-    color: #00C74D;
+    color: var(--win);
 }
 
 .admin-cashier-element .element-section.section-amount .section-content img {
@@ -198,13 +198,13 @@ export default {
 .admin-cashier-element .element-section.section-amount .content-value {
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-cashier-element .element-section.section-amount .content-value span {
     font-size: 14px;
-  
-    color: #ffffff;
+
+    color: var(--text-main);
 }
 
 .admin-cashier-element .element-section.section-option .section-content button {
@@ -213,7 +213,7 @@ export default {
     margin-right: 8px;
     font-size: 14px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
     transition: all 0.3s ease;
 }
 
@@ -222,17 +222,17 @@ export default {
 }
 
 .admin-cashier-element .element-section.section-option .section-content button:hover {
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .admin-cashier-element .element-section.section-option .section-content button svg {
     margin-right: 8px;
-    fill: #bbbfd0;
+    fill: var(--text-dim);
     transition: fill 0.3s ease;
 }
 
 .admin-cashier-element .element-section.section-option .section-content button:hover svg {
-    fill: #ffffff;
+    fill: var(--text-main);
 }
 
 @media only screen and (max-width: 1250px) {

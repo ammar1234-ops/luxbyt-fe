@@ -107,7 +107,7 @@ export default {
 }
 
 .admin-user-transactions-element:nth-child(odd) {
-    background-color: #0d0d0d7a;
+    background-color: var(--glass-bg);
 }
 
 .admin-user-transactions-element .element-section {
@@ -135,7 +135,7 @@ export default {
     display: none;
     font-size: 13px;
     font-weight: 600;
-    color: #8bacc8;
+    color: var(--text-dim);
 }
 
 .admin-user-transactions-element .section-content {
@@ -148,7 +148,7 @@ export default {
 .admin-user-transactions-element .element-section.section-type .section-content {
     font-size: 14px;
     font-weight: 400;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-user-transactions-element .element-section.section-method button.button-info {
@@ -156,12 +156,12 @@ export default {
 }
 
 .admin-user-transactions-element .element-section.section-method button.button-info svg {
-    fill: #bbbfd0;
+    fill: var(--text-dim);
     transition: fill 0.3s ease;
 }
 
 .admin-user-transactions-element .element-section.section-method button.button-info:hover svg {
-    fill: #ffffff;
+    fill: var(--text-main);
 }
 
 .admin-user-transactions-element .element-section.section-type .section-content span {
@@ -169,15 +169,15 @@ export default {
 }
 
 .admin-user-transactions-element .element-section.section-type.type-sent .section-content span {
-    color: #ffb703;
+    color: var(--secondary);
 }
 
 .admin-user-transactions-element .element-section.section-type.type-canceled .section-content span {
-    color: #ff4545;
+    color: var(--loss);
 }
 
 .admin-user-transactions-element .element-section.section-type.type-completed .section-content span {
-    color: #ffbc00;
+    color: var(--primary);
 }
 
 .admin-user-transactions-element .element-section.section-amount .section-content {
@@ -193,7 +193,7 @@ export default {
 .admin-user-transactions-element .element-section.section-amount .content-value {
     font-size: 10px;
     font-weight: 600;
-    color: #bbbfd0;
+    color: var(--text-dim);
 }
 
 .admin-user-transactions-element .element-section.section-amount .content-value span {
@@ -202,7 +202,7 @@ export default {
 }
 
 .admin-user-transactions-element .element-section.section-amount .content-value.value-positive span {
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 @media only screen and (max-width: 725px) {
