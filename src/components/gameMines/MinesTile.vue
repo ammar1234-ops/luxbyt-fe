@@ -400,7 +400,7 @@ export default {
               25 - this.minesGame.minesCount - (index + 1)
             ));
 
-      let multiplier = 0.95 * (first / second);
+      let multiplier = 0.94 * (first / second);
       multiplier = multiplier < 1 ? 1 : multiplier;
 
       return Math.floor(this.minesGame.amount * multiplier);
@@ -425,7 +425,7 @@ export default {
               25 - this.minesGame.minesCount - (index + 1)
             ));
 
-      multiplier = 0.95 * (first / second);
+      multiplier = 0.94 * (first / second);
       multiplier = multiplier < 1 ? 1.01 : multiplier;
       multiplier = Math.round(multiplier * 100) / 100;
 

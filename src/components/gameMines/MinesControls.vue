@@ -230,7 +230,7 @@ export default {
                     this.minesGame.revealed.length
                 ));
 
-        multiplier = 0.95 * (first / second);
+        multiplier = 0.94 * (first / second);
         multiplier = multiplier < 1 ? 1.01 : multiplier;
         multiplier = Math.round(multiplier * 100) / 100;
       }
