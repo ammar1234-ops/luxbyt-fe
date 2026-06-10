@@ -1,4 +1,34 @@
 const path = require('path');
+const PrerendererWebpackPlugin = require('@prerenderer/webpack-plugin');
+
+const prerenderRoutes = [
+  '/',
+  '/cases',
+  '/battles',
+  '/crash',
+  '/mines',
+  '/roulette',
+  '/plinko',
+  '/blackjack',
+  '/towers',
+  '/slide',
+  '/marketplace',
+  '/rewards',
+  '/affiliate',
+  '/leaderboard',
+  '/fair',
+  '/fair/crash',
+  '/fair/cases',
+  '/fair/battles',
+  '/fair/blackjack',
+  '/fair/mines',
+  '/fair/towers',
+  '/fair/plinko',
+  '/fair/roulette',
+  '/faq',
+  '/terms',
+  '/privacy',
+];
 
 module.exports = {
   productionSourceMap: false,
@@ -19,6 +49,22 @@ module.exports = {
         config: [__filename, path.resolve(__dirname, 'babel.config.js')],
       },
     },
+    plugins: [
+      ...(process.env.NODE_ENV === 'production'
+        ? [
+            new PrerendererWebpackPlugin({
+              routes: prerenderRoutes,
+              renderer: '@prerenderer/renderer-puppeteer',
+              rendererOptions: {
+                inject: { prerender: true },
+                renderAfterTime: 2500,
+                maxConcurrentRoutes: 2,
+                timeout: 30000,
+              },
+            }),
+          ]
+        : []),
+    ],
   },
   devServer: {
     client: { overlay: { warnings: false, errors: true } },

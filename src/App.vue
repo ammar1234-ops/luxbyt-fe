@@ -63,6 +63,17 @@ import Modals from "@/components/modals/Modals";
 import Notifications from "@/components/notifications/Notifications";
 import Bets from "@/components/bets/Bets";
 
+const PRERENDER_SETTINGS = {
+  general: {
+    maintenance: { enabled: false },
+    rain: { enabled: false },
+  },
+  chat: {
+    enabled: false,
+    mode: "normal",
+  },
+};
+
 export default {
   components: {
     AppLoader,
@@ -140,6 +151,14 @@ export default {
     },
   },
   created() {
+    if (typeof window !== "undefined" && window.__PRERENDER_INJECTED) {
+      this.$store.commit("general_set_settings", PRERENDER_SETTINGS);
+      this.$store.commit("general_set_time_diff", Date.now());
+      this.$store.commit("general_set_rain_site", null);
+      this.$store.commit("general_set_rain_active", null);
+      return;
+    }
+
     this.socketConnectGeneral();
 
   },

@@ -236,8 +236,7 @@ const routes = [
   // },
   {
     path: "/roll",
-    name: "Roll",
-    component: Roll,
+    redirect: "/slide",
   },
   // {
   //   path: "/upgrader",

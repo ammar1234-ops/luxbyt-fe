@@ -1,6 +1,9 @@
 {
   "outputDirectory": "dist-web",
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/roll", "destination": "/slide", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ],

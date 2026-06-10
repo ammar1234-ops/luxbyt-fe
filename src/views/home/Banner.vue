@@ -7,7 +7,7 @@
         <div class="banner-overlay"></div>
         <div class="banner-content">
           <span class="banner-tag">{{ banner.tag }}</span>
-          <h1 class="banner-title">{{ banner.title }}</h1>
+          <h2 class="banner-title">{{ banner.title }}</h2>
           <p class="banner-subtitle">{{ banner.subtitle }}</p>
           <button class="banner-cta" v-on:click="bannerCtaClick(banner)">
             {{ banner.cta }} <i :class="banner.icon"></i>

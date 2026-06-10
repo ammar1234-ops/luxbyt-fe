@@ -1,5 +1,6 @@
 <template>
   <div class="home">
+    <h1 class="sr-only">Luxbyt - Skin Marketplace and Crypto Gaming Hub</h1>
     <Banner />
     <FeaturedSkins />
     <Games />
