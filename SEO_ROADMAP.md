@@ -13,8 +13,10 @@ Luxbyt now has the core SEO foundation in place:
 
 - Static SEO essentials are present in `public/index.html`, `public/robots.txt`, and `public/sitemap.xml`.
 - Route-level metadata is handled through `src/utils/seo.js` and `vue-meta`.
+- Main public navigation is exposed through header/footer links and `SiteNavigationElement` JSON-LD to help Google infer sitelinks.
 - Public route prerendering is configured through `@prerenderer/webpack-plugin`, but it is opt-in with `ENABLE_PRERENDER=true` because Vercel's default build image cannot launch Puppeteer's Chrome without native system libraries.
 - The default social preview image exists at `public/og-default.png` using the Luxbyt logo on a black 1200x630 background.
+- Google-facing square favicon assets exist at `public/favicon-48x48.png`, `public/favicon-192x192.png`, and `public/apple-touch-icon.png`.
 - `/roll` is consolidated into `/slide` with both a Vue Router redirect and a Vercel permanent redirect.
 
 ---
@@ -32,7 +34,9 @@ Luxbyt now has the core SEO foundation in place:
 - [x] `public/robots.txt` allows public routes and disallows admin/profile/cashier/deposit/withdraw plus OAuth and reset redirects.
 - [x] `public/sitemap.xml` lists indexable public routes only.
 - [x] `public/index.html` includes `lang="en"`, theme color, canonical, default OG/Twitter Card tags, Organization JSON-LD, WebSite JSON-LD, and a noscript fallback.
+- [x] `public/index.html` includes `SiteNavigationElement` JSON-LD for key public pages.
 - [x] `public/og-default.png` exists at 1200x630.
+- [x] Dedicated square favicon assets are linked from `public/index.html` for Google search result icons and browser/app icons.
 - [x] `vercel.json` includes security headers, immutable asset caching, no-cache for `index.html`, SPA rewrites, and a permanent `/roll` to `/slide` redirect.
 
 ## Phase 2 - Per-Route Metadata (DONE)
@@ -77,6 +81,7 @@ Luxbyt now has the core SEO foundation in place:
 - [ ] Submit `https://luxbyt.com/sitemap.xml` to both.
 - [ ] Test `https://luxbyt.com/og-default.png` in Discord, X Card Validator, and Facebook Sharing Debugger.
 - [ ] Run Google Rich Results Test against `/`, `/marketplace`, `/cases`, and `/fair`.
+- [ ] Monitor Google Search Console for sitelinks. Google generates sitelinks algorithmically; they cannot be forced, but clear navigation, sitemap coverage, and brand search demand improve the odds.
 - [ ] Add the site to relevant skin trading and crypto gaming directories after launch copy is final.
 
 ---
@@ -89,4 +94,5 @@ After deploy, verify:
 2. `view-source:https://luxbyt.com/cases` contains the route-specific metadata and visible/prerendered case content.
 3. `https://luxbyt.com/roll` permanently redirects to `https://luxbyt.com/slide`.
 4. `https://luxbyt.com/og-default.png` returns a 1200x630 PNG.
-5. Search Console can fetch and parse `https://luxbyt.com/sitemap.xml`.
+5. `https://luxbyt.com/favicon-48x48.png` returns a square 48x48 PNG; Google may take days or weeks to refresh the favicon shown in search results.
+6. Search Console can fetch and parse `https://luxbyt.com/sitemap.xml`.

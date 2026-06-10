@@ -55,6 +55,7 @@
           <div class="link-group">
             <h4>Support</h4>
             <router-link to="/faq">FAQ</router-link>
+            <router-link to="/fair">Provably Fair</router-link>
             <a href="https://discord.gg/wUm54sUrgb" target="_blank" rel="noopener">Support Ticket</a>
             <a href="https://discord.gg/wUm54sUrgb" target="_blank" rel="noopener">Live Chat</a>
             <router-link to="/terms">Terms of Service</router-link>
