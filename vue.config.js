@@ -1,6 +1,8 @@
 const path = require('path');
 const PrerendererWebpackPlugin = require('@prerenderer/webpack-plugin');
 
+const shouldPrerender = process.env.ENABLE_PRERENDER === 'true';
+
 const prerenderRoutes = [
   '/',
   '/cases',
@@ -50,7 +52,7 @@ module.exports = {
       },
     },
     plugins: [
-      ...(process.env.NODE_ENV === 'production'
+      ...(process.env.NODE_ENV === 'production' && shouldPrerender
         ? [
             new PrerendererWebpackPlugin({
               routes: prerenderRoutes,

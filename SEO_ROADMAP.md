@@ -13,7 +13,7 @@ Luxbyt now has the core SEO foundation in place:
 
 - Static SEO essentials are present in `public/index.html`, `public/robots.txt`, and `public/sitemap.xml`.
 - Route-level metadata is handled through `src/utils/seo.js` and `vue-meta`.
-- Public routes are prerendered at production build time through `@prerenderer/webpack-plugin`.
+- Public route prerendering is configured through `@prerenderer/webpack-plugin`, but it is opt-in with `ENABLE_PRERENDER=true` because Vercel's default build image cannot launch Puppeteer's Chrome without native system libraries.
 - The default social preview image exists at `public/og-default.png` using the Luxbyt logo on a black 1200x630 background.
 - `/roll` is consolidated into `/slide` with both a Vue Router redirect and a Vercel permanent redirect.
 
@@ -42,13 +42,14 @@ Luxbyt now has the core SEO foundation in place:
 - [x] Private/admin/account routes use `noindex` metadata where applicable.
 - [x] Public pages include breadcrumb JSON-LD where useful.
 
-## Phase 3 - Crawlable SPA Output (DONE)
+## Phase 3 - Crawlable SPA Output (PARTIAL)
 
 - [x] Installed `@prerenderer/webpack-plugin` and `@prerenderer/renderer-puppeteer`.
-- [x] Added production prerendering in `vue.config.js` for public routes:
+- [x] Added opt-in production prerendering in `vue.config.js` for public routes:
   `/`, `/cases`, `/battles`, `/crash`, `/mines`, `/roulette`, `/plinko`, `/blackjack`, `/towers`, `/slide`, `/marketplace`, `/rewards`, `/affiliate`, `/leaderboard`, `/fair/*`, `/faq`, `/terms`, and `/privacy`.
 - [x] Added a prerender-only settings fallback in `src/App.vue` so static rendering does not wait for the general socket.
-- [x] Verified the production build emits route HTML with real page content and route-level meta.
+- [x] Verified the default production build passes without prerendering on Vercel.
+- [ ] Run prerendering only in a Chrome-capable build environment with `ENABLE_PRERENDER=true`, or move to SSR/static generation if Vercel-hosted prerendered HTML is required.
 
 ## Phase 4 - Content & On-Page (PARTIAL)
 
@@ -64,7 +65,7 @@ Luxbyt now has the core SEO foundation in place:
 ## Phase 5 - Performance / Core Web Vitals (PARTIAL)
 
 - [x] Route views are lazy-loaded in `src/router/index.js`.
-- [x] Prerendering improves raw HTML availability for crawlers and social preview bots.
+- [ ] Enable prerendering in a compatible CI/build environment so crawlers and social preview bots receive route HTML without executing JavaScript.
 - [ ] Replace the global FontAwesome CDN stylesheet with local icon components or a smaller icon bundle.
 - [ ] Self-host fonts or reduce loaded font families.
 - [ ] Add a deliberate preload for the real above-the-fold hero image after the final hero design is settled.
