@@ -31,6 +31,10 @@ jobs:
         run: |
           sed -i "s#outputDir: 'dist-web',#outputDir: 'dist-web', publicPath: '/luxbyt-fe/',#" vue.config.js
           grep -n publicPath vue.config.js
+      - name: Demo settings for the showcase (no backend)
+        run: |
+          node -e "const fs=require('fs');const f='src/store/modules/general/index.js';const g={};['blackjack','crash','mines','roll','roulette','towers','plinko','slide','cases','unbox','battles','duels','upgrader','coinflip','mbattles','dice','limbo','keno','wheel'].forEach(n=>g[n]={enabled:true,minFixedValue:0.1,maxFixedValue:1000,minControlPercent:0,maxControlPercent:100});const s={general:{maintenance:{enabled:false},rain:{enabled:false},siteProfit:{value:0}},chat:{enabled:true,mode:'normal'},games:g};let t=fs.readFileSync(f,'utf8');if(!t.includes('generalSettings: null,'))throw new Error('pattern missing');t=t.replace('generalSettings: null,','generalSettings: '+JSON.stringify(s)+',');fs.writeFileSync(f,t);"
+          grep -c maintenance src/store/modules/general/index.js
       - name: Build
         run: npm run build
       - name: SPA fallback
