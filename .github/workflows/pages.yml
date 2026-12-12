@@ -28,7 +28,9 @@ jobs:
       - name: Install
         run: npm ci || npm install
       - name: Serve from /luxbyt-fe/
-        run: sed -i "s#outputDir: 'dist-web',#outputDir: 'dist-web', publicPath: '/luxbyt-fe/',#" vue.config.js
+        run: |
+          sed -i "s#outputDir: 'dist-web',#outputDir: 'dist-web', publicPath: '/luxbyt-fe/',#" vue.config.js
+          grep -n publicPath vue.config.js
       - name: Build
         run: npm run build
       - name: SPA fallback
